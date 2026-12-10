@@ -71,7 +71,7 @@
 #define GAME_FASTCALL __attribute__((fastcall))
 #define GAME_THISCALL __attribute__((thiscall))
 
-#define HELPER_VERSION 30
+#define HELPER_VERSION 31
 
 // Game functions, build 5875 (from VanillaHelpers' Offsets.h).
 #define FUN_INVALID_FUNCTION_PTR_CHECK 0x42A320
@@ -351,6 +351,14 @@ static int GAME_FASTCALL Script_GetItemEnchants(void *L) {
 // DmorphHelper_QuietGlows(0) (/dmorph quiet off) goes back to the whole-model rebuild.
 static int g_loudGlows;
 static uint32_t g_glowRedraws;
+// v31 (crash #132 at 0x4C7F1B, 10 Dec 2026): for your own character the one-slot redraw also
+// updates the character window's item list, whose array the game makes (0x4C6D30) only after
+// it has fired PLAYER_UNGHOST and PLAYER_ENTERING_WORLD on a loading screen, and frees when you
+// leave the world. Without the array nothing is redrawn; the slot's values are still written.
+#define PAPERDOLL_SLOTS 0xB71F60
+static int CanRedrawSlots(void) {
+    return *(void *volatile *)PAPERDOLL_SLOTS != NULL;
+}
 static void ShowEnchants(void *unit, uint32_t slot, uint32_t permanent, uint32_t temporary, const char *why) {
     // The slot's 12-value block starts 2 before PLAYER_VISIBLE_ITEM_<slot>_0 (the creator GUID).
     uint32_t *block = Fields(unit) + (PLAYER_VISIBLE_ITEM_1_0 - 2) + (slot - 1) * VISIBLE_ITEM_STRIDE;
@@ -363,6 +371,9 @@ static void ShowEnchants(void *unit, uint32_t slot, uint32_t permanent, uint32_t
     block[4] = temporary;
     if (g_loudGlows) {
         ReloadFor(unit, why);
+        return;
+    }
+    if (!CanRedrawSlots()) {
         return;
     }
     typedef void(GAME_THISCALL * SlotRedraw_t)(void *unit, uint32_t offset, uint32_t *old);
@@ -714,7 +725,7 @@ static int GAME_FASTCALL Script_QuietItemEnd(void *L) {
     g_quietUnit = NULL;
     int redrawn = 0;
     // Still you (no loading screen in between) and the slot changed: redraw just it.
-    if (unit && unit == Me() && memcmp(g_quietOld, SlotBlock(unit, g_quietSlot), sizeof g_quietOld) != 0) {
+    if (unit && unit == Me() && CanRedrawSlots() && memcmp(g_quietOld, SlotBlock(unit, g_quietSlot), sizeof g_quietOld) != 0) {
         uint32_t offset = (PLAYER_VISIBLE_ITEM_1_CREATOR - UNIT_END) * 4 + (g_quietSlot - 1) * VISIBLE_ITEM_STRIDE * 4;
         ((SlotChanged_t)FUN_VISIBLE_ITEM_CHANGED)(unit, offset, g_quietOld);
         g_quietRedraws++;
@@ -731,6 +742,9 @@ static int GAME_FASTCALL Script_RedrawSlot(void *L) {
     void *me = Me();
     if (!me) {
         LuaError(L, "Unit not found.");
+        return 0;
+    }
+    if (!CanRedrawSlots()) {
         return 0;
     }
     uint32_t old[VISIBLE_ITEM_STRIDE];

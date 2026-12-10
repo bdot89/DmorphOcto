@@ -11,7 +11,7 @@
 -- The client runs Lua 5.0: no #, no %, no string.match, no select(), and
 -- table.getn() counts element by element, so long lists keep their own count.
 
-local VERSION = "3.2.8"
+local VERSION = "3.2.9"
 local PREFIX = "|cff33ff99DMorph|r: "
 -- VANILLAHELPERS_VERSION is major * 10000 + minor * 100 + patch; morphing
 -- came in v1.1.0. Older versions load and set it, but can't morph.
@@ -2520,7 +2520,7 @@ local MISSING_HELPER = "DmorphHelper.dll isn't loaded, so weapon glows, your siz
 M.MISSING_HELPER = MISSING_HELPER
 -- The DmorphHelper_Version() the DLL in helper\ reports. An older one in the
 -- game folder (DMorph was updated, the DLL wasn't copied again) is flagged.
-local HELPER_VERSION = 30
+local HELPER_VERSION = 31
 -- Rows 1-5 of the Races tab, in DmorphHelper_GetLook's order.
 local OWN_LOOK_NPC = { "npcSkin", "npcFace", "npcHairStyle", "npcHairColour" }
 
@@ -5438,6 +5438,11 @@ itemFrame:RegisterEvent("PLAYER_ALIVE")
 itemFrame:RegisterEvent("PLAYER_UNGHOST")
 itemFrame:RegisterEvent("MERCHANT_CLOSED")
 itemFrame:RegisterEvent("UPDATE_INVENTORY_ALERTS")
+-- 3.2.9 (five crash reports from a raid, 10 Dec 2026, all #132 at 004C7F1B): the game fires
+-- PLAYER_UNGHOST on every loading screen you come out of alive, from inside building your
+-- character and before it has made the character window's item list, which a slot redraw
+-- fills in. So no event here touches a slot itself: it only asks for the check, which the
+-- next frame does (OnUpdate never runs in the middle of a loading screen's setup).
 itemFrame:SetScript("OnEvent", function()
 	if event == "PLAYER_ENTERING_WORLD" then
 		itemCheck.gear, itemCheck.counts = GearState()
@@ -5452,7 +5457,7 @@ itemFrame:SetScript("OnEvent", function()
 	end
 	if event == "UNIT_INVENTORY_CHANGED" then
 		if arg1 == "player" then
-			GearCheck()
+			itemCheck.gearDue = true
 			itemCheck.followWait = M.FOLLOW_WAIT
 		end
 		return
@@ -5464,11 +5469,19 @@ itemFrame:SetScript("OnEvent", function()
 	end
 	-- Death, back to life, repairs, durability alerts: the morphs are only
 	-- checked (no rebuild; see 2.27.0 above).
-	if sessionReady and itemCheck.on and next(db.items) then
-		CheckItems()
-	end
+	itemCheck.checkDue = true
 end)
 itemFrame:SetScript("OnUpdate", function()
+	if itemCheck.gearDue then
+		itemCheck.gearDue = nil
+		GearCheck()
+	end
+	if itemCheck.checkDue then
+		itemCheck.checkDue = nil
+		if sessionReady and itemCheck.on and next(db.items) then
+			CheckItems()
+		end
+	end
 	this.poll = (this.poll or 0) + arg1
 	if this.poll >= GEAR_POLL then
 		this.poll = 0

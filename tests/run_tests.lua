@@ -2148,7 +2148,7 @@ local function installHelper(look)
 		return type(v) == "number" and v >= 0 and v <= max and v == math.floor(v)
 	end
 	function DmorphHelper_Version()
-		return 30
+		return 31
 	end
 	-- v14: riders of some mount displays get another pose (game.posesWork: the
 	-- helper could patch the game).
@@ -2373,16 +2373,16 @@ DmorphOctoDB, DmorphOctoAccount = nil, nil
 loadWithHelper()
 Mock.Tick(1.1)
 slash("dmorph status")
-check(contains(allChat(), "DmorphHelper v30 is loaded"), "status shows the helper's version")
+check(contains(allChat(), "DmorphHelper v31 is loaded"), "status shows the helper's version")
 slash("dmorph check")
 check(contains(allChat(), "DmorphHelper: |cff33ff99OK"), "the check says the helper runs")
-check(contains(allChat(), "Running v30 (this DMorph comes with v30)"), "and which version runs")
+check(contains(allChat(), "Running v31 (this DMorph comes with v31)"), "and which version runs")
 local openedForSetup = not (DmorphOctoFrame and DmorphOctoFrame:IsVisible())
 if openedForSetup then
 	slash("")
 end
 Mock.Click(DmorphOctoSetupButton)
-check(contains(DmorphOctoSetupButton.text, "Helper v30") and contains(DmorphOctoSetupText2.text, "Running v30"),
+check(contains(DmorphOctoSetupButton.text, "Helper v31") and contains(DmorphOctoSetupText2.text, "Running v31"),
 	"the Setup button and panel show the helper version")
 Mock.Click(DmorphOctoSetupClose)
 local currentVersion = DmorphHelper_Version
@@ -2848,7 +2848,8 @@ slash("item 1 2955")
 check(vh.items[1] == 2955, "the head is morphed")
 vh.items[1] = 4321 -- armour lost durability, the slot shows the real helmet again
 Mock.Fire("UNIT_INVENTORY_CHANGED", "player")
-check(vh.items[1] == 2955, "a morph the game put back goes on again at once")
+Mock.Tick(0.01)
+check(vh.items[1] == 2955, "a morph the game put back goes on again on the next frame")
 vh.items[1] = 4321
 Mock.Tick(1.1)
 check(vh.items[1] == 2955, "and the watcher catches it within a second without an event")
@@ -2862,10 +2863,12 @@ slash("item 1 2955")
 for i = 1, 5 do
 	vh.items[1] = 4321
 	Mock.Fire("UNIT_INVENTORY_CHANGED", "player")
+	Mock.Tick(0.01)
 end
 check(vh.items[1] == 2955, "five quick repairs still happen")
 vh.items[1] = 4321
 Mock.Fire("UNIT_INVENTORY_CHANGED", "player")
+Mock.Tick(0.01)
 check(vh.items[1] == 4321 and contains(lastChat(), "keeps switching it back"),
 	"the sixth within 10 seconds pauses that slot's repairs, and says so")
 Mock.Tick(61)
@@ -2994,7 +2997,20 @@ Mock.Tick(1.1)
 check(game.rebuilds == before, "nor does a repair")
 vh.items[1] = 4321 -- the morph field really went back: still put right
 Mock.Fire("PLAYER_ALIVE")
+Mock.Tick(0.01)
 check(vh.items[1] == 2955, "coming back to life still checks the morphs and puts a lost one back")
+-- 3.2.9 (crash #132 at 004C7F1B): these can fire in the middle of a loading screen, where a
+-- slot redraw crashes the game: nothing may touch a slot before the next frame.
+for _, name in pairs({ "PLAYER_UNGHOST", "PLAYER_ALIVE", "PLAYER_DEAD", "UNIT_INVENTORY_CHANGED", "UPDATE_INVENTORY_ALERTS", "PLAYER_ENTERING_WORLD" }) do
+	DmorphOcto.itemCheck.recent, DmorphOcto.itemCheck.pausedUntil = {}, {} -- not the 5-repairs limit
+	vh.items[1] = 4321
+	Mock.Fire(name, "player")
+	check(vh.items[1] == 4321, name .. " itself changes no slot")
+	Mock.Fire("PLAYER_UNGHOST")
+	Mock.Tick(0.01)
+	check(vh.items[1] == 2955, name .. ": the next frame puts the morph back")
+end
+Mock.Tick(2)
 Mock.gear[1] = nil
 end
 -- 2.27.0 (user: textures mixed "changing through races quickly"): a quick run
@@ -3254,7 +3270,7 @@ do
 	Mock.Click(DmorphOctoSetupPopCopy)
 	DmorphHelper_GetQuietItems = nil
 	local report = DmorphOctoSetupPopReport:GetText() or ""
-	check(DmorphOctoSetupPopReport:IsShown() and DmorphOctoSetupPopReport.focus and contains(report, "DMorph 3.2.8")
+	check(DmorphOctoSetupPopReport:IsShown() and DmorphOctoSetupPopReport.focus and contains(report, "DMorph 3.2.9")
 		and contains(report, "race byte repaired") and contains(report, "VanillaHelpers"),
 		"Copy pop report shows the versions and the latest pops, selected to copy")
 	Mock.Click(DmorphOctoSetupPopWatch)
