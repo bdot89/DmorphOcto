@@ -22,6 +22,7 @@
 //   DmorphHelper_SetUnitItem(unit or GUID, slot, itemID)     (v34: any other player, enemies too, held per GUID; 0 = real)
 //   DmorphHelper_ClearUnit([unit or GUID]) / _GetUnitMorphs() (v34: let go of one / all; -> held, kept, hooked)
 //   DmorphHelper_SetUnitDisplay(unit or GUID, displayID or 0)   (v35: a model on any other player, held per GUID)
+//   DmorphHelper_GetPlayers()                                -> "0x... 0x..." (v38: every other player in view)
 //   DmorphHelper_BatchBegin() / _BatchEnd()                  (v28: the helper's rebuilds in between become one)
 //   DmorphHelper_QuietGlows(1/0)                             (v29: glows redraw only their weapon, 0 = whole rebuild) -> weapons redrawn
 //   DmorphHelper_HoldLook(skin, face, hairStyle, hairColour, facialHair[, real five]) / () (v26: your look, kept against the server)
@@ -77,7 +78,7 @@
 #define GAME_FASTCALL __attribute__((fastcall))
 #define GAME_THISCALL __attribute__((thiscall))
 
-#define HELPER_VERSION 37
+#define HELPER_VERSION 38
 static int GAME_FASTCALL Script_SetGlowShader(void *L); // shader glows, near the skin hooks
 static int GAME_FASTCALL Script_GlowShaders(void *L);
 
@@ -1022,6 +1023,48 @@ static int GAME_FASTCALL Script_ClearUnit(void *L) {
     return 0;
 }
 
+
+// v38: DmorphHelper_GetPlayers() -> the GUIDs of every other player the client has in view, one string,
+// "0x0000000000ABCDEF 0x..." (user, 15 Dec 2026: "morphs dont need hover ... out of group": DMorph asks
+// these players itself instead of waiting for a target or mouseover). The game's own visible-object
+// walk (ClntObjMgrEnumVisibleObjects 0x468380: ecx = callback, edx = its first argument; the callback
+// gets that in ecx and the GUID on the stack, returns 0 to stop).
+#define FUN_CLNT_OBJ_MGR_ENUM_VISIBLE 0x468380
+typedef int(GAME_FASTCALL *EnumVisibleCb_t)(uint32_t param, uint64_t guid);
+typedef int(GAME_FASTCALL *EnumVisible_t)(EnumVisibleCb_t cb, uint32_t param);
+#define PLAYERS_MAX 200
+static uint64_t g_playersFound[PLAYERS_MAX];
+static int g_playersCount;
+static int GAME_FASTCALL PlayersCb(uint32_t param, uint64_t guid) {
+    // Players' GUIDs have a high part of 0 in this client (see PlayerArg).
+    if ((guid >> 32) == 0 && guid && g_playersCount < PLAYERS_MAX && ObjectPtr(TYPEMASK_PLAYER, NULL, guid, 0)) {
+        g_playersFound[g_playersCount++] = guid;
+    }
+    return g_playersCount < PLAYERS_MAX;
+}
+static int GAME_FASTCALL Script_GetPlayers(void *L) {
+    static char out[PLAYERS_MAX * 19 + 1];
+    uint64_t me = GetActivePlayer();
+    size_t used = 0;
+    g_playersCount = 0;
+    out[0] = 0;
+    if (me) {
+        ((EnumVisible_t)FUN_CLNT_OBJ_MGR_ENUM_VISIBLE)(PlayersCb, 0);
+        for (int i = 0; i < g_playersCount; i++) {
+            if (g_playersFound[i] == me) {
+                continue;
+            }
+            int n = _snprintf(out + used, sizeof out - 1 - used, "%s0x%016llX", used ? " " : "", (unsigned long long)g_playersFound[i]);
+            if (n <= 0) {
+                break;
+            }
+            used += (size_t)n;
+        }
+    }
+    out[used] = 0;
+    LuaPushString(L, out);
+    return 1;
+}
 // DmorphHelper_GetUnitMorphs() -> players held, server writes kept away, hooks on (1/0)
 static int GAME_FASTCALL Script_GetUnitMorphs(void *L) {
     LuaPushNumber(L, g_unitMorphs);
@@ -2380,6 +2423,7 @@ static void GAME_FASTCALL LoadScriptFunctions_h(void) {
     RegisterFunction("DmorphHelper_ClearUnit", (uintptr_t)&Script_ClearUnit);
     RegisterFunction("DmorphHelper_SetUnitDisplay", (uintptr_t)&Script_SetUnitDisplay);
     RegisterFunction("DmorphHelper_GetUnitMorphs", (uintptr_t)&Script_GetUnitMorphs);
+    RegisterFunction("DmorphHelper_GetPlayers", (uintptr_t)&Script_GetPlayers);
     RegisterFunction("DmorphHelper_BatchBegin", (uintptr_t)&Script_BatchBegin);
     RegisterFunction("DmorphHelper_BatchEnd", (uintptr_t)&Script_BatchEnd);
     RegisterFunction("DmorphHelper_QuietGlows", (uintptr_t)&Script_QuietGlows);

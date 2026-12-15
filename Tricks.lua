@@ -303,6 +303,58 @@ T.LIST = {
 			end
 		end },
 }
+-- (4.1.0) Shared tricks (user: "ALL RUN ALL SHARE IF CHOSEN"): another DMorph user started a trick, and this PC
+-- plays it on them (Share.lua, "T <key>"). One beat on another player: a table of what shows on them now
+-- (display, items, mount, glows = { [16] = enchant, key }, scale), from this PC's own pools.
+local function GlowPair(a, b)
+	if not a then
+		return nil
+	end
+	return { [16] = a, [17] = b or a, key = "16:" .. a .. ",17:" .. (b or a) }
+end
+T.REMOTE = {
+	model = function()
+		return { display = (RandomModel()) }
+	end,
+	race = function()
+		local race = math.random(table.getn(M.RACES))
+		return { display = M.RACES[race][math.random(2) == 1 and "male" or "female"] }
+	end,
+	mount = function()
+		local p = MountPool()
+		if p.count == 0 then
+			return {}
+		end
+		return { mount = p.catalog.ids[p.list[math.random(p.count)]] }
+	end,
+	glow = function()
+		local a = RandomGlow()
+		return { glows = GlowPair(a) }
+	end,
+	disco = function()
+		local a = RandomGlow()
+		return { glows = GlowPair(a, (RandomGlow())) }
+	end,
+	chaos = function()
+		local a = RandomGlow()
+		return { display = (RandomModel()), scale = 0.5 + math.random(15) / 10, glows = GlowPair(a) }
+	end,
+	wobble = function(step)
+		return { scale = WOBBLE[math.mod(step - 1, table.getn(WOBBLE)) + 1] }
+	end,
+}
+-- The beats of a trick: count, first wait, growth per beat (spins slow down; shows keep time).
+function T.Beats(key)
+	local trick = T.BY_KEY and T.BY_KEY[key]
+	if not trick or trick.kind == "now" then
+		return nil
+	end
+	if trick.kind == "spin" then
+		return SPIN_STEPS, SPIN_START, SPIN_GROW, trick
+	end
+	return trick.beats, trick.beat, 1, trick
+end
+
 T.BY_KEY = {}
 for i = 1, table.getn(T.LIST) do
 	T.BY_KEY[T.LIST[i].key] = T.LIST[i]
@@ -333,6 +385,13 @@ local function RandomSetItems()
 	end
 	return items, catalog.names[i]
 end
+
+-- (4.1.0) shared set spins; loadouts and faces are theirs alone, so a set spin stands in for them.
+T.REMOTE.set = function()
+	return { items = (RandomSetItems()) }
+end
+T.REMOTE.outfit = T.REMOTE.set
+T.REMOTE.face = T.REMOTE.set
 
 -- Per trick that works on others: puts a random pick on a Fun rule, returns its name.
 T.GROUP_PICK = {
@@ -575,6 +634,10 @@ function T.Start(key)
 		trick.start(s)
 	end
 	runner:Show()
+	-- (4.1.0) other DMorph users play it on you too (Sharing menu: "Share my party tricks")
+	if s.me and M.ShareTrick then
+		M.ShareTrick(key)
+	end
 	Changed()
 	return true, trick.name .. "!"
 end

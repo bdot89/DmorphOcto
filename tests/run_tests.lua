@@ -2171,7 +2171,7 @@ local function installHelper(look)
 		return type(v) == "number" and v >= 0 and v <= max and v == math.floor(v)
 	end
 	function DmorphHelper_Version()
-		return 37
+		return 38
 	end
 	-- v35: a model on another player (game.unitDisplay[guid])
 	game.unitDisplay = {}
@@ -2443,16 +2443,16 @@ DmorphOctoDB, DmorphOctoAccount = nil, nil
 loadWithHelper()
 Mock.Tick(1.1)
 slash("dmorph status")
-check(contains(allChat(), "DmorphHelper v37 is loaded"), "status shows the helper's version")
+check(contains(allChat(), "DmorphHelper v38 is loaded"), "status shows the helper's version")
 slash("dmorph check")
 check(contains(allChat(), "DmorphHelper: |cff33ff99OK"), "the check says the helper runs")
-check(contains(allChat(), "Running v37 (this DMorph comes with v37)"), "and which version runs")
+check(contains(allChat(), "Running v38 (this DMorph comes with v38)"), "and which version runs")
 local openedForSetup = not (DmorphOctoFrame and DmorphOctoFrame:IsVisible())
 if openedForSetup then
 	slash("")
 end
 Mock.Click(DmorphOctoSetupButton)
-check(contains(DmorphOctoSetupButton.text, "Helper v37") and contains(DmorphOctoSetupText2.text, "Running v37"),
+check(contains(DmorphOctoSetupButton.text, "Helper v38") and contains(DmorphOctoSetupText2.text, "Running v38"),
 	"the Setup button and panel show the helper version")
 Mock.Click(DmorphOctoSetupClose)
 local currentVersion = DmorphHelper_Version
@@ -3365,7 +3365,7 @@ do
 	Mock.Click(DmorphOctoSetupPopCopy)
 	DmorphHelper_GetQuietItems = nil
 	local report = DmorphOctoSetupPopReport:GetText() or ""
-	check(DmorphOctoSetupPopReport:IsShown() and DmorphOctoSetupPopReport.focus and contains(report, "DMorph 4.0.0")
+	check(DmorphOctoSetupPopReport:IsShown() and DmorphOctoSetupPopReport.focus and contains(report, "DMorph 4.1.0")
 		and contains(report, "race byte repaired") and contains(report, "VanillaHelpers"),
 		"Copy pop report shows the versions and the latest pops, selected to copy")
 	Mock.Click(DmorphOctoSetupPopWatch)
@@ -4702,6 +4702,121 @@ end)()
 		"clicking it turns them back on")
 	DmorphOcto.ToggleUI()
 	DmorphHelper_SetGlowShader, DmorphHelper_GlowShaders, DmorphOcto_PortedGlowShaders = nil, nil, nil
+end)()
+-- 4.1.0 (user, 15 Dec 2026: "our looks are not sharing !!! EVERYTHING MUST SHARE EVEN OUR PVP RULES AND FUN",
+-- "MORPHS DONT NEED HOVER OVER EITHER OUT OF GROUP"): ported races, skin/face/hair, party tricks, PvP + Fun rules,
+-- and players found in view without a target or mouseover.
+;(function()
+	newClient(49)
+	installMorphAPI()
+	Mock.ResetUI()
+	Mock.portedRaces = { { race = 11, name = "Draenei", male = 68158, female = 68159, faction = "Alliance", art = "Draenei" } }
+	installHelper(REAL)
+	DmorphOctoDB, DmorphOctoAccount = nil, nil
+	loadWithHelper()
+	Mock.Tick(1.1)
+	local M = DmorphOcto
+	-- unit calls on other players, recorded
+	local calls = {}
+	local ownSetRace, ownSetGender, ownSetNative, ownSetLook, ownGetLook = DmorphHelper_SetRace, DmorphHelper_SetGender,
+		DmorphHelper_SetNativeDisplay, DmorphHelper_SetLook, DmorphHelper_GetLook
+	function DmorphHelper_SetRace(unit, race)
+		if unit == "player" then return ownSetRace(unit, race) end
+		calls.race = race
+	end
+	function DmorphHelper_SetGender(unit, gender)
+		if unit == "player" then return ownSetGender(unit, gender) end
+		calls.gender = gender
+	end
+	function DmorphHelper_SetNativeDisplay(unit, display)
+		if unit == "player" then return ownSetNative(unit, display) end
+		calls.native = display
+	end
+	local palLook = { 0, 0, 0, 0, 0 }
+	function DmorphHelper_GetLook(unit)
+		if unit == "player" then return ownGetLook(unit) end
+		return palLook[1], palLook[2], palLook[3], palLook[4], palLook[5]
+	end
+	function DmorphHelper_SetLook(unit, a, b, c, d, e)
+		if unit == "player" then return ownSetLook(unit, a, b, c, d, e) end
+		palLook = { a, b, c, d, e }
+	end
+	local pal = "0x00000000000C0F01"
+	Mock.party = 1
+	Mock.units.party1 = { name = "Pal", guid = pal, friendly = true, display = 51 }
+	Mock.Fire("PARTY_MEMBERS_CHANGED")
+	-- 68158 = 1GLA: a Draenei male, with his skin/face/hair for race 11 (B) male
+	hearAddon("Pal", "L 1GLA 0 - - kB.0.1-2-3-4-0", "PARTY")
+	Mock.Tick(0.5)
+	check(morphOf(pal).display == 68158, "a party member's ported race shows (it isn't in the model list)")
+	check(calls.native == 68158 and calls.race == 11 and calls.gender == 0,
+		"and their native display, race and gender bytes are written, so the game dresses them")
+	check(palLook[1] == 1 and palLook[2] == 2 and palLook[4] == 4, "their skin, face and hair go on too")
+	hearAddon("Pal", "L 0 0 - -", "PARTY")
+	Mock.Tick(0.5)
+	check(calls.race ~= 11 and palLook[1] == 0, "back to their own: real race bytes and look return")
+	-- A face for another race isn't painted
+	hearAddon("Pal", "L 0 0 - - k3.1.5-5-5-5-0", "PARTY")
+	Mock.Tick(0.5)
+	check(palLook[1] == 0, "a face picked for another body isn't put on")
+
+	-- Party tricks: they start one, we play it on them
+	local scales = {}
+	local ownSetScale = DmorphHelper_SetScale
+	function DmorphHelper_SetScale(unit, scale)
+		if unit == "player" then return ownSetScale(unit, scale) end
+		table.insert(scales, scale)
+	end
+	hearAddon("Pal", "T wobble", "PARTY")
+	for _ = 1, 30 do Mock.Tick(0.1) end
+	check(table.getn(scales) >= 3, "their wobble plays on our screen: sizes " .. table.getn(scales))
+	for _ = 1, 60 do Mock.Tick(0.1) end
+	check(scales[table.getn(scales)] == 1, "and ends at their own size")
+	quiet()
+	DmorphOcto.Tricks.Start("wobble")
+	for _ = 1, 5 do Mock.Tick(0.1) end
+	check(addonSays("T wobble", "PARTY"), "our own trick goes to the group")
+	DmorphOcto.Tricks.Stop()
+	M.SetShareTricks(false)
+	quiet()
+	DmorphOcto.Tricks.Start("wobble")
+	for _ = 1, 5 do Mock.Tick(0.1) end
+	check(not addonSays("T wobble"), "not with Share my party tricks off")
+	DmorphOcto.Tricks.Stop()
+	M.SetShareTricks(true)
+
+	-- PvP + Fun rules
+	quiet()
+	hearAddon("Pal", "L 0 0 - - rABCD", "PARTY")
+	Mock.Tick(1)
+	check(addonSays("U Pal", "PARTY"), "rules we don't have are asked for")
+	hearAddon("Pal", "R ABCD 1/1 Walways Oenemy CPALADIN Xa2A3", "PARTY")
+	local shared = DmorphOcto.PvP.sharedRules.Pal
+	check(shared and shared[1].when == "always" and shared[1].class == "PALADIN" and shared[1].items[1] == 2955,
+		"their rule arrives and the engine runs it")
+	check(table.getn(DmorphOcto.PvP.EngineRules()) == table.getn(DmorphOcto.PvP.GetRules()) + 1,
+		"next to ours (the window still lists only ours)")
+	hearAddon("Pal", "L 0 0 - -", "PARTY")
+	check(DmorphOcto.PvP.sharedRules.Pal == nil, "a look without the token takes their rules away")
+	quiet()
+	hearAddon("Pal", "U " .. UnitName("player"), "PARTY")
+	for _ = 1, 10 do Mock.Tick(0.3) end
+	check(addonSays("R ", "PARTY"), "asked, our live rules go out")
+
+	-- No hover: DmorphHelper v38 lists the players in view, and DMorph asks them itself
+	Mock.superWoW = true
+	Mock.units.faraway = { name = "Stranger", guid = "0x0000000000000D77", friendly = true, display = 52 }
+	function DmorphHelper_GetPlayers()
+		return "0x0000000000000D77 " .. pal
+	end
+	quiet()
+	for _ = 1, 15 do Mock.Tick(1) end
+	check(channelSays("Q Stranger"), "a player in view is asked without a target or mouseover")
+	DmorphHelper_GetPlayers = nil
+	Mock.units.faraway, Mock.units.party1, Mock.party = nil, nil, 0
+	DmorphHelper_SetScale, DmorphHelper_SetRace, DmorphHelper_SetGender = ownSetScale, ownSetRace, ownSetGender
+	DmorphHelper_SetNativeDisplay, DmorphHelper_SetLook, DmorphHelper_GetLook = ownSetNative, ownSetLook, ownGetLook
+	Mock.portedRaces = nil
 end)()
 print(format("%d checks, %d failures", checks, failures))
 if failures > 0 then

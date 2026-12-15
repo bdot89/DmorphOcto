@@ -109,6 +109,35 @@ function PV.GetRules()
 	return Settings().rules
 end
 
+-- (4.1.0) Rules other DMorph users share (user: "ALL RUN ALL SHARE IF CHOSEN"): sender name -> rules, set by
+-- Share.lua. The engine runs your own rules first, then theirs (same indexes for yours); the window only shows yours.
+PV.sharedRules = {}
+function PV.EngineRules()
+	local own = Settings().rules
+	if not next(PV.sharedRules) then
+		return own
+	end
+	local all = {}
+	for i = 1, table.getn(own) do
+		all[i] = own[i]
+	end
+	for _, list in pairs(PV.sharedRules) do
+		for i = 1, table.getn(list) do
+			table.insert(all, list[i])
+		end
+	end
+	return all
+end
+
+-- Shared rules of one player (nil: none). Their looks come off and the engine starts again.
+function PV.SetShared(name, list)
+	if PV.sharedRules[name] == nil and list == nil then
+		return
+	end
+	PV.sharedRules[name] = list
+	PV.ClearAll()
+end
+
 function PV.IsOn()
 	return not Settings().off
 end
@@ -415,7 +444,7 @@ function PV.RuleLook(rule)
 		look[0] = rule.display
 	end
 	-- "Me": your race, gender, skin, face and hair too.
-	local me = rule.lookName == "me" and rule.me
+	local me = (rule.lookName == "me" or rule.shared) and rule.me -- (a shared rule carries the sender's "Me")
 	if me and me.race then
 		look.race, look.gender = me.race, me.gender
 		for k = 1, 5 do
@@ -542,7 +571,7 @@ frame:SetScript("OnEvent", function()
 			return
 		end
 		PV.seen[caster] = now
-		local rules = Settings().rules
+		local rules = PV.EngineRules()
 		for i = 1, table.getn(rules) do
 			local rule = rules[i]
 			if PV.Live(rule) and rule.when ~= "aura" and SpellMatches(rule, id) then
@@ -566,7 +595,7 @@ local function TakePending(now)
 		return
 	end
 	PV.pending = nil
-	local rules = Settings().rules
+	local rules = PV.EngineRules()
 	for k = 1, table.getn(list) do
 		local p = list[k]
 		local rule = rules[p.index]
@@ -585,7 +614,7 @@ end
 
 -- OctoBG's cooldown engine, when loaded: its end time for this player's spell.
 function PV.OctoBGEnds(guid, index)
-	local rule = Settings().rules[index]
+	local rule = PV.EngineRules()[index]
 	local cd = OctoBG and OctoBG.CD and OctoBG.CD.cache
 	local mine = cd and rule and cd[guid]
 	if not mine then
@@ -608,7 +637,7 @@ function PV.ScanOctoBG(now)
 	if type(cache) ~= "table" then
 		return
 	end
-	local rules = Settings().rules
+	local rules = PV.EngineRules()
 	for i = 1, table.getn(rules) do
 		local rule = rules[i]
 		if rule.on and rule.when == "cd" then
@@ -654,7 +683,7 @@ local function AuraIDs(guid)
 end
 
 local function ScanAuras(now)
-	local rules = Settings().rules
+	local rules = PV.EngineRules()
 	local any = false
 	for i = 1, table.getn(rules) do
 		if PV.Live(rules[i]) and (rules[i].when == "aura" or rules[i].when == "always") then
@@ -906,7 +935,7 @@ end)
 
 -- Which look each player should wear now; changed ones are redrawn.
 function PV.Update(now)
-	local rules = Settings().rules
+	local rules = PV.EngineRules()
 	local want = {}
 	for guid, list in pairs(PV.active) do
 		local best
@@ -982,7 +1011,7 @@ function PV.Ride()
 	if type(SetUnitMountDisplayID) ~= "function" or type(UnitDisplayInfo) ~= "function" then
 		return
 	end
-	local rules = Settings().rules
+	local rules = PV.EngineRules()
 	PV.rides = PV.rides or {}
 	local want = {}
 	for guid, list in pairs(PV.active) do

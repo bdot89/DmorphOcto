@@ -157,3 +157,19 @@ below and Read history.md at that line (offset) instead of guessing. Line number
   <archive> <out>` fixes built models. The 12 display IDs in Data/CrashModels.lua can come off once a player has tried one.
 - Players get them from the Octo Installer 3.0.0's "DMorph packs" tab (Standard ~5 GB ticked; Later armour per race,
   Mounts, Creatures optional; remove old DMorph patches; Remove all). It also puts in DMorph_Ported (Ported.lua) and the helper.
+
+## Share everything (4.1.0, 15 Dec 2026, untested in game)
+
+- User: "our looks are not sharing !!! EVERYTHING MUST SHARE EVEN OUR PVP RULES AND FUN", "MORPHS DONT NEED HOVER OVER EITHER
+  OUT OF GROUP", "WE CAN PUT OPTIONS SHARE PARTY TRICKS SHARE PVP IN THE DROP DOWN".
+- Ported races (68158+) were dropped by receivers (Display() needs the model list): now accepted when M.DisplayRaceOf knows them;
+  Share.lua KeepBody writes the peer's native display, race and gender bytes (helper, per unit) and puts the real ones back.
+- "k<race>.<gender>.<5 values>" token: skin/face/hair, painted only when the peer shows that race and gender (KeepFace).
+- "T <key>": a party trick; receivers play it on the sender (Tricks.lua T.REMOTE picks, T.Beats timing; time-lapse/weather on
+  their own sky). Sharing menu: "Share my party tricks" (DmorphOctoAccount.shareTricksOff).
+- "r<print>" token + "U <name>" (ask) + "R <print> <i>/<n> <rule>": live PvP/Fun rules; PvP.lua PV.sharedRules +
+  PV.EngineRules() (own rules first, so own indexes are unchanged; the window shows only own). "Share my PvP + Fun rules"
+  (shareRulesOff).
+- DmorphHelper v38 `DmorphHelper_GetPlayers()` (ClntObjMgrEnumVisibleObjects 0x468380, checked by disassembly): every other player
+  in view, visited once a second as a GUID token, asked without target/mouseover; in view also counts for answering questions.
+- Lua pitfall hit here: `local a, b = x and f()` keeps only f's first value.

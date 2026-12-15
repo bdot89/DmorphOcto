@@ -6888,10 +6888,17 @@ local function ShareMenu()
 	local options = {
 		{ text = "Others see my morph", key = "share", checked = sharing },
 		{ text = "I see their morphs", key = "see", checked = seeing },
+		-- (4.1.0) user: "WE CAN PUT OPTIONS SHARE PARTY TRICKS SHARE PVP IN THE DROP DOWN"
+		{ text = "Share my party tricks", key = "tricks", checked = M.GetShareTricks and M.GetShareTricks() },
+		{ text = "Share my PvP + Fun rules", key = "rules", checked = M.GetShareRules and M.GetShareRules() },
 	}
 	OpenMenu(this, options, function(option)
 		if option.key == "share" then
 			SetStatus(M.SetSharing(not sharing))
+		elseif option.key == "tricks" then
+			SetStatus(M.SetShareTricks(not M.GetShareTricks()))
+		elseif option.key == "rules" then
+			SetStatus(M.SetShareRules(not M.GetShareRules()))
 		else
 			SetStatus(M.SetSeeing(not seeing))
 		end
