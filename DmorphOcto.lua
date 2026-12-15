@@ -11,7 +11,7 @@
 -- The client runs Lua 5.0: no #, no %, no string.match, no select(), and
 -- table.getn() counts element by element, so long lists keep their own count.
 
-local VERSION = "3.3.0"
+local VERSION = "3.3.1"
 local PREFIX = "|cff33ff99DMorph|r: "
 -- VANILLAHELPERS_VERSION is major * 10000 + minor * 100 + patch; morphing
 -- came in v1.1.0. Older versions load and set it, but can't morph.
@@ -1943,6 +1943,29 @@ end)
 -- model the game shows (a racial model's race, else your own) and repaired.
 -- Not while a window holds your own race (HoldRace). raceRepairs: how many.
 local raceRepairs = 0
+-- 3.3.1 (a friend's video, 15 Dec 2026: the character popped out and in once a second): a repair that
+-- rebuilds the model must never loop. The same repair needed again within 5 s, time after time, is a
+-- fight with something that writes the byte back (VanillaHelpers dresses an NPC look with its own gender):
+-- that repair stops for the session (5 times running, about 5 pops).
+function M.RepairAllowed(kind)
+	M.repairLoop = M.repairLoop or {}
+	local r = M.repairLoop[kind]
+	if not r then
+		r = { at = -100, n = 0 }
+		M.repairLoop[kind] = r
+	end
+	if r.off then
+		return false
+	end
+	local now = GetTime()
+	r.n = now - r.at < 5 and r.n + 1 or 1
+	r.at = now
+	if r.n >= 5 then
+		r.off = true
+		return false
+	end
+	return true
+end
 local function RepairRace()
 	if not (sessionReady and nativeRace) or next(raceSwapped) or next(raceHeld)
 		or type(DmorphHelper_GetRace) ~= "function" or type(DmorphHelper_SetRace) ~= "function" then
@@ -1961,12 +1984,13 @@ local function RepairRace()
 		raceRepairs = raceRepairs + 1
 		return
 	end
-	if race == want and RACES[want] and not RACES[want].ported and type(DmorphHelper_SetGender) == "function" then
+	if race == want and RACES[want] and not RACES[want].ported and type(DmorphHelper_SetGender) == "function"
+		and DisplayRace(display) then
+		-- Only a plain race model: an NPC look (no race of its own) is dressed with ITS gender by VanillaHelpers.
 		local gender = display == RACES[want].female and 1 or display == RACES[want].male and 0
-			or (not DisplayRace(display) and nativeGender)
 		local sex = UnitSex("player")
 		local have = sex == 3 and 1 or sex == 2 and 0 or nil
-		if gender and have and have ~= gender and pcall(DmorphHelper_SetGender, "player", gender) then
+		if gender and have and have ~= gender and M.RepairAllowed("gender" .. have .. ">" .. gender) and pcall(DmorphHelper_SetGender, "player", gender) then
 			raceRepairs = raceRepairs + 1
 			if type(DmorphHelper_Rebuild) == "function" then
 				pcall(DmorphHelper_Rebuild, "player", "gender byte repaired")
@@ -1978,7 +2002,7 @@ local function RepairRace()
 		if PortedRaceBytes() then
 			raceRepairs = raceRepairs + 1
 		end
-	elseif race ~= want and pcall(DmorphHelper_SetRace, "player", want) then
+	elseif race ~= want and M.RepairAllowed("race" .. race .. ">" .. want) and pcall(DmorphHelper_SetRace, "player", want) then
 		raceRepairs = raceRepairs + 1
 		if type(DmorphHelper_Rebuild) == "function" then
 			pcall(DmorphHelper_Rebuild, "player", "race byte repaired")

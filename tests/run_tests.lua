@@ -3365,7 +3365,7 @@ do
 	Mock.Click(DmorphOctoSetupPopCopy)
 	DmorphHelper_GetQuietItems = nil
 	local report = DmorphOctoSetupPopReport:GetText() or ""
-	check(DmorphOctoSetupPopReport:IsShown() and DmorphOctoSetupPopReport.focus and contains(report, "DMorph 3.3.0")
+	check(DmorphOctoSetupPopReport:IsShown() and DmorphOctoSetupPopReport.focus and contains(report, "DMorph 3.3.1")
 		and contains(report, "race byte repaired") and contains(report, "VanillaHelpers"),
 		"Copy pop report shows the versions and the latest pops, selected to copy")
 	Mock.Click(DmorphOctoSetupPopWatch)
@@ -4123,6 +4123,22 @@ end)()
 	game.gender = 1 -- a ported female's gender byte left on a male character, race byte already right
 	Mock.Tick(1.1)
 	check(game.gender == ownGender, "a gender byte left behind is repaired too")
+	-- 3.3.1 (a friend's video: popping out and in once a second): VanillaHelpers dresses an NPC look with
+	-- the look's own gender; repairing that to yours rebuilt the model every second.
+	DmorphOcto.SetDisplay(856)
+	Mock.Tick(0.3)
+	local other = ownGender == 1 and 0 or 1
+	game.gender = other
+	local before = game.rebuilds
+	for _ = 1, 4 do Mock.Tick(1.1) end
+	check(game.gender == other and game.rebuilds == before, "an NPC look's gender is left alone: no rebuild every second")
+	DmorphOcto.ResetModel()
+	Mock.Tick(0.3)
+	-- Something writing the byte back every time: the repair gives up after four tries.
+	UnitSex = function() return other == 1 and 3 or 2 end
+	before = game.rebuilds
+	for _ = 1, 12 do Mock.Tick(1.1) end
+	check(game.rebuilds - before <= 4, "a repair that keeps being undone stops (no rebuild loop): " .. (game.rebuilds - before))
 	UnitSex = realSex
 	DmorphOcto.ToggleUI() -- the checks after this one start with the window built
 	Mock.portedRaces = nil
