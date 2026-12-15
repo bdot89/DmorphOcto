@@ -1,3 +1,5 @@
 *.bat text eol=crlf
 *.txt text eol=crlf
 CLAUDE.md export-ignore
+docs/** export-ignore
+tests/** export-ignore
