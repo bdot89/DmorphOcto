@@ -37,6 +37,14 @@ end
 -- before it had loaded): 16 models from 0.12 s apart (about 4 s, as before), and a running spin
 -- ignores its own button.
 local SPIN_STEPS, SPIN_START, SPIN_GROW = 16, 0.12, 1.1
+-- (4.3.0, user: "we can choose how long the roulette goes for the speed is random so its TOTALLY RANDOM"):
+-- a spin runs for the length picked (seconds), every beat a random wait. Never under 0.15 s: faster model
+-- swaps crashed the client (above).
+T.LENGTHS = { 5, 10, 20, 30, 60 }
+T.BEAT_MIN, T.BEAT_MAX = 0.15, 0.8
+function T.RandomBeat()
+	return T.BEAT_MIN + math.random() * (T.BEAT_MAX - T.BEAT_MIN)
+end
 
 T.POOLS = { { "any", "Any creature" }, { "boss", "Bosses" }, { "rare", "Rares" } }
 
@@ -48,6 +56,19 @@ local function Account()
 		DmorphOctoAccount.tricks = {}
 	end
 	return DmorphOctoAccount.tricks
+end
+
+function T.GetLength()
+	local n = tonumber(Account().length)
+	if n and n >= 1 and n <= 300 then
+		return n
+	end
+	return 10
+end
+
+function T.SetLength(seconds)
+	Account().length = tonumber(seconds)
+	Changed()
 end
 
 function T.GetPool()
@@ -364,7 +385,9 @@ end
 -- only change through the Fun engine (PvP.lua: DmorphHelper + SuperWoW, friendly players), so a
 -- group spin makes one Fun rule per member (by name, marked trick = true) and re-rolls it every beat.
 -- They stay after the landing (editable on the Fun page) until Undo or the next group spin.
-T.WHO = { { "me", "Me" }, { "group", "My group" }, { "both", "Me + group" } }
+-- (4.3.0, user: "add in roulette to Everyone option no group needed!") Everyone = you and every player in
+-- view (DmorphHelper v38's list), each with a pick of their own.
+T.WHO = { { "me", "Me" }, { "group", "My group" }, { "both", "Me + group" }, { "everyone", "Everyone" } }
 
 local function RandomSetItems()
 	local catalog = M.GetSetCatalog()
@@ -453,6 +476,35 @@ function T.GroupNames()
 	return names
 end
 
+-- Every other player in view (DmorphHelper v38) plus your group: names, each once. nil without the helper's list.
+function T.EveryoneNames()
+	if type(DmorphHelper_GetPlayers) ~= "function" then
+		return nil
+	end
+	local names, have = {}, {}
+	local me = UnitName("player")
+	local function Add(name)
+		if name and name ~= me and not have[name] then
+			have[name] = true
+			table.insert(names, name)
+		end
+	end
+	local ok, list = pcall(DmorphHelper_GetPlayers)
+	if ok and type(list) == "string" then
+		for guid in string.gfind(list, "0x%x+") do
+			local found, name = pcall(UnitName, guid)
+			if found then
+				Add(name)
+			end
+		end
+	end
+	local group = T.GroupNames()
+	for i = 1, table.getn(group) do
+		Add(group[i])
+	end
+	return names
+end
+
 -- Takes the group spin's Fun rules away (their own looks come back).
 function T.ClearGroup()
 	local PV = M.PvP
@@ -476,9 +528,20 @@ local function StartGroup(s)
 	if not ok then
 		return false, problem
 	end
-	local names = T.GroupNames()
-	if table.getn(names) == 0 then
-		return false, "You're not in a party or raid."
+	local names
+	if s.who == "everyone" then
+		names = T.EveryoneNames()
+		if not names then
+			return false, "Everyone needs DmorphHelper v38 or newer (run the Octo Installer)."
+		end
+		if table.getn(names) == 0 then
+			return false, "Nobody else is in view."
+		end
+	else
+		names = T.GroupNames()
+		if table.getn(names) == 0 then
+			return false, "You're not in a party or raid."
+		end
 	end
 	T.ClearGroup()
 	if not PV.IsFunOn() then
@@ -489,7 +552,7 @@ local function StartGroup(s)
 	for i = 1, table.getn(names) do
 		local index = PV.NewFunRule()
 		local rule = rules[index]
-		rule.trick, rule.players, rule.who = true, { names[i] }, "group"
+		rule.trick, rule.players, rule.who = true, { names[i] }, s.who == "everyone" and "any" or "group"
 		rule.name = "Roulette: " .. names[i]
 		table.insert(s.rules, rule)
 	end
@@ -526,7 +589,9 @@ local function Land()
 		s.trick.finish(s)
 	end
 	if s.trick.kind == "spin" and s.current and T.GetAnnounce() then
-		if s.rules and not s.me then
+		if s.rules and s.who == "everyone" then
+			SendChatMessage("spins the DMorph " .. strlower(s.trick.name) .. " on everyone around!", "EMOTE")
+		elseif s.rules and not s.me then
 			SendChatMessage("spins the DMorph " .. strlower(s.trick.name) .. " on the whole group!", "EMOTE")
 		else
 			SendChatMessage("spins the DMorph " .. strlower(s.trick.name) .. "... and lands on " .. s.current .. "!", "EMOTE")
@@ -548,11 +613,19 @@ local function Beat()
 	if shown then
 		s.current = shown
 	end
-	if s.step >= s.steps then
-		return Land()
-	end
-	if s.trick.kind == "spin" then
-		s.delay = s.delay * SPIN_GROW
+	if s.length then
+		-- timed spin: lands once its time is up, every wait random
+		if s.time >= s.length then
+			return Land()
+		end
+		s.delay = T.RandomBeat()
+	else
+		if s.step >= s.steps then
+			return Land()
+		end
+		if s.trick.kind == "spin" then
+			s.delay = s.delay * SPIN_GROW
+		end
 	end
 	s.wait = s.delay
 	Changed()
@@ -563,6 +636,7 @@ runner:SetScript("OnUpdate", function()
 	if not s or s.done then
 		return runner:Hide()
 	end
+	s.time = (s.time or 0) + arg1
 	s.wait = s.wait - arg1
 	if s.wait <= 0 then
 		Beat()
@@ -604,15 +678,21 @@ function T.Start(key)
 		T.Stop()
 	end
 	local s = { trick = trick, step = 0, steps = trick.beats or SPIN_STEPS, delay = trick.beat or SPIN_START, wait = 0,
-		me = who ~= "group" or not T.CanDoGroup(key) }
+		me = who ~= "group" or not T.CanDoGroup(key), who = who, time = 0 }
+	if trick.kind == "spin" then
+		s.length = T.GetLength()
+		s.delay = T.RandomBeat()
+	end
+	local note = ""
 	if who ~= "me" and T.CanDoGroup(key) then
 		local ok, err = StartGroup(s)
 		if not ok then
-			-- "Me + group" with no group (or no SuperWoW): still spin you
+			-- "Me + group" / "Everyone" with nobody else (or no SuperWoW): still spin you
 			if who == "group" then
 				return false, err
 			end
 			s.rules = nil
+			note = " (" .. (err or "only you") .. " Just you this time.)"
 		end
 	end
 	local before, scale = M.SnapshotLook(), M.GetScale()
@@ -636,9 +716,12 @@ function T.Start(key)
 	runner:Show()
 	-- (4.1.0) other DMorph users play it on you too (Sharing menu: "Share my party tricks")
 	if s.me and M.ShareTrick then
-		M.ShareTrick(key)
+		M.ShareTrick(key, s.length)
 	end
 	Changed()
+	if s.length then
+		return true, trick.name .. "! " .. s.length .. " seconds, random speed." .. note
+	end
 	return true, trick.name .. "!"
 end
 

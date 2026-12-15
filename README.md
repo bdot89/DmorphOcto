@@ -23,6 +23,13 @@ Only want the addon? [**Download DmorphOcto.zip**](https://github.com/bdot89/Dmo
 ![Install in one click](docs/art/11-installer.jpg)
 
 
+## 🎰 New in 4.3: roulette for Everyone
+
+- 🌍 **Who: Everyone** spins you **and every player in view**, no group needed: each of them lands on something different.
+- ⏱️ **Pick how long** a spin runs: 5, 10, 20, 30 seconds or a whole minute.
+- 🎲 **Random speed:** every beat waits a random time, so no two spins are the same. Totally random!
+- 👀 Other DMorph users see your spin for the same length.
+
 ## 🛍️ New in 4.2: the Shop list
 
 - 🛍️ **Extras > Shop** lists everything in the realm's shop: fashion items go in their slot, mounts become your mount skin, pets turn you into them. The list arrives when you log in and is remembered.

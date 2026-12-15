@@ -776,13 +776,14 @@ function M.SetShareTricks(on)
 	return true, "Your party tricks stay on your screen."
 end
 
-function M.ShareTrick(key)
+function M.ShareTrick(key, length)
 	if TricksShared() then
 		timers.trick = key
+		timers.trickLength = length -- (4.3.0) a timed spin: receivers run it as long, random speed
 	end
 end
 
-local function StartFx(name, key)
+local function StartFx(name, key, length)
 	local T = M.Tricks
 	local peer = peers[name]
 	if not (T and T.Beats and peer and Seeing()) then
@@ -793,6 +794,9 @@ local function StartFx(name, key)
 		return
 	end
 	local run = { key = key, step = 0, steps = steps, delay = delay, grow = grow, wait = 0 }
+	if length and grow > 1 and T.RandomBeat then
+		run.length, run.time, run.delay = length, 0, T.RandomBeat()
+	end
 	if (key == "timelapse" or key == "weather") and not (T.IsRunning and T.IsRunning()) and M.HasHelper and M.HasHelper() then
 		run.sky = { trick = trick, step = 0 }
 		pcall(trick.start, run.sky)
@@ -832,6 +836,9 @@ local function RunFx()
 			end
 		else
 			run.wait = run.wait - elapsed
+			if run.length then
+				run.time = run.time + elapsed
+			end
 			if run.wait <= 0 then
 				run.step = run.step + 1
 				if run.sky then
@@ -844,9 +851,13 @@ local function RunFx()
 						peer.version = peer.version + 1
 					end
 				end
-				run.delay = run.delay * run.grow
+				if run.length then
+					run.delay = M.Tricks.RandomBeat()
+				else
+					run.delay = run.delay * run.grow
+				end
 				run.wait = run.delay
-				if run.step >= run.steps then
+				if (run.length and run.time >= run.length) or (not run.length and run.step >= run.steps) then
 					local spin = run.grow > 1
 					if spin and not run.sky then
 						run.landed = clock + FX_KEEP -- the pick stays until their look comes
@@ -1735,9 +1746,13 @@ local function Receive(sender, text, way)
 	elseif kind == "U" then
 		RulesWanted(rest, way)
 	elseif kind == "T" then
-		local _, _, key = strfind(rest or "", "^(%l+)$")
+		local _, _, key, length = strfind(rest or "", "^(%l+) ?(%d*)$")
 		if key then
-			StartFx(sender, key)
+			length = tonumber(length)
+			if length and (length < 1 or length > 300) then
+				length = nil
+			end
+			StartFx(sender, key, length)
 		end
 	elseif kind == "M" then
 		ReadMount(sender, rest)
@@ -2015,9 +2030,10 @@ local function SendNext()
 		Send("U " .. name, Way(name))
 	elseif timers.trick then
 		local key = timers.trick
-		timers.trick = nil
+		local length = timers.trickLength
+		timers.trick, timers.trickLength = nil, nil
 		for way in pairs(ChangeWays()) do
-			Send("T " .. key, way)
+			Send("T " .. key .. (length and (" " .. length) or ""), way)
 		end
 	elseif timers.send and clock >= timers.send then
 		SendLook(ChangeWays())

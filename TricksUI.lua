@@ -110,6 +110,9 @@ function P.RefreshTricks()
 			stage.pick:SetTextColor(C.gold[1], C.gold[2], C.gold[3])
 		end
 		local share = s.steps > 0 and math.min(1, s.step / s.steps) or 1
+		if s.length then
+			share = s.done and 1 or math.min(1, (s.time or 0) / s.length)
+		end
 		stage.bar:SetWidth(math.max(1, math.floor(stage.barWidth * share)))
 		stage.bar:SetVertexColor(colour[1], colour[2], colour[3], 0.9)
 		stage.bar:Show()
@@ -124,9 +127,12 @@ function P.RefreshTricks()
 	L.SetEnabled(ui.trickUndo, T.before ~= nil)
 	L.SetEnabled(ui.trickKeep, s ~= nil and s.done and s.me and s.trick.kind ~= "show" and s.current ~= nil)
 	local who = T.GetWho()
-	for i = 1, table.getn(ui.trickWho) do
-		L.Highlight(ui.trickWho[i], ui.trickWho[i].key == who)
+	for i = 1, table.getn(T.WHO) do
+		if T.WHO[i][1] == who then
+			ui.trickWho:SetText("Who: " .. T.WHO[i][2])
+		end
 	end
+	ui.trickLength:SetText("Length: " .. T.GetLength() .. " s")
 	local pool = T.GetPool()
 	for i = 1, table.getn(T.POOLS) do
 		if T.POOLS[i][1] == pool then
@@ -222,25 +228,48 @@ function P.BuildTricksPage(page)
 			"\"spins the DMorph morph roulette... and lands on Ragnaros!\"")
 	end)
 	ui.trickAnnounce:SetScript("OnLeave", L.HideTooltip)
-	-- Who spins: you, your party or raid (not you), or both.
-	ui.trickWho = {}
-	for i = 1, table.getn(T.WHO) do
-		local button = L.Button(stage, T.WHO[i][2], 72, 212 + (i - 1) * 74, -80, function()
-			T.SetWho(this.key)
-			L.SetStatus(true, this.key == "me" and "Spins change you." or (this.key == "group"
-				and "Spins change your party or raid (every member something different). Not you."
-				or "Spins change you and your party or raid."))
-		end, "DmorphOctoTrickWho" .. T.WHO[i][1])
-		button:SetHeight(18)
-		button.key = T.WHO[i][1]
-		button:SetScript("OnEnter", function()
-			L.Tooltip(this, "Who spins", "Group spins work on Morph, Set and Mount roulette and Chaos (tiles marked + GROUP).",
-				"Friendly players only; needs DmorphHelper and SuperWoW. Only on your screen.",
-				"Undo gives everyone their own look back.")
+	-- Who spins (a menu since 4.3.0 added Everyone): you, your party or raid (not you), both, or everyone in view.
+	local WHO_SAYS = {
+		me = "Spins change you.",
+		group = "Spins change your party or raid (every member something different). Not you.",
+		both = "Spins change you and your party or raid.",
+		everyone = "Spins change you and every player in view, no group needed (each something different).",
+	}
+	ui.trickWho = L.Button(stage, "Who: Me", 112, 212, -80, function()
+		local options = {}
+		for i = 1, table.getn(T.WHO) do
+			table.insert(options, { text = T.WHO[i][2], key = T.WHO[i][1], checked = T.GetWho() == T.WHO[i][1] })
+		end
+		L.OpenMenu(this, options, function(option)
+			T.SetWho(option.key)
+			L.SetStatus(true, WHO_SAYS[option.key])
 		end)
-		button:SetScript("OnLeave", L.HideTooltip)
-		table.insert(ui.trickWho, button)
-	end
+	end, "DmorphOctoTrickWho")
+	ui.trickWho:SetHeight(18)
+	ui.trickWho:SetScript("OnEnter", function()
+		L.Tooltip(this, "Who spins", "Others: Morph, Set and Mount roulette and Chaos (tiles marked + GROUP).",
+			"Everyone = every player in view, no group needed (DmorphHelper v38).",
+			"Needs DmorphHelper and SuperWoW. Only on your screen. Undo gives everyone their own look back.")
+	end)
+	ui.trickWho:SetScript("OnLeave", L.HideTooltip)
+	-- How long a spin runs (4.3.0); every beat waits a random time, so it's never the same twice.
+	ui.trickLength = L.Button(stage, "Length: 10 s", 110, 328, -80, function()
+		local options = {}
+		for i = 1, table.getn(T.LENGTHS) do
+			local n = T.LENGTHS[i]
+			table.insert(options, { text = (n == 60 and "1 minute" or (n .. " seconds")), key = n, checked = T.GetLength() == n })
+		end
+		L.OpenMenu(this, options, function(option)
+			T.SetLength(option.key)
+			L.SetStatus(true, "Spins run for " .. option.text .. ", at a random speed.")
+		end)
+	end, "DmorphOctoTrickLength")
+	ui.trickLength:SetHeight(18)
+	ui.trickLength:SetScript("OnEnter", function()
+		L.Tooltip(this, "Spin length", "How long a roulette spins before it lands.",
+			"The speed is random every beat: totally random!")
+	end)
+	ui.trickLength:SetScript("OnLeave", L.HideTooltip)
 
 	ui.trickTiles = {}
 	FitTiles(table.getn(T.LIST))

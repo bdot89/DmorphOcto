@@ -189,3 +189,15 @@ below and Read history.md at that line (offset) instead of guessing. Line number
   must stay), then merged with the old ItemsExtra.lua (scratch merge: union per slot, sorted like the builder): 3,060 -> 6,427 items.
 - The shop items' looks (ItemDisplayInfo 69177+) were missing because the core pack replaces whole tables: wowport `dbcservermerge`
   (see the packs section), core pack re-uploaded 15 Dec 23:20.
+
+## Roulette for Everyone + spin length (4.3.0, 15 Dec 2026, untested in game)
+
+- User: "add in roulette to Everyone option no group needed! and we can choose how long the roulette goes for the speed is
+  random so its TOTALLY RANDOM".
+- Tricks.lua: T.WHO gained "everyone" (T.EveryoneNames = DmorphHelper_GetPlayers GUIDs -> names, plus the group; one Fun rule
+  per player, who = "any"); no helper list or nobody in view = just you, with the reason in the status. Spins are timed:
+  T.GetLength / T.SetLength (DmorphOctoAccount.tricks.length, 5/10/20/30/60, default 10), each beat T.RandomBeat() between
+  T.BEAT_MIN 0.15 and T.BEAT_MAX 0.8 s (never faster: 0.06 s model swaps crashed the client). Shows keep their fixed beats.
+- PvP.lua ScanAuras: every GUID from DmorphHelper_GetPlayers counts as seen, so Always rules reach players never targeted.
+- Share.lua: "T <key> <seconds>" (old "T <key>" still read); receivers run timed spins with their own random beats.
+- TricksUI: "Who: ..." and "Length: ..." are menu buttons now (DmorphOctoTrickWho, DmorphOctoTrickLength) on the stage's lower row.

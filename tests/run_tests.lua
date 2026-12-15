@@ -3408,7 +3408,7 @@ do
 	Mock.Click(DmorphOctoSetupPopCopy)
 	DmorphHelper_GetQuietItems = nil
 	local report = DmorphOctoSetupPopReport:GetText() or ""
-	check(DmorphOctoSetupPopReport:IsShown() and DmorphOctoSetupPopReport.focus and contains(report, "DMorph 4.2.0")
+	check(DmorphOctoSetupPopReport:IsShown() and DmorphOctoSetupPopReport.focus and contains(report, "DMorph 4.3.0")
 		and contains(report, "race byte repaired") and contains(report, "VanillaHelpers"),
 		"Copy pop report shows the versions and the latest pops, selected to copy")
 	Mock.Click(DmorphOctoSetupPopWatch)
@@ -4624,6 +4624,63 @@ end)()
 	T.SetWho("me")
 	PV.CanRun, Mock.party = savedCanRun, savedParty
 	Mock.units.party1, Mock.units.party2 = nil, nil
+end)()
+
+-- 4.3.0 Everyone (no group needed) and a spin length with a random speed.
+;(function()
+	local T, PV = DmorphOcto.Tricks, DmorphOcto.PvP
+	local savedCanRun = PV.CanRun
+	PV.CanRun = function() return true end
+	local savedSuper = Mock.superWoW
+	Mock.superWoW = true
+	Mock.units.stranger1 = { name = "Cara", guid = "0x0000000000000F01", friendly = true, display = 51 }
+	Mock.units.stranger2 = { name = "Dax", guid = "0x0000000000000F02", friendly = false, display = 51 }
+	local rulesBefore = table.getn(PV.GetRules())
+	T.SetWho("everyone")
+	DmorphHelper_GetPlayers = nil
+	local ok, message = T.Start("model")
+	check(ok and T.GetState().me and not T.GetState().rules and strfind(message, "v38", 1, true),
+		"Everyone without the helper's player list: spins you and says what's missing")
+	T.Stop()
+	T.Undo()
+	DmorphHelper_GetPlayers = function() return "0x0000000000000F01 0x0000000000000F02" end
+	T.SetLength(5)
+	check(T.GetLength() == 5, "the spin length can be picked")
+	ok = T.Start("model")
+	local s = T.GetState()
+	check(ok and s.me and s.rules and table.getn(s.rules) == 2, "Everyone: you plus every player in view, no group")
+	check(s.rules[1].players[1] == "Cara" and s.rules[1].who == "any" and s.rules[2].players[1] == "Dax",
+		"each player in view gets a rule of their own, enemies too")
+	local waits, slowest, fastest = {}, 0, 99
+	local t = 0
+	while T.IsRunning() and t < 8 do
+		Mock.Tick(0.05)
+		t = t + 0.05
+		local d = T.GetState().delay
+		if d then
+			waits[d] = true
+			slowest, fastest = math.max(slowest, d), math.min(fastest, d)
+		end
+	end
+	local different = 0
+	for _ in pairs(waits) do
+		different = different + 1
+	end
+	check(not T.IsRunning() and t >= 4.9 and t <= 5.9, "a 5 second spin lands after about 5 seconds")
+	check(different > 3 and fastest >= T.BEAT_MIN and slowest <= T.BEAT_MAX, "every beat waits a random time, never faster than 0.15 s")
+	T.Undo()
+	check(table.getn(PV.GetRules()) == rulesBefore, "Undo gives everyone in view their own look back")
+	DmorphHelper_GetPlayers = function() return "" end
+	ok, message = T.Start("model")
+	check(ok and not T.GetState().rules and strfind(message, "Nobody else", 1, true), "Everyone with nobody around: just you")
+	T.Stop()
+	T.Undo()
+	DmorphHelper_GetPlayers = nil
+	T.SetLength(10)
+	T.SetWho("me")
+	PV.CanRun = savedCanRun
+	Mock.units.stranger1, Mock.units.stranger2 = nil, nil
+	Mock.superWoW = savedSuper
 end)()
 -- Triggers: a buff on you puts on a loadout, its end puts back what you wore.
 ;(function()

@@ -702,6 +702,16 @@ local function ScanAuras(now)
 			PV.group[guid] = true
 		end
 	end
+	-- (4.3.0) every player in view counts as seen (DmorphHelper v38), so Always rules and the roulette's
+	-- "Everyone" reach players you never targeted.
+	if type(DmorphHelper_GetPlayers) == "function" then
+		local ok, list = pcall(DmorphHelper_GetPlayers)
+		if ok and type(list) == "string" then
+			for guid in string.gfind(list, "0x%x+") do
+				PV.seen[guid] = now
+			end
+		end
+	end
 	for guid in pairs(PV.seen) do
 		if UnitExists(guid) then
 			local ids
