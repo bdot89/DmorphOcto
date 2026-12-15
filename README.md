@@ -17,10 +17,9 @@ Unzip, drop the **DmorphOcto** folder into your AddOns, done. Full steps below �
 
 **8,157** creatures · **2,193** mounts · **45,213** weapons & armour · **1,366** sets · **54** glows, plus wings, bags, cloaks, auras and Retail arrows, from **The Burning Crusade to Midnight**, right inside DMorph. Free and optional, and friends with the pack see your ported looks too 👯
 
-### 💬 [**DM benito9295 on Discord to get the Ported Pack**](https://discord.com/users/637439763040960564)
+### 📦 [**Get them with the Octo Installer**](https://github.com/bdot89/OctoInstaller/releases/latest)
 
-Send **benito9295** a message on Discord for the download links and help. How to install it: [Ported Pack](#-ported-pack-optional) below 👇
-
+Open the **Octo Installer**, go to the **DMorph packs** tab and press **Install**. Standard (about 5 GB) is ticked for you; add more armour or creatures if you like. More in [Ported Pack](#-ported-pack-optional) below 👇
 
 ## 🌟 What you get
 
@@ -245,22 +244,21 @@ Item slots: 1 head, 3 shoulder, 4 shirt, 5 chest, 6 waist, 7 legs, 8 feet, 9 wri
 
 ## 🚀 Ported Pack (optional)
 
-Want a LOT more models? DMorph has no later-expansion models, and doesn't need them. The Ported Pack adds them: extra patch files with **8,157 creature looks** (2,193 of them mounts), **12,798 weapons and shields**, **32,415 armour looks**, **1,366 armour sets** (sorted by expansion, every colour), **54 weapon glows**, wings, bags, cloaks, auras and Retail arrows for Extras, real 3D armour pieces and sharper HD body textures, converted from a newer WoW install, plus a list for DMorph (the DMorph_Ported addon). They show in DMorph's lists under **Ported (later expansions)**. These are Blizzard's files, so the pack isn't on GitHub: 💬 [**DM benito9295 on Discord**](https://discord.com/users/637439763040960564) for the download links.
+Want a LOT more models? The ported packs add later-expansion looks to DMorph: **8,157 creature looks** (2,193 of them mounts), **12,798 weapons and shields**, **32,415 armour looks**, **1,366 armour sets** (sorted by expansion, every colour), **54 weapon glows**, wings, bags, cloaks, auras, hats, held props and Retail arrows for Extras, real 3D armour pieces and sharper HD body textures. They show in DMorph's lists under **Ported (later expansions)**.
 
-**✅ Before you start:** DMorph 2.19.0 or newer installed (see How to install), about **50 GB of free space** (the download is about 15 GB, most of it can be deleted afterwards), and the **game closed**.
+**How to get them:**
 
-1. **Download BOTH parts** (Part 1 and Part 2) from the links **benito9295** sends you on Discord. Pick one site, MEGA or File Insane: the files are the same.
-2. **Unzip both parts into ONE folder.** Make a folder, for example **C:\DMorphPack**. Right-click **Part 1** → **Extract All**, change the path to **C:\DMorphPack** → **Extract**. Do the same with **Part 2**, into the **same** folder.
-   > ⚠️ Windows adds the zip's name to the path: delete that part, so both parts land in the same folder. Don't unzip into the game folder. The folder then has **Install Ported.bat**, **manifest.txt**, **Ported.lua** and 17 patch files.
-3. **Install:** double-click **Install Ported.bat** in that folder ("Windows protected your PC": **More info**, then **Run anyway**). It finds your game, checks every file (a few minutes), never replaces OctoWoW's own patches, removes patches from an older pack, puts the list in its own addon folder (DMorph_Ported, which DMorph updates never touch) and installs DmorphHelper. Wait for **"The ported models are installed"**.
-4. **Play:** start the game from **OctoLauncher**, type **/dmorph** and pick **Ported (later expansions)**. 🎮
+1. **Close the game.** Get the newest [**Octo Installer**](https://github.com/bdot89/OctoInstaller/releases/latest) and open it.
+2. Go to the **DMorph packs** tab. **Standard** (about 5 GB: all races, weapons, glows, extras and armour pieces) is ticked for you. Tick more if you want them: **Later armour** (one pack per race) and **Creatures**. A bold group row ticks the whole group.
+3. Had the old pack (Install Ported.bat)? Tick **Also delete my old DMorph patches**: that frees up to 40 GB.
+4. Press **Install**. It downloads the packs, checks every file and carries on where it stopped if your connection drops. It also puts in DmorphHelper and the list of ported models (the DMorph_Ported addon).
+5. **Play:** start the game from **OctoLauncher**, type **/dmorph** and pick **Ported (later expansions)**. 🎮
 
-🧹 Afterwards you can delete the two zips and the patch-?.mpq files in your pack folder (the game has its own copy). Keep **Remove Ported.bat** and **install_ported.ps1**: double-click **Remove Ported.bat** to take the pack out again.
+Run the installer again any time to update the packs or add more. **Remove all DMorph packs** takes them all out again.
 
-DMorph users with the same pack see each other's ported models, mounts and items; everyone else sees your normal look.
+The packs are named patch-Z-octo-<pack>.mpq, so they leave every patch letter free: HD texture packs (Project Reforged) fit beside them.
 
-**Made the models yourself?** Close the game and double-click **Pack Ported.bat** in the DmorphOcto folder. It copies the ported patches and the list into a **DmorphPorted** folder on your Desktop, with a manifest of every file's checksum. Share that whole folder privately; pack again after every porting run, as friends need exactly the same pack.
-
+DMorph users with the same packs see each other's ported models, mounts and items; everyone else sees your normal look.
 
 ## 🧑‍💻 For developers
 
