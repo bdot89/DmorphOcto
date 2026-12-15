@@ -3408,7 +3408,7 @@ do
 	Mock.Click(DmorphOctoSetupPopCopy)
 	DmorphHelper_GetQuietItems = nil
 	local report = DmorphOctoSetupPopReport:GetText() or ""
-	check(DmorphOctoSetupPopReport:IsShown() and DmorphOctoSetupPopReport.focus and contains(report, "DMorph 4.3.0")
+	check(DmorphOctoSetupPopReport:IsShown() and DmorphOctoSetupPopReport.focus and contains(report, "DMorph 4.3.1")
 		and contains(report, "race byte repaired") and contains(report, "VanillaHelpers"),
 		"Copy pop report shows the versions and the latest pops, selected to copy")
 	Mock.Click(DmorphOctoSetupPopWatch)
@@ -4902,6 +4902,20 @@ end)()
 	hearAddon("Pal", "U " .. UnitName("player"), "PARTY")
 	for _ = 1, 10 do Mock.Tick(0.3) end
 	check(addonSays("R ", "PARTY"), "asked, our live rules go out")
+
+	-- 4.3.1 (user: "his look has gone ? while duel shouldnt"): a duel makes them attackable, VanillaHelpers
+	-- refuses, so DmorphHelper holds the look until the duel ends.
+	hearAddon("Pal", "L 1GLA 0 - -", "PARTY")
+	Mock.Tick(1.1)
+	Mock.units.party1.friendly, Mock.units.party1.enemy = false, true
+	for _ = 1, 3 do Mock.Tick(1.1) end
+	check(game.unitDisplay[pal] == 68158, "in a duel their look stays (through DmorphHelper)")
+	Mock.units.party1.friendly, Mock.units.party1.enemy = true, nil
+	for _ = 1, 3 do Mock.Tick(1.1) end
+	check(game.unitDisplay[pal] == nil and morphOf(pal).display == 68158,
+		"after the duel the helper lets go and the normal morph holds it")
+	hearAddon("Pal", "L 0 0 - -", "PARTY")
+	Mock.Tick(0.5)
 
 	-- No hover: DmorphHelper v38 lists the players in view, and DMorph asks them itself
 	Mock.superWoW = true

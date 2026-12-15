@@ -535,6 +535,41 @@ local function Call(fn, token, a, b)
 	return pcall(fn, token, a)
 end
 
+-- (4.3.1) In a duel (or any time a player turns attackable) VanillaHelpers refuses ("Unit is not friendly")
+-- and their look fell off (user: "his look has gone while duel"). DmorphHelper holds looks on enemies too,
+-- so while they're attackable their model and gear go through it; when they're friendly again its hold is let go.
+local function ByHelper(token)
+	if type(DmorphHelper_SetUnitDisplay) ~= "function" or type(DmorphHelper_SetUnitItem) ~= "function" then
+		return false
+	end
+	local ok, hostile = pcall(UnitCanAttack, "player", token)
+	return ok and hostile and true or false
+end
+
+local function SetBody(token, display, done)
+	if ByHelper(token) then
+		done.viaHelper = true
+		return Call(DmorphHelper_SetUnitDisplay, token, display or 0)
+	end
+	if done.viaHelper then
+		Call(DmorphHelper_SetUnitDisplay, token, 0)
+		for slot in pairs(done.helperItems or {}) do
+			Call(DmorphHelper_SetUnitItem, token, slot, 0)
+		end
+		done.viaHelper, done.helperItems = nil, nil
+	end
+	return Call(SetUnitDisplayID, token, display)
+end
+
+local function SetGear(token, slot, item, done)
+	if done.viaHelper then
+		done.helperItems = done.helperItems or {}
+		done.helperItems[slot] = item and true or nil
+		return Call(DmorphHelper_SetUnitItem, token, slot, item or 0)
+	end
+	return Call(SetUnitVisibleItemID, token, slot, item)
+end
+
 -- A player's weapon glows, through DmorphHelper (the enchant field of each
 -- weapon slot, like your own glows). Checked on every scan, not only when their
 -- look changes: the server resends the field when they change weapons, which
@@ -912,7 +947,9 @@ local function ApplyTo(name, token)
 		return
 	end
 	local ok, shown = pcall(UnitDisplayInfo, token)
-	local force = not done or done.away or (ok and want.display and shown ~= want.display)
+	-- A duel starting or ending: everything again, the other way.
+	local flip = done and (done.viaHelper and true or false) ~= ByHelper(token)
+	local force = not done or done.away or flip or (ok and want.display and shown ~= want.display and not done.viaHelper)
 	if not force and done.version == want.version and not done.weaponWait then
 		done.scan = scanID
 		KeepBody(token, want, done, false)
@@ -923,7 +960,7 @@ local function ApplyTo(name, token)
 	end
 	done = done or { items = {} }
 	if force or want.display ~= done.display then
-		local worked = Call(SetUnitDisplayID, token, want.display)
+		local worked = SetBody(token, want.display, done)
 		if IsGUID(token) then
 			guidWorks = worked
 		end
@@ -950,7 +987,7 @@ local function ApplyTo(name, token)
 			item = M.MapAlias(item)
 		end
 		if item ~= done.items[slot] or (force and item) then
-			if Call(SetUnitVisibleItemID, token, slot, item) then
+			if SetGear(token, slot, item, done) then
 				done.items[slot] = item
 			end
 		end

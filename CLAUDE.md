@@ -201,3 +201,9 @@ below and Read history.md at that line (offset) instead of guessing. Line number
 - PvP.lua ScanAuras: every GUID from DmorphHelper_GetPlayers counts as seen, so Always rules reach players never targeted.
 - Share.lua: "T <key> <seconds>" (old "T <key>" still read); receivers run timed spins with their own random beats.
 - TricksUI: "Who: ..." and "Length: ..." are menu buttons now (DmorphOctoTrickWho, DmorphOctoTrickLength) on the stage's lower row.
+
+## Duels keep shared looks (4.3.1, 16 Dec 2026, untested in game)
+
+- User: "his look has gone ? while duel shouldnt". A duel makes the other player attackable and VanillaHelpers refuses
+  ("Unit is not friendly"). Share.lua SetBody/SetGear: while UnitCanAttack, model + gear go through DmorphHelper_SetUnitDisplay /
+  SetUnitItem (done.viaHelper); a flip either way forces a full re-apply and lets the helper's hold go.
