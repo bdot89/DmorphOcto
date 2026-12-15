@@ -53,6 +53,22 @@ $sentAPack = "Pack Ported.bat is only for the PC that made the ported models. We
 if ($patches.Count -eq 0) {
   throw "No ported patches in $dataDir (patch-?.MPQ files with DmorphPort.txt inside). $sentAPack"
 }
+# The novelty models (patch-}, made by wowport novpack, part of the standard pack since 15 Dec 2026) hold
+# copies of patch-Z's model tables: one older than patch-Z would hide its newer rows (the ported races) on
+# every PC that installs the pack. So it is rebuilt first when patch-Z is newer.
+$novelty = Join-Path $dataDir "patch-}.mpq"
+$zip = Join-Path $dataDir "patch-Z.mpq"
+if ((Test-Path $novelty) -and (Test-Path $zip) -and (Get-Item $zip).LastWriteTime -gt (Get-Item $novelty).LastWriteTime) {
+  $casc = Join-Path $HOME "tools\wowport\bin\Release\net8.0\casc.exe"
+  $nov = Join-Path $HOME "tools\wowport\nov"
+  if (-not (Test-Path $casc) -or -not (Test-Path $nov)) {
+    throw "patch-}.mpq (the novelty models) is older than patch-Z.mpq and the porting tool isn't here to rebuild it. Rebuild it with: casc novpack <Data> <Data\patch-}.mpq> <wowport\nov>"
+  }
+  "Rebuilding patch-}.mpq (novelty models) on the newer patch-Z..."
+  & $casc novpack $dataDir $novelty $nov
+  if ($LASTEXITCODE -ne 0) { throw "novpack failed (is the game still open?)." }
+}
+
 # The list: the DMorph_Ported addon (where packs install it), else DMorph's Data folder.
 $list = Join-Path ([IO.Path]::GetDirectoryName($addon)) "DMorph_Ported\Ported.lua"
 if (-not (Test-Path $list)) { $list = Join-Path $addon "Data\Ported.lua" }

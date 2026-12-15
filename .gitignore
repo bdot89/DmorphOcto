@@ -5,3 +5,4 @@ Data/Ported.lua
 __pycache__/
 # Layout wireframes drawn by tests/layout.lua.
 tests/layout/
+Data/PortedRaces.lua

@@ -132,6 +132,7 @@ end
 local function loadUI()
 	Mock.ResetUI()
 	DmorphOcto_PortedExtraWear = Mock.portedExtraWear -- DMorph_Ported\Ported.lua loads with every UI
+	DmorphOcto_NoveltyPack = Mock.noveltyPack -- novpack writes it into the same list
 	Mock.LoadAddon("DmorphOcto.toc")
 	Mock.Fire("VARIABLES_LOADED")
 	Mock.Fire("PLAYER_ENTERING_WORLD")
@@ -225,8 +226,8 @@ say(".gender")
 check(vh.display == 49 and DmorphOctoDB.race == nil,
 	"back to the native race and gender clears the override")
 
-say(".race 11")
-check(contains(lastChat(), "Draenei"), ".race 11 explains Draenei are missing")
+say(".race draenei")
+check(contains(lastChat(), "Draenei"), ".race draenei explains what Draenei need")
 say(".race 99")
 check(contains(lastChat(), "Usage"), "bad race shows usage")
 check(vh.display == 49, "bad race changes nothing")
@@ -590,6 +591,10 @@ Mock.Tick(0.15)
 Mock.Tick(0.5)
 check(Mock.modelRefreshes == refreshes + 1, "a burst of changes loads the preview once")
 check(DmorphOctoArt1.texture == "Interface\\DressUpFrame\\DressUpBackground-Orc1", "a race morph moves to that race's room")
+-- The platform under the feet is the mockup's stone dais with its glowing ring (the same for every race).
+check(DmorphOctoPlatform.texture == "Interface\\AddOns\\DmorphOcto\\media\\art\\platform"
+	and DmorphOctoPlatformGlow.texture == "Interface\\AddOns\\DmorphOcto\\media\\art\\platform_glow",
+	"the character stands on the mockup's platform")
 check(DmorphOctoLookInfo.text == "Race morph - 1 item", "the name plate counts item morphs")
 refreshes = Mock.modelRefreshes
 Mock.Fire("UNIT_MODEL_CHANGED", "player")
@@ -943,7 +948,16 @@ check(DmorphOctoModelGrid:IsVisible() and DmorphOctoTile1Model.displayInfo == ca
 -- Races tab: portraits for your own face, < > for the game's NPC looks.
 Mock.Click(DmorphOctoTabRaces)
 check(not DmorphOctoModelGrid:IsVisible(), "switching tabs hides the models")
-check(DmorphOctoTabRaces.label.color[2] == 1 and DmorphOctoTabRaces.border[3] == 1, "the open tab is lit (white on purple)")
+check(DmorphOctoTabRaces.label.color[1] == 1 and DmorphOctoTabRaces.skinOn[5]:IsShown() and not DmorphOctoTabRaces.skinOff[5]:IsShown()
+	and not DmorphOctoTabSets.skinOn[5]:IsShown(), "the open tab is lit (the skin's purple tab, cream words)")
+check(DmorphOctoEmblem and DmorphOctoRibbon:GetWidth() > 400 and DmorphOctoTesting:GetParent() == DmorphOctoRibbon,
+	"the skin: emblem over the corner, the notice on a ribbon as wide as its words")
+check(DmorphOctoBannerArt.texture == "Interface\\AddOns\\DmorphOcto\\media\\art\\banner_page_a" and DmorphOctoBannerTitle:IsShown()
+	and DmorphOctoBannerTitle.text == "Races", "a tab without its own mockup banner writes its heading on the plain one")
+Mock.Click(DmorphOctoTabHome)
+check(DmorphOctoBannerArt.texture == "Interface\\AddOns\\DmorphOcto\\media\\art\\banner_home_a" and not DmorphOctoBannerTitle:IsShown(),
+	"My look shows the mockup's banner as drawn (heading, swirl, winged logo)")
+Mock.Click(DmorphOctoTabRaces)
 press(DmorphOctoRace4Female)
 check(vh.display == 56, "a portrait morphs into that race (Night Elf female)")
 check(DmorphOctoRace4Female.ring.shown and not DmorphOctoRace4Male.ring.shown, "the race you wear is ringed")
@@ -1308,7 +1322,7 @@ check(outfit and outfit.race == 4 and outfit.gender == 0 and outfit.items[1] == 
 local outfitRow = DmorphOctoOutfitListRow1
 check(outfitRow:IsVisible() and outfitRow.text.text == "Elf Pirate" and contains(outfitRow.info.text, "Night Elf male"),
 	"the wardrobe lists the outfit with a summary")
-press(Mock.FindButton("Reset everything"))
+press(Mock.FindButton("Reset Everything"))
 check(vh.display == 49 and vh.items[1] == nil, "reset everything from the window")
 Mock.Click(outfitRow)
 check(outfitRow.locked, "clicking an outfit selects it")
@@ -2096,11 +2110,20 @@ Mock.ResetUI()
 -- A ported pack's extra wear (DMorph_Ported\Ported.lua sets it before DMorph loads).
 Mock.portedExtraWear = "950040\tWings: Guardian Spirit\t\tpriest_guardianspirit_wings\n"
 	.. "950200\tBack: Test Cloak [hu m]\t\tcape_hu_m\n950201\tBack: Test Cloak [ni m]\t\tcape_ni_m\n"
+	-- 15 Dec extras audit (Data/ExtraNames.lua): one left out, one renamed, one with a game look's name.
+	.. "960950\tHat: Pepe\t\tfx_pepe_aura\n960951\tHeld: Parasol\t\t1h_umbrella_b_01\n960832\tAura: 6018172\t\tx\n960900\tAura: Monk Chi Cocoon\t\tmonk_chicocoon_state\n960901\tBanner: Alliance Flag\t\tallianceflag\n"
 DmorphOcto_PortedExtraWear = Mock.portedExtraWear
 Mock.LoadAddon("DmorphOcto.toc")
 DmorphOcto_HiddenModels, DmorphOcto_HiddenItems = "4527,18088", "2955"
+DmorphOcto_CrashModels = "11502"
 local shown = DmorphOcto.GetCreatureCatalog()
 check(shown.byID[4527] == nil and shown.byID[11121] ~= nil, "hidden models are left out of the model list")
+check(shown.byID[11502] == nil and DmorphOcto.IsCrashModel(11502) and not DmorphOcto.IsCrashModel(4527),
+	"a model that crashes the game is left out and known as one")
+do
+	local ok, why = DmorphOcto.SetDisplay(11502)
+	check(not ok and why and strfind(why, "crashes"), "and can't be worn: " .. tostring(why))
+end
 check(DmorphOcto.GetItemCatalog(1).byID[2955] == nil and DmorphOcto.GetItemCatalog(1).count > 100,
 	"hidden items are left out of the item lists")
 local stillThere = false
@@ -2148,7 +2171,40 @@ local function installHelper(look)
 		return type(v) == "number" and v >= 0 and v <= max and v == math.floor(v)
 	end
 	function DmorphHelper_Version()
-		return 31
+		return 37
+	end
+	-- v35: a model on another player (game.unitDisplay[guid])
+	game.unitDisplay = {}
+	function DmorphHelper_SetUnitDisplay(unit, display)
+		local u = Mock.Unit(unit)
+		if not u then
+			error("Not a player.")
+		end
+		game.unitDisplay[u.guid] = display ~= 0 and display or nil
+		return 1
+	end
+	-- v34: other players' gear, enemies too, per GUID (game.unitItems[guid][slot])
+	game.unitItems = {}
+	function DmorphHelper_SetUnitItem(unit, slot, item)
+		local u = Mock.Unit(unit)
+		if not u then
+			error("Not a player.")
+		end
+		if not (whole(slot, 19) and slot >= 1 and whole(item, 2147483647)) then
+			error("Usage: DmorphHelper_SetUnitItem(unit or GUID, slot 1-19, itemID or 0)")
+		end
+		game.unitItems[u.guid] = game.unitItems[u.guid] or {}
+		game.unitItems[u.guid][slot] = item ~= 0 and item or nil
+		return 1
+	end
+	function DmorphHelper_ClearUnit(unit)
+		if unit == nil then
+			game.unitItems = {}
+			game.unitDisplay = {}
+		else
+			game.unitItems[Mock.Unit(unit).guid] = nil
+			game.unitDisplay[Mock.Unit(unit).guid] = nil
+		end
 	end
 	-- v14: riders of some mount displays get another pose (game.posesWork: the
 	-- helper could patch the game).
@@ -2172,10 +2228,22 @@ local function installHelper(look)
 		return game.race
 	end
 	function DmorphHelper_SetRace(unit, race)
-		if unit ~= "player" or not whole(race, 20) or race < 1 then
-			error("Usage: DmorphHelper_SetRace(unit, race 1-20)")
+		if unit ~= "player" or not whole(race, 30) or race < 1 then
+			error("Usage: DmorphHelper_SetRace(unit, race 1-30)")
 		end
 		game.race = race
+	end
+	function DmorphHelper_GetNativeDisplay(unit)
+		return game.native or 1478
+	end
+	function DmorphHelper_SetNativeDisplay(unit, display)
+		game.native = display
+	end
+	function DmorphHelper_SetGender(unit, gender)
+		if unit ~= "player" or (gender ~= 0 and gender ~= 1) then
+			error("Usage: DmorphHelper_SetGender(unit, gender 0-1)")
+		end
+		game.gender = gender
 	end
 	function DmorphHelper_SetOwnRace(race)
 		if not whole(race, 20) then
@@ -2306,10 +2374,12 @@ local function removeHelper()
 	DmorphHelper_GetLook, DmorphHelper_SetLook = nil, nil
 	DmorphHelper_GetScale, DmorphHelper_SetScale = nil, nil
 	DmorphHelper_GetRace, DmorphHelper_SetRace, DmorphHelper_SetOwnRace, DmorphHelper_Rebuild = nil, nil, nil, nil
+	DmorphHelper_SetGender, DmorphHelper_GetNativeDisplay, DmorphHelper_SetNativeDisplay = nil, nil, nil
 	DmorphHelper_SetWeather, DmorphHelper_ClearWeather, DmorphHelper_GetWeather = nil, nil, nil
 	DmorphHelper_SetTime, DmorphHelper_GetTime = nil, nil
 	DmorphHelper_SetVirtualItem = nil
 	DmorphHelper_SetRiderPose, DmorphHelper_GetRiderPose = nil, nil
+	DmorphHelper_SetUnitItem, DmorphHelper_ClearUnit, DmorphHelper_SetUnitDisplay = nil, nil, nil
 	Mock.virtualItems = nil
 end
 
@@ -2373,16 +2443,16 @@ DmorphOctoDB, DmorphOctoAccount = nil, nil
 loadWithHelper()
 Mock.Tick(1.1)
 slash("dmorph status")
-check(contains(allChat(), "DmorphHelper v31 is loaded"), "status shows the helper's version")
+check(contains(allChat(), "DmorphHelper v37 is loaded"), "status shows the helper's version")
 slash("dmorph check")
 check(contains(allChat(), "DmorphHelper: |cff33ff99OK"), "the check says the helper runs")
-check(contains(allChat(), "Running v31 (this DMorph comes with v31)"), "and which version runs")
+check(contains(allChat(), "Running v37 (this DMorph comes with v37)"), "and which version runs")
 local openedForSetup = not (DmorphOctoFrame and DmorphOctoFrame:IsVisible())
 if openedForSetup then
 	slash("")
 end
 Mock.Click(DmorphOctoSetupButton)
-check(contains(DmorphOctoSetupButton.text, "Helper v31") and contains(DmorphOctoSetupText2.text, "Running v31"),
+check(contains(DmorphOctoSetupButton.text, "Helper v37") and contains(DmorphOctoSetupText2.text, "Running v37"),
 	"the Setup button and panel show the helper version")
 Mock.Click(DmorphOctoSetupClose)
 local currentVersion = DmorphHelper_Version
@@ -2600,11 +2670,26 @@ end)()
 ;(function()
 	local me = game.auras.player or {}
 	game.auras.player = me
-	check(DmorphOcto.GetExtraWearCatalog().count > 300 and DmorphOcto.DescribeExtra(15473) == "Shadowform",
+	check(DmorphOcto.GetExtraWearCatalog().count > 150 and DmorphOcto.DescribeExtra(15473) == "Shadow: Shadowform",
 		"the extra wear list has the client's spell looks (Shadowform by name)")
 	local pc = DmorphOcto.GetExtraWearCatalog()
 	check(pc.byID[950040] and pc.ported[pc.byID[950040]] and pc.names[pc.byID[950040]] == "Wings: Guardian Spirit",
 		"the ported pack's looks are in the list, marked as ported")
+	-- 15 Dec extras audit (user: "all mean something, not shit data").
+	check(not pc.byID[960832] and pc.byID[960900] and pc.names[pc.byID[960900]] == "Aura: Chi Cocoon (Monk)",
+		"the audit leaves junk out and gives pack looks readable names")
+	check(pc.names[pc.byID[59007]] == "Banner: Alliance Flag (classic)" and pc.names[pc.byID[960901]] == "Banner: Alliance Flag",
+		"a game look sharing a pack look's name says (classic)")
+	check(not pc.byID[1714] and not pc.byID[2147] and not pc.byID[70013], "looks that draw nothing or repeat another aren't listed")
+	local bare, body = nil, 0
+	for i = 1, pc.count do
+		if strsub(pc.names[i], 1, 6) == "Body: " then
+			body = body + 1
+		elseif not pc.ported[i] and pc.models[i] == "" then
+			bare = pc.names[i]
+		end
+	end
+	check(body >= 5 and not bare, "every game look has a model or is a body tint (" .. tostring(bare) .. ")")
 	-- Per-race cloaks (user, 30 Oct): one row, the copy for the body you show.
 	local cloakRow = pc.byID[950200]
 	check(cloakRow and pc.byID[950201] == cloakRow and pc.names[cloakRow] == "Back: Test Cloak",
@@ -2657,19 +2742,29 @@ end)()
 	Mock.Type(DmorphOctoExtraSearch, "shadowform")
 	Mock.Tick(0.3)
 	local row = DmorphOctoExtraListRow1
-	check(row:IsVisible() and row.text.text == "Shadowform", "the Extra wear tab lists and searches the looks")
+	check(row:IsVisible() and row.text.text == "Shadow: Shadowform", "the Extra wear tab lists and searches the looks")
 	-- Categories: the Wings button shows only "Wings: ..." looks; Spells only the client's own.
 	Mock.Type(DmorphOctoExtraSearch, "")
 	Mock.Click(DmorphOctoExtraCat2)
 	Mock.Tick(0.3)
-	check(row.text.text == "Wings: Guardian Spirit" and not DmorphOctoExtraListRow2:IsVisible(), "the Wings button lists only wings")
+	check(row.text.text == "Wings: Guardian Spirit" and DmorphOctoExtraListRow2.text.text == "Wings: Magic Wings" and not DmorphOctoExtraListRow3:IsVisible(),
+		"the Wings button lists only wings, the pack's first, then the game's own")
 	Mock.Click(DmorphOctoExtraCat14)
+	Mock.Tick(0.3)
+	check(row.text.text == "Hat: Pepe" and not DmorphOctoExtraListRow2:IsVisible(), "the Hats button lists the hats from Retail")
+	Mock.Click(DmorphOctoExtraCat15)
+	Mock.Tick(0.3)
+	check(row.text.text == "Held: Parasol" and not DmorphOctoExtraListRow2:IsVisible(), "the Held button lists the props held in a hand")
+	Mock.Click(DmorphOctoExtraCat16)
+	Mock.Tick(0.3)
+	check(row:IsVisible() and strsub(row.text.text, 1, 6) == "Body: ", "the Body button lists the body tints")
+	Mock.Click(DmorphOctoExtraCat17)
 	Mock.Tick(0.3)
 	check(row:IsVisible() and strsub(row.text.text, 1, 7) ~= "Wings: " and strsub(row.text.text, 1, 6) ~= "Back: ",
 		"the Spells button lists the client's own spell looks")
 	-- Arrows (2.35.0, shots): every missile the client flies (Data/ShotVisuals.lua);
 	-- a click makes it what your ranged attacks fire, a second click the weapon's own.
-	Mock.Click(DmorphOctoExtraCat15)
+	Mock.Click(DmorphOctoExtraCat18)
 	Mock.Type(DmorphOctoExtraSearch, "aimed shot")
 	Mock.Tick(0.3)
 	check(row:IsVisible() and row.text.text == "Aimed Shot", "the Arrows button lists and searches the missiles")
@@ -2691,7 +2786,7 @@ end)()
 	Mock.Type(DmorphOctoExtraSearch, "fireball")
 	Mock.Tick(0.3)
 	check(not row:IsVisible(), "the Arrows button leaves spell missiles out")
-	Mock.Click(DmorphOctoExtraCat16)
+	Mock.Click(DmorphOctoExtraCat19)
 	Mock.Tick(0.3)
 	check(row:IsVisible() and strfind(row.text.text, "Fireball", 1, true) and row.info.text == "spell missile", "the Missiles button lists them")
 	Mock.Type(DmorphOctoExtraSearch, "")
@@ -3606,8 +3701,8 @@ if not DmorphOctoFrame:IsVisible() then
 end
 Mock.Click(DmorphOctoTabGlows)
 Mock.Type(DmorphOctoGlowSearch, "")
-check(DmorphOctoGlowListRow5.text.text == "Mongoose" and DmorphOctoGlowListRow5.info.text == "Ported"
-	and DmorphOctoGlowListRow4.info.text == "glow 29", "the Glows tab marks them")
+check(DmorphOctoGlowListRow5.text.text == "Mongoose" and string.find(DmorphOctoGlowListRow5.sub.text, "Later expansion", 1, true)
+	and string.find(DmorphOctoGlowListRow4.sub.text, "Classic glow", 1, true), "the Glows tab marks them")
 press(DmorphOctoGlowListRow5)
 check(game.enchants[16][1] == 2673 and DmorphOctoGlowState.text == "Main hand: Mongoose", "clicking one puts its enchant on")
 slash("demorph all")
@@ -3635,6 +3730,8 @@ do
 	press(DmorphOctoExp8)
 	check(row1.text.text == "Ported Plate Set" and DmorphOctoBannerTitle.text == "Battle for Azeroth", "an expansion button keeps that expansion's sets and shows its name")
 	press(DmorphOctoExp0)
+	check(DmorphOctoExp3.art.texture == "Interface\\AddOns\\DmorphOcto\\media\\art\\exp_tiles" and DmorphOctoExp3:GetText() == "WotLK",
+		"expansion tiles are the mockup's painted tiles (no pack art needed)")
 	Mock.Type(DmorphOctoSetSearch, "")
 end
 Mock.portedData, Mock.portedItems, Mock.portedSets = nil, nil, nil
@@ -3676,6 +3773,16 @@ check(packBefore == "P4x0x0" and DmorphOcto.GetPortedPack() == packBefore,
 Mock.portedData = Mock.portedData .. "60005\tOne More\t\n"
 loadUI()
 check(DmorphOcto.GetPortedPack() == "P5x0x0", "another model makes another pack")
+-- 15 Dec 2026 (user: share the dildo): novpack's archive hash joins the pack, its displays count as ported.
+Mock.noveltyPack = "AB12CD34"
+loadUI()
+check(DmorphOcto.GetPortedPack() == "P5x0x0nAB12CD34", "the novelty archive joins the pack ID")
+check(DmorphOcto.IsPorted(990101) and DmorphOcto.GetDisplayName(990101) and DmorphOcto.IsPorted(990148)
+	and not DmorphOcto.IsPorted(990149), "novelty displays are ported models on a PC with the archive")
+Mock.noveltyPack = nil
+loadUI()
+check(DmorphOcto.GetPortedPack() == "P5x0x0" and not DmorphOcto.IsPorted(990101)
+	and not DmorphOcto.GetDisplayName(990101), "without the archive they are unknown, so never shown")
 end
 removeHelper()
 Mock.portedData = nil
@@ -3771,6 +3878,27 @@ end)()
 	check(table.getn(s) == 2 and s[1] == 970000 + 4 * 20 or false, "Human male: belt piece built only for him, feet piece 3")
 	s = DmorphOcto.SkinSpells({ [16] = 900500 }, 1, 0)
 	check(table.getn(s) == 0, "weapon slots wear no skin pieces")
+	-- A ported race: its own list and spell block (base + unit * 2 + gender).
+	DmorphOcto_PortedRaceSkin = { [11] = { base = 1400000, list = "900500\t3:3,9:1\n" } }
+	s = DmorphOcto.SkinSpells({ [8] = 900500 }, 11, 1)
+	check(table.getn(s) == 1 and s[1] == 1400000 + 3 * 2 + 1 or false, "a Draenei female wears her own piece (unit 9 is male only)")
+	s = DmorphOcto.SkinSpells({ [8] = 900500 }, 11, 0)
+	check(table.getn(s) == 2 and s[2] == 1400000 + 9 * 2 or false, "a Draenei male wears both")
+	-- "Fits my race": a set fits when each of its 3D pieces exists for the body shown.
+	local cat = { pieces = { { 900500 }, { 900501 }, { 1234 } } }
+	local realBody = DmorphOcto.GetBodyRace
+	DmorphOcto.GetBodyRace = function() return 11, 0 end
+	check(DmorphOcto.SetFits(cat, 1) and not DmorphOcto.SetFits(cat, 2) and DmorphOcto.SetFits(cat, 3),
+		"Draenei male: the set with his piece fits, the one without a Draenei model doesn't, a texture-only set does")
+	DmorphOcto.GetBodyRace = function() return 1, 0 end
+	check(DmorphOcto.SetFits(cat, 1) and DmorphOcto.SetFits(cat, 2), "Human male: both sets have his pieces")
+	DmorphOcto.GetBodyRace = function() return 6, 1 end
+	check(DmorphOcto.SetFits(cat, 1) and not DmorphOcto.SetFits(cat, 2), "Tauren female: the belt was built only for human males")
+	DmorphOcto.GetBodyRace = realBody
+	local fits
+	for _, f in ipairs(DmorphOcto.SET_FILTERS) do fits = fits or f.fits end
+	check(fits, "the Sets source menu offers Fits my race")
+	DmorphOcto_PortedRaceSkin = nil
 	DmorphOcto_PortedSkinBase = nil
 end)()
 
@@ -3941,6 +4069,624 @@ end)()
 	removeHelper()
 end)()
 
+-- Ported races (14 Dec 2026): the race pack's Data\PortedRaces.lua adds Draenei as race 11; DMorph offers
+-- it only with DmorphHelper v33, and writes race, gender and the native display itself (VanillaHelpers can't).
+;(function()
+	newClient(49)
+	installMorphAPI()
+	Mock.ResetUI()
+	Mock.portedRaces = { { race = 11, name = "Draenei", male = 68158, female = 68159, faction = "Alliance", art = "Draenei" } }
+	removeHelper()
+	DmorphOctoDB, DmorphOctoAccount = nil, nil
+	loadWithHelper()
+	check(DmorphOcto.RACES[11] == nil, "without DmorphHelper v33 a ported race isn't offered")
+	installHelper(REAL)
+	DmorphOctoDB, DmorphOctoAccount = nil, nil
+	Mock.ResetUI()
+	loadWithHelper()
+	Mock.Tick(1.1)
+	DmorphOcto.ToggleUI()
+	Mock.Click(DmorphOctoTabRaces)
+	check(DmorphOcto.RACES[11] and DmorphOcto.RACES[11].name == "Draenei" and DmorphOctoRace11Female ~= nil,
+		"with the race pack and helper v33 Draenei is race 11, with its buttons")
+	game.rebuilds = 0
+	press(DmorphOctoRace11Female)
+	Mock.Tick(0.2)
+	check(vh.display == 68159 and game.race == 11 and game.gender == 1 and game.rebuilds > 0,
+		"a Draenei female: her display, race 11 and the female byte, then a rebuild")
+	check(game.native == 68159, "and she is the native display, so the game dresses her")
+	game.race = 1 -- something put the native race back
+	Mock.Tick(1.1)
+	check(game.race == 11, "the race byte is repaired to the ported race")
+	press(DmorphOctoRace1Male)
+	Mock.Tick(0.2)
+	check(vh.display ~= 68159 and game.native == 1478, "back to another race: your own native display returns")
+	check(game.race == 1 and game.gender == 0, "and the ported race's bytes go: Human male bytes for a Human")
+	-- 15 Dec 2026 (user): own face blocky + hair striped after the ported races, /reload didn't help.
+	press(DmorphOctoRace11Female)
+	Mock.Tick(0.2)
+	DmorphOcto.ResetModel()
+	Mock.Tick(0.2)
+	local ownRace, ownGender = DmorphOcto.GetBodyRace()
+	check(game.race == ownRace and game.gender == ownGender and game.native == 1478,
+		"back to your own model: your own race, gender and native display")
+	-- A /reload while the ported bytes were left behind mends them too.
+	game.race, game.gender, game.native = 11, 1, 68159
+	Mock.ResetUI()
+	loadWithHelper()
+	Mock.Tick(1.1)
+	check(game.race == ownRace and game.native == DmorphOcto.RACES[ownRace][ownGender == 1 and "female" or "male"],
+		"a /reload puts your own race and native display back")
+	check(DmorphOcto.GetBodyRace() == ownRace, "and a ported native display is never taken for your own race")
+	local realSex = UnitSex
+	UnitSex = function() return game.gender == 1 and 3 or 2 end -- the game reads the gender byte
+	game.gender = 1 -- a ported female's gender byte left on a male character, race byte already right
+	Mock.Tick(1.1)
+	check(game.gender == ownGender, "a gender byte left behind is repaired too")
+	UnitSex = realSex
+	DmorphOcto.ToggleUI() -- the checks after this one start with the window built
+	Mock.portedRaces = nil
+	removeHelper()
+end)()
+
+
+-- 14 Dec 2026: a ported race's look options (the race pack's CharOptions lines in PortedRaces.lua) fit your own
+-- look to it: an Undead's hair style 15 / colour 10 drew the robe's pictures on a Draenei's hair and horns.
+;(function()
+	DmorphOcto_CharOptions["11:0"] = { skin = { 0, 1, 2 }, face = { [2] = { 0, 6 } }, hairStyle = { 0, 13 },
+		hairColour = { [13] = { 0, 10 } }, facialHair = { 0, 7 } }
+	DmorphOcto_CharOptions["11:1"] = { skin = { 0, 1, 2 }, face = { [2] = { 0, 6 } }, hairStyle = { 0, 15 },
+		hairColour = { [15] = { 0, 9 } }, facialHair = { 0, 7 } }
+	local undead = { 2, 6, 15, 10, 0 }
+	local m = DmorphOcto.FittedLook(DmorphOcto.GetLookOptions(11, 0), undead)
+	local f = DmorphOcto.FittedLook(DmorphOcto.GetLookOptions(11, 1), undead)
+	check(m[3] == 13 and m[4] == 10, "Draenei male: hair style 15 (he has 0-13) becomes 13, colour 10 stays")
+	check(f[3] == 15 and f[4] == 9, "Draenei female: hair colour 10 (she has 0-9) becomes 9")
+	DmorphOcto_CharOptions["11:0"], DmorphOcto_CharOptions["11:1"] = nil, nil
+end)()
+
+-- 14 Dec 2026, PvP morphs (PvP.lua, helper v34): emp's preset, a paladin whose bubble is on cooldown wears priest
+-- T1 and Benediction on your screen; enemies too. Changes happen in OnUpdate, never in the event.
+;(function()
+	installHelper({ 1, 2, 3, 4, 0 })
+	Mock.superWoW = true
+	function SpellInfo(id)
+		local names = { [642] = "Divine Shield", [1020] = "Divine Shield", [20007] = "Holy Strength", [133] = "Fireball" }
+		return names[id]
+	end
+	Mock.units.pally = { name = "Bubbles", guid = "0x0000000000000BB1", enemy = true, class = "PALADIN" }
+	Mock.units.mage = { name = "Frosty", guid = "0x0000000000000CC2", enemy = true, class = "MAGE" }
+	local PV = DmorphOcto.PvP
+	local rules = PV.GetRules()
+	check(rules[1] and rules[1].preset == "bubble" and rules[1].name == "Enemy Paladin = Priest T1 + Benediction when Divine Shield on cooldown", "the bubble preset is there from the start, named as a sentence")
+	Mock.Fire("UNIT_CASTEVENT", "0x0000000000000BB1", "", "CAST", 1020, 0)
+	check(not game.unitItems["0x0000000000000BB1"], "nothing is redrawn inside the event")
+	Mock.Tick(0.25)
+	local worn = game.unitItems["0x0000000000000BB1"] or {}
+	check(worn[16] == 18608 and worn[5] == 16815 and worn[1] == 16813, "next frame: the enemy paladin wears priest T1 + Benediction")
+	Mock.Fire("UNIT_CASTEVENT", "0x0000000000000CC2", "", "CAST", 642, 0)
+	Mock.Tick(0.25)
+	check(not game.unitItems["0x0000000000000CC2"], "a mage casting the same spell ID is not a paladin: no look")
+	Mock.Fire("UNIT_CASTEVENT", "0x0000000000000BB1", "", "CAST", 133, 0)
+	Mock.Tick(0.25)
+	check(game.unitItems["0x0000000000000BB1"] ~= nil, "another spell changes nothing")
+	Mock.Tick(301)
+	Mock.Tick(0.25)
+	check(next(game.unitItems["0x0000000000000BB1"] or {}) == nil, "the cooldown is over: the real gear is back")
+
+	-- 10 paladins bubble at once: at most 3 are redrawn per frame, all 10 within a few frames.
+	for k = 1, 10 do
+		Mock.units["pal" .. k] = { name = "Pal" .. k, guid = "0x00000000000010" .. (k < 10 and "0" .. k or k), enemy = true, class = "PALADIN" }
+	end
+	for k = 1, 10 do
+		Mock.Fire("UNIT_CASTEVENT", Mock.units["pal" .. k].guid, "", "CAST", 642, 0)
+	end
+	local function dressed()
+		local n = 0
+		for k = 1, 10 do
+			if (game.unitItems[Mock.units["pal" .. k].guid] or {})[16] == 18608 then
+				n = n + 1
+			end
+		end
+		return n
+	end
+	Mock.Tick(0.25)
+	check(dressed() == 3, "first frame: 3 of the 10 paladins change (no hitch)")
+	Mock.Tick(0.02)
+	Mock.Tick(0.02)
+	Mock.Tick(0.02)
+	check(dressed() == 10, "a few frames later all 10 wear the priest look")
+	Mock.Tick(301)
+	for k = 1, 6 do
+		Mock.Tick(0.02)
+	end
+	check(dressed() == 0, "and all 10 change back when their bubbles are ready")
+	for k = 1, 10 do
+		Mock.units["pal" .. k] = nil
+	end
+
+	-- A bubble only OctoBG knows about (a teammate's OctoBG reported it): that paladin changes too.
+	OctoBG = { CD = { cache = { ["0x0000000000000BB1"] = { ["Divine Shield"] = { endTime = GetTime() + 120, spellID = 642 } } } } }
+	Mock.Tick(1.1)
+	Mock.Tick(0.25)
+	check((game.unitItems["0x0000000000000BB1"] or {})[16] == 18608, "a bubble OctoBG reports changes that paladin")
+	OctoBG = nil
+	Mock.Tick(121)
+	Mock.Tick(0.25)
+
+	-- An aura rule: Holy Strength on anyone (friends too) shows a weapon while it lasts.
+	local index = PV.NewRule()
+	local rule = rules[index]
+	rule.on, rule.when, rule.spell, rule.who, rule.items = true, "aura", "Holy Strength", "any", { [16] = 19019 }
+	Mock.units.tank = { name = "Tanky", guid = "0x0000000000000DD3", friendly = true, class = "WARRIOR",
+		buffs = { { texture = "Interface\\Icons\\Spell_Holy_BlessingOfStrength", id = 20007 } } }
+	Mock.Fire("UNIT_CASTEVENT", "0x0000000000000DD3", "", "CAST", 133, 0) -- seen
+	Mock.Tick(0.6)
+	check((game.unitItems["0x0000000000000DD3"] or {})[16] == 19019, "the aura is on him: he wears the weapon")
+	Mock.units.tank.buffs = {}
+	Mock.Tick(0.6)
+	Mock.Tick(0.6)
+	Mock.Tick(0.6)
+	check(next(game.unitItems["0x0000000000000DD3"] or {}) == nil, "the aura is gone: his own weapon is back")
+
+	-- Switched off: every PvP look comes off at once.
+	PV.TestOnTarget(1)
+	Mock.units.target = Mock.units.pally
+	check(PV.TestOnTarget(1), "Test on target works on an enemy")
+	Mock.Tick(0.25)
+	check(game.unitItems["0x0000000000000BB1"] ~= nil, "the test look is on")
+	PV.SetOn(false)
+	check(next(game.unitItems) == nil, "switched off: all looks off")
+	PV.SetOn(true)
+	Mock.units.target = nil
+
+	-- The PvP pack: a Tier 2 set fills its slots; a small model turns them into it; big models are refused.
+	check(PV.UsePack(1, 2, 1) and rules[1].items[5] ~= nil and rules[1].display == nil, "Priest T2 from the pack fills the rule's slots")
+	check(PV.UsePack(1, 4, 1) and rules[1].display == 304, "Chicken from the pack: the rule shows that model")
+	check(PV.PACK[5].group == "Dildo" and PV.UsePack(1, 5, 1) and rules[1].display == 990117, "Dildo: Hot Pink, Human size")
+	check(rules[1].lookName == "Hot Pink dildo, Human size", "named from its parts: " .. tostring(rules[1].lookName))
+	check(PV.SetNovelty(1, nil, 3, 14) and rules[1].display == 990146 and PV.ModelFits(990146), "colour Black, Tauren size: allowed")
+	check(PV.NoveltyParts(990148) == 1 and not PV.NoveltyParts(990149) and not PV.NoveltyParts(990100), "the ID range is exactly 1 x 3 x 16")
+	check(not PV.SetRuleModel(1, 11121), "Ragnaros is refused: too big for a PvP look")
+	check(PV.SetRuleModel(1, 856) and rules[1].display == 856, "a typed small model (Sheep) is taken")
+	Mock.units.target = Mock.units.pally
+	PV.TestOnTarget(1)
+	Mock.Tick(0.25)
+	check(game.unitDisplay["0x0000000000000BB1"] == 856, "the test shows the paladin as a sheep")
+	Mock.Tick(10.5)
+	Mock.Tick(0.25)
+	check(game.unitDisplay["0x0000000000000BB1"] == nil, "and the real model comes back")
+	Mock.units.target = nil
+
+	-- The tab.
+	if not DmorphOctoFrame:IsVisible() then
+		DmorphOcto.ToggleUI()
+	end
+	press(DmorphOctoTabPvP)
+	check(DmorphOctoPagePvP:IsVisible(), "the PvP tab opens its page")
+	press(DmorphOctoPvPCard1)
+	check(DmorphOctoPvPSpell:GetText() == rules[1].spell, "picking a rule fills the editor")
+	check(DmorphOctoPvPSummary:GetText() == rules[1].name, "the rule as a sentence on top: " .. DmorphOctoPvPSummary:GetText())
+	press(DmorphOctoPvPClass)
+	pickMenu("Mage")
+	check(rules[1].class == "MAGE" and DmorphOctoPvPClass:GetText() == "Mage", "the class drop-down picks the class")
+	check(rules[1].spell == nil, "another class drops the old class's spell")
+	do
+		local longest = 0
+		for _, spells in pairs(DmorphOcto.PvP.CLASS_SPELLS) do
+			longest = math.max(longest, table.getn(spells))
+		end
+		check(longest <= 18, "every class's spells fit in the drop-down (18 + header + typed = 20 rows)")
+	end
+	press(DmorphOctoPvPSpell)
+	check(DmorphOctoMenuRow1.option.text == "Mage spells" and DmorphOctoMenuRow2.option.text == "Fire Blast  (8 s)", "the spell drop-down lists the class's spells with cooldowns")
+	pickMenu("Ice Block", true)
+	check(rules[1].spell == "Ice Block" and rules[1].seconds == 300 and rules[1].on, "a spell sets the spell, its cooldown and turns the rule on")
+	press(DmorphOctoPvPSpell)
+	pickMenu("Type another spell ...")
+	check(DmorphOctoPvPSpellBox:IsVisible(), "Type another spell opens the box")
+	DmorphOctoPvPSpellBox:SetText("Blink")
+	this = DmorphOctoPvPSpellBox; this:GetScript("OnEnterPressed")()
+	check(rules[1].spell == "Blink" and not DmorphOctoPvPSpellBox:IsVisible(), "a typed spell is taken")
+	press(DmorphOctoPvPWhenalways)
+	check(rules[1].when == "always" and strfind(rules[1].name, " always$"), "Always: " .. rules[1].name)
+	press(DmorphOctoPvPWhencd)
+	DmorphOctoPvPNameBox:SetText("goober")
+	press(DmorphOctoPvPAddName)
+	check(rules[1].players and rules[1].players[1] == "Goober" and DmorphOctoPvPChip1:IsVisible(), "a typed name is added (and kept in the rule)")
+	press(DmorphOctoPvPClass)
+	pickMenu("Paladin")
+	press(DmorphOctoPvPSpell)
+	pickMenu("Divine Shield", true)
+	press(DmorphOctoPvPQuick1)
+	check(rules[1].name == "Goober Paladin = Hot Pink dildo when Divine Shield on cooldown", "named like the user asked: " .. rules[1].name)
+	check(DmorphOctoPvPSwatch1:IsVisible() and DmorphOctoPvPSize3:IsVisible(), "the dildo shows the colours and sizes")
+	press(DmorphOctoPvPSwatch10)
+	press(DmorphOctoPvPSize3)
+	check(rules[1].display == 990142 and rules[1].name == "Goober Paladin = Blue dildo when Divine Shield on cooldown", "colour and size: " .. rules[1].name)
+	check(DmorphOctoPvPCard1.who:GetText() == "Goober Paladin" and DmorphOctoPvPCard1.when:GetText() == "Divine Shield, on cooldown"
+		and DmorphOctoPvPCard1Look:GetText() == "Blue dildo", "the card: name, spell + when, look (" .. DmorphOctoPvPCard1.who:GetText() .. " / " .. DmorphOctoPvPCard1.when:GetText() .. " / " .. DmorphOctoPvPCard1Look:GetText() .. ")")
+	press(DmorphOctoPvPCard1Look)
+	check(DmorphOctoMenu:IsVisible() and DmorphOctoMenuRow1.option.text == "Their own gear", "the card's look button opens the look menu")
+	pickMenu("Dildo ...")
+	pickMenu("Dildo")
+	check(rules[1].display == 990142, "picking Dildo again keeps the colour and size")
+	press(DmorphOctoPvPQuick2)
+	check(rules[1].display == 304 and not DmorphOctoPvPSwatch1:IsVisible(), "one click: Chicken (no colours)")
+	press(DmorphOctoPvPChip1)
+	check(rules[1].players == nil and strfind(rules[1].name, "^Enemy Paladin = Chicken"), "clicking the name takes it off: " .. rules[1].name)
+	press(DmorphOctoPvPWho)
+	pickMenu("Enemies")
+	check(strfind(rules[1].name, "^Enemy Paladin = "), "who in the name: " .. rules[1].name)
+	press(DmorphOctoPvPLook)
+	check(DmorphOctoMenu:IsVisible() and DmorphOctoMenuRow1.option.text == "Their own gear", "All looks opens the menu of groups")
+	press(DmorphOctoPvPLook)
+	press(DmorphOctoPvPLook)
+	local tierRow
+	for r = 1, 20 do
+		local row = getglobal("DmorphOctoMenuRow" .. r)
+		if row:IsVisible() and row.option.text == "Tier 1 ..." then
+			tierRow = row
+		end
+	end
+	press(tierRow)
+	check(DmorphOctoMenuRow1.option.text == "Priest T1 (Prophecy)", "a group opens its looks")
+	press(DmorphOctoMenuRow1)
+	check(rules[1].items[16] == 18608 and rules[1].items[1] == 16813, "picking Priest T1 puts the set + Benediction on the rule")
+	press(DmorphOctoPvPNew)
+	check(table.getn(rules) == 3, "New rule adds one")
+	press(DmorphOctoPvPDelete)
+	check(table.getn(rules) == 2, "Delete takes it away")
+	-- The Fun page: your whole group into a dildo, their mounts, you, its own switch.
+	press(DmorphOctoTabFun)
+	check(DmorphOctoFunSummary:GetText() == "Press New: then pick who, and what they turn into.", "Fun opens empty: " .. DmorphOctoFunSummary:GetText())
+	press(DmorphOctoFunNew)
+	local funIndex = table.getn(rules)
+	local fun = rules[funIndex]
+	check(fun.fun and fun.who == "group" and fun.on and fun.name == "My group = their own look", "New: your whole group, on (" .. fun.name .. ")")
+	check(table.getn(PV.RuleIndexes(false)) == funIndex - 1 and PV.RuleIndexes(true)[1] == funIndex, "Fun rules stay off the PvP list")
+	press(DmorphOctoFunQuick2)
+	press(DmorphOctoFunSwatch14)
+	check(fun.display == 990130 and fun.name == "My group = Black dildo", "Dildo, then Black: " .. fun.name)
+	Mock.units.party1 = Mock.units.tank
+	Mock.Tick(0.6)
+	Mock.Tick(0.6)
+	check(game.unitDisplay["0x0000000000000DD3"] == 990130, "your group member turns into it")
+	check(game.unitDisplay["0x0000000000000BB1"] == nil, "a player outside your group doesn't")
+	local mounts, field = {}, 14376
+	local oldInfo, oldMount = UnitDisplayInfo, SetUnitMountDisplayID
+	UnitDisplayInfo = function() return 1, 2, field end
+	SetUnitMountDisplayID = function(unit, id) mounts[unit] = id end
+	Mock.units.tank.buffs = { { texture = "Interface\\Icons\\Ability_Mount_Kodo_01", id = 18990 } }
+	PV.SetMount(funIndex, 2410)
+	check(strfind(fun.name, ", riding "), "the mount is in the name: " .. fun.name)
+	Mock.Tick(0.6)
+	check(mounts["0x0000000000000DD3"] == 2410, "riding: their mount gets the skin")
+	field = 0
+	Mock.units.tank.buffs = {}
+	Mock.Tick(0.6)
+	check(mounts["0x0000000000000DD3"] == nil, "dismounted: the skin comes off (no mount on foot)")
+	Mock.Tick(0.6)
+	check(mounts["0x0000000000000DD3"] == nil, "and stays off while on foot")
+	UnitDisplayInfo, SetUnitMountDisplayID = oldInfo, oldMount
+	PV.SetMount(funIndex, nil)
+	press(DmorphOctoFunWhoany)
+	Mock.Tick(0.6)
+	Mock.Tick(0.6)
+	check(game.unitDisplay["0x0000000000000BB1"] == 990130, "Everyone: the enemy paladin too")
+	DmorphOctoFunNameBox:SetText("frosty")
+	press(DmorphOctoFunAddName)
+	check(fun.players[1] == "Frosty" and fun.name == "Frosty = Black dildo", "a name: only they change (" .. fun.name .. ")")
+	PV.SetFunOn(false)
+	Mock.Tick(0.6)
+	check(game.unitDisplay["0x0000000000000DD3"] == nil, "Fun off: everyone looks normal")
+	PV.SetFunOn(true)
+	check(PV.IsOn(), "the PvP switch is untouched")
+	press(DmorphOctoFunDelete)
+	check(not rules[funIndex] and DmorphOctoFunSummary:GetText() == "Press New: then pick who, and what they turn into.", "Delete takes it away")
+	-- Me (user, 15 Dec 2026: "THEY SHOULD BE IDENTICAL ARMOUR AND LOOKS"): every slot as on you, empty
+	-- ones empty, and on friends your race, gender, skin, face and hair; live, and put back after.
+	Mock.gear[1], Mock.gear[16] = { 16813, 1 }, { 18608, 1 }
+	local body, saved = {}, { DmorphHelper_GetRace, DmorphHelper_SetRace, DmorphHelper_GetLook, DmorphHelper_SetLook, DmorphHelper_SetGender, DmorphHelper_Rebuild }
+	DmorphHelper_GetRace = function(u) if u == "player" then return 9 end return (body[u] or {}).race or 5 end
+	DmorphHelper_SetRace = function(u, r) body[u] = body[u] or {}; body[u].race = r end
+	DmorphHelper_GetLook = function(u) if u == "player" then return 7, 3, 2, 1, 0 end return (body[u] or {}).skin or 1, 1, 1, 1, 1 end
+	DmorphHelper_SetLook = function(u, s) body[u] = body[u] or {}; body[u].skin = s end
+	DmorphHelper_SetGender = function(u, g) body[u] = body[u] or {}; body[u].gender = g end
+	local savedNative = { DmorphHelper_GetNativeDisplay, DmorphHelper_SetNativeDisplay }
+	DmorphHelper_GetNativeDisplay = function(u) return (body[u] or {}).native or 1478 end
+	DmorphHelper_SetNativeDisplay = function(u, d) body[u] = body[u] or {}; body[u].native = d end
+	DmorphHelper_Rebuild = function() end
+	press(DmorphOctoFunNew)
+	local meRule = rules[table.getn(rules)]
+	press(DmorphOctoFunQuick1)
+	check(meRule.lookName == "me" and meRule.items[1] == 16813 and meRule.items[16] == 18608 and meRule.items[5] == PV.EMPTY_ITEM,
+		"Me: every slot as it shows on you, empty ones shown empty")
+	Mock.Tick(0.6)
+	Mock.Tick(0.6)
+	local tankWorn = game.unitItems["0x0000000000000DD3"] or {}
+	check(tankWorn[1] == 16813 and tankWorn[16] == 18608 and tankWorn[5] == PV.EMPTY_ITEM and tankWorn[7] == PV.EMPTY_ITEM,
+		"your group member wears exactly your gear, empty slots too")
+	check(body.party1 and body.party1.race == 9 and body.party1.skin == 7 and body.party1.gender == 0, "and your race, skin and the rest")
+	check(not meRule.display or body.party1.native == meRule.display, "their native model is yours too, so the game draws the armour")
+	Mock.gear[1] = { 16814, 1 }
+	Mock.Tick(1.1)
+	Mock.Tick(0.6)
+	check((game.unitItems["0x0000000000000DD3"] or {})[1] == 16814, "live: you change your helmet, they change theirs")
+	press(DmorphOctoFunDelete)
+	Mock.Tick(0.6)
+	check(body.party1.race == 5 and body.party1.skin == 1, "deleted: their own race and looks come back")
+	check(body.party1.native == 1478, "and their own native model")
+	DmorphHelper_GetNativeDisplay, DmorphHelper_SetNativeDisplay = savedNative[1], savedNative[2]
+	DmorphHelper_GetRace, DmorphHelper_SetRace, DmorphHelper_GetLook, DmorphHelper_SetLook, DmorphHelper_SetGender, DmorphHelper_Rebuild = saved[1], saved[2], saved[3], saved[4], saved[5], saved[6]
+	Mock.gear[1], Mock.gear[16] = nil, nil
+	Mock.units.party1 = nil
+	DmorphOcto.ToggleUI()
+	Mock.units.pally, Mock.units.mage, Mock.units.tank = nil, nil, nil
+	SpellInfo = nil
+	Mock.superWoW = nil
+	removeHelper()
+end)()
+-- Outfits on action bars: a drag picks up a "/dmorph outfit <name>" macro.
+;(function()
+	local macros, cursor = {}, nil
+	local icons = { "Interface\\Icons\\INV_Misc_QuestionMark", "Interface\\Icons\\Ability_Kick", "Interface\\Icons\\INV_Chest_Cloth_17" }
+	GetNumMacroIcons = function() return table.getn(icons) end
+	GetMacroIconInfo = function(i) return icons[i] end
+	GetNumMacros = function()
+		local a, c = 0, 0
+		for i = 1, 18 do if macros[i] then a = a + 1 end end
+		for i = 19, 36 do if macros[i] then c = c + 1 end end
+		return a, c
+	end
+	GetMacroInfo = function(i)
+		local m = macros[i]
+		if m then return m.name, icons[m.icon], m.body, 1 end
+	end
+	CreateMacro = function(name, icon, body, _, perChar)
+		local first = perChar and 19 or 1
+		for i = first, first + 17 do
+			if not macros[i] then
+				macros[i] = { name = name, icon = icon, body = body }
+				return i
+			end
+		end
+	end
+	EditMacro = function(i, name, icon, body)
+		local m = macros[i]
+		m.name, m.icon, m.body = name or m.name, icon or m.icon, body or m.body
+	end
+	DeleteMacro = function(i) macros[i] = nil end
+	PickupMacro = function(i) cursor = i end
+	DmorphOcto.SaveOutfit("A very long outfit name")
+	local ok = DmorphOcto.PickupOutfit("A very long outfit name")
+	check(ok and cursor == 1 and macros[1].body == "/dmorph outfit A very long outfit name", "dragging an outfit picks up its macro")
+	check(strlen(macros[1].name) <= 16 and macros[1].icon == 3, "macro name fits 16 letters, default icon")
+	DmorphOcto.PickupOutfit("A very long outfit name")
+	check(GetNumMacros() == 1, "a second drag reuses the same macro")
+	DmorphOcto.SetOutfitIcon("A very long outfit name", icons[2])
+	check(macros[1].icon == 2, "a new icon changes the macro already on bars")
+	DmorphOcto.SaveOutfit("A very long outfit name")
+	check(DmorphOcto.GetOutfitIcon("A very long outfit name") == icons[2], "saving again keeps the icon")
+	check(not DmorphOcto.PickupOutfit("nope"), "an unknown outfit is refused")
+	for i = 2, 18 do macros[i] = { name = "x", icon = 1, body = "/x" } end
+	DmorphOcto.SaveOutfit("Second")
+	DmorphOcto.PickupOutfit("Second")
+	check(cursor == 19, "account macros full: a character macro")
+	DmorphOcto.DeleteOutfit("A very long outfit name")
+	check(not macros[1], "deleting the outfit deletes its macro")
+	DmorphOcto.DeleteOutfit("Second")
+	GetNumMacroIcons, GetMacroIconInfo, GetNumMacros, GetMacroInfo, CreateMacro, EditMacro, DeleteMacro, PickupMacro = nil
+end)()
+
+-- Party tricks: a spin lands, Undo puts back what you wore.
+;(function()
+	local T = DmorphOcto.Tricks
+	DmorphOcto.ResetAll()
+	check(DmorphOcto.SnapshotLook().display == nil, "tricks start unmorphed")
+	local ok = T.Start("model")
+	check(ok and T.IsRunning(), "morph roulette spins")
+	Mock.Tick(0.13)
+	local stepNow = T.GetState().step
+	check(T.Start("model") and T.GetState().step == stepNow, "pressing it again while it spins doesn't restart it")
+	local changes = 0
+	local last
+	for i = 1, 200 do
+		Mock.Tick(0.1)
+		local now = DmorphOcto.SnapshotLook().display
+		if now ~= last then
+			changes, last = changes + 1, now
+		end
+	end
+	check(not T.IsRunning() and T.GetState().done and T.GetState().current, "and lands on one")
+	check(changes > 5 and last ~= nil, "going through several models on the way")
+	check(T.Keep(), "the landing can be saved as a loadout")
+	T.Undo()
+	check(DmorphOcto.SnapshotLook().display == nil, "Undo puts back what you wore")
+	check(not T.Start("face"), "helper tricks say they need DmorphHelper")
+	check(not T.Start("nope"), "an unknown trick is refused")
+	SlashCmdList["DMORPHOCTO"]("trick race")
+	check(T.IsRunning() and T.GetState().trick.key == "race", "/dmorph trick race starts it (macros)")
+	SlashCmdList["DMORPHOCTO"]("trick stop")
+	check(not T.IsRunning(), "/dmorph trick stop")
+	SlashCmdList["DMORPHOCTO"]("trick undo")
+	-- Every tile starts or says why not, without errors.
+	for i = 1, table.getn(T.LIST) do
+		T.Start(T.LIST[i].key)
+		Mock.Tick(0.5)
+		T.Stop()
+	end
+	T.Undo()
+	local names = DmorphOcto.GetOutfitNames()
+	for i = 1, table.getn(names) do
+		DmorphOcto.DeleteOutfit(names[i])
+	end
+end)()
+
+-- Group spins: one Fun rule per party member, re-rolled every beat; Undo takes them away.
+;(function()
+	local T, PV = DmorphOcto.Tricks, DmorphOcto.PvP
+	local savedCanRun, savedParty = PV.CanRun, Mock.party
+	PV.CanRun = function() return true end
+	Mock.party = 2
+	Mock.units.party1 = { name = "Ann", guid = "0x0000000000000E01", friendly = true, display = 51 }
+	Mock.units.party2 = { name = "Bob", guid = "0x0000000000000E02", friendly = true, display = 51 }
+	local rulesBefore = table.getn(PV.GetRules())
+	T.SetWho("group")
+	check(not T.Start("race"), "a me-only trick says so when the group is picked")
+	check(T.Start("model"), "a group spin starts")
+	check(table.getn(PV.GetRules()) == rulesBefore + 2, "one Fun rule per party member")
+	local rule = PV.GetRules()[rulesBefore + 1]
+	local seen, last = 0, nil
+	for i = 1, 200 do
+		Mock.Tick(0.1)
+		if rule.display ~= last then
+			seen, last = seen + 1, rule.display
+		end
+	end
+	check(not T.IsRunning() and seen > 5 and rule.display and rule.players[1] == "Ann", "their model spins and lands")
+	check(DmorphOcto.SnapshotLook().display == nil, "and you stay as you are")
+	check(not T.Keep(), "a group landing isn't saved as your loadout")
+	T.SetWho("both")
+	T.Start("mount")
+	Mock.Tick(0.1)
+	check(table.getn(PV.GetRules()) == rulesBefore + 2, "a new group spin replaces the old rules")
+	T.Stop()
+	check(PV.GetRules()[rulesBefore + 1].mount ~= nil, "mount roulette gives them mounts")
+	T.Undo()
+	check(table.getn(PV.GetRules()) == rulesBefore, "Undo takes the group's rules away")
+	Mock.party = 0
+	check(T.Start("model") and T.GetState().rules == nil and T.GetState().me, "Me + group, not in a group: still spins you")
+	T.Stop()
+	T.Undo()
+	T.SetWho("group")
+	check(not T.Start("model"), "My group, not in a group: says so")
+	T.SetWho("both")
+	T.SetWho("me")
+	PV.CanRun, Mock.party = savedCanRun, savedParty
+	Mock.units.party1, Mock.units.party2 = nil, nil
+end)()
+-- Triggers: a buff on you puts on a loadout, its end puts back what you wore.
+;(function()
+	local T = DmorphOcto.Tricks
+	local fort = "Interface\\Icons\\Spell_Holy_WordFortitude"
+	DmorphOcto.ResetAll()
+	DmorphOcto.SetDisplay(856)
+	DmorphOcto.SaveOutfit("Proc look")
+	DmorphOcto.SetItem(16, 19019)
+	DmorphOcto.SaveOutfit("Proc weapon")
+	DmorphOcto.ResetAll()
+	local index = T.NewTrigger()
+	T.SetTriggerField(index, "spell", "Power Word: Fortitude")
+	T.SetTriggerField(index, "icon", fort)
+	T.SetTriggerField(index, "outfit", "Proc look")
+	Mock.buffs = { fort }
+	Mock.Fire("PLAYER_AURAS_CHANGED")
+	Mock.Tick(0.3)
+	check(DmorphOcto.SnapshotLook().display == 856 and T.GetActive(), "the buff comes: the loadout goes on")
+	Mock.buffs = {}
+	Mock.Fire("PLAYER_AURAS_CHANGED")
+	Mock.Tick(0.3)
+	check(DmorphOcto.SnapshotLook().display == nil and not T.GetActive(), "the buff ends: back to before")
+	T.SetTriggerField(index, "what", "weapons")
+	T.SetTriggerField(index, "outfit", "Proc weapon")
+	DmorphOcto.SetDisplay(1060)
+	Mock.buffs = { fort }
+	Mock.Fire("PLAYER_AURAS_CHANGED")
+	Mock.Tick(0.3)
+	local look = DmorphOcto.SnapshotLook()
+	check(look.items[16] == 19019 and look.display == 1060, "weapons only: just the weapon changes")
+	Mock.buffs = {}
+	Mock.Fire("PLAYER_AURAS_CHANGED")
+	Mock.Tick(0.3)
+	check(DmorphOcto.SnapshotLook().items[16] == nil, "and goes back")
+	T.SetTriggersOn(false)
+	Mock.buffs = { fort }
+	Mock.Fire("PLAYER_AURAS_CHANGED")
+	Mock.Tick(0.3)
+	check(not T.GetActive(), "Triggers: off stops them")
+	T.SetTriggersOn(true)
+	Mock.buffs = {}
+	check(T.TestTrigger(index) and T.GetActive(), "Test fires it")
+	Mock.Tick(3)
+	Mock.Tick(3)
+	check(not T.GetActive(), "for a few seconds")
+	T.DeleteTrigger(index)
+	check(table.getn(T.GetTriggers()) == 0, "a trigger can be deleted")
+	DmorphOcto.DeleteOutfit("Proc look")
+	DmorphOcto.DeleteOutfit("Proc weapon")
+	DmorphOcto.ResetAll()
+end)()
+
+-- The two new pages in the window.
+;(function()
+	local T = DmorphOcto.Tricks
+	DmorphOcto.ToggleUI()
+	press(DmorphOctoTabFun)
+	press(DmorphOctoTabTricks)
+	check(DmorphOctoTrickStage:IsVisible(), "Fun > Party tricks opens")
+	do -- squared grid: 4 x 149 + 3 x 6 = the stage's 614; 13 tricks = 4 rows of 52 (+3 x 6) = 226 = page room
+		local tile = DmorphOctoTrickweather
+		local rows = math.ceil(table.getn(T.LIST) / 4)
+		check(tile:GetWidth() * 4 + 18 == DmorphOctoTrickStage:GetWidth(), "trick tiles line up with the stage")
+		check(rows * tile:GetHeight() + (rows - 1) * 6 <= 382 - 8 - 148, "the last trick row stays inside the window")
+	end
+	press(DmorphOctoTrickmodel)
+	Mock.Tick(0.3)
+	check(T.IsRunning(), "a tile starts its trick")
+	press(DmorphOctoTrickStop)
+	check(not T.IsRunning() and T.GetState().done, "Stop! lands it")
+	press(DmorphOctoTrickUndo)
+	press(DmorphOctoTabWardrobe)
+	press(DmorphOctoTabTriggers)
+	check(DmorphOctoTriggerSpellRow ~= nil and DmorphOctoTriggerNew:IsVisible(), "Loadouts > Triggers opens")
+	press(DmorphOctoTriggerNew)
+	check(table.getn(T.GetTriggers()) == 1 and DmorphOctoTriggerSpellRow:IsVisible(), "New: a buff trigger, the spell row shows")
+	press(DmorphOctoTriggerWhencombat)
+	check(T.GetTriggers()[1].when == "combat" and not DmorphOctoTriggerSpellRow:IsVisible(), "In combat hides the spell row")
+	press(DmorphOctoTriggerDelete)
+	check(table.getn(T.GetTriggers()) == 0, "Delete")
+	DmorphOcto.ToggleUI()
+end)()
+
+-- Shader glows (helper v37): Ported.lua's passes go to the helper once; the Glows page switch and
+-- /dmorph shaderglows turn them off and on, remembered per account.
+;(function()
+	local M = DmorphOcto
+	local got, shaderOn = {}, 1
+	DmorphOcto_PortedGlowShaders = "1\tA:spells\\dmglow_tex_1_0123.blp:1:1:0.1:0:0.5:0.4:0.3\n2\tM:1:0.5:0.5\n"
+	DmorphHelper_SetGlowShader = function(n, passes)
+		got[n] = passes
+		return 1
+	end
+	DmorphHelper_GlowShaders = function(on)
+		if on then
+			shaderOn = on
+		end
+		return shaderOn, 2, 2, 5, 9, 0
+	end
+	M.glowShadersLoaded = nil
+	M.LoadGlowShaders()
+	check(M.glowShadersLoaded == 2 and got[2] == "M:1:0.5:0.5" and got[1] ~= nil, "the shader passes go to the helper")
+	M.LoadGlowShaders()
+	check(M.glowShadersLoaded == 2, "only once")
+	SlashCmdList["DMORPHOCTO"]("shaderglows off")
+	check(shaderOn == 0 and DmorphOctoAccount.shaderGlowsOff == true, "/dmorph shaderglows off turns them off and remembers it")
+	DmorphOcto.ToggleUI()
+	press(DmorphOctoTabGlows)
+	local allText = DmorphOctoGlowCount.text
+	press(DmorphOctoGlowPorted)
+	local laterText = DmorphOctoGlowCount.text
+	press(DmorphOctoGlowPorted)
+	check(allText ~= laterText and DmorphOctoGlowCount.text == allText, "Later only filters the list and back (" .. tostring(allText)
+		.. " / " .. tostring(laterText) .. ")")
+	check(DmorphOctoGlowSurface:IsVisible() and DmorphOctoGlowSurface.text == "Surface off", "the Glows page shows the switch, off")
+	press(DmorphOctoGlowSurface)
+	check(shaderOn == 1 and not DmorphOctoAccount.shaderGlowsOff and DmorphOctoGlowSurface.text == "Surface on",
+		"clicking it turns them back on")
+	DmorphOcto.ToggleUI()
+	DmorphHelper_SetGlowShader, DmorphHelper_GlowShaders, DmorphOcto_PortedGlowShaders = nil, nil, nil
+end)()
 print(format("%d checks, %d failures", checks, failures))
 if failures > 0 then
 	os.exit(1)

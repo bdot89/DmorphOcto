@@ -169,6 +169,11 @@ public class Mpq {
     }
     return outp.ToArray();
   }
+  // Pack builder (15 Dec 2026): a file's block {stored size, full size, flags} and its stored bytes as they are,
+  // to copy into another archive without unpacking (only when not encrypted and the sector size is the same).
+  public int SectorSize { get { return sector; } }
+  public uint[] Block(string name) { uint[] blk = Find(name); return blk == null || (blk[3] & 0x80000000) == 0 ? null : new uint[] { blk[1], blk[2], blk[3] }; }
+  public byte[] ReadRaw(string name) { uint[] blk = Find(name); return blk == null || (blk[3] & 0x80000000) == 0 ? null : ReadAt(bas + blk[0], (int)blk[1]); }
   public void Close() { f.Close(); }
 }
 

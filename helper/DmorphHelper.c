@@ -19,6 +19,9 @@
 //   DmorphHelper_QuietItemBegin(slot) / _QuietItemEnd()      (v25: around SetUnitVisibleItemID: one slot redrawn, no full rebuild)
 //   DmorphHelper_GetQuietItems()                             -> hooked, rebuilds held back, slots redrawn, MinHook status, first bytes (v27)
 //   DmorphHelper_WriteSlotItem(slot, itemID)                 (v27: the item your slot shows, no redraw: the no-hook way)
+//   DmorphHelper_SetUnitItem(unit or GUID, slot, itemID)     (v34: any other player, enemies too, held per GUID; 0 = real)
+//   DmorphHelper_ClearUnit([unit or GUID]) / _GetUnitMorphs() (v34: let go of one / all; -> held, kept, hooked)
+//   DmorphHelper_SetUnitDisplay(unit or GUID, displayID or 0)   (v35: a model on any other player, held per GUID)
 //   DmorphHelper_BatchBegin() / _BatchEnd()                  (v28: the helper's rebuilds in between become one)
 //   DmorphHelper_QuietGlows(1/0)                             (v29: glows redraw only their weapon, 0 = whole rebuild) -> weapons redrawn
 //   DmorphHelper_HoldLook(skin, face, hairStyle, hairColour, facialHair[, real five]) / () (v26: your look, kept against the server)
@@ -31,6 +34,7 @@
 //   DmorphHelper_SetScale(unit, scale)                       (0.1 to 10)
 //   DmorphHelper_GetRace(unit)                               -> race
 //   DmorphHelper_SetRace(unit, race)                         (no rebuild)
+//   DmorphHelper_SetGender(unit, gender)                     (v32: 0 male / 1 female, no rebuild; ported races)
 //   DmorphHelper_SetOwnRace(race)                            (0 = off; see Race morphs)
 //   DmorphHelper_Rebuild(unit)
 //   DmorphHelper_SetAura(unit, index, spellID)               (v17 experiment: aura field 0-47, through the game's add/remove)
@@ -65,13 +69,17 @@
 #include <stdint.h>
 #include <string.h>
 #include <stdio.h>
+#include <stdlib.h>
+#include <math.h>
 
 #include "MinHook.h"
 
 #define GAME_FASTCALL __attribute__((fastcall))
 #define GAME_THISCALL __attribute__((thiscall))
 
-#define HELPER_VERSION 31
+#define HELPER_VERSION 37
+static int GAME_FASTCALL Script_SetGlowShader(void *L); // shader glows, near the skin hooks
+static int GAME_FASTCALL Script_GlowShaders(void *L);
 
 // Game functions, build 5875 (from VanillaHelpers' Offsets.h).
 #define FUN_INVALID_FUNCTION_PTR_CHECK 0x42A320
@@ -149,6 +157,7 @@
 #define UNIT_SHOWN_SCALE 0x90
 #define UNIT_SCALE_ANIM_START 0xA0
 #define UNIT_FIELD_DISPLAYID 0x83
+#define UNIT_FIELD_NATIVEDISPLAYID 0x84 // the game draws gear only on a character model whose display is this one
 #define PLAYER_BYTES 0xC1
 #define PLAYER_BYTES_2 0xC2
 #define PLAYER_VISIBLE_ITEM_1_0 0x104 // item ID, then 7 enchant IDs (permanent, temporary, ...)
@@ -196,12 +205,17 @@ static uint32_t *Fields(void *unit) {
 
 // The player a unit token names, if it's you or someone you could help.
 // Raises a Lua error (which doesn't return) otherwise.
+static int ParseGuid(const char *s, uint32_t *guid);
 static void *PlayerArg(void *L, int index, const char *usage) {
     if (!LuaIsString(L, index)) {
         LuaError(L, usage);
         return NULL;
     }
-    uint64_t guid = GetGUIDFromName(LuaToString(L, index));
+    // v36 (15 Dec 2026, user: "why is he not turning into UD like me"): a "0x..." GUID works too, so DMorph's
+    // "Me" race reaches players nearby that are no unit token (not target, mouseover or in the group).
+    const char *s = LuaToString(L, index);
+    uint32_t pg[2];
+    uint64_t guid = ParseGuid(s, pg) ? (((uint64_t)pg[1] << 32) | pg[0]) : GetGUIDFromName(s);
     void *unit = guid ? ObjectPtr(TYPEMASK_PLAYER, NULL, guid, 0) : NULL;
     if (!unit) {
         LuaError(L, "Unit not found.");
@@ -426,6 +440,36 @@ static uint32_t g_holdKept; // server writes kept away (for /dmorph check)
 static uint8_t g_lookHeld;
 static uint32_t g_lookWant[2], g_lookReal[2]; // PLAYER_BYTES, facial hair
 
+// v34, PvP morphs (user, 14 Dec 2026: "we need to be able to change enemy skins"): the gear
+// any OTHER player shows, enemies included, only on this screen. VanillaHelpers (and this
+// helper's PlayerArg) only morph players you could help; the fields of every player in sight
+// are in memory all the same. Only the visible item IDs change: never the display ID or the
+// size, because a model's size is its click box and selection circle in this client.
+// Kept per GUID, so a player who leaves sight gets the look back when they return (the
+// UpdateDisplayInfo detour writes it before every rebuild, see QuietDisplay_h), and the
+// server's writes to those item fields are kept away in SetBlock_h as for your own glows.
+#define UNIT_MORPHS 64
+typedef struct {
+    uint32_t guid[2];
+    uint32_t mask;          // bit slot-1 = slot held
+    uint32_t want[19];      // item ID shown
+    uint32_t real[19];      // the server's item ID
+    uint32_t display;       // v35: model shown (0 = their own)
+    uint32_t realDisplay;   // the server's display ID
+} UnitMorph;
+static UnitMorph g_unitMorph[UNIT_MORPHS];
+static int g_unitMorphs; // entries in use (the first n)
+static uint32_t g_unitKept; // server writes kept away
+
+static UnitMorph *FindUnitMorph(const uint32_t *guid) {
+    for (int i = 0; i < g_unitMorphs; i++) {
+        if (g_unitMorph[i].guid[0] == guid[0] && g_unitMorph[i].guid[1] == guid[1]) {
+            return &g_unitMorph[i];
+        }
+    }
+    return NULL;
+}
+
 // Holds belong to one character: another one logged in drops them.
 static void HoldOwner(uint32_t *fields) {
     if (fields[0] != g_holdGuid[0] || fields[1] != g_holdGuid[1]) {
@@ -452,6 +496,32 @@ static int GAME_THISCALL SetBlock_h(void *object, uint32_t index, uint32_t value
         return SetBlock_o(object, index, value);
     }
     // Cheap test first: this runs for every field of every object the server updates.
+    if (g_unitMorphs && index == UNIT_FIELD_DISPLAYID) {
+        uint32_t *f = Fields(object);
+        UnitMorph *m = f ? FindUnitMorph(f) : NULL;
+        if (m && m->display) {
+            m->realDisplay = value;
+            if (value != m->display) {
+                g_unitKept++;
+            }
+            value = m->display;
+        }
+        return SetBlock_o(object, index, value);
+    }
+    if (g_unitMorphs && index >= PLAYER_VISIBLE_ITEM_1_0 && index < PLAYER_VISIBLE_ITEM_1_0 + 19 * VISIBLE_ITEM_STRIDE &&
+        (index - PLAYER_VISIBLE_ITEM_1_0) % VISIBLE_ITEM_STRIDE == 0) {
+        uint32_t *f = Fields(object);
+        UnitMorph *m = f ? FindUnitMorph(f) : NULL;
+        uint32_t s = (index - PLAYER_VISIBLE_ITEM_1_0) / VISIBLE_ITEM_STRIDE;
+        if (m && (m->mask & (1u << s))) {
+            m->real[s] = value;
+            if (value != m->want[s]) {
+                g_unitKept++;
+            }
+            value = m->want[s];
+        }
+        return SetBlock_o(object, index, value);
+    }
     uint32_t first = PLAYER_VISIBLE_ITEM_1_0 + (HOLD_FIRST_SLOT - 1) * VISIBLE_ITEM_STRIDE;
     if (index > first && index < first + HOLD_SLOTS * VISIBLE_ITEM_STRIDE) {
         uint32_t k = (index - first) / VISIBLE_ITEM_STRIDE;
@@ -632,6 +702,26 @@ static void GAME_THISCALL QuietDisplay_h(void *unit) {
     }
     if (unit && unit == Me()) {
         LogPop(__builtin_return_address(0));
+    } else if (unit && g_unitMorphs) {
+        // v34: a held PvP morph goes back into the fields before every rebuild, so a
+        // player coming back into sight (a new object, written without SetBlock) shows it.
+        uint32_t *f = Fields(unit);
+        UnitMorph *m = f ? FindUnitMorph(f) : NULL;
+        if (m && m->display && f[UNIT_FIELD_DISPLAYID] != m->display) {
+            if (f[UNIT_FIELD_DISPLAYID] != RELOAD_DISPLAY) {
+                m->realDisplay = f[UNIT_FIELD_DISPLAYID];
+            }
+            f[UNIT_FIELD_DISPLAYID] = m->display;
+        }
+        if (m) {
+            for (uint32_t s = 0; s < 19; s++) {
+                uint32_t *item = f + PLAYER_VISIBLE_ITEM_1_0 + s * VISIBLE_ITEM_STRIDE;
+                if ((m->mask & (1u << s)) && *item != m->want[s]) {
+                    m->real[s] = *item;
+                    *item = m->want[s];
+                }
+            }
+        }
     }
     QuietDisplay_o(unit);
 }
@@ -718,6 +808,226 @@ static int GAME_FASTCALL Script_WriteSlotItem(void *L) {
     }
     Fields(me)[PLAYER_VISIBLE_ITEM_1_0 + (slot - 1) * VISIBLE_ITEM_STRIDE] = item;
     return 0;
+}
+
+// v34 PvP morphs (see UnitMorph). The unit is a token ("target", "mouseover", "raid3") or a
+// GUID string "0x0000000000ABCDEF" (SuperWoW hands them out); a player out of sight can be
+// given by GUID and gets the look when they come into sight. Never yourself: your own look
+// is VanillaHelpers' (its own SetBlock hold), and two holds on one field would fight.
+static const char *UNIT_MORPH_USAGE = "Usage: DmorphHelper_SetUnitItem(unit or GUID, slot 1-19, itemID or 0)";
+
+static int ParseGuid(const char *s, uint32_t *guid) {
+    if (!s || s[0] != '0' || (s[1] != 'x' && s[1] != 'X')) {
+        return 0;
+    }
+    uint64_t v = 0;
+    int digits = 0;
+    for (const char *p = s + 2; *p; p++, digits++) {
+        int d = (*p >= '0' && *p <= '9') ? *p - '0' : (*p >= 'a' && *p <= 'f') ? *p - 'a' + 10
+              : (*p >= 'A' && *p <= 'F') ? *p - 'A' + 10 : -1;
+        if (d < 0 || digits >= 16) {
+            return 0;
+        }
+        v = (v << 4) | (uint64_t)d;
+    }
+    guid[0] = (uint32_t)v;
+    guid[1] = (uint32_t)(v >> 32);
+    return digits > 0;
+}
+
+// The player and their GUID; unit = NULL when given by GUID and not in sight. Lua error otherwise.
+static void *AnyPlayerArg(void *L, int index, uint32_t *guid, const char *usage) {
+    if (!LuaIsString(L, index)) {
+        LuaError(L, usage);
+        return NULL;
+    }
+    const char *s = LuaToString(L, index);
+    uint64_t g = 0;
+    int byGuid = ParseGuid(s, guid);
+    if (byGuid) {
+        g = ((uint64_t)guid[1] << 32) | guid[0];
+    } else {
+        g = GetGUIDFromName(s);
+        guid[0] = (uint32_t)g;
+        guid[1] = (uint32_t)(g >> 32);
+    }
+    if (!g) {
+        LuaError(L, "Unit not found.");
+        return NULL;
+    }
+    if (g == GetActivePlayer()) {
+        LuaError(L, "Not for yourself: use your own look.");
+        return NULL;
+    }
+    void *unit = ObjectPtr(TYPEMASK_PLAYER, NULL, g, 0);
+    // Players' GUIDs have a high part of 0 in this client; anything else is an NPC or object.
+    if (!unit && (!byGuid || guid[1] != 0)) {
+        LuaError(L, "Not a player.");
+        return NULL;
+    }
+    return unit;
+}
+
+// Shows `item` in a player's slot (0-based s) with the one-slot redraw, as a real equip does.
+static void ShowUnitItem(void *unit, uint32_t s, uint32_t item) {
+    uint32_t *block = Fields(unit) + PLAYER_VISIBLE_ITEM_1_CREATOR + s * VISIBLE_ITEM_STRIDE;
+    if (block[2] == item) {
+        return;
+    }
+    uint32_t old[VISIBLE_ITEM_STRIDE];
+    memcpy(old, block, sizeof old);
+    block[2] = item;
+    if (!CanRedrawSlots()) {
+        return; // loading screen: the rebuild on world entry draws it
+    }
+    typedef void(GAME_THISCALL * SlotRedraw_t)(void *unit, uint32_t offset, uint32_t *old);
+    ((SlotRedraw_t)FUN_VISIBLE_ITEM_CHANGED)(unit, (PLAYER_VISIBLE_ITEM_1_CREATOR - UNIT_END) * 4 + s * VISIBLE_ITEM_STRIDE * 4, old);
+}
+
+// DmorphHelper_SetUnitItem(unit or GUID, slot, itemID): holds itemID in that player's slot;
+// 0 lets go (the real item again). -> 1, or 0 when the hooks couldn't go on (then the look
+// shows until the server or a rebuild changes it).
+static int GAME_FASTCALL Script_SetUnitItem(void *L) {
+    uint32_t guid[2];
+    void *unit = AnyPlayerArg(L, 1, guid, UNIT_MORPH_USAGE);
+    uint32_t slot = NumberArg(L, 2, 1, 19, UNIT_MORPH_USAGE);
+    uint32_t item = NumberArg(L, 3, 0, 2147483647.0, UNIT_MORPH_USAGE);
+    uint32_t s = slot - 1, bit = 1u << s;
+    int hooked = HoldHook() & QuietHook();
+    UnitMorph *m = FindUnitMorph(guid);
+    if (item == 0) {
+        if (m && (m->mask & bit)) {
+            m->mask &= ~bit;
+            if (unit) {
+                ShowUnitItem(unit, s, m->real[s]);
+            }
+            if (!m->mask && !m->display) {
+                *m = g_unitMorph[--g_unitMorphs]; // the last one moves into the gap
+            }
+        }
+        LuaPushNumber(L, hooked);
+        return 1;
+    }
+    if (!m) {
+        if (g_unitMorphs >= UNIT_MORPHS) {
+            LuaError(L, "DmorphHelper: too many players morphed (64).");
+            return 0;
+        }
+        m = &g_unitMorph[g_unitMorphs++];
+        memset(m, 0, sizeof *m);
+        m->guid[0] = guid[0];
+        m->guid[1] = guid[1];
+    }
+    if (!(m->mask & bit)) {
+        m->real[s] = unit ? Fields(unit)[PLAYER_VISIBLE_ITEM_1_0 + s * VISIBLE_ITEM_STRIDE] : 0;
+    }
+    m->want[s] = item;
+    m->mask |= bit;
+    if (unit) {
+        ShowUnitItem(unit, s, item);
+    }
+    LuaPushNumber(L, hooked);
+    return 1;
+}
+
+// Puts the real model back on a player whose held model is let go (m->display already 0).
+static void ShowRealDisplay(void *unit, UnitMorph *m) {
+    if (unit && m->realDisplay && Fields(unit)[UNIT_FIELD_DISPLAYID] != m->realDisplay) {
+        Fields(unit)[UNIT_FIELD_DISPLAYID] = m->realDisplay;
+        Reload(unit);
+    }
+}
+
+// v35: DmorphHelper_SetUnitDisplay(unit or GUID, displayID or 0): holds a model on that player
+// (enemies too), as SetUnitItem holds gear; 0 lets go. A whole-model rebuild, as any morph.
+// The addon keeps the models it offers small (their size is the click box). -> 1, or 0 when the
+// hooks couldn't go on.
+static int GAME_FASTCALL Script_SetUnitDisplay(void *L) {
+    static const char *usage = "Usage: DmorphHelper_SetUnitDisplay(unit or GUID, displayID or 0)";
+    uint32_t guid[2];
+    void *unit = AnyPlayerArg(L, 1, guid, usage);
+    uint32_t display = NumberArg(L, 2, 0, 1000000, usage);
+    int hooked = HoldHook() & QuietHook();
+    UnitMorph *m = FindUnitMorph(guid);
+    if (display == 0) {
+        if (m && m->display) {
+            m->display = 0;
+            ShowRealDisplay(unit, m);
+            if (!m->mask) {
+                *m = g_unitMorph[--g_unitMorphs];
+            }
+        }
+        LuaPushNumber(L, hooked);
+        return 1;
+    }
+    if (!m) {
+        if (g_unitMorphs >= UNIT_MORPHS) {
+            LuaError(L, "DmorphHelper: too many players morphed (64).");
+            return 0;
+        }
+        m = &g_unitMorph[g_unitMorphs++];
+        memset(m, 0, sizeof *m);
+        m->guid[0] = guid[0];
+        m->guid[1] = guid[1];
+    }
+    if (!m->display && unit) {
+        m->realDisplay = Fields(unit)[UNIT_FIELD_DISPLAYID];
+    }
+    m->display = display;
+    if (unit && Fields(unit)[UNIT_FIELD_DISPLAYID] != display) {
+        Fields(unit)[UNIT_FIELD_DISPLAYID] = display;
+        Reload(unit);
+    }
+    LuaPushNumber(L, hooked);
+    return 1;
+}
+
+// DmorphHelper_ClearUnit(unit or GUID): every held slot of that player lets go.
+// DmorphHelper_ClearUnit() with nothing: everyone's (those in sight are redrawn).
+static int GAME_FASTCALL Script_ClearUnit(void *L) {
+    if (!LuaIsString(L, 1)) {
+        while (g_unitMorphs) {
+            UnitMorph *m = &g_unitMorph[--g_unitMorphs];
+            uint64_t g = ((uint64_t)m->guid[1] << 32) | m->guid[0];
+            void *unit = ObjectPtr(TYPEMASK_PLAYER, NULL, g, 0);
+            if (m->display) {
+                m->display = 0;
+                ShowRealDisplay(unit, m);
+            }
+            for (uint32_t s = 0; unit && s < 19; s++) {
+                if (m->mask & (1u << s)) {
+                    ShowUnitItem(unit, s, m->real[s]);
+                }
+            }
+        }
+        return 0;
+    }
+    uint32_t guid[2];
+    void *unit = AnyPlayerArg(L, 1, guid, "Usage: DmorphHelper_ClearUnit([unit or GUID])");
+    UnitMorph *found = FindUnitMorph(guid);
+    if (found) {
+        UnitMorph copy = *found; // taken out first, so the rebuild detour leaves them alone
+        *found = g_unitMorph[--g_unitMorphs];
+        UnitMorph *m = &copy;
+        if (m->display) {
+            m->display = 0;
+            ShowRealDisplay(unit, m);
+        }
+        for (uint32_t s = 0; unit && s < 19; s++) {
+            if (m->mask & (1u << s)) {
+                ShowUnitItem(unit, s, m->real[s]);
+            }
+        }
+    }
+    return 0;
+}
+
+// DmorphHelper_GetUnitMorphs() -> players held, server writes kept away, hooks on (1/0)
+static int GAME_FASTCALL Script_GetUnitMorphs(void *L) {
+    LuaPushNumber(L, g_unitMorphs);
+    LuaPushNumber(L, g_unitKept);
+    LuaPushNumber(L, g_holdHooked > 0 && g_quietHooked > 0);
+    return 3;
 }
 
 static int GAME_FASTCALL Script_QuietItemEnd(void *L) {
@@ -1067,7 +1377,7 @@ static void *GAME_FASTCALL SkillRaceClassFind_h(uint32_t race, uint32_t cls, uin
 }
 
 static const char *RACE_USAGE = "Usage: DmorphHelper_GetRace(unit)";
-static const char *SET_RACE_USAGE = "Usage: DmorphHelper_SetRace(unit, race 1-20)";
+static const char *SET_RACE_USAGE = "Usage: DmorphHelper_SetRace(unit, race 1-30)";
 static const char *OWN_RACE_USAGE = "Usage: DmorphHelper_SetOwnRace(race 0-20)";
 static const char *REBUILD_USAGE = "Usage: DmorphHelper_Rebuild(unit)";
 
@@ -1078,9 +1388,35 @@ static int GAME_FASTCALL Script_GetRace(void *L) {
 }
 
 // Writes a race byte without rebuilding the model.
+// v36: races 21-23 (Vulpera, Mag'har, Mechagnome) are ported races too; the byte takes up to 30.
 static int GAME_FASTCALL Script_SetRace(void *L) {
     void *unit = PlayerArg(L, 1, SET_RACE_USAGE);
-    WriteRace(unit, NumberArg(L, 2, 1, 20, SET_RACE_USAGE));
+    WriteRace(unit, NumberArg(L, 2, 1, 30, SET_RACE_USAGE));
+    return 0;
+}
+
+// v32: writes a gender byte (0 male, 1 female) without rebuilding the model. VanillaHelpers only sets the
+// gender for the ten races it knows; a ported race (Draenei 11, ...) needs it from here.
+static const char *SET_GENDER_USAGE = "Usage: DmorphHelper_SetGender(unit, gender 0-1)";
+static int GAME_FASTCALL Script_SetGender(void *L) {
+    void *unit = PlayerArg(L, 1, SET_GENDER_USAGE);
+    uint32_t g = NumberArg(L, 2, 0, 1, SET_GENDER_USAGE);
+    uint32_t *f = Fields(unit);
+    f[UNIT_FIELD_BYTES_0] = (f[UNIT_FIELD_BYTES_0] & 0xFF00FFFFu) | (g << 16);
+    return 0;
+}
+
+// v33 (14 Dec 2026, Draenei showed no gear): the game dresses a character model only when the display is the
+// native display. VanillaHelpers sets that for the ten races it knows; a ported race needs it from here.
+static const char *NATIVE_USAGE = "Usage: DmorphHelper_SetNativeDisplay(unit, displayID) / DmorphHelper_GetNativeDisplay(unit)";
+static int GAME_FASTCALL Script_GetNativeDisplay(void *L) {
+    void *unit = PlayerArg(L, 1, NATIVE_USAGE);
+    LuaPushNumber(L, Fields(unit)[UNIT_FIELD_NATIVEDISPLAYID]);
+    return 1;
+}
+static int GAME_FASTCALL Script_SetNativeDisplay(void *L) {
+    void *unit = PlayerArg(L, 1, NATIVE_USAGE);
+    Fields(unit)[UNIT_FIELD_NATIVEDISPLAYID] = NumberArg(L, 2, 1, 1000000, NATIVE_USAGE);
     return 0;
 }
 
@@ -1875,6 +2211,93 @@ static void HdSkinStart(void) {
     g_hdSkin = TRUE;
     g_hdWhy = 1;
 }
+// More archives (15 Dec 2026 TEST, user: HD packs and the ported pack fight over patch letters). The game opens
+// Data\patch-?.MPQ (pattern at 0x82EDBC in .data, used at 0x403769), sorts the names (qsort 0x41A350) and keeps
+// the handles in a list it sizes to 64 at 0x4037BD (SetCount 0x4045A0) without checking the count again: past 64
+// archives it would write over other memory. With DmorphHelper_Archives.txt next to WoW.exe: the '?' becomes '*'
+// (any name after "patch-" loads: patch-Z-octo-armour.mpq) and the list is sized 256 (push 1 / push 0x100 in place
+// of mov edx,ebx / push 1 / sub edx,eax / push edx). Writes DmorphHelper_Archives.log: what it did, then how many
+// archives the game opened (0x882740) once it has.
+static char g_archLog[MAX_PATH];
+static void ArchiveLog(const char *text) {
+    FILE *f = fopen(g_archLog, "a");
+    if (f) {
+        SYSTEMTIME t;
+        GetLocalTime(&t);
+        fprintf(f, "%02d:%02d:%02d %s\n", t.wHour, t.wMinute, t.wSecond, text);
+        fclose(f);
+    }
+}
+static DWORD WINAPI ArchiveWatch(LPVOID arg) {
+    (void)arg;
+    for (int i = 0; i < 1200; i++) {   // up to 2 minutes
+        uint32_t opened = *(volatile const uint32_t *)0x882740;
+        if (opened) {
+            char line[160];
+            Sleep(2000);
+            // The handle list itself: room at 0x8826B4, entries at 0x8826BC; count the ones in use.
+            uint32_t room = *(volatile const uint32_t *)0x8826B4, used = 0;
+            const uint32_t *list = *(uint32_t *const volatile *)0x8826BC;
+            for (uint32_t k = 0; list && k < room && k < 1024; k++) {
+                if (list[k]) {
+                    used++;
+                }
+            }
+            sprintf(line, "the game opened %u archives (list room %u)", used, room);
+            ArchiveLog(line);
+            return 0;
+        }
+        Sleep(100);
+    }
+    ArchiveLog("no archive count after 2 minutes");
+    return 0;
+}
+static void ArchiveStart(void) {
+    char path[MAX_PATH];
+    DWORD n = GetModuleFileNameA(NULL, path, MAX_PATH);
+    char *slash = n ? strrchr(path, '\\') : NULL;
+    if (!slash || (size_t)(slash - path) + 30 >= MAX_PATH) {
+        return;
+    }
+    strcpy(slash + 1, "DmorphHelper_Archives.txt");
+    if (GetFileAttributesA(path) == INVALID_FILE_ATTRIBUTES) {
+        return;
+    }
+    strcpy(slash + 1, "DmorphHelper_Archives.log");
+    strcpy(g_archLog, path);
+    ArchiveLog("---- start");
+    static const uint8_t cap[7] = { 0x8B, 0xD3, 0x6A, 0x01, 0x2B, 0xD0, 0x52 };
+    static const uint8_t cap2[7] = { 0x6A, 0x01, 0x68, 0x00, 0x01, 0x00, 0x00 };
+    char *pattern = (char *)0x82EDBC;
+    if (memcmp(pattern, "patch-?.MPQ", 12) != 0 || memcmp((const void *)0x4037BD, cap, sizeof cap) != 0
+        || *(const uint32_t *)0x40376A != 0x82EDBC) {
+        ArchiveLog("NOT DONE: WoW.exe is not the one this was made for");
+        return;
+    }
+    if (*(volatile const uint32_t *)0x8826B4 != 0 || *(volatile const uint32_t *)0x882740 != 0) {
+        ArchiveLog("NOT DONE: too late, the game had already opened its archives");
+        return;
+    }
+    DWORD old;
+    if (!VirtualProtect((LPVOID)0x4037BD, sizeof cap2, PAGE_EXECUTE_READWRITE, &old)) {
+        ArchiveLog("NOT DONE: could not write the list size");
+        return;
+    }
+    memcpy((void *)0x4037BD, cap2, sizeof cap2);
+    VirtualProtect((LPVOID)0x4037BD, sizeof cap2, old, &old);
+    FlushInstructionCache(GetCurrentProcess(), (LPCVOID)0x4037BD, sizeof cap2);
+    if (!VirtualProtect(pattern, 12, PAGE_READWRITE, &old)) {
+        ArchiveLog("list room 256, but the pattern stayed patch-?.MPQ");
+    } else {
+        pattern[6] = '*';
+        VirtualProtect(pattern, 12, old, &old);
+        ArchiveLog("ON: patch-*.MPQ, list room 256");
+    }
+    HANDLE thread = CreateThread(NULL, 0, ArchiveWatch, NULL, 0, NULL);
+    if (thread) {
+        CloseHandle(thread);
+    }
+}
 // -> 1/0, and why: 0 no DmorphHelper_HD.txt, 1 on, 2 too late, 3 unexpected WoW.exe.
 static int GAME_FASTCALL Script_GetSkinCopies(void *L);   // skinned pieces, further down
 static int GAME_FASTCALL Script_GetHDSkin(void *L) {
@@ -1953,6 +2376,10 @@ static void GAME_FASTCALL LoadScriptFunctions_h(void) {
     RegisterFunction("DmorphHelper_QuietItemEnd", (uintptr_t)&Script_QuietItemEnd);
     RegisterFunction("DmorphHelper_GetQuietItems", (uintptr_t)&Script_GetQuietItems);
     RegisterFunction("DmorphHelper_WriteSlotItem", (uintptr_t)&Script_WriteSlotItem);
+    RegisterFunction("DmorphHelper_SetUnitItem", (uintptr_t)&Script_SetUnitItem);
+    RegisterFunction("DmorphHelper_ClearUnit", (uintptr_t)&Script_ClearUnit);
+    RegisterFunction("DmorphHelper_SetUnitDisplay", (uintptr_t)&Script_SetUnitDisplay);
+    RegisterFunction("DmorphHelper_GetUnitMorphs", (uintptr_t)&Script_GetUnitMorphs);
     RegisterFunction("DmorphHelper_BatchBegin", (uintptr_t)&Script_BatchBegin);
     RegisterFunction("DmorphHelper_BatchEnd", (uintptr_t)&Script_BatchEnd);
     RegisterFunction("DmorphHelper_QuietGlows", (uintptr_t)&Script_QuietGlows);
@@ -1967,6 +2394,9 @@ static void GAME_FASTCALL LoadScriptFunctions_h(void) {
     RegisterFunction("DmorphHelper_SetScale", (uintptr_t)&Script_SetScale);
     RegisterFunction("DmorphHelper_GetRace", (uintptr_t)&Script_GetRace);
     RegisterFunction("DmorphHelper_SetRace", (uintptr_t)&Script_SetRace);
+    RegisterFunction("DmorphHelper_GetNativeDisplay", (uintptr_t)&Script_GetNativeDisplay);
+    RegisterFunction("DmorphHelper_SetNativeDisplay", (uintptr_t)&Script_SetNativeDisplay);
+    RegisterFunction("DmorphHelper_SetGender", (uintptr_t)&Script_SetGender);
     RegisterFunction("DmorphHelper_SetOwnRace", (uintptr_t)&Script_SetOwnRace);
     RegisterFunction("DmorphHelper_Rebuild", (uintptr_t)&Script_Rebuild);
     RegisterFunction("DmorphHelper_SetAura", (uintptr_t)&Script_SetAura);
@@ -1987,6 +2417,8 @@ static void GAME_FASTCALL LoadScriptFunctions_h(void) {
     RegisterFunction("DmorphHelper_GetSkinCopies", (uintptr_t)&Script_GetSkinCopies);
     RegisterFunction("DmorphHelper_SetUnitShotVisual", (uintptr_t)&Script_SetUnitShotVisual);
     RegisterFunction("DmorphHelper_GetRiderPose", (uintptr_t)&Script_GetRiderPose);
+    RegisterFunction("DmorphHelper_SetGlowShader", (uintptr_t)&Script_SetGlowShader);
+    RegisterFunction("DmorphHelper_GlowShaders", (uintptr_t)&Script_GlowShaders);
 }
 
 // The game's own image must reach every address used here (a 1.12.1 exe).
@@ -2017,6 +2449,8 @@ static BOOL VanillaHelpersHooked(void) {
 // full rebuilds and reputation builds to DmorphHelper.log in the game folder,
 // each with the game code that asked for it.
 #include <stdio.h>
+#include <stdlib.h>
+#include <math.h>
 #define FUN_VISIBLE_ITEM_CHANGED 0x5DEE30
 static void DiagLog(const char *what, void *caller, uint32_t a, uint32_t b) {
     FILE *f = fopen("DmorphHelper.log", "a");
@@ -2102,11 +2536,457 @@ static BOOL IsSkinPiece(const uint8_t *data) {
     }
     return at < 0x4000000 && !IsBadReadPtr(as_ofs, 6) && memcmp(as_ofs, "DMSKIN", 6) == 0;
 }
+
+// Shader glows (v37, user 15 Dec: "do the shader do all"). Retail's newer weapon glows also paint the
+// weapon itself (SpellVisualKit DissolveEffect / GradientEffect / procedural colour); wowport's glowsnew
+// turns each into a list of passes (DmorphOcto_PortedGlowShaders) and puts a marker model in the glow's
+// ItemVisual: no batches, internal name "DMGLOW<n>". The bone hooks below see the marker each frame and
+// remember its parent, the weapon. 0x70CB30 draws one batch (thiscall, the draw state; instance at
+// +0x3310, its last call GxPrimRenderOne 0x58A830); for a marked weapon's opaque batches each pass draws
+// the same primitive again with GxRsPush/Set/Pop around it (WoW's lightning bolt 0x7AFCB0 does the same):
+// "A" adds a texture scrolled over the weapon's own UVs (stage 0), "M" multiplies by a colour (no texture).
+// Vertex-program lane (+0x32F0 set): the batch's program id with lights 0, unlit, stage 1 off and stage 0
+// through c6/c7 (5*(3*(3*Z + t0) + t1) + lights, Z = G + 2L + 4B + 20P, benilla-re models/shared), colour
+// c28 + c29; the game's copy of the constants (+0x50 + 16 * register) is sent back after. Fixed lane:
+// texture matrix (kind 1) and lit emissive colour. All game addresses checked against the stock bytes
+// before hooking; DmorphHelper_GlowShaders(0) turns the passes off at once.
+#define FUN_M2_DRAW_BATCH 0x70CB30
+#define FUN_GX_PRIM_RENDER_ONE 0x58A830
+#define FUN_GX_RS_SET 0x589E60
+#define FUN_GX_RS_SET_OBJECT 0x589E80
+#define FUN_GX_RS_PUSH 0x589F40
+#define FUN_GX_RS_POP 0x589F50
+#define FUN_GX_XFORM_SET_IDENTITY 0x58B230
+#define FUN_GX_XFORM_SET_TEXTURE 0x58B240
+#define FUN_GX_SHADER_CONSTANTS 0x58B330
+#define FUN_TEXTURE_CREATE 0x449D90
+#define FUN_TEXTURE_DEVICE_OBJECT 0x44ACF0
+#define FUN_GX_TEX_FLAGS 0x58A980
+#define FUN_SFILE_EXISTS 0x648A10
+#define TEXTURE_STATUS 0xB424F0
+typedef void(GAME_THISCALL *DrawBatch_t)(void *state);
+typedef void(GAME_FASTCALL *PrimRenderOne_t)(const void *desc, uint32_t indexed);
+typedef void(GAME_FASTCALL *RsSet_t)(uint32_t id, uint32_t value);
+typedef void(GAME_FASTCALL *RsSetObject_t)(uint32_t id, void *object);
+typedef void(__cdecl *RsVoid_t)(void);
+typedef void(GAME_FASTCALL *XformIdentity_t)(uint32_t index);
+typedef void(GAME_FASTCALL *XformTexture_t)(uint32_t index, const float *matrix);
+typedef void(GAME_FASTCALL *ShaderConstants_t)(uint32_t target, uint32_t start, const float *values, uint32_t count);
+typedef void *(GAME_FASTCALL *TextureCreate_t)(const char *name, void *status, uint32_t flags, uint32_t force, uint32_t fileFlag);
+typedef void *(GAME_FASTCALL *TextureDevice_t)(void *texture, uint32_t load, void *callback);
+typedef uint32_t *(GAME_THISCALL *TexFlags_t)(uint32_t *self, uint32_t filter, uint32_t wrapU, uint32_t wrapV, uint32_t b5,
+                                             uint32_t b6, uint32_t b7, uint32_t aniso, uint32_t b8);
+typedef int(__stdcall *SFileExists_t)(const char *name);
+#define RsSet ((RsSet_t)FUN_GX_RS_SET)
+#define RsSetObject ((RsSetObject_t)FUN_GX_RS_SET_OBJECT)
+#define RsPush ((RsVoid_t)FUN_GX_RS_PUSH)
+#define RsPop ((RsVoid_t)FUN_GX_RS_POP)
+#define XformIdentity ((XformIdentity_t)FUN_GX_XFORM_SET_IDENTITY)
+#define XformTexture ((XformTexture_t)FUN_GX_XFORM_SET_TEXTURE)
+#define ShaderConstants ((ShaderConstants_t)FUN_GX_SHADER_CONSTANTS)
+#define GameTextureCreate ((TextureCreate_t)FUN_TEXTURE_CREATE)
+#define TextureDevice ((TextureDevice_t)FUN_TEXTURE_DEVICE_OBJECT)
+#define GameSFileExists ((SFileExists_t)FUN_SFILE_EXISTS)
+#define GLOW_SHADERS 512
+#define GLOW_PASSES 4
+#define GLOW_MARKS 32
+#define GLOW_MARK_MS 400
+typedef struct {
+    uint8_t add;         // 1 = additive textured layer, 0 = multiply by the colour
+    void *texture;       // the game's texture handle (A passes)
+    float su, sv, ru, rv; // scale and scroll per second (Retail's TextureBlendSet layer)
+    float r, g, b;       // colour; above 1 is drawn as repeats
+} GlowPass;
+typedef struct {
+    uint8_t count;
+    GlowPass pass[GLOW_PASSES];
+} GlowShader;
+typedef struct {
+    void *weapon;
+    uint16_t shader;
+    DWORD tick;
+} GlowMark;
+static GlowShader g_glowShaders[GLOW_SHADERS + 1];
+static GlowMark g_glowMarks[GLOW_MARKS];
+static int g_glowOn = 1, g_glowBatchHooked = 0, g_glowPrimHooked = 0;
+static uint32_t g_glowMarked = 0, g_glowDrawn = 0, g_glowSkipped = 0, g_glowShaderCount = 0, g_glowChildFound = 0, g_glowNotOpaque = 0;
+// v37c diagnostics (first game test: 0 marks): marker files seen in bone updates, of those without an item parent,
+// batches drawn for item models.
+static uint32_t g_glowMarkerFiles = 0, g_glowNoWeapon = 0, g_glowItemBatches = 0;
+static DrawBatch_t DrawBatch_o = NULL;
+static PrimRenderOne_t PrimRenderOne_o = NULL;
+static uint8_t *g_glowState = NULL;
+static const GlowShader *g_glowNow = NULL;
+static int g_glowInPass = 0;
+
+// The marker number from a model's internal name "DMGLOW<n>", else 0. Every model passes here every
+// frame, so answers are kept per model data (with its name's place and length as a check).
+typedef struct {
+    const uint8_t *data;
+    uint32_t at, len;
+    int n;
+} GlowNameSeen;
+static GlowNameSeen g_glowNames[256];
+static int GlowMarkerNumberRead(const uint8_t *data, uint32_t len, uint32_t at);
+static int GlowMarkerNumber(const uint8_t *data) {
+    uint32_t len = *(const uint32_t *)(data + 0x8);
+    uint32_t at = *(const uint32_t *)(data + 0xC);
+    if (len < 7 || len > 16 || at == 0) {
+        return 0;
+    }
+    GlowNameSeen *seen = &g_glowNames[((uintptr_t)data >> 4) & 255];
+    if (seen->data != data || seen->at != at || seen->len != len) {
+        seen->data = data;
+        seen->at = at;
+        seen->len = len;
+        seen->n = GlowMarkerNumberRead(data, len, at);
+    }
+    return seen->n;
+}
+static int GlowMarkerNumberRead(const uint8_t *data, uint32_t len, uint32_t at) {
+    const char *name = (const char *)(uintptr_t)at;
+    if (IsBadReadPtr(name, len) || memcmp(name, "DMGLOW", 6) != 0) {
+        name = (const char *)data + at;
+        if (at >= 0x4000000 || IsBadReadPtr(name, len) || memcmp(name, "DMGLOW", 6) != 0) {
+            return 0;
+        }
+    }
+    int n = 0;
+    for (uint32_t i = 6; i < len && name[i] >= '0' && name[i] <= '9'; i++) {
+        n = n * 10 + (name[i] - '0');
+    }
+    return n > 0 && n <= GLOW_SHADERS ? n : 0;
+}
+// v37c: the marker number from the model's FILE name (shared +0x20, "spells\dmglow_<n>.m2"), cached per
+// shared model; the internal name "DMGLOW<n>" is only the fallback.
+typedef struct {
+    const void *shared;
+    int n;
+} GlowFileSeen;
+static GlowFileSeen g_glowFiles[256];
+static int GlowMarkerOf(void *model) {
+    const char *shared = *(const char **)((char *)model + 0x30);
+    if (!shared) {
+        return 0;
+    }
+    GlowFileSeen *seen = &g_glowFiles[((uintptr_t)shared >> 4) & 255];
+    if (seen->shared != shared) {
+        int n = 0;
+        const char *name = shared + 0x20;
+        if (!IsBadReadPtr(name, 0x104)) {
+            for (const char *p = name; *p && p < name + 0x104; p++) {
+                if (_strnicmp(p, "dmglow_", 7) == 0 && p[7] >= '0' && p[7] <= '9') {
+                    for (p += 7; *p >= '0' && *p <= '9'; p++) {
+                        n = n * 10 + (*p - '0');
+                    }
+                    break;
+                }
+            }
+        }
+        if (n <= 0 || n > GLOW_SHADERS) {
+            const uint8_t *data = M2Data(model);
+            n = data ? GlowMarkerNumber(data) : 0;
+        }
+        seen->shared = shared;
+        seen->n = n;
+    }
+    return seen->n;
+}
+static BOOL IsItemModel(void *model) {
+    const char *file = model ? *(const char **)((char *)model + 0x30) : NULL;
+    return file && !IsBadReadPtr(file + 0x20, 5) && _strnicmp(file + 0x20, "item", 4) == 0;
+}
+// From the bone hooks: a marker's parent wears shader n (for the next GLOW_MARK_MS).
+static void GlowMarkAfter(void *model, const uint8_t *data) {
+    (void)data;
+    int n = GlowMarkerOf(model);
+    if (!n) {
+        return;
+    }
+    g_glowMarkerFiles++;
+    void *weapon = *(void **)((char *)model + 0x1CC);
+    // Only an item's model (shared +0x20 = its file name): never a whole character.
+    if (!IsItemModel(weapon)) {
+        g_glowNoWeapon++;
+        return;
+    }
+    DWORD now = GetTickCount();
+    int slot = -1;
+    for (int i = 0; i < GLOW_MARKS; i++) {
+        if (g_glowMarks[i].weapon == weapon) {
+            slot = i;
+            break;
+        }
+        if (slot < 0 || (g_glowMarks[slot].weapon && now - g_glowMarks[i].tick > now - g_glowMarks[slot].tick)) {
+            slot = i; // the free or stalest one, unless the weapon turns up later
+        }
+    }
+    g_glowMarks[slot].weapon = weapon;
+    g_glowMarks[slot].shader = (uint16_t)n;
+    g_glowMarks[slot].tick = now;
+    g_glowMarked++;
+}
+static const GlowShader *GlowShaderFor(void *instance) {
+    if (!instance) {
+        return NULL;
+    }
+    DWORD now = GetTickCount();
+    for (int i = 0; i < GLOW_MARKS; i++) {
+        if (g_glowMarks[i].weapon == instance && now - g_glowMarks[i].tick < GLOW_MARK_MS) {
+            const GlowShader *s = &g_glowShaders[g_glowMarks[i].shader];
+            return s->count ? s : NULL;
+        }
+    }
+    // v37b: the models attached to this one (first child +0x1DC, next +0x1E4): a marker without
+    // batches may never get a bone update, so it is looked for here too.
+    void *child = *(void **)((char *)instance + 0x1DC);
+    if (!IsItemModel(instance)) {
+        return NULL;
+    }
+    g_glowItemBatches++;
+    for (int i = 0; child && i < 24; i++) {
+        int n = GlowMarkerOf(child);
+        if (n) {
+            g_glowChildFound++;
+            const GlowShader *s = &g_glowShaders[n];
+            return s->count ? s : NULL;
+        }
+        child = *(void **)((char *)child + 0x1E4);
+    }
+    return NULL;
+}
+static uint32_t GlowArgb(float a, float r, float g, float b) {
+    float v[4] = { a, r, g, b };
+    uint32_t out = 0;
+    for (int i = 0; i < 4; i++) {
+        float x = v[i] < 0 ? 0 : v[i] > 1 ? 1 : v[i];
+        out = (out << 8) | (uint32_t)(x * 255.0f + 0.5f);
+    }
+    return out;
+}
+// Draws the passes of g_glowNow over the primitive the batch just drew.
+static void GlowPasses(const void *desc, uint32_t indexed) {
+    uint8_t *st = g_glowState;
+    const uint8_t *material = *(const uint8_t **)(st + 0x3348);
+    if (!material || *(const uint16_t *)(material + 2) > 1) {
+        g_glowNotOpaque++;
+        return; // only opaque and alpha-keyed batches: no shell over the weapon's own glow cards
+    }
+    int vs = *(const uint32_t *)(st + 0x32F0) != 0;
+    void **programs = NULL;
+    uint32_t bones = 0;
+    if (vs) {
+        const uint8_t *element = *(const uint8_t **)(st + 0x3300);
+        const uint8_t *cache = *(const uint8_t **)(st + 0x44);
+        if (!element || !cache) {
+            return;
+        }
+        uint32_t id = *(const uint32_t *)(element + 0x38);
+        programs = *(void ***)(cache + 0x102C);
+        if (!programs || id >= 1800) {
+            return;
+        }
+        bones = (id / 45 / 4) % 5;
+    }
+    double t = (double)(GetTickCount() % 3600000u) / 1000.0;
+    for (int p = 0; p < g_glowNow->count; p++) {
+        const GlowPass *pass = &g_glowNow->pass[p];
+        void *texture = NULL;
+        if (pass->add) {
+            texture = pass->texture ? TextureDevice(pass->texture, 1, NULL) : NULL;
+            if (!texture) {
+                g_glowSkipped++;
+                continue;
+            }
+        }
+        void *program = NULL;
+        if (vs) {
+            program = programs[45 * 4 * bones + (pass->add ? 15 : 0)];
+            if (!program) {
+                g_glowSkipped++;
+                continue;
+            }
+        }
+        float most = pass->r > pass->g ? pass->r : pass->g;
+        most = most > pass->b ? most : pass->b;
+        int repeats = pass->add && most > 1 ? (int)(most + 0.999f) : 1;
+        repeats = repeats > 3 ? 3 : repeats;
+        float r = pass->r / repeats, g = pass->g / repeats, b = pass->b / repeats;
+        double ou = pass->ru * t, ov = pass->rv * t;
+        float u = (float)(ou - floor(ou)), v = (float)(ov - floor(ov));
+        RsPush();
+        RsSet(0x12, 0);                       // depth write off
+        RsSet(0x0F, 0);                       // fog off
+        RsSet(0x08, 0);                       // alpha test off
+        RsSet(0x07, pass->add ? 10 : 4);      // ONE/ONE, or DST_COLOR/ZERO
+        RsSetObject(0x18, NULL);              // stage 1 off
+        RsSetObject(0x17, texture);           // stage 0: the layer, or none (the colour alone)
+        RsSet(0x1F, 1);                       // texture * colour
+        if (vs) {
+            float c6[8] = { pass->su, 0, 0, u, 0, pass->sv, 0, v };
+            float c28[8] = { r, g, b, 1, 0, 0, 0, 0 };
+            RsSetObject(0x3F, NULL);
+            RsSetObject(0x40, program);
+            ShaderConstants(0, 6, c6, 2);
+            ShaderConstants(0, 28, c28, 2);
+        } else {
+            float m[16] = { pass->su, 0, 0, 0, 0, pass->sv, 0, 0, 0, 0, 1, 0, u, v, 0, 1 };
+            RsSet(0x0E, 1);
+            RsSet(0x01, GlowArgb(1, 0, 0, 0));
+            RsSet(0x02, GlowArgb(1, r, g, b));
+            RsSet(0x2F, 0);
+            RsSet(0x37, 1);
+            XformTexture(0, m);
+        }
+        for (int i = 0; i < repeats; i++) {
+            PrimRenderOne_o(desc, indexed);
+        }
+        RsPop();
+        if (vs) {
+            ShaderConstants(0, 6, (const float *)(st + 0x50 + 16 * 6), 2);
+            ShaderConstants(0, 28, (const float *)(st + 0x50 + 16 * 28), 2);
+        } else {
+            XformIdentity(0);
+        }
+        g_glowDrawn++;
+    }
+}
+static void GAME_FASTCALL PrimRenderOne_h(const void *desc, uint32_t indexed) {
+    PrimRenderOne_o(desc, indexed);
+    if (g_glowNow && !g_glowInPass) {
+        g_glowInPass = 1;
+        GlowPasses(desc, indexed);
+        g_glowInPass = 0;
+        g_glowNow = NULL; // once per batch
+    }
+}
+static void GAME_THISCALL DrawBatch_h(void *state) {
+    const GlowShader *s = g_glowOn && g_glowPrimHooked ? GlowShaderFor(*(void **)((char *)state + 0x3310)) : NULL;
+    if (!s) {
+        DrawBatch_o(state);
+        return;
+    }
+    g_glowState = (uint8_t *)state;
+    g_glowNow = s;
+    DrawBatch_o(state);
+    g_glowNow = NULL;
+    g_glowState = NULL;
+}
+static void GlowHook(void) {
+    static const uint8_t batch[6] = { 0x55, 0x8B, 0xEC, 0x83, 0xEC, 0x10 };
+    static const uint8_t prim[7] = { 0x52, 0xBA, 0x01, 0x00, 0x00, 0x00, 0xE8 };
+    if (memcmp((const void *)FUN_GX_PRIM_RENDER_ONE, prim, sizeof prim) == 0 &&
+        MH_CreateHook((LPVOID)FUN_GX_PRIM_RENDER_ONE, (LPVOID)&PrimRenderOne_h, (LPVOID *)&PrimRenderOne_o) == MH_OK) {
+        g_glowPrimHooked = MH_EnableHook((LPVOID)FUN_GX_PRIM_RENDER_ONE) == MH_OK ? 1 : 0;
+    }
+    if (g_glowPrimHooked && memcmp((const void *)FUN_M2_DRAW_BATCH, batch, sizeof batch) == 0 &&
+        MH_CreateHook((LPVOID)FUN_M2_DRAW_BATCH, (LPVOID)&DrawBatch_h, (LPVOID *)&DrawBatch_o) == MH_OK) {
+        g_glowBatchHooked = MH_EnableHook((LPVOID)FUN_M2_DRAW_BATCH) == MH_OK ? 1 : 0;
+    }
+}
+static float GlowNumber(const char **s) {
+    char *end;
+    float v = (float)strtod(*s, &end);
+    *s = end;
+    if (**s == ':') {
+        (*s)++;
+    }
+    return v;
+}
+static const char *SET_GLOW_USAGE = "Usage: DmorphHelper_SetGlowShader(n 1-512, \"A:texture:su:sv:ru:rv:r:g:b;M:r:g:b\")";
+// DmorphHelper_SetGlowShader(n, passes) -> passes kept (0 when a texture is not in the game's files:
+// then the glow keeps only its models).
+static int GAME_FASTCALL Script_SetGlowShader(void *L) {
+    uint32_t n = NumberArg(L, 1, 1, GLOW_SHADERS, SET_GLOW_USAGE);
+    if (!LuaIsString(L, 2)) {
+        LuaError(L, SET_GLOW_USAGE);
+        return 0;
+    }
+    const char *s = LuaToString(L, 2);
+    GlowShader shader;
+    memset(&shader, 0, sizeof shader);
+    static uint32_t flags = 0;
+    if (!flags) {
+        ((TexFlags_t)FUN_GX_TEX_FLAGS)(&flags, 3, 1, 1, 0, 0, 0, 1, 0); // filtered, repeating
+    }
+    while (*s && shader.count < GLOW_PASSES) {
+        GlowPass *pass = &shader.pass[shader.count];
+        char kind = *s;
+        if ((kind != 'A' && kind != 'M') || s[1] != ':') {
+            break;
+        }
+        s += 2;
+        if (kind == 'A') {
+            char path[128];
+            size_t len = strcspn(s, ":;");
+            if (len == 0 || len >= sizeof path) {
+                break;
+            }
+            memcpy(path, s, len);
+            path[len] = 0;
+            s += len;
+            if (*s == ':') {
+                s++;
+            }
+            if (!GameSFileExists(path)) {
+                shader.count = 0;
+                break;
+            }
+            pass->add = 1;
+            pass->texture = GameTextureCreate(path, (void *)TEXTURE_STATUS, flags, 1, 0);
+            pass->su = GlowNumber(&s);
+            pass->sv = GlowNumber(&s);
+            pass->ru = GlowNumber(&s);
+            pass->rv = GlowNumber(&s);
+            if (!pass->texture) {
+                shader.count = 0;
+                break;
+            }
+        }
+        pass->r = GlowNumber(&s);
+        pass->g = GlowNumber(&s);
+        pass->b = GlowNumber(&s);
+        shader.count++;
+        s += strcspn(s, ";");
+        if (*s == ';') {
+            s++;
+        }
+    }
+    if (shader.count && !g_glowShaders[n].count) {
+        g_glowShaderCount++;
+    }
+    g_glowShaders[n] = shader;
+    LuaPushNumber(L, shader.count);
+    return 1;
+}
+// DmorphHelper_GlowShaders([on]) -> on, hooks (0-2), shaders loaded, marks seen, passes drawn, passes skipped,
+// markers found on a drawn model, batches left out (not opaque).
+static int GAME_FASTCALL Script_GlowShaders(void *L) {
+    if (LuaIsNumber(L, 1)) {
+        g_glowOn = LuaToNumber(L, 1) != 0;
+    }
+    LuaPushNumber(L, g_glowOn);
+    LuaPushNumber(L, g_glowBatchHooked + g_glowPrimHooked);
+    LuaPushNumber(L, g_glowShaderCount);
+    LuaPushNumber(L, g_glowMarked);
+    LuaPushNumber(L, g_glowDrawn);
+    LuaPushNumber(L, g_glowSkipped);
+    LuaPushNumber(L, g_glowChildFound);
+    LuaPushNumber(L, g_glowNotOpaque);
+    LuaPushNumber(L, g_glowMarkerFiles);
+    LuaPushNumber(L, g_glowNoWeapon);
+    LuaPushNumber(L, g_glowItemBatches);
+    return 11;
+}
+
 // Diagnostics (1 Nov: the first test copied nothing): hook installed, updates seen, DMSKIN
 // models seen, of those with a parent.
 static uint32_t g_skinHooked = 0, g_skinCalls = 0, g_skinNamed = 0, g_skinParented = 0;
 static void SkinAfter(void *model) {
     const uint8_t *data = M2Data(model);
+    if (data) {
+        GlowMarkAfter(model, data);
+    }
     if (!data || !IsSkinPiece(data)) {
         return;
     }
@@ -2174,6 +3054,9 @@ static void InstallHook(void) {
         if (memcmp((const void *)FUN_M2_ANIMATE, animate, sizeof animate) == 0 &&
             MH_CreateHook((LPVOID)FUN_M2_ANIMATE, (LPVOID)&M2Animate_h, (LPVOID *)&M2Animate_o) == MH_OK) {
             g_animHooked = MH_EnableHook((LPVOID)FUN_M2_ANIMATE) == MH_OK ? 1 : 0;
+        }
+        if (g_skinHooked || g_animHooked) {
+            GlowHook(); // the markers are seen through the bone hooks
         }
     }
     if (MH_CreateHook((LPVOID)FUN_LOAD_SCRIPT_FUNCTIONS, (LPVOID)&LoadScriptFunctions_h,
@@ -2259,6 +3142,7 @@ BOOL WINAPI DllMain(HINSTANCE instance, DWORD reason, LPVOID reserved) {
         }
         // Before anything else: the skin size can only change before the game sets it up.
         HdSkinStart();
+        ArchiveStart();
         if (Ready()) {
             InstallHook();
         } else {

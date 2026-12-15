@@ -6,7 +6,7 @@
 ## X-Website: https://github.com/bdot89/DmorphOcto
 ## OptionalDeps: DMorph_Ported
 ## SavedVariables: DmorphOctoAccount
-## SavedVariablesPerCharacter: DmorphOctoDB
+## SavedVariablesPerCharacter: DmorphOctoDB, DmorphOctoTriggers
 Data\Creatures.lua
 Data\Models.lua
 Data\ModelTags.lua
@@ -19,15 +19,22 @@ Data\ItemSets.lua
 Data\Slutmog.lua
 Data\WeaponDisplays.lua
 Data\HiddenModels.lua
+Data\CrashModels.lua
 Data\HiddenItems.lua
 Data\Glows.lua
 Data\ExtraHidden.lua
+Data\ExtraNames.lua
 Data\ExtraWear.lua
 Data\ShotVisuals.lua
 Data\CharOptions.lua
 Data\ModelFrames.lua
 Data\PortedFrames.lua
 Data\Ported.lua
+Data\PortedRaces.lua
 DmorphOcto.lua
 Share.lua
+PvP.lua
+Tricks.lua
+SkinData.lua
 UI.lua
+TricksUI.lua

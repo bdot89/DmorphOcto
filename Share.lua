@@ -542,6 +542,22 @@ local function KeepGlows(token, want, done)
 	done.glows, done.glowReal = done.glows or {}, done.glowReal or {}
 	for slot = 16, 18 do
 		local glow = wantGlows[slot]
+		if glow and glow ~= 0 and M.GlowForWeapon then
+			-- Retail's newer glows: the version for the weapon they show (their morph, else what we see them hold).
+			local item = want.items and tonumber(want.items[slot])
+			if not item or item <= 0 then
+				local _, _, id = strfind(GetInventoryItemLink(token, slot) or "", "item:(%d+)")
+				item = tonumber(id)
+			end
+			-- The link comes and goes with range: keep the last weapon seen, so the glow doesn't flip (a rebuild each time).
+			done.glowItem = done.glowItem or {}
+			if item then
+				done.glowItem[slot] = item
+			else
+				item = done.glowItem[slot]
+			end
+			glow = M.GlowForWeapon(glow, item)
+		end
 		if glow or done.glows[slot] then
 			local ok, p, t = pcall(DmorphHelper_GetItemEnchants, token, slot)
 			if ok and type(p) == "number" then

@@ -76,6 +76,22 @@ local RACE_ALIASES = {
 	forsaken = 5, tauren = 6, gnome = 7, troll = 8, goblin = 9, highelf = 10,
 	bloodelf = 10,
 }
+-- Races ported from Retail (Draenei first, 14 Dec 2026): the race pack's patch adds them to the game
+-- (tools: wowport raceport) and its Data\PortedRaces.lua lists them:
+-- DmorphOcto_PortedRaces = { { race = 11, name = "Draenei", male = <display>, female = <display>,
+-- faction = "Alliance", art = "Draenei" } }. They need DmorphHelper v33 (race, gender + native display: VanillaHelpers
+-- only knows the ten races); without the pack or the helper they're simply not offered. Each must take
+-- the next race number, so RACES stays a list.
+if type(DmorphOcto_PortedRaces) == "table" and type(DmorphHelper_SetNativeDisplay) == "function" then
+	for i = 1, table.getn(DmorphOcto_PortedRaces) do
+		local r = DmorphOcto_PortedRaces[i]
+		if type(r) == "table" and r.race == table.getn(RACES) + 1 and r.name and r.male and r.female then
+			RACES[r.race] = { name = r.name, male = r.male, female = r.female, faction = r.faction or "Alliance",
+				ported = true, art = r.art }
+			RACE_ALIASES[string.gsub(strlower(r.name), "[^a-z]", "")] = r.race
+		end
+	end
+end
 -- UnitRace() file tokens, only used when the native model isn't in RACES.
 local RACE_TOKENS = {
 	HUMAN = 1, ORC = 2, DWARF = 3, NIGHTELF = 4, SCOURGE = 5, TAUREN = 6,
@@ -240,7 +256,7 @@ end
 -- 2 and 3 are the same for the models OctoWoW added to the stock 1.12.1 client.
 M.KIND_CREATURE, M.KIND_MODEL, M.KIND_NEW, M.KIND_NEW_MODEL = 0, 1, 2, 3
 -- Models brought over from later expansions by the porting tool, listed in
--- Data/Ported.lua (only on a PC that has the tool's patch-Z.mpq).
+-- DMorph_Ported\Ported.lua (with the DMorph packs: Data\patch-Z-octo-*.mpq, from the Octo Installer).
 M.KIND_PORTED = 4
 M.MODEL_FILTERS = {
 	{ text = "All models" },
@@ -264,6 +280,8 @@ M.SET_FILTERS = {
 	{ text = "1.12 sets", kinds = { [0] = true } },
 	{ text = "New in OctoWoW", kinds = { [2] = true } },
 	{ text = "Ported (later expansions)", kinds = { [4] = true } },
+	-- 3.3: only sets whose 3D pieces all exist for the race you show (Retail made no Draenei model for some).
+	{ text = "Fits my race", fits = true },
 }
 -- Item and set quality, as GetItemInfo() numbers it.
 -- Item kinds (class * 100 + subclass, Data/ItemTypes.lua), in the order the
@@ -318,8 +336,18 @@ local function HiddenModels()
 	if not hiddenModels then
 		hiddenModels = ReadIDs(DmorphOcto_HiddenModels)
 		DmorphOcto_HiddenModels = nil
+		-- Data/CrashModels.lua: ported looks that crash the client; marked "crash" so morphs say why
+		for id in string.gfind(DmorphOcto_CrashModels or "", "%d+") do
+			hiddenModels[tonumber(id)] = "crash"
+		end
+		DmorphOcto_CrashModels = nil
 	end
 	return hiddenModels
+end
+
+-- A look whose model crashes the game (Data/CrashModels.lua): never worn, never listed.
+function M.IsCrashModel(displayID)
+	return HiddenModels()[tonumber(displayID or 0) or 0] == "crash"
 end
 
 local function HiddenItems()
@@ -355,6 +383,16 @@ elseif DmorphOcto_PortedData or DmorphOcto_PortedItems then
 end
 if portedPack and not strfind(portedPack, "^%w+$") then
 	portedPack = nil
+end
+-- The novelty models (Data\patch-}.mpq): wowport novpack writes the archive's hash into the ported list as
+-- DmorphOcto_NoveltyPack, and Pack Ported.bat carries both to friends (user, 15 Dec 2026: share the dildo).
+-- Only PCs with that same archive share those looks, so it is part of the pack ID. (No file-level local:
+-- this chunk is at Lua's 200-locals limit.)
+if type(DmorphOcto_NoveltyPack) == "string" and strfind(DmorphOcto_NoveltyPack, "^%w+$") then
+	portedPack = (portedPack or "P") .. "n" .. DmorphOcto_NoveltyPack
+	M.noveltyPack = DmorphOcto_NoveltyPack
+else
+	M.noveltyPack = nil
 end
 
 -- Rider poses: ported mounts whose riders Blizzard poses another way (Ported.lua's
@@ -418,14 +456,28 @@ function M.GetCreatureCatalog()
 	local ported, p, portedMounts = {}, 0, {}
 	for id, name, tags in string.gfind(DmorphOcto_PortedData or "", "(%d+)\t([^\t\r\n]+)\t?([^\r\n]*)") do
 		id = tonumber(id)
-		p = p + 1
-		ported[p] = { id, name, strlower(name), 0, M.KIND_PORTED }
-		portedIDs[id] = true
-		if strfind(tags, "mount") then
-			portedMounts[id] = true
+		if not hidden[id] then
+			p = p + 1
+			ported[p] = { id, name, strlower(name), 0, M.KIND_PORTED }
+			portedIDs[id] = true
+			if strfind(tags, "mount") then
+				portedMounts[id] = true
+			end
 		end
 	end
 	DmorphOcto_PortedData = nil
+	-- The novelty displays count as ported: shared only in the pack's part, with PCs that have the same archive.
+	local novelty = M.noveltyPack and M.PvP and M.PvP.NoveltyName
+	if novelty then
+		for id = 990101, 990999 do
+			local name = novelty(id)
+			if name then
+				p = p + 1
+				ported[p] = { id, name, strlower(name), 0, M.KIND_PORTED }
+				portedIDs[id] = true
+			end
+		end
+	end
 	table.sort(ported, Before)
 	creatures = Fill(NewCatalog(), Merge(all, count, ported, p))
 	-- Tags for the filters: bosses and rares by display and name, mounts by
@@ -1092,6 +1144,9 @@ local function Keep(catalog, i, filter, quality, kind)
 		if filter.kinds and not filter.kinds[catalog.kind[i]] then
 			return false
 		end
+		if filter.fits and not M.SetFits(catalog, i) then
+			return false
+		end
 		if filter.tag then
 			local tags = catalog.tags and catalog.tags[i]
 			if not (tags and strfind(tags, filter.tag, 1, true)) then
@@ -1356,6 +1411,10 @@ local function SanitizeOutfit(outfit)
 	if outfit.ammo == 0 then
 		outfit.ammo = nil
 	end
+	-- The icon of its action bar button (a macro icon's path).
+	if type(outfit.icon) ~= "string" or not strfind(strlower(outfit.icon), "^interface\\icons\\") then
+		outfit.icon = nil
+	end
 	-- An outfit's own look: { race, gender, the five values }.
 	local look = outfit.look
 	if type(look) == "table" and RACES[look.race] and (look.gender == 0 or look.gender == 1) and ValidLook(look) then
@@ -1616,6 +1675,13 @@ local function CaptureNative()
 			end
 		end
 	end
+	-- A ported race is never your own: its native display was left behind (a /reload during one). The kept one.
+	if nativeRace and RACES[nativeRace].ported then
+		nativeRace, nativeGender = db.ownRace, db.ownGender
+		if nativeRace then
+			return
+		end
+	end
 	if not nativeRace then
 		local _, token = UnitRace("player")
 		nativeRace = RACE_TOKENS[strupper(token or "")]
@@ -1759,6 +1825,63 @@ local function MorphRace()
 	end
 end
 
+-- A ported race's display: VanillaHelpers leaves the race and gender bytes alone (it only knows the ten
+-- races), so the helper writes them and the model is rebuilt from them. Returns whether it did.
+-- Any other display: your own native display comes back if a ported race took it (VanillaHelpers sets
+-- its ten races' itself).
+local PortedRaceBytes
+do
+local realNative -- your native display while a ported race is on
+function PortedRaceBytes()
+	local display = BodyDisplayID() or 0
+	local race = DisplayRace(display)
+	if not (race and RACES[race].ported and type(DmorphHelper_SetNativeDisplay) == "function") then
+		if realNative and pcall(DmorphHelper_SetNativeDisplay, "player", realNative) then
+			realNative = nil
+		end
+		-- Leaving a ported race: VanillaHelpers never wrote its race and gender bytes, so they stayed (user,
+		-- 15 Dec 2026: own face blocky and hair striped after stepping through ported races, /reload didn't
+		-- help: the game painted the Undead model from the last ported race's CharSections). Checked on every
+		-- body change, so a /reload during a ported race is mended too.
+		if realNative == nil and nativeRace and RACES[nativeRace] then
+			local own = RACES[nativeRace][nativeGender == 1 and "female" or "male"]
+			local okNative, native = pcall(DmorphHelper_GetNativeDisplay, "player")
+			if own and okNative and DisplayRace(native or 0) and RACES[DisplayRace(native)].ported then
+				pcall(DmorphHelper_SetNativeDisplay, "player", own)
+			end
+		end
+		local okRace, byte = pcall(DmorphHelper_GetRace, "player")
+		if okRace and type(byte) == "number" and RACES[byte] and RACES[byte].ported and nativeRace then
+			local back, gender = race, display == (race and RACES[race].female) and 1 or 0
+			if not back then
+				back, gender = nativeRace, nativeGender or 0
+			end
+			pcall(DmorphHelper_SetRace, "player", back)
+			if type(DmorphHelper_SetGender) == "function" then
+				pcall(DmorphHelper_SetGender, "player", gender)
+			end
+			if type(DmorphHelper_Rebuild) == "function" then
+				pcall(DmorphHelper_Rebuild, "player", "left ported race")
+			end
+		end
+		return false
+	end
+	local gender = display == RACES[race].female and 1 or 0
+	-- The game dresses a character model only when it is the native display (VanillaHelpers does this for
+	-- its ten races): without it a Draenei showed no gear (14 Dec 2026). The real one comes back later.
+	if not realNative then
+		local ok, native = pcall(DmorphHelper_GetNativeDisplay, "player")
+		realNative = ok and type(native) == "number" and native > 0 and native or nil
+	end
+	pcall(DmorphHelper_SetNativeDisplay, "player", display)
+	if pcall(DmorphHelper_SetRace, "player", race) and pcall(DmorphHelper_SetGender, "player", gender)
+		and type(DmorphHelper_Rebuild) == "function" then
+		pcall(DmorphHelper_Rebuild, "player", "ported race")
+	end
+	return true
+end
+end
+
 local function KeepRace()
 	if type(DmorphHelper_SetOwnRace) ~= "function" then
 		return
@@ -1787,6 +1910,7 @@ local function ApplyBody()
 	end
 	bodyFrame.since = 0
 	local ok, err = Morph(SetUnitDisplayID, "player", BodyDisplayID())
+	PortedRaceBytes()
 	KeepRace()
 	if next(raceSwapped) and MorphRace() then
 		pcall(DmorphHelper_SetRace, "player", nativeRace) -- still open
@@ -1830,7 +1954,31 @@ local function RepairRace()
 		return
 	end
 	local want = DisplayRace(display) or nativeRace
-	if race ~= want and pcall(DmorphHelper_SetRace, "player", want) then
+	-- A ported race's bytes left behind: race, gender and native display all go (user, 15 Dec 2026: own face
+	-- blocky, hair striped after the ported races; this repair only fixed the race and kept their gender).
+	if race ~= want and RACES[race] and RACES[race].ported and not (RACES[want] and RACES[want].ported) then
+		PortedRaceBytes()
+		raceRepairs = raceRepairs + 1
+		return
+	end
+	if race == want and RACES[want] and not RACES[want].ported and type(DmorphHelper_SetGender) == "function" then
+		local gender = display == RACES[want].female and 1 or display == RACES[want].male and 0
+			or (not DisplayRace(display) and nativeGender)
+		local sex = UnitSex("player")
+		local have = sex == 3 and 1 or sex == 2 and 0 or nil
+		if gender and have and have ~= gender and pcall(DmorphHelper_SetGender, "player", gender) then
+			raceRepairs = raceRepairs + 1
+			if type(DmorphHelper_Rebuild) == "function" then
+				pcall(DmorphHelper_Rebuild, "player", "gender byte repaired")
+			end
+		end
+		return
+	end
+	if race ~= want and want and RACES[want] and RACES[want].ported then
+		if PortedRaceBytes() then
+			raceRepairs = raceRepairs + 1
+		end
+	elseif race ~= want and pcall(DmorphHelper_SetRace, "player", want) then
 		raceRepairs = raceRepairs + 1
 		if type(DmorphHelper_Rebuild) == "function" then
 			pcall(DmorphHelper_Rebuild, "player", "race byte repaired")
@@ -2520,7 +2668,7 @@ local MISSING_HELPER = "DmorphHelper.dll isn't loaded, so weapon glows, your siz
 M.MISSING_HELPER = MISSING_HELPER
 -- The DmorphHelper_Version() the DLL in helper\ reports. An older one in the
 -- game folder (DMorph was updated, the DLL wasn't copied again) is flagged.
-local HELPER_VERSION = 31
+local HELPER_VERSION = 37
 -- Rows 1-5 of the Races tab, in DmorphHelper_GetLook's order.
 local OWN_LOOK_NPC = { "npcSkin", "npcFace", "npcHairStyle", "npcHairColour" }
 
@@ -2542,11 +2690,27 @@ M.HasHelper = HasHelper
 M.EXTRA_MAX = 6
 local extraData = { top = 31, slots = {} } -- slots: field index -> spell we wrote there
 M.EXTRA_RENAME = { [30200] = "Orb: Scythe of Elune (trinket)" }
+-- Data/ExtraNames.lua ("pack name<TAB>shown name" lines) as a table, read once:
+-- name -> new name, or "" for a look that is left out.
+function M.ExtraNameFixes()
+	if not extraData.fixes then
+		extraData.fixes = {}
+		for line in string.gfind(DmorphOcto_ExtraNames or "", "[^\r\n]+") do
+			local _, _, old, new = strfind(line, "^([^\t]+)\t?(.*)$")
+			if old then
+				extraData.fixes[old] = new or ""
+			end
+		end
+		DmorphOcto_ExtraNames = nil
+	end
+	return extraData.fixes
+end
 function M.GetExtraWearCatalog()
 	if extraData.catalog then
 		return extraData.catalog
 	end
 	local c = { count = 0, ids = {}, names = {}, others = {}, models = {}, byID = {}, ported = {}, variants = {} }
+	local named, fixes = {}, M.ExtraNameFixes()
 	-- The ported pack's looks (Retail wings, backpacks, cloaks: DMorph_Ported's
 	-- Ported.lua, same line format) first, then the client's own.
 	for k, data in ipairs({ DmorphOcto_PortedExtraWear or "", DmorphOcto_ExtraWearData or "" }) do
@@ -2563,6 +2727,20 @@ function M.GetExtraWearCatalog()
 			-- cloak, the copies kept in c.variants[row]["ni f"] (user, 30 Oct: "if i
 			-- change to a night elf then they should be the ones showing").
 			local _, _, base, code = strfind(name or "", "^(.-) %[(%a%a [mf])%]$")
+			-- 15 Dec audit: readable names for the pack's looks, "" = left out (Data/ExtraNames.lua).
+			if id and k == 1 and fixes[base or name] then
+				if fixes[base or name] == "" then
+					id = nil
+				elseif base then
+					base = fixes[base]
+				else
+					name = fixes[name]
+				end
+			end
+			-- The game's own look with a pack look's name ("Shadow: Shadowform") says so.
+			if id and k == 2 and named[name] then
+				name = name .. " (classic)"
+			end
 			local row = base and c.byBase and c.byBase[base]
 			if id and row then
 				c.variants[row][code] = id
@@ -2571,6 +2749,7 @@ function M.GetExtraWearCatalog()
 				c.count = c.count + 1
 				c.ids[c.count], c.names[c.count], c.others[c.count], c.models[c.count] = id, base or name, others, models
 				c.byID[id] = c.count
+				named[base or name] = true
 				c.ported[c.count] = k == 1 or nil
 				if base then
 					c.byBase = c.byBase or {}
@@ -2647,9 +2826,68 @@ local function HasBit(mask, bit)
 	return math.mod(mask, 2) == 1
 end
 
+-- A ported race's skin list, its "virtual<TAB>unit:genders,..." text parsed once into map.
+function M.RaceSkin(race)
+	local extra = race and race > 10 and type(DmorphOcto_PortedRaceSkin) == "table" and DmorphOcto_PortedRaceSkin[race]
+	if extra and not extra.map then
+		extra.map = {}
+		for v, units in string.gfind(extra.list or "", "(%d+)\t([%d:,]+)") do
+			extra.map[tonumber(v)] = units
+		end
+		extra.list = nil
+	end
+	return extra or nil
+end
+
+-- Whether set i of the catalogue fits the body you show: every piece that has 3D parts for
+-- some race has them for this one (no Retail model = the set would show half dressed).
+function M.SetFits(catalog, i)
+	local race, gender = M.GetBodyRace()
+	if not race then
+		return true
+	end
+	local extra = M.RaceSkin(race)
+	local bit = race > 10 and (gender == 1 and 1 or 0) or (race - 1) * 2 + (gender == 1 and 1 or 0)
+	local pieces = catalog.pieces and catalog.pieces[i] or {}
+	for k = 1, table.getn(pieces) do
+		local item = M.MapAlias(pieces[k])
+		if SkinUnits(item) or (extra and extra.map[item]) then
+			local units = race > 10 and (extra and extra.map[item]) or (race <= 10 and SkinUnits(item))
+			local found = false
+			for _, mask in string.gfind(units or "", "(%d+):(%d+)") do
+				if HasBit(tonumber(mask), bit) then
+					found = true
+				end
+			end
+			if not found then
+				return false
+			end
+		end
+	end
+	return true
+end
+
 -- The skin piece spells the body slots' ported items wear on this body.
 function M.SkinSpells(items, race, gender)
 	local out = {}
+	-- A ported race (11 Draenei, ...): its own pieces from the race pack's skin list
+	-- (DmorphOcto_PortedRaceSkin[race] = { base, list = "virtual<TAB>unit:bodies,..." }),
+	-- spell = base + unit * 2 + gender, built for the genders whose bit is set.
+	local extra = M.RaceSkin(race)
+	if extra and items and extra.base then
+		local bit = gender == 1 and 1 or 0
+		for slot = 5, 10 do
+			local units = items[slot] and items[slot] > 0 and extra.map[M.MapAlias(items[slot])]
+			if units then
+				for u, mask in string.gfind(units, "(%d+):(%d+)") do
+					if HasBit(tonumber(mask), bit) then
+						table.insert(out, extra.base + tonumber(u) * 2 + bit)
+					end
+				end
+			end
+		end
+		return out
+	end
 	local base = DmorphOcto_PortedSkinBase
 	if not (base and items and race and race >= 1 and race <= 10) then
 		return out
@@ -2668,9 +2906,11 @@ function M.SkinSpells(items, race, gender)
 	return out
 end
 
+-- The ten races' block (base + unit * 20 + bit, under base + 200000: the own-look spell 1200001 is not ours)
+-- and the ported races' blocks from 1400000 (base + unit * 2 + gender, 20000 each).
 local function IsSkinSpell(spell)
 	local base = DmorphOcto_PortedSkinBase
-	return base and spell >= base and spell < base + 1000000
+	return base and spell >= base and spell < base + 200000 or spell >= 1400000 and spell < 1600000
 end
 
 -- Puts db.extra on in free buff fields and takes off what isn't wanted any
@@ -2868,9 +3108,15 @@ function M.GetShotCatalog()
 	-- kinds: "Retail" / "Arrow" / "Missile".
 	local c, seen = { count = 0, ids = {}, names = {}, kinds = {} }, {}
 	local lists = { {}, {}, {} }
+	local fixes = M.ExtraNameFixes()
 	for k, data in ipairs({ DmorphOcto_PortedShots or "", DmorphOcto_ShotVisualData or "" }) do
 		for line in string.gfind(data, "[^\n]+") do
 			local _, _, id, name, model = strfind(line, "^(%d+)\t([^\t]+)\t?([^\t]*)$")
+			-- 15 Dec audit: the pack's file-name names made readable, "" = not a projectile.
+			if id and k == 1 and fixes[name] then
+				name = fixes[name] ~= "" and fixes[name] or nil
+				id = name and id
+			end
 			if id then
 				local m = strlower(model or "")
 				local kind = k == 1 and 1 or (M.IsProjectile(m, strlower(name)) and 2 or 3)
@@ -3052,6 +3298,46 @@ function M.GetGlows()
 		end
 	end
 	return glows
+end
+
+-- Retail's newer glows have one effect model per weapon type (Ported.lua's
+-- DmorphOcto_PortedGlowVariants: base enchant<TAB>subclass:enchant,..., -1 = any
+-- other). The enchant that shows glow `enchant` on item itemID's weapon type.
+do
+local glowVariants
+function M.GlowForWeapon(enchant, itemID)
+	if not enchant or enchant == 0 then
+		return enchant
+	end
+	if not glowVariants then
+		glowVariants = {}
+		for base, list in string.gfind(DmorphOcto_PortedGlowVariants or "", "(%d+)\t([%-%d:,]+)") do
+			local v = {}
+			for sub, e in string.gfind(list, "(%-?%d+):(%d+)") do
+				v[tonumber(sub)] = tonumber(e)
+			end
+			glowVariants[tonumber(base)] = v
+		end
+	end
+	local v = glowVariants[enchant]
+	if not v then
+		return enchant
+	end
+	local kind = itemID and itemID > 0 and M.GetItemType(itemID)
+	if kind and kind >= 200 and kind < 300 then
+		return v[kind - 200] or v[-1] or enchant
+	end
+	return v[-1] or enchant
+end
+end
+
+-- The weapon your slot shows: its morph, else the real one.
+function M.ShownWeapon(slot)
+	local item = db and db.items and db.items[slot]
+	if type(item) == "number" and item > 0 then
+		return item
+	end
+	return M.RealItem(slot)
 end
 
 -- The glows whose names, effect models or IDs have every word of text.
@@ -3499,7 +3785,10 @@ local function WatchHelper()
 	if type(DmorphHelper_HoldLook) == "function" and type(DmorphHelper_GetRealLook) == "function" then
 		local ok, a, b, c, d, e, held = pcall(DmorphHelper_GetRealLook)
 		if ok and type(a) == "number" then
-			local real = { a, b, c, d, e }
+			local real = db.lookReal
+			if not (real and real[1] == a and real[2] == b and real[3] == c and real[4] == d and real[5] == e) then
+				real = { a, b, c, d, e }
+			end
 			-- Showing a look we wrote the older way: the real one is the one we kept.
 			if held ~= 1 and db.lookWritten and SameValues(real, db.lookWritten) and db.lookReal then
 				real = CopyLook(db.lookReal)
@@ -3517,7 +3806,7 @@ local function WatchHelper()
 				local okHold, holding = pcall(DmorphHelper_HoldLook, want[1], want[2], want[3], want[4], want[5],
 					real[1], real[2], real[3], real[4], real[5])
 				lookDone = okHold and holding == 1
-				if lookDone then
+				if lookDone and not SameValues(want, db.lookWritten) then
 					db.lookWritten = CopyLook(want)
 				end
 			else
@@ -3565,6 +3854,9 @@ local function WatchHelper()
 	local canHold = type(DmorphHelper_HoldItemEnchants) == "function" and type(DmorphHelper_GetRealItemEnchants) == "function"
 	for slot in pairs(GLOW_SLOT) do
 		local pick = glowPreview[slot] or db.glows[slot]
+		if pick and pick ~= 0 then
+			pick = M.GlowForWeapon(pick, M.ShownWeapon(slot))
+		end
 		local done = false
 		if canHold then
 			local ok, p, t, held = pcall(DmorphHelper_GetRealItemEnchants, slot)
@@ -3574,11 +3866,15 @@ local function WatchHelper()
 				if held ~= 1 and written and written[1] == p and written[2] == t and kept then
 					p, t = kept[1], kept[2]
 				end
-				db.glowReal[slot] = { p, t }
+				local kept = db.glowReal[slot]
+				if not (kept and kept[1] == p and kept[2] == t) then
+					db.glowReal[slot] = { p, t }
+				end
 				if pick then
 					local okHold, holding = pcall(DmorphHelper_HoldItemEnchants, slot, pick, 0, p, t)
 					done = okHold and holding == 1
-					if done then
+					local w = db.glowWritten[slot]
+					if done and not (w and w[1] == pick and w[2] == 0) then
 						db.glowWritten[slot] = { pick, 0 }
 					end
 				else
@@ -4090,6 +4386,9 @@ function M.SetDisplay(displayID)
 	if displayID == 0 then
 		return M.ResetModel()
 	end
+	if M.IsCrashModel(displayID) then
+		return false, "Look " .. displayID .. " crashes the game (broken model), so DMorph won't wear it."
+	end
 	db.display, db.race, db.gender = displayID, nil, 0
 	local ok, err = ApplyBody()
 	return Result(ok, err, "Morphed into " .. M.DescribeDisplay(displayID) .. ".")
@@ -4290,6 +4589,9 @@ function M.SetMountSkin(displayID, real)
 	end
 	if displayID == 0 then
 		displayID = nil
+	end
+	if M.IsCrashModel(displayID) then
+		return false, "Look " .. displayID .. " crashes the game (broken model), so DMorph won't use it."
 	end
 	local target = "all your mounts"
 	if real then
@@ -4528,7 +4830,9 @@ function M.SaveOutfit(name)
 		return false, "Type a name for the outfit first."
 	end
 	local replaced = account.outfits[name] ~= nil
+	local icon = replaced and account.outfits[name].icon
 	account.outfits[name] = CopyOutfit(db)
+	account.outfits[name].icon = icon -- saving again keeps its action bar icon
 	Notify()
 	if replaced then
 		return true, "Updated outfit \"" .. name .. "\"."
@@ -4544,6 +4848,21 @@ function M.LoadOutfit(name)
 	local outfit = account.outfits[name]
 	if not outfit then
 		return false, "There is no outfit called \"" .. tostring(name) .. "\"."
+	end
+	return M.WearOutfitTable(outfit, "Loaded outfit \"" .. name .. "\".")
+end
+
+-- What you have on now, as an outfit table (Party tricks and Triggers put it
+-- back afterwards with WearOutfitTable).
+function M.SnapshotLook()
+	InitDB()
+	return CopyOutfit(db)
+end
+
+-- Puts on an outfit table (a saved outfit or a snapshot).
+function M.WearOutfitTable(outfit, message)
+	if not Begin() then
+		return false, MissingAPI()
 	end
 	db.display, db.race, db.gender = outfit.display, outfit.race, outfit.gender
 	if db.race == nativeRace and db.gender == nativeGender then
@@ -4578,7 +4897,7 @@ function M.LoadOutfit(name)
 		db.looks[race .. ":" .. gender] = ValidLook(look)
 	end
 	WatchHelper()
-	return Result(ok, err, "Loaded outfit \"" .. name .. "\".")
+	return Result(ok, err, message or "Put on.")
 end
 
 function M.DeleteOutfit(name)
@@ -4587,9 +4906,177 @@ function M.DeleteOutfit(name)
 		return false, "There is no outfit called \"" .. tostring(name) .. "\"."
 	end
 	account.outfits[name] = nil
+	-- Its action bar button would only say "no outfit" now.
+	local index = M.FindOutfitMacro(name)
+	if index and DeleteMacro then
+		pcall(DeleteMacro, index)
+	end
 	Notify()
 	return true, "Deleted outfit \"" .. name .. "\"."
 end
+
+-- Outfits on action bars (user, 15 Dec 2026: "drag and drop a loadout onto
+-- your action bars ... choose an icon and simply drag it"). Dragging an outfit
+-- picks up a game macro "/dmorph outfit <name>" with the outfit's icon, so it
+-- sits on any bar and can be copied into your own macros. One macro per
+-- outfit, found again by its text; account-wide like the outfits.
+do
+M.OUTFIT_ICON = "Interface\\Icons\\INV_Chest_Cloth_17"
+local MACRO_SLOTS = 18 -- 18 account + 18 character macros in 1.12
+
+function M.OutfitMacroText(name)
+	return "/dmorph outfit " .. name
+end
+
+function M.GetOutfitIcon(name)
+	InitDB()
+	local outfit = account.outfits[name or ""]
+	return outfit and outfit.icon or M.OUTFIT_ICON
+end
+
+-- The macro icons the game offers, as paths (cached; the list never changes).
+local macroIcons
+function M.GetMacroIcons()
+	if not macroIcons then
+		macroIcons = {}
+		local count = GetNumMacroIcons and GetNumMacroIcons() or 0
+		for i = 1, count do
+			local texture = GetMacroIconInfo(i)
+			if texture then
+				table.insert(macroIcons, texture)
+			end
+		end
+	end
+	return macroIcons
+end
+
+-- 1.12's CreateMacro wants the icon's number, not its path.
+local function MacroIconIndex(texture)
+	local icons = M.GetMacroIcons()
+	texture = strlower(texture or "")
+	for i = 1, table.getn(icons) do
+		if strlower(icons[i]) == texture then
+			return i
+		end
+	end
+	return 1
+end
+
+function M.FindOutfitMacro(name)
+	if not GetMacroInfo or not name then
+		return nil
+	end
+	local text = strlower(M.OutfitMacroText(name))
+	for index = 1, 2 * MACRO_SLOTS do
+		local _, _, body = GetMacroInfo(index)
+		if body and strlower(Trim(body)) == text then
+			return index
+		end
+	end
+end
+
+-- The outfit's macro, made or brought up to date. Returns its index, or nil
+-- and why not.
+function M.OutfitMacro(name)
+	InitDB()
+	if not account.outfits[name or ""] then
+		return nil, "There is no outfit called \"" .. tostring(name) .. "\"."
+	end
+	if not (CreateMacro and EditMacro and GetMacroInfo and PickupMacro) then
+		return nil, "This game has no macros to put on an action bar."
+	end
+	local icon = MacroIconIndex(M.GetOutfitIcon(name))
+	local index = M.FindOutfitMacro(name)
+	if index then
+		local _, texture = GetMacroInfo(index)
+		if strlower(texture or "") ~= strlower(M.GetOutfitIcon(name)) then
+			pcall(EditMacro, index, nil, icon)
+			index = M.FindOutfitMacro(name)
+		end
+		return index
+	end
+	local accountCount, characterCount = 0, 0
+	if GetNumMacros then
+		accountCount, characterCount = GetNumMacros()
+	end
+	local perCharacter
+	if (accountCount or 0) >= MACRO_SLOTS then
+		if (characterCount or 0) >= MACRO_SLOTS then
+			return nil, "Your macro slots are full (18 + 18): delete a macro first (Esc > Macros)."
+		end
+		perCharacter = 1
+	end
+	pcall(CreateMacro, strsub(name, 1, 16), icon, M.OutfitMacroText(name), 1, perCharacter)
+	index = M.FindOutfitMacro(name)
+	if not index then
+		return nil, "The game would not make the macro."
+	end
+	return index
+end
+
+-- Any DMorph command as a macro on the cursor (Party tricks, Stop/Undo), found again by its
+-- text so dragging twice never makes a second one. Returns ok, message.
+function M.PickupCommandMacro(title, text, iconPath)
+	if not (CreateMacro and GetMacroInfo and PickupMacro) then
+		return false, "This game has no macros to put on an action bar."
+	end
+	local want = strlower(text)
+	local function Find()
+		for index = 1, 2 * MACRO_SLOTS do
+			local _, _, body = GetMacroInfo(index)
+			if body and strlower(Trim(body)) == want then
+				return index
+			end
+		end
+	end
+	local index = Find()
+	if not index then
+		local accountCount, characterCount = 0, 0
+		if GetNumMacros then
+			accountCount, characterCount = GetNumMacros()
+		end
+		local perCharacter
+		if (accountCount or 0) >= MACRO_SLOTS then
+			if (characterCount or 0) >= MACRO_SLOTS then
+				return false, "Your macro slots are full (18 + 18): delete a macro first (Esc > Macros)."
+			end
+			perCharacter = 1
+		end
+		pcall(CreateMacro, strsub(title, 1, 16), MacroIconIndex(iconPath), text, 1, perCharacter)
+		index = Find()
+		if not index then
+			return false, "The game would not make the macro."
+		end
+	end
+	PickupMacro(index)
+	return true, "Drop \"" .. title .. "\" on an action bar (macro \"" .. text .. "\")."
+end
+
+-- Puts the outfit's button on the cursor, to drop on an action bar.
+function M.PickupOutfit(name)
+	local index, err = M.OutfitMacro(name)
+	if not index then
+		return false, err
+	end
+	PickupMacro(index)
+	return true, "Drop \"" .. name .. "\" on an action bar. It's also a macro now (\"" .. M.OutfitMacroText(name) .. "\")."
+end
+
+-- A new icon; a macro made before takes it too, so bar buttons change with it.
+function M.SetOutfitIcon(name, texture)
+	InitDB()
+	local outfit = account.outfits[name or ""]
+	if not outfit then
+		return false, "Pick an outfit in the list first."
+	end
+	outfit.icon = texture
+	local index = M.FindOutfitMacro(name)
+	if index and EditMacro then
+		pcall(EditMacro, index, nil, MacroIconIndex(texture))
+	end
+	return true, "New icon for \"" .. name .. "\". Drag the icon onto an action bar."
+end
+end -- do (outfit macros: no locals at file level, it is at the 200 cap)
 
 -- Chat commands -------------------------------------------------------------
 
@@ -4601,6 +5088,7 @@ local function ShowHelp()
 	Print(".item <slot> <itemID or item link> - morph a visible item (itemID 0 resets the slot). Slots: " .. SlotList())
 	Print(".demorph - reset your model (DMorph's F5); .demorph all - reset model and items (F10)")
 	Print(".outfit [name] - list or put on saved outfits; .outfit save <name>; .outfit delete <name>")
+	Print(".trick <name> - a party trick (model, race, outfit, set, mount, face, glow, chaos, copy, disco, wobble, timelapse, weather); .trick stop; .trick undo")
 	Print(".mount <displayID> - morph your mount (.mount 0 resets)")
 	Print(".scale <size> - your size, e.g. .scale 0.5 or .scale 2 (.scale 0 resets; needs DmorphHelper)")
 	Print(".weather <clear/rain/snow/sandstorm> [light/heavy/5-100%] - the weather on your screen (.weather off: the server's; needs DmorphHelper)")
@@ -4713,8 +5201,8 @@ end
 function commands.race(args)
 	local word = strlower(args[1] or "")
 	local race = RACE_ALIASES[word] or ParseID(word)
-	if race == 11 then
-		return Print("Draenei don't exist in the 1.12 client. Races: " .. RaceList())
+	if word == "draenei" and not RACES[11] then
+		return Print("Draenei need the race pack and DmorphHelper v33. Races: " .. RaceList())
 	end
 	if not race or not RACES[race] then
 		return Print("Usage: .race <1-10>  (" .. RaceList() .. ")")
@@ -4847,6 +5335,23 @@ function commands.outfit(args, line)
 	Report(M.LoadOutfit(M.FindOutfit(rest) or rest))
 end
 
+-- .trick <key> / stop / undo: Party tricks (Tricks.lua) from chat or a macro.
+function commands.trick(args)
+	local T = M.Tricks
+	local key = strlower(args[1] or "")
+	if key == "" then
+		local keys = {}
+		for i = 1, table.getn(T.LIST) do
+			table.insert(keys, T.LIST[i].key)
+		end
+		return Print("Tricks: " .. table.concat(keys, ", ") .. ". Also .trick stop and .trick undo.")
+	elseif key == "stop" then
+		return Report(T.Stop())
+	elseif key == "undo" then
+		return Report(T.Undo())
+	end
+	Report(T.Start(key))
+end
 -- /dmorph check: is everything DMorph uses running, and how to fix what isn't.
 local CHECK_COLOURS = { ok = "|cff33ff99", bad = "|cffff5555", off = "|cffaaaaaa" }
 local CHECK_WORDS = { ok = "OK", bad = "NOT WORKING", off = "not running" }
@@ -4865,6 +5370,8 @@ function commands.dmorph(args)
 		return ShowStatus()
 	elseif action == "check" then
 		return ShowCheck()
+	elseif action == "shaderglows" then
+		return M.ShaderGlowsCommand(strlower(args[2] or ""))
 	elseif action == "itemcheck" then
 		local what = strlower(args[2] or "")
 		if what == "off" then
@@ -5559,3 +6066,64 @@ helperFrame:SetScript("OnUpdate", function()
 		WatchHelper()
 	end
 end)
+
+-- Shader glows (DmorphHelper 37+): the weapon-surface part of Retail's newer glows, drawn by the helper
+-- (Ported.lua's DmorphOcto_PortedGlowShaders, marker n<TAB>passes). Handed over once per session, at
+-- the first loading screen; a pass whose texture the game doesn't have is left out by the helper.
+-- DmorphOctoAccount.shaderGlowsOff turns them off (the Glows page's switch, /dmorph shaderglows off).
+do
+function M.LoadGlowShaders()
+	if M.glowShadersLoaded or type(DmorphHelper_SetGlowShader) ~= "function" or not DmorphOcto_PortedGlowShaders then
+		return
+	end
+	M.glowShadersLoaded = 0
+	for n, passes in string.gfind(DmorphOcto_PortedGlowShaders, "(%d+)\t([^\r\n]+)") do
+		local ok, kept = pcall(DmorphHelper_SetGlowShader, tonumber(n), passes)
+		if ok and kept and kept > 0 then
+			M.glowShadersLoaded = M.glowShadersLoaded + 1
+		end
+	end
+	M.SetShaderGlows(not (DmorphOctoAccount and DmorphOctoAccount.shaderGlowsOff))
+end
+-- -> on, loaded shaders, drawing works (hooks in), passes drawn so far; nil without helper 37.
+function M.GetShaderGlows()
+	if type(DmorphHelper_GlowShaders) ~= "function" then
+		return nil
+	end
+	local on, hooks, shaders, marks, drawn, skipped, found, notOpaque = DmorphHelper_GlowShaders()
+	return on == 1, shaders or 0, hooks == 2, drawn or 0, marks or 0, skipped or 0, found or 0, notOpaque or 0
+end
+function M.SetShaderGlows(on)
+	if DmorphOctoAccount then
+		DmorphOctoAccount.shaderGlowsOff = (not on) or nil
+	end
+	if type(DmorphHelper_GlowShaders) == "function" then
+		DmorphHelper_GlowShaders(on and 1 or 0)
+	end
+end
+function M.ShaderGlowsCommand(what)
+	if not M.GetShaderGlows() and type(DmorphHelper_GlowShaders) ~= "function" then
+		return DEFAULT_CHAT_FRAME:AddMessage("DMorph: weapon surface glows need DmorphHelper v37 or newer.")
+	end
+	if what == "on" or what == "off" then
+		M.SetShaderGlows(what == "on")
+	end
+	local on, shaders, works, drawn, marks, skipped, found, notOpaque = M.GetShaderGlows()
+	DEFAULT_CHAT_FRAME:AddMessage("DMorph weapon surface glows: " .. (on and "on" or "off") .. ", " .. shaders
+		.. " loaded, drawing " .. (works and "ready" or "NOT hooked") .. ", " .. drawn .. " passes drawn, "
+		.. marks .. " marks seen, " .. found .. " found on weapons, " .. skipped .. " passes skipped, " .. notOpaque
+		.. " see-through parts left out. (/dmorph shaderglows on|off)")
+	-- Helper 37c: where finding a marker stops (markers seen, of those not on an item, weapon batches drawn).
+	local _, _, _, _, _, _, _, _, files, noWeapon, itemBatches = DmorphHelper_GlowShaders()
+	if files then
+		DEFAULT_CHAT_FRAME:AddMessage("DMorph surface check: " .. files .. " markers seen, " .. noWeapon
+			.. " not on a weapon, " .. itemBatches .. " weapon parts drawn.")
+	end
+end
+M.shaderFrame = CreateFrame("Frame")
+M.shaderFrame:RegisterEvent("PLAYER_ENTERING_WORLD")
+M.shaderFrame:SetScript("OnEvent", function()
+	this:UnregisterEvent("PLAYER_ENTERING_WORLD")
+	M.LoadGlowShaders()
+end)
+end

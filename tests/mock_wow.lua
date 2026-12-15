@@ -471,6 +471,8 @@ function Mock.ResetUI()
 	end
 	function GetRealmName() return "OctoWoW" end
 	Mock.now = Mock.now or 1700000000
+	Mock.clock = Mock.clock or 1000
+	function GetTime() return Mock.clock end
 	function time() return Mock.now end
 	ChatFrame1 = { channelList = { "General" }, zoneChannelList = {} }
 	function ChatFrame_RemoveChannel(chatFrame, channel)
@@ -528,7 +530,28 @@ function Mock.ResetUI()
 		local u = Mock.Unit(unit)
 		return u and u.name
 	end
-	function UnitBuff(unit, index) return Mock.buffs and Mock.buffs[index] end
+	function UnitBuff(unit, index)
+		local u = Mock.Unit(unit)
+		if u and u.buffs then
+			local b = u.buffs[index]
+			if b then
+				return b.texture, 1, Mock.superWoW and b.id or nil
+			end
+			return nil
+		end
+		return Mock.buffs and Mock.buffs[index]
+	end
+	function UnitDebuff(unit, index) return nil end
+	function UnitIsUnit(a, b) return a == b or (Mock.Unit(a) ~= nil and Mock.Unit(a) == Mock.Unit(b)) end
+	function UnitCanAttack(unit, other)
+		local u = Mock.Unit(other)
+		return u and u.enemy and 1 or nil
+	end
+	function UnitClass(unit)
+		local u = Mock.Unit(unit)
+		local class = u and u.class or "WARRIOR"
+		return class, class
+	end
 	function UnitOnTaxi(unit) return Mock.onTaxi and 1 or nil end
 	function UnitSex() return 2 end
 	function GetInventoryItemTexture(unit, slot)
@@ -594,7 +617,12 @@ function Mock.LoadAddon(toc)
 			-- Data\Ported.lua is never read: tests give its contents (Mock.portedData).
 			local path = string.gsub(line, "\\", "/")
 			local f = io.open(path, "r")
-			if strfind(path, "Data/Ported%.lua$") then
+			if strfind(path, "Data/PortedRaces%.lua$") then
+				if f then
+					f:close()
+				end
+				DmorphOcto_PortedRaces = Mock.portedRaces
+			elseif strfind(path, "Data/Ported%.lua$") then
 				if f then
 					f:close()
 				end
@@ -640,6 +668,7 @@ function Mock.Fire(name, a1, a2, a3, a4, a5, a6, a7, a8, a9)
 end
 
 function Mock.Tick(elapsed)
+	Mock.clock = (Mock.clock or 1000) + (elapsed or 0)
 	local frames = Mock.frames
 	for i = 1, table.getn(frames) do
 		local frame = frames[i]

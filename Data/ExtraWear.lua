@@ -2,347 +2,209 @@
 -- Every look a spell keeps on a character while its aura lasts, one per line:
 -- spellID<TAB>name<TAB>other spells with this look (; between)<TAB>effect models.
 DmorphOcto_ExtraWearData = [[
-12533	Acid Breath	Moss Hide; Spitelash; Corrosive Acid Breath; Deadly Acid	
 19434	Aimed Shot	Dazed; Head Crack; Concussive Shot; Mind Tremor	Sap_State_Head
-17441	Air Bubbles	Smother	Bubble_Drunk
-59007	Alliance Flag	Gold Arena Champion's Banner	GoldAllianceFlag_spell
-26869	Amorous	Love is in the Air	valentines_lookingforloveheart
-7121	Anti-Magic Shield	Spellstone; Ward of the Eye; Ward of Myzrael; Greater Spellstone	AntiMagic_State_Base
-13586	Aqua Jet	Hydrojet	Frost_Nova_state
-51107	Arcane Prison		ArcanePrison_Base_Q
+26869	Amorous	Picnic Feast; Love is in the Air	valentines_lookingforloveheart
 6422	Ashcrombe's Teleport		Bomb_ExplosionA
-12134	Atal'ai Corpse Eat		
-25471	Attack Order	Mark of Shame; Mark of Arlokk; Shameful Tactics!	CatMark, HuntersMark_Impact_Chest
-2969	Aura Leech (PT)		
-19135	Avatar	Wither Strike; Piercing Shot; Curse of the Shadowhorn; Empathy of Stone	
-51741	Avatar	Stoneform; Stoneskin	
-7974	Azrethoc's Flight		
-24984	Baby Murloc		
-30181	Backpack Full of Frogs - Base Attachment		backpack
-30180	Backpack Full of Frogs - Chest Attachment		backpack
-710	Banish	Spirit Shock; Shackle Shatter; Forcefield Collapse; Demonic Sacrifice	Banish_Chest
-22812	Barkskin	Acidic Annihilation	barkskin_state_base
-26662	Berserk	Burning Adrenaline; Mark of Detonation; Avatar; Enrage	
-17253	Bite	Molten Bite; Strike Together	BloodyExplosion
+17441	Aura: Air Bubbles	Smother	Bubble_Drunk
+7121	Aura: Anti-Magic Shield	Spellstone; Ward of the Eye; Ward of Myzrael; Greater Spellstone	AntiMagic_State_Base
+51107	Aura: Arcane Prison		ArcanePrison_Base_Q
+22812	Aura: Barkskin	Acidic Annihilation	barkskin_state_base
+11445	Aura: Bone Armor	Bone Shards; Bone Shield; Shadow's Embrace; Spectral Armor	BoneArmor_State_Chest
+36523	Aura: Bubble Barrier	Water Bubble; Water Channeling; Protective Bubble	DivineBubble_Low_Base
+51346	Aura: Bulwark of the Righteous		Bulwark_Hand_Q
+19263	Aura: Deterrence	Black March Blessing; Master Strike	Deterrence_State_Base
+45525	Aura: Earth Shield	Earthen Bulwark; Withermaw Blessing; Earthen Shield; Stonewall	earthshield_state_base
+16045	Aura: Encage	Encage Emberseer; Encaged Emberseer; Scan of Ostarius; Mortality Scan	Corruption_ImpactDot_Med_Base, AntiMagic_State_Base
+23097	Aura: Fire Reflector		firereflect_state_chest
+6615	Aura: Free Action	Hand of Freedom; Call of Vaelastrasz; Arcanum of Rapidity; The Forming	movementimmunity_base
+5276	Aura: Freeze	Freezing Trap Effect; Freeze Solid; Ice Block; Ice Blast	icebarrier_state
+23131	Aura: Frost Reflector		frostreflect_state_chest
+1022	Aura: Hand of Protection	Seal of Protection; Improved Blessing of Protection; Spirit Hammer; Aegis of Preservation	BlessingofProtection_Base
+11426	Aura: Ice Barrier		iceshield_state
+324	Aura: Lightning Shield	Static Electricity; Lightning Barrier; Static Barrier; Crystal Spire	LightningShield_State_Base
+20223	Aura: Magic Reflection		manashield_state_chest
+1463	Aura: Mana Shield	Arcane Bubble; Teleport to Azshara Tower; Teleport from Azshara Tower; Shield Generator	ManaShield_State_Base
+17	Aura: Power Word: Shield	Holy Shield; Uther's Light Effect; Jang'thraze; Harm Prevention Belt	HolyDivineShield_State_Base
+7812	Aura: Sacrifice	Divine Protection; Divine Shield; Shield of Reflection; Protective Shield	DivineShield_Low_Base
+47406	Aura: Searing Chains		SearingChains_Low_Base, watershield_state_base
+23132	Aura: Shadow Reflector		shadowreflect_state_chest
+18137	Aura: Shadowguard	Unholy Shield; Shadow Shell; Shadow Shield; Mordresh's Shield	ShadowShield_State_Base
+26064	Aura: Shell Shield	Stone Watcher of Norgannon Passive	HolyWordShield_State_Base
+8072	Aura: Stoneskin	Healing Stream; Healing Totem Aura; Strength of Earth; Frost Resistance	LesserHeal_Base
+3263	Aura: Touch of Ravenclaw		ShadowWard_Impact_Chest
+25937	Aura: Viscidus Freeze		IcePrison_Base
+45527	Aura: Water Shield		watershield_state_base
+30179	Bag: Traveler's Backpack	Backpack Full of Frogs - Chest Attachment; Backpack Full of Frogs - Base Attachment	backpack
+59007	Banner: Alliance Flag	Gold Arena Champion's Banner	GoldAllianceFlag_spell
+30334	Banner: Green Arena Champion's Banner		GreenAllianceFlag_Spell
+30333	Banner: Green Arena Champion's Banner (Green Horde Flag)		GreenHordeFlag_spell
+59009	Banner: Horde Flag	Gold Arena Champion's Banner	GoldHordeFlag_spell
+23335	Banner: Silverwing Flag		alliancectfflag_spell
+59005	Banner: Thorn Gorge Flag		neutralctfflag_spell
+23333	Banner: Warsong Flag		hordectfflag_spell
+17253	Bite	Molten Bite; Throw Glaive; Strike Together; Serrated Wound	BloodyExplosion
 9632	Bladestorm	Whirlwind; Felstorm	Whirlwind_State_Base
-13913	Blazerunner's Aura		CycloneWater_State
 2094	Blind	Explosive Shot; Reputation - Armorsmithing; Reputation - Weaponsmithing; Scatter Shot	confused_state_head
-51677	Blinding Haze	Sling Mud; Ink Spray; Dissolve Armor	Corruption_ImpactDot_Med_Base
-24324	Blood Siphon		
-45509	Bloodlust		bloodlust_player_state_head, BloodLust_State_Hand
-51394	Bloodlust		deathwish_state_hand
-553	Bloodlust II		BloodLust_State_Hand
-51080	Blue Moon	Positive Charge; Blue Owl Aura; Blue Owl Aura Enraged	DisEnchant_PreCast_Hand
-11445	Bone Armor	Bone Shards; Bone Shield; Shadow's Embrace; Spectral Armor	BoneArmor_State_Chest
-8127	Brainwash	Shadow Word: Fumble; Darken Vision; Fumble; Enlightenment	ShadowWordFumble_Head
-28342	Breath of Sargeras	Shadow Flame	nefarian_state_base
-58132	Broken Will	Chains of Kel'Thuzad	EnslaveDemon_Impact_Chest
-23154	Brood Affliction: Black		Shadow_ImpactDot_Med_Head
+51394	Bloodlust	Death Wish	deathwish_state_hand
+45509	Bloodlust (Bloodlust player)		bloodlust_player_state_head, BloodLust_State_Hand
+27198	Body: Black glow	Defile	
+70013	Body: Blue glow	Frostbolt; Furious Howl; Blood Howl; Trelane's Freezing Touch	
+28522	Body: Blue glow, frozen still	Icebolt	
+70754	Body: Blue glow, see-through	Shroud of Death; Ghost; Into the Rift; Ghost Dance	
+23310	Body: Frozen still	Time Lapse; Paralyzing Poison; Stilled; Freeze Anim	
+12533	Body: Green glow	Acid Breath; Moss Hide; Leech Poison; Corrosive Poison	
+27193	Body: Grey glow	Defile; Stoneshield; Wither Strike; Piercing Shot	
+11020	Body: Grey glow, frozen still	Petrify; Stoned; Petrification; Thadius Spawn	
+24924	Body: Orange glow	Hallow's End Candy	
+7997	Body: Pink glow	Sap Might; Plague Mind; Immunity: Shadow; Cursed Blood	
+8282	Body: Purple glow	Curse of Blood; Curse of Thule; Wail of Nightlash; Shadow Charge	
+3019	Body: Red glow	Enrage; Booze Berserk; Boar Charge; Rage of Thule	
+26136	Body: Red glow, frozen still	Rotate -360	
+586	Body: See-through	Fade; Lesser Invisibility; Invisibility; Phase Out	
+27183	Body: White glow	Defile	
 23170	Brood Affliction: Bronze		Spawn_Impact_Base
-22291	Brood Power: Bronze		CycloneEarth_State
-22289	Brood Power: Green		Nature_Precast_Chest
-4134	Bruise	Cripple; Sludge; Vulnerable; Clenched Pinchers	Cripple_State_Chest, Cripple_State_Base
-36523	Bubble Barrier	Water Bubble; Water Channeling; Protective Bubble	DivineBubble_Low_Base
-51346	Bulwark of the Righteous		Bulwark_Hand_Q
-25167	Call Ancients	Naralex's Awakening; Call of the Forest	Rejuvenation_Impact_Base, Nature_PreCast_Low_Hand
-27571	Cascade of Roses		valentines_roseshower_impact_base
-113	Chains of Ice	Stun; Thunder Clap; Freeze; Freeze II	Ice_Precast_Uber_Head, Frost_Nova_state, AspectWolf_Impact_Head
-8672	Challenger is Dazed		FaerieFire
 51481	Chastise Haste	Swiftness; Haste; Haste II; Sprint	RibbonTrail
-6945	Chest Pains		StunSwirl_State_Head
-21098	Chill	Riptide; Brood Power: Blue; Brood Affliction: Blue	Ice_Precast_Uber_Head, AspectWolf_Impact_Head
-18099	Chill Nova		Ice_Precast_Uber_Head
-12484	Chilled		Ice_Precast_Uber_Head
-14177	Cold Blood	Revealed Flaw	Ice_Precast_Med_Hand
-58021	Compounded Flames		Immolate_State
-25371	Consume		
-17715	Consuming Shadows		Shadow_Precast_Uber_Base, Shadow_Snare_High_base
-28865	Consumption		Shadow_Precast_Med_Base
-3396	Corrosive Poison	Leech Poison; Tainted Howl; Volatile Infection; Noxious Catalyst	
-172	Corruption	Death and Decay; Sunder Soul; Sunder Soul II; Curse of Stalvan	Pestilence_Impact_Chest
-23642	Corruption		Shadow_Precast_Uber_Base
-52674	Corruption of Medivh		Gouge_Precast_State_Hand, ShadowWordDominate_Chest, DangerZone_W15_S30_White
-24910	Corruption of the Earth		Cripple_State_Chest, GreenGhost_state
-28287	Create Handbook DND		
-19307	Crystal of Zin-Malor		Shadow_ImpactDot_Med_Chest, Shadow_ImpactDD_Med_Base
 16104	Crystallize		Spawn_Impact_Base
-26235	Cthun Vulnerable		
-8282	Curse of Blood	Curse of Thule; Wail of Nightlash; Shadow Charge; Fel Stomp	
-1714	Curse of Tongues	Tainted Mind; Curse of Impotence; Curse of Mergothid; Curse of Manascale	CurseOfTongues_State_Chest
-7084	Damage Car		Ghost_state
-52550	Dark Harvest	Twisted Siphon	DarkHarvest_Impact_Chest_Q
 1850	Dash	Dive; Exit Strategy	Sprint_Impact_Chest
-12328	Death Wish		deathwish_state_hand
-42025	Decaying Flesh		Lifetap_State_Chest
-27177	Defile		Shadow_ImpactDot_Med_Head
-27183	Defile		
-27192	Defile		
-27193	Defile		
-27194	Defile		
-27195	Defile		
-27196	Defile		
-27197	Defile		
-27198	Defile		
-27199	Defile		
-27200	Defile		
 24306	Delusions of Jin'do		SoothingKiss_Impact_Head
 23577	Detect Weakness		HeadSplitter_Impact_Chest
-19263	Deterrence	Black March Blessing; Master Strike	Deterrence_State_Base
-27819	Detonate Mana		CycloneWater_State
-28348	Dimensional Siphon	Vertex Color: Light Blue	
 676	Disarm	Grab Weapon; Sticky Tar; Riposte; Master Strike	Disarm_Impact_Chest, BloodLust_State_Hand
-12627	Disease Cloud	Radiation; Irradiated; Radiation Cloud; Radiation Poisoning	GreenGhost_state
-51912	Doom of Outland	Netherwalker Invisibility	Shadow_Snare_High_base
-16007	Draco-Incarcinatrix 900		Cripple_State_Chest
-689	Drain Life	Mana Burn; Extract Essence; Draw of Thistlenettle; Soul Siphon	Lifetap_State_Chest
-12693	Drain Life	Soul Drain	Lifetap_State_Chest
-24300	Drain Life		Nature_Precast_Chest
-17008	Drain Mana		ManaFunnel_Impact_Chest, valentines_brokenheart
-1120	Drain Soul	Polymorphic Ray; Capture Spirit; Slave Drain; Thaumaturgy Channel	SoulFunnel_Impact_Chest
-34772	Dream Fever		Cripple_State_Chest, DangerZone_W12_S60
 8554	Drinking Barleybrew Scalder		TankardA_SpellObject
-20436	Drunken Pit Crew		GreenGhost_state
-45525	Earth Shield	Earthen Bulwark; Withermaw Blessing; Earthen Shield; Stonewall	earthshield_state_base
-37099	Earthquake	Crush Earth	ConcussionSwirl_State_Head_Q
-11826	Electromagnetic Gigaflux Reactivator		LightningBolt_Missile
-16048	Emberseer Growing		CycloneFire_State
-7081	Encage		DivineShield_Low_Base
-16045	Encage	Encage Emberseer; Encaged Emberseer; Scan of Ostarius; Mortality Scan	Corruption_ImpactDot_Med_Base, AntiMagic_State_Base
-25685	Energize		CycloneWater_State
-8365	Enlarge	Furious Howl; Blood Howl; Fanatic Blade; Curse of Thorns	
-51474	Enlighten	Concussion	ConcussionSwirl_State_Head_Q
-3019	Enrage	Booze Berserk; Boar Charge; Rage of Thule; Frenzied Rage	
-7069	Enraging Aura		RetributionAura_Base
-1098	Enslave Demon	Antu'sul's Minion; Possess	EnslaveDemon_Impact_Head, EnslaveDemon_Impact_Chest
-720	Entangle	Web Spin; Spider Web; Web Spray	webspin
-339	Entangling Roots	DONOTREUSE; Summon Rumbling Exile; Miring Mud; Grasping Vines	EntanglingRoots_State
-34756	Enveloping Shadows		Shadow_Precast_Uber_Hand, InsectSwarm_State_Chest
-6728	Enveloping Winds	Gust of Wind; Tornado; Engulfing Vortex	Cyclone_State
-25698	Explode	Gnoll Whip; Magic Resistance; Thickskull; Fearless	Immolate_State, Fire_Precast_Hand, SpellObject_Potion_B_01_Green
-804	Explode Bug		DangerZone_W17_S30_Jagged, Immolate_State, DangerZone_W10_S2_X
+37099	Earthquake	Crush Earth; Tremors of Ormanos; Concussion; Enlighten	ConcussionSwirl_State_Head_Q
+13586	Element: Aqua Jet	Glacial Roar; Hail Storm; Hydrojet	Frost_Nova_state
+13913	Element: Blazerunner's Aura		CycloneWater_State
+22289	Element: Brood Power: Green		Nature_Precast_Chest
+25167	Element: Call Ancients	Naralex's Awakening; Call of the Forest	Rejuvenation_Impact_Base, Nature_PreCast_Low_Hand
+113	Element: Chains of Ice	Stun; Thunder Clap; Freeze; Freeze II	Ice_Precast_Uber_Head, Frost_Nova_state, AspectWolf_Impact_Head
+8672	Element: Challenger is Dazed		FaerieFire
+12484	Element: Chilled		Ice_Precast_Uber_Head
+14177	Element: Cold Blood	Revealed Flaw	Ice_Precast_Med_Hand
+58021	Element: Compounded Flames		Immolate_State
+27819	Element: Detonate Mana		CycloneWater_State
+24300	Element: Drain Life		Nature_Precast_Chest
+11826	Element: Electromagnetic Gigaflux Reactivator		LightningBolt_Missile
+25685	Element: Energize		CycloneWater_State
+7069	Element: Enraging Aura		RetributionAura_Base
+720	Element: Entangle	Web Spin; Spider Web; Web Spray	webspin
+339	Element: Entangling Roots	DONOTREUSE; Miring Mud; Grasping Vines; Earthgrab Totem	EntanglingRoots_State
+25698	Element: Explode	Gnoll Whip; Magic Resistance; Thickskull; Fearless	Immolate_State, Fire_Precast_Hand, SpellObject_Potion_B_01_Green
+13259	Element: Explosion	Explosive Sheep; Detonation; Self Detonation; Self Destruct	FlamestrikeSmall_Impact_Base
+51739	Element: Fel Infusion	Presence of Mind; Fel Domination; QADebug Instant Cast; Improved Presence of Mind	presenceofmind_cast_base, WaterBolt_Missile_Low
+4505	Element: Fire DOT		Fire_DOT_State_Chest
+8349	Element: Fire Nova	Polymorphic Explosion; Flames of Chaos; Call of Ilifar; Call of Felcular	FireNova_State
+25029	Element: Flamethrower		Immolate_State, Immolate_State_Base
+5024	Element: Flee	Locust Swarm	GiantInsectSwarm_State_Ground
+18977	Element: Frost	Immunity: Frost; Chill; Riptide; Brood Power: Blue	Ice_Precast_Uber_Head, AspectWolf_Impact_Head
+122	Element: Frost Nova	Shadow Nova II; Icy Grasp; Crash of Waves; Frost Hold	Ice_Precast_Uber_Head, Frost_Nova_state, AspectWolf_Impact_Head
+116	Element: Frostbolt	Cone of Cold; Cold Eye; Chilling Breath; Mage Sight	Ice_Precast_Uber_Head
+20547	Element: Fun Bomb	Emberseer Growing; Burning Winds; Fire Blossom; Living Bomb	CycloneFire_State
+13466	Element: Goblin Dragon Gun		FlameBreath, Immolate_State_Base
+8892	Element: Goblin Rocket Boots	Gnomish Rocket Boots	RibbonTrail, Fire_Precast_Hand
+3120	Element: Ice		Ice_Precast_Uber_Head, ChainsofIce_Low_Base
+34751	Element: Illumination Aura		IlluminationAura, portalofkathune
+348	Element: Immolate	Chaos Shield; Flamestrike; Lightning Bolt Proc V; Ignite	Immolate_State_Base
+804	Element: Immolate (Immolate)		Immolate_State
+5570	Element: Insect Swarm	Intruder of the Dream; Carrion Swarm; Venomous Vines	InsectSwarm_State_Chest
+28786	Element: Locust Swarm		GiantInsectSwarm_State_Chest
+5677	Element: Mana Spring		ManaInfuse_Base
+16191	Element: Mana Tide	Mana Tree Replenishment; Curse of Tides	ManaInfuse_Base, AspectBeast_Impact_Head
+15407	Element: Mind Flay	Mana Funnel; Drain Mana; Feed Sarilus Effect; Curse of Mending	ManaFunnel_Impact_Chest, valentines_brokenheart
+46266	Element: Overclock	Power Infusion; Arcane Power; Mind Quickening; Blessing of the Bear God	arcanepower_state_chest
+1719	Element: Recklessness	Retaliation; Creeping Doom	Recklessness_Impact_Chest, StratholmeFireSmokeEmberS
+51189	Element: Red Affinity	Brilliance Aura; Speak with Animals; Crystal Affinity; Green Affinity	BrillianceAura
+139	Element: Renew	Mend Pet; Julie's Blessing; Flow of the Northspring; Crystal Restore	Renew_Base
+26102	Element: Sand Blast	Brood Power: Bronze	CycloneEarth_State
+25160	Element: Sand Storm	Defensive Storm	SandVortex_State_Base
+29519	Element: Silithyst		reddustcloud
+26000	Element: Snowball Cloud		SnowballPowdery_Impact_Base
+25824	Element: Spotlight		MoonBeam_Impact_Base
+10797	Element: Starshards	Rain of Stars	starshards_impact_base
+25176	Element: Strength of Ossirian		FireNova_State, BeastRageState
+19687	Element: Tame Snow Leopard	Tame Beast; Tame Ice Claw Bear; Tame Large Crag Boar; Tame Adult Plainstrider	Seduction_State_Head, lowpolyfireanim
+25777	Element: Thorns		Thorns_Low_Chest, thorns_state_base, focusedcasting_state_chest
+745	Element: Web	Naraxis Web; Web II; Web III; Encasing Webs	Web_State
+8516	Element: Windfury Totem	Cyclone; Enveloping Winds; Gust of Wind; Windfury Weapon	Cyclone_State
 52539	Exploit Vulnerability		MarkedForDeath_Hand_Q
-13259	Explosion	Explosive Sheep; Detonation; Self Detonation; Self Destruct	FlamestrikeSmall_Impact_Base
-586	Fade	Lesser Invisibility; Invisibility; Phase Out; Cloaking	
-5782	Fear	Scare Beast; Daunting Growl; Intimidating Shout; Howl of Terror	Fear_State_Head, fear_state_base
-51739	Fel Infusion	Presence of Mind; Fel Domination; QADebug Instant Cast; Improved Presence of Mind	presenceofmind_cast_base, WaterBolt_Missile_Low
-13022	Fire and Arcane Reflect		DivineShield_Low_Base, Fire_Precast_Hand
-8349	Fire Nova	Polymorphic Explosion; Flames of Chaos; Call of Ilifar; Call of Felcular	FireNova_State
-23097	Fire Reflector		firereflect_state_chest
 746	First Aid	Furbolg Medicine Pouch; Tower Capture; Restoration	firstaid__impact_base
-34715	Flame Spit		Immolate_State_Base
-36825	Flames of Purgation		Immolate_State_Base, DangerZone_W10_S30_Flame
-36826	Flames of Purgation		Fear_State_Head, fear_state_base
-25029	Flamethrower		Immolate_State, Immolate_State_Base
-5024	Flee		GiantInsectSwarm_State_Ground
-27569	Flower Shower		valentines_roseshower_impact_base
-12966	Flurry	Overdrive; Blood Frenzy; The Art of War; Unrelenting Strikes	BloodLust_State_Hand
-18803	Focus	Focused Casting	focusedcasting_state_chest
+27569	Flower Shower	Cascade of Roses	valentines_roseshower_impact_base
+12966	Flurry	Berserk; Blur; Bloodlust; Blur II	BloodLust_State_Hand
 433	Food	Natural Resistance; Stamina; Spiri; Potion Strength II	Food_HealEffect_Base, Item_Bread, DefensiveStance_Impact_Chest
-6615	Free Action	Hand of Freedom; Call of Vaelastrasz; Arcanum of Rapidity; The Forming	movementimmunity_base
-5276	Freeze	Freeze Solid; Ice Blast; Flash Freeze; Frigid Mana Breath	icebarrier_state
-3355	Freezing Trap Effect	Ice Block; Ice Tomb; Freezing Claw; Blue Flight	icebarrier_state
-19451	Frenzy	Berserk; Blur; Bloodlust; Blur II	BloodLust_State_Hand
-18977	Frost	Immunity: Frost; Intense Cold	Ice_Precast_Uber_Head, AspectWolf_Impact_Head
-122	Frost Nova	Shadow Nova II; Icy Grasp; Crash of Waves; Frost Hold	Ice_Precast_Uber_Head, Frost_Nova_state, AspectWolf_Impact_Head
-23131	Frost Reflector		frostreflect_state_chest
-116	Frostbolt	Cone of Cold; Cold Eye; Chilling Breath; Mage Sight	Ice_Precast_Uber_Head
-20547	Fun Bomb	Burning Winds; Fire Blossom; Armageddon; Unfathomed Hatred	CycloneFire_State
-24597	Furious Howl	Foul Chill; Pacify; Entropic Sting; Call of Worgen	
-8326	Ghost	Into the Rift; Ghost Dance; Shroud of Death; Fell Curse Effect	Ghost_state
-11374	Gift of Arthas		
-3143	Glacial Roar		Frost_Nova_state
-22578	Glowy (Black)		focusedcasting_state_chest
-22577	Glowy (Green)		focusedcasting_state_chest
-29042	Glowy (iCoke Promotion)		focusedcasting_state_chest
-26388	Glowy (NoColor)		focusedcasting_state_chest
-22579	Glowy (Orange)		focusedcasting_state_chest
-22581	Glowy (Purple)		focusedcasting_state_chest
-13466	Goblin Dragon Gun		FlameBreath, Immolate_State_Base
-8892	Goblin Rocket Boots	Gnomish Rocket Boots	RibbonTrail, Fire_Precast_Hand
-1776	Gouge	Rough Copper Bomb; Large Copper Bomb; Small Bronze Bomb; Big Bronze Bomb	ShadowWordBefuddle_Head, banish_chest_purple
-15529	Gout of Flame		
-30333	Green Arena Champion's Banner		GreenHordeFlag_spell
-30334	Green Arena Champion's Banner		GreenAllianceFlag_Spell
-7267	Grovel		
-52011	Guided Ley-Beam		CatMark, HuntersMark_Impact_Chest, DangerZone_W35_S30
-10737	Hail Storm		Frost_Nova_state
-24924	Hallow's End Candy		
-1022	Hand of Protection	Seal of Protection; Improved Blessing of Protection; Spirit Hammer; Aegis of Preservation	BlessingofProtection_Base
-755	Health Funnel	Reconstruct; Rebuild; Mend Dragon	Lifetap_State_Chest
-24203	Heart of Hakkar Banning		
+70014	Frost Nova	Shadow Nova II; Crash of Waves; Frost Hold; Lava Trap 1	AspectWolf_Impact_Head
+20370	Heal Rag		HealRag_State_Chest
 13608	Hooked Net	Net; Battle Net; Electrified Net; Net-o-Matic	Net_State
-59009	Horde Flag	Gold Arena Champion's Banner	GoldHordeFlag_spell
-17131	Hover		
 1130	Hunter's Mark		HuntersMark_Impact_Head, HuntersMark_Impact_Chest
-11426	Ice Barrier		iceshield_state
-28522	Icebolt		
-34751	Illumination Aura		IlluminationAura, portalofkathune
-348	Immolate	Chaos Shield; Flamestrike; Lightning Bolt Proc V; Ignite	Immolate_State_Base
-19695	Inferno		HuntersMark_Impact_Chest, DangerZone_W10_S30_Flame
+20374	Hunters Mark		HuntersMark_Impact_Head
 14751	Inner Focus		Magic_PreCast_Hand
-5570	Insect Swarm	Intruder of the Dream; Carrion Swarm; Venomous Vines	InsectSwarm_State_Chest
-25185	Itch		Poison_ImpactDot_Med_Base
-4504	Jeff Dummy 1		Cripple_State_Chest
-4505	Jeff Dummy 2		Fire_DOT_State_Chest
-46854	Joust		
-16451	Judge's Gavel	Shackles of the Legion	Banish_Chest, ChainsofIce_Low_Base
-24265	Killer Bees!		Corruption_ImpactDot_Med_Base
-28542	Life Drain		Shadow_Snare_High_base
-24100	Life Steal		Lifetap_State_Chest
-18800	Light Test		lighttest
-26550	Lightning Cloud		LightningStorm_Cloud_State
-324	Lightning Shield	Static Electricity; Lightning Barrier; Static Barrier; Crystal Spire	LightningShield_State_Base
-20475	Living Bomb		CatMark, CycloneFire_State, DangerZone_W35_S30
-28785	Locust Swarm		GiantInsectSwarm_State_Ground
-28786	Locust Swarm		GiantInsectSwarm_State_Chest
-20223	Magic Reflection		manashield_state_chest
+25185	Itch	Paralyze	Poison_ImpactDot_Med_Base
+18800	Lighttest		lighttest
 9084	Magic Stone Helmet		MagicStoneHelmet_Green
-24742	Magic Wings		parachute_wings_head
-24999	Malfurion's Shade		
-1463	Mana Shield	Arcane Bubble; Teleport to Azshara Tower; Teleport from Azshara Tower; Shield Generator	ManaShield_State_Base
-5677	Mana Spring		ManaInfuse_Base
-16191	Mana Tide	Mana Tree Replenishment; Curse of Tides	ManaInfuse_Base, AspectBeast_Impact_Head
-51166	Mark of the Highlord		Cripple_State_Chest, DangerZone_W18_S30
-6807	Maul	Cheap Shot; Stunning Smash; Stunning Smash II; Stunning Smash III	StunSwirl_State_Head
-2147	Mending		Rejuvenation_Impact_Base
-24594	Mesmerize		
+6767	Mark of Shame	Mark of Arlokk; Shameful Tactics!	CatMark, HuntersMark_Impact_Chest
 34740	Might of the Chieftain		Might_Of_The_Chieftain_State_Head
-605	Mind Control	Charm Beast; Dominate Mind; Cause Insanity; Gnomish Mind Control Cap	ShadowWordDominate_Chest
-15407	Mind Flay	Mana Funnel; Drain Mana; Feed Sarilus Effect; Curse of Mending	ManaFunnel_Impact_Chest, valentines_brokenheart
-23676	Minigun	Hold Rifle	
-47375	Molten Bulwark		movementimmunity_base
-9347	Mortal Strike		BloodLust_State_Hand
-28169	Mutating Injection		focusedcasting_state_chest
-24919	Nauseous		GreenGhost_state, AcidBreath
-13139	Net-o-Matic		
-31599	Netherwalk	Spirit Particles; Spirit Particles, big	
-51050	Nullified	Altered Cauldron Toxin	HarmUndeadAura_Base
-26552	Nullify		Banish_Chest
-24390	Opening		
-46266	Overclock	Power Infusion; Arcane Power; Mind Quickening; Blessing of the Bear God	arcanepower_state_chest
-25725	Paralyze		Poison_ImpactDot_Med_Base
+30200	Orb: Scythe Of Elune		ScytheOfElune_Base_Q
 6758	Party Fever		Food_HealEffect_Base
-17743	Peon Sleeping	Bruiser Sleeping	Sleep_State_Head
-2148	Periodic Shadow Storm		Shadow_Precast_Uber_Hand
-2834	Periodic Thunderclap		Lightning_PreCast_Low_Hand
-11020	Petrify		
-9806	Phantom Strike	Trelane's Freezing Touch; Drowning Death; Aquatic Miasma; Viscidus Slowed	
 51200	Phase Shifted	Winterax Champion	Gouge_Precast_State_Hand
-17512	Piccolo of the Flaming Fire		
-27568	Picnic Blanket Effect		
-27573	Picnic Feast		valentines_lookingforloveheart
-17250	Possess		
-51714	Power Overwhelming		
-28134	Power Surge		
-17	Power Word: Shield	Holy Shield; Uther's Light Effect; Jang'thraze; Harm Prevention Belt	HolyDivineShield_State_Base
-22969	Quest - Kodo Fade Out (DND)		
-21107	Ragnaros Submerge Fade		
-1719	Recklessness	Retaliation; Creeping Doom	Recklessness_Impact_Chest, StratholmeFireSmokeEmberS
-51189	Red Affinity	Brilliance Aura; Speak with Animals; Crystal Affinity; Green Affinity	BrillianceAura
-51081	Red Moon	Negative Charge; Red Owl Aura; Red Owl Aura Enraged	DisEnchant_PreCast_Hand
-9906	Reflection		Fear_State_Head
-22067	Reflection	Arcane Reflection	focusedcasting_state_chest
-10831	Reflection Field	Twisted Reflection; Ryson's All Seeing Eye	Banish_Chest
-57654	Reflection Protocol		DivineShield_Low_Base
-139	Renew	Mend Pet; Julie's Blessing; Flow of the Northspring; Crystal Restore	Renew_Base
-20066	Repentance		ShadowWordBefuddle_Head
+5215	Prowl	Stealth; Vanish; Disguise; Shadowstalker Stealth	NE_Glaive02
+22067	Reflection	Focused Casting; Focus; Mutating Injection; Arcane Reflection	focusedcasting_state_chest
+9906	Reflection (Fear)		Fear_State_Head
 20230	Retaliation		Retaliation_State_Chest
-26009	Rotate 360	Rotate -360	
-8225	Run Away!	Draconic Intimidation	Fear_State_Head
-52726	Rune of Combustion		Fire_ImpactDD_High_Chest, CycloneFire_State
-52725	Rune of Detonation		DisEnchant_PreCast_Hand, ArcaneExplosion_Base, BrillianceAura, ArcaneExplosion_Impact_Chest
-7812	Sacrifice	Divine Protection; Divine Shield; Shield of Reflection; Protective Shield	DivineShield_Low_Base
-22651	Sacrifice		EnslaveDemon_Impact_Head, EnslaveDemon_Impact_Chest
-26102	Sand Blast		CycloneEarth_State
-20716	Sand Breath	Poison Cloud; Ward of Laze; Creeping Mold; Silithid Swarm	BestowDisease_Impact_Chest
-25160	Sand Storm	Defensive Storm	SandVortex_State_Base
-2070	Sap	Crystal Flash; Recombobulate; Reckless Charge; Booze Spit	ShadowWordBefuddle_Head
-7997	Sap Might	Plague Mind; Immunity: Shadow; Cursed Blood; Presence of Might	
-30200	Scythe of Elune Visual Effect		ScytheOfElune_Base_Q
-47405	Searing Chains		
-47406	Searing Chains		SearingChains_Low_Base, watershield_state_base
+8225	Run Away!		Fear_State_Head
 6358	Seduction	Nagmara + Rocknot; Enchanting Lullaby; Temptress' Kiss; Dark Seduction	Seduction_State_Head
-33046	Seed of Corruption		Cripple_State_Chest, DangerZone_W15_S30_White
-57652	Self Destruction Protocol		Shadow_Precast_Uber_Base, Shadow_Snare_High_base
-14915	Self Visual - Sleep Until Cancelled (DND)		Sleep_State_Head
-9484	Shackle Undead		UnholyShackles_State_Base, AspectWolf_Impact_Head
-19595	Shadow and Frost Reflect		DivineShield_Low_Base, Shadow_Precast_Low_Hand
-22992	Shadow Flame		nefarianflamebreath
-23132	Shadow Reflector		shadowreflect_state_chest
 45600	Shadow Strikes	Adrenaline Rush; Wake Up Princess; Restless Strength; Adrenal Overload	adrenalinerush_cast_base
-15473	Shadowform	Shahram; Nefarian's Barrier; Shade of the Withermaw; Shadowveil	Shadow_Precast_Med_Base
-18137	Shadowguard	Unholy Shield; Shadow Shell; Shadow Shield; Mordresh's Shield	ShadowShield_State_Base
-26064	Shell Shield		HolyWordShield_State_Base
-16572	Shoot		
-7289	Shrink	Mind Soothe; Soothe Animal; Shadow Word: Befuddle; Summon Harvester Swarm	ShadowWordBefuddle_Head
-6726	Silence	Shadow Word: Silence; Sonic Burst; Piercing Screech; The Black Sleep	ShadowWordSilence_Breath
-29519	Silithyst		reddustcloud
-23335	Silverwing Flag		alliancectfflag_spell
+710	Shadow: Banish	Spirit Shock; Shackle Shatter; Forcefield Collapse; Demonic Sacrifice	Banish_Chest
+51677	Shadow: Blinding Haze	Sling Mud; Ink Spray; Sul'thraze; Dissolve Armor	Corruption_ImpactDot_Med_Base
+8127	Shadow: Brainwash	Shadow Word: Fumble; Darken Vision; Fumble; Enlightenment	ShadowWordFumble_Head
+28342	Shadow: Breath of Sargeras	Shadow Flame	nefarian_state_base
+58132	Shadow: Broken Will	Chains of Kel'Thuzad	EnslaveDemon_Impact_Chest
+4134	Shadow: Bruise	Cripple; Sludge; Vulnerable; Clenched Pinchers	Cripple_State_Chest, Cripple_State_Base
+17715	Shadow: Consuming Shadows	Self Destruction Protocol	Shadow_Precast_Uber_Base, Shadow_Snare_High_base
+172	Shadow: Corruption	Death and Decay; Sunder Soul; Sunder Soul II; Curse of Stalvan	Pestilence_Impact_Chest
+23642	Shadow: Corruption (Shadow)		Shadow_Precast_Uber_Base
+24910	Shadow: Corruption of the Earth		Cripple_State_Chest, GreenGhost_state
+19307	Shadow: Crystal of Zin-Malor		Shadow_ImpactDot_Med_Chest, Shadow_ImpactDD_Med_Base
+1714	Shadow: Curse of Tongues	Tainted Mind; Curse of Impotence; Curse of Mergothid; Curse of Manascale	CurseOfTongues_State_Chest
+52550	Shadow: Dark Harvest	Twisted Siphon	DarkHarvest_Impact_Chest_Q
+27177	Shadow: Defile	Brood Affliction: Black	Shadow_ImpactDot_Med_Head
+12627	Shadow: Disease Cloud	Radiation; Irradiated; Radiation Cloud; Radiation Poisoning	GreenGhost_state
+16007	Shadow: Draco-Incarcinatrix 900		Cripple_State_Chest
+689	Shadow: Drain Life	Mana Burn; Extract Essence; Draw of Thistlenettle; Soul Siphon	Lifetap_State_Chest
+12693	Shadow: Drain Life (Lifetap)	Soul Drain	Lifetap_State_Chest
+1120	Shadow: Drain Soul	Polymorphic Ray; Capture Spirit; Slave Drain; Thaumaturgy Channel	SoulFunnel_Impact_Chest
+1098	Shadow: Enslave Demon	Antu'sul's Minion; Possess; Sacrifice	EnslaveDemon_Impact_Head, EnslaveDemon_Impact_Chest
+34756	Shadow: Enveloping Shadows		Shadow_Precast_Uber_Hand, InsectSwarm_State_Chest
+5782	Shadow: Fear	Scare Beast; Daunting Growl; Intimidating Shout; Howl of Terror	Fear_State_Head, fear_state_base
+8326	Shadow: Ghost	Into the Rift; Ghost Dance; Shroud of Death; Fell Curse Effect	Ghost_state
+7084	Shadow: Ghost (Ghost)		Ghost_state
+1776	Shadow: Gouge	Rough Copper Bomb; Large Copper Bomb; Small Bronze Bomb; Big Bronze Bomb	ShadowWordBefuddle_Head, banish_chest_purple
+755	Shadow: Health Funnel	Reconstruct; Rebuild; Mend Dragon	Lifetap_State_Chest
+16451	Shadow: Judge's Gavel	Shackles of the Legion	Banish_Chest, ChainsofIce_Low_Base
+28542	Shadow: Life Drain	Soul Breaker	Shadow_Snare_High_base
+605	Shadow: Mind Control	Charm Beast; Dominate Mind; Cause Insanity; Gnomish Mind Control Cap	ShadowWordDominate_Chest
+24919	Shadow: Nauseous		GreenGhost_state, AcidBreath
+51050	Shadow: Nullified	Altered Cauldron Toxin	HarmUndeadAura_Base
+26552	Shadow: Nullify		Banish_Chest
+28126	Shadow: Purpleghost		purpleghost_state
+31951	Shadow: Redghost		redghost_state
+10831	Shadow: Reflection Field	Twisted Reflection; Ryson's All Seeing Eye	Banish_Chest
+20716	Shadow: Sand Breath	Poison Cloud; Ward of Laze; Creeping Mold; Silithid Swarm	BestowDisease_Impact_Chest
+9484	Shadow: Shackle Undead		UnholyShackles_State_Base, AspectWolf_Impact_Head
+22992	Shadow: Shadow Flame		nefarianflamebreath
+15473	Shadow: Shadowform	Shahram; Nefarian's Barrier; Consumption; Seed of Corruption	Shadow_Precast_Med_Base
+7289	Shadow: Shrink	Mind Soothe; Sap; Soothe Animal; Crystal Flash	ShadowWordBefuddle_Head
+6726	Shadow: Silence	Shadow Word: Silence; Sonic Burst; Piercing Screech; The Black Sleep	ShadowWordSilence_Breath
+24778	Shadow: Sleep	Aura of Nature; Crippling Fatigue	Sleep_State_Head, Banish_Chest
+24918	Shadow: Stink Trap	Disease Cloud; Drunken Pit Crew	GreenGhost_state
+70940	Shadow: The Big One	Rough Copper Bomb; Large Copper Bomb; Small Bronze Bomb; Big Bronze Bomb	banish_chest_purple
+7068	Shadow: Veil of Shadow	Gehennas' Curse; Mark of Kazzak; Shadow of Ebonroc; Veil of Darkness	Cripple_State_Chest
+6917	Shadow: Venom Spit	Spore Burst; Poisoned Harpoon; Venom Sting; Acid Splash	BestowDisease_Impact_Chest
 700	Sleep	Hibernate; Self Stun; Crystalline Slumber; Death Bed	Sleep_State_Head
-24778	Sleep	Aura of Nature; Crippling Fatigue	Sleep_State_Head, Banish_Chest
-20668	Sleepwalk	Dreamless Sleep; Greater Dreamless Sleep	Sleep_State_Head
 246	Slow	Stasis Effect; Earthbind; Thunder Clap; Thunderclap	Slow_Impact_Base
-8817	Smoke Bomb	Sneezing Fit; Krazek's Drug; Barleybrew Scalder; Smoke Cloud	
-16714	Smokey		
-26000	Snowball Cloud		SnowballPowdery_Impact_Base
-3120	Sol L		Ice_Precast_Uber_Head, ChainsofIce_Low_Base
-17506	Soul Breaker		Shadow_Snare_High_base
-16712	Special Brew		
-36760	Spiral of Hellfire		CycloneFire_State
-53219	Spirit of the Ancients	Bestial Wrath; Demonic Transformation; Berserk; Ancient Rage	
-18951	Spirit Particles (green)		GreenGhost_state
-28126	Spirit Particles (purple)		purpleghost_state
-31951	Spirit Particles (red, super big) (DND)		redghost_state
-31954	Spirit Particles, super big (DND)		Ghost_state
-25824	Spotlight		MoonBeam_Impact_Base
-10797	Starshards	Rain of Stars	starshards_impact_base
-14775	Stilled		
-24918	Stink Trap	Disease Cloud	GreenGhost_state
-11011	Stone Watcher of Norgannon Passive		HolyWordShield_State_Base
-10255	Stoned	Petrification; Thadius Spawn	
-4941	Stoneshield	Greater Stoneshield	
-8072	Stoneskin	Healing Stream; Healing Totem Aura; Strength of Earth; Frost Resistance	LesserHeal_Base
-25176	Strength of Ossirian		FireNova_State, BeastRageState
 6864	Strength of Stone	Skin of Rock; Stone Skin; Stoneform; Rooted Endurance	Kick_Chest_Impact
-11658	Sul'thraze	Seething Plague	Corruption_ImpactDot_Med_Base
-26332	Summon Mouth Tentacle		
-20374	Tag: Arrow		HuntersMark_Impact_Head
-20371	Tag: Green Glow		Lifetap_State_Chest
-20372	Tag: Hearts		Seduction_State_Head
-20367	Tag: Purple Cloud		Cripple_State_Chest
-20370	Tag: Red Glow		HealRag_State_Chest
-20373	Tag: Sleep		Sleep_State_Head
-23179	Taint of Shadow	Tainted by Shadow	
-19687	Tame Snow Leopard	Tame Beast; Tame Ice Claw Bear; Tame Large Crag Boar; Tame Adult Plainstrider	Seduction_State_Head, lowpolyfireanim
 19199	Tea	Raptor Punch	Food_HealEffect_Base, TankardA_SpellObject
-22690	Test Charge		
-59005	Thorn Gorge Flag		neutralctfflag_spell
-25777	Thorns		Thorns_Low_Chest, thorns_state_base, focusedcasting_state_chest
 24314	Threatening Gaze	Gaze of the Guardian	eyesofbeast_impact_head
-47403	Throw Glaive	Serrated Wound	BloodyExplosion
-21992	Thunderfury	Tendrils of Air	Cyclone_State
 5217	Tiger's Fury	Savage Rage; Battle Fury; Savagery; Attack	BeastRageState
-23310	Time Lapse	Paralyzing Poison; Freeze Anim; Time Stop; Aspect of Mar'li	
-1864	Torpor	Play Dead; Feign Death; Fake Death; Left for Dead	
-3263	Touch of Ravenclaw		ShadowWard_Impact_Chest
-9991	Touch of Zanzil		
-30179	Traveler's Backpack		backpack
-49027	Tremors of Ormanos		ConcussionSwirl_State_Head_Q
 10348	Tune Up		BeastRageState
-12241	Twin Colossals Teleport		Cyclone_State
-1856	Vanish	Stealth; Disguise; Prowl; Shadowstalker Stealth	NE_Glaive02
-7068	Veil of Shadow	Periodic Mana Burn; Gehennas' Curse; Mark of Kazzak; Shadow of Ebonroc	Cripple_State_Chest
 20050	Vengeance		vengeance_state_hand
-6917	Venom Spit	Spore Burst; Poisoned Harpoon; Venom Sting; Acid Splash	BestowDisease_Impact_Chest
 3260	Violent Shield Effect		SealOfWrath_Impact_Base
-25937	Viscidus Freeze		IcePrison_Base
-26036	Viscidus Slowed More		
 45	War Stomp	Stun; Trip; Kidney Shot; Hammer of Justice	StunSwirl_State_Head
-23333	Warsong Flag		hordectfflag_spell
-45527	Water Shield		watershield_state_base
-745	Web	Naraxis Web; Web II; Web III; Encasing Webs	Web_State
-26083	Whirlwind		Cyclone_State
-8516	Windfury Totem	Cyclone; Windfury Weapon; Sand Storm; Windreaper	Cyclone_State
-52796	Withered Defiling		BestowDisease_Impact_Chest, DangerZone_W12_S30_JaggedG
-19386	Wyvern Sting		Sleep_State_Head
+24742	Wings: Magic Wings		parachute_wings_head
 ]]
