@@ -1,127 +1,111 @@
-# 🦄 DMorph for OctoWoW
+# 🦄 DMorph 4.0 for OctoWoW
 
-![DMorph banner](docs/banner.png)
+![DMorph 4.0: become anything](docs/art/00-banner.jpg)
 
 ### Become anything. Ride anything. Wear anything. ✨
 
-**DMorph** is a free morph addon for WoW 1.12 (OctoWoW), **version 3.2.6**. Turn into a dragon 🐉, ride a mechanical chicken 🐔, swap your race 🧝, light your blade on fire 🔥, put on wings 🪽, make it snow in Orgrimmar ❄️, and dress up in any armour set in the game 🛡️, all from one slick purple window.
+**DMorph** is a free morph addon for WoW 1.12 (OctoWoW), **version 4.0**: the big re-release. 🎉 Turn into any of **24,000+ creatures** 🐉, play any of **23 races** 🧝, wear **3,520 Retail armour sets** 🛡️ and **11,683 weapons** ⚔️ (guns too! 🔫), light them up with **150 glows** ✨, ride **3,100+ mounts** 🐎, put on wings, hats and auras 🪽, turn your enemies into sheep in PvP 🐑 and spin the party-trick wheel with your friends 🎡. Everything from **Classic to Midnight**, in one window.
 
 > 🔒 **100% client-side and safe:** morphs only change what *you* and other DMorph users see. Everyone else, and the server, sees your real character.
 
-## ⬇️ [**DOWNLOAD DMORPH (ZIP)**](https://github.com/bdot89/DmorphOcto/releases/latest/download/DmorphOcto.zip)
+## ⬇️ Get it in one click: the [**Octo Installer**](https://github.com/bdot89/OctoInstaller/releases/latest) 📦
 
-Unzip, drop the **DmorphOcto** folder into your AddOns, done. Full steps below 👇 · 🌐 [Project page](https://bdot89.github.io/DmorphOcto/) · 📜 [All versions](https://github.com/bdot89/DmorphOcto/releases)
+1. **Close the game.** Download the [**Octo Installer**](https://github.com/bdot89/OctoInstaller/releases/latest), unzip it and run **Octo Installer.bat**.
+2. Open the **DMorph packs** tab. **Standard** (about 5 GB: all 23 races, weapons, glows, extras and armour) is ticked for you.
+3. Want more? Tick **Later armour** for your races, **Mounts** or **Creatures**.
+4. Had DMorph before? Tick **Also delete my old DMorph patches**.
+5. Press **Install**, start the game from OctoLauncher and type **/dmorph**. Done! 🎮
+
+It checks every file, carries on where it stopped if your connection drops, and puts in DMorph's helper DLL for you.
+
+Only want the addon? [**Download DmorphOcto.zip**](https://github.com/bdot89/DmorphOcto/releases/latest/download/DmorphOcto.zip) and see [How to install](#install) 👇 · 🌐 [Project page](https://bdot89.github.io/DmorphOcto/) · 📜 [All versions](https://github.com/bdot89/DmorphOcto/releases)
+
+![Install in one click](docs/art/11-installer.jpg)
 
 
-## 🚀 Want MORE? The Ported Pack
+## 🎉 What's new in 4.0
 
-**8,157** creatures · **2,193** mounts · **45,213** weapons & armour · **1,366** sets · **54** glows, plus wings, bags, cloaks, auras and Retail arrows, from **The Burning Crusade to Midnight**, right inside DMorph. Free and optional, and friends with the pack see your ported looks too 👯
+- 📦 **DMorph packs:** the old 40.5 GB of patches are now **54 packs, 29.8 GB**, every file stored once. Pick what you want in the **Octo Installer**; only changed packs download again.
+- 🖼️ **A whole new look:** the winged **World of MorphCraft** window, its own art on every page, expansion tiles from Classic to Midnight.
+- 🧝 **23 races:** the 10 of 1.12 plus **13 from later expansions**, each with its own skin, face and hair, wearing your gear and any set.
+- ✨ **Surface glows:** 48 glows now **paint the weapon itself**, like the newer expansions (helper v37).
+- ⚔️ **PvP morphs:** turn enemies into anything **when they cast, pop a cooldown or gain a buff**. A paladin bubbles? He's a priest in Tier 1 until it ends. Only on your screen.
+- 🎡 **Party tricks:** 13 roulettes and shows for **you, your group, or both**, plus **Triggers** that dress you when a buff, combat or stealth starts.
+- 🪽 **1,215 extras**, every one checked: wings, hats, held props, auras, banners, trails, halos...
+- 🛠️ **Rock solid:** no more popping (3.3.1), no loading-screen crash (3.2.9), 896 automatic tests.
 
-### 📦 [**Get them with the Octo Installer**](https://github.com/bdot89/OctoInstaller/releases/latest)
 
-Open the **Octo Installer**, go to the **DMorph packs** tab and press **Install**. Standard (about 5 GB) is ticked for you; add more armour or creatures if you like. More in [Ported Pack](#-ported-pack-optional) below 👇
+## 🖼️ The tour
+
+### 🧝 23 races to be
+![23 races](docs/art/02-races.jpg)
+
+### 🔫 Any weapon. Any race. Guns too.
+![Any weapon on any race](docs/art/03-weapons.jpg)
+
+### 🛡️ 3,520 Retail sets
+![3,520 Retail sets](docs/art/04-sets.jpg)
+
+### ✨ 150 new glows
+![150 new glows](docs/art/05-glows.jpg)
+
+### 🐎 3,100+ mounts and 24,000+ creatures
+![Mounts and creatures](docs/art/06-mounts.jpg)
+
+### ⚔️ PvP morphs
+![PvP morphs](docs/art/07-pvp.jpg)
+
+### 🎡 13 party tricks
+![Party tricks](docs/art/08-fun.jpg)
+
+### 🪽 1,215 extras and your own weather
+![Extras and weather](docs/art/09-extras.jpg)
+
+### 🪟 One window, twelve pages
+![Every page of the window](docs/art/10-window.jpg)
+
+
+## 🕰️ How we got here
+
+About **200 hours over 50 days**: 249 commits, 37 versions of our own helper DLL, 58,154 lines of Lua, a 22,621-line model converter, 572,995 files packed and 896 automatic tests. 💪
+
+![The work behind it](docs/art/12-the-work.jpg)
+
+The whole story, page by page:
+
+| | |
+|---|---|
+| ![Timeline 1](docs/art/timeline-1.jpg) | ![Timeline 2](docs/art/timeline-2.jpg) |
+| ![Timeline 3](docs/art/timeline-3.jpg) | ![Timeline 4](docs/art/timeline-4.jpg) |
+| ![Timeline 5](docs/art/timeline-5.jpg) | |
+
 
 ## 🌟 What you get
 
 | | |
 |---|---|
-| 🐲 **16,000+ creatures** | 13,000+ different models, every one in the game, with turning 3D previews, search, and filters for bosses 👑, rares 💎 and mounts |
-| 🐎 **950 mounts** | Any of 950 mount models (3,143 with the pack), or any other model, as the look of your mount, from Ashes of Al'ar 🔥🦅 to a giant crab. Mount and dismount with your own keys |
-| 🧝 **Every race and gender** | With real skin colours, faces, hair styles, hair colours and beards. You keep your own faction, languages, flight paths and reputation |
-| 🗡️ **13,000+ items & 351 sets** | Every weapon and armour piece, and whole sets in one click. Hover to try it on first |
-| ✨ **Weapon glows** | Crusader, Fiery, Icy and every other enchant glow in the game, on any weapon |
-| 🪽 **Extras** | Spell looks worn on top of everything (Shadowform, shields, auras), and any missile for your bow, gun or wand. With the pack: wings, bags, quivers, banners, 3D cloaks, trails, orbs and halos |
-| 👙 **Slutmog** | Every revealing piece in one list, plus **Birthday suit** 🎂 and **Invisible** slots |
+| 🐲 **24,000+ creatures** | 16,674 classic creatures and 8,157 from later expansions, with turning 3D previews, search, and filters for bosses 👑, rares 💎 and mounts |
+| 🐎 **3,100+ mounts** | 950 classic mount models and 2,193 later ones, or any other model, as the look of your mount. Mount and dismount with your own keys |
+| 🧝 **23 races** | Every race and gender with real skin colours, faces, hair styles and beards, 13 of them from later expansions. You keep your own faction, languages, flight paths and reputation |
+| 🛡️ **3,520 Retail sets** | Every colour, sorted by expansion, refitted for every race, plus the game's own 351 sets. Hover to try one on |
+| ⚔️ **11,683 Retail weapons** | Any weapon one- or two-handed, dual-wield two-handers, 428 guns, 752 bows, 88 crossbows, 384 wands and 186 shots |
+| ✨ **150 glows** | 102 Retail glows and 48 surface glows on any weapon, plus every enchant glow of the game |
+| 🪽 **1,215 extras** | Auras, elements, held props, hats, shadows, banners, cloaks, bags, wings, trails, orbs, halos, quivers and horns |
+| ⚔️ **PvP morphs** | Rules that turn other players into any look while a spell, cooldown or aura is up |
+| 🎡 **Party tricks & Triggers** | 13 tricks for you and your group; loadouts that go on by themselves |
 | ⛈️ **Weather & time of day** | Rain, snow or a sandstorm 🌪️, dawn 🌅, noon ☀️, dusk 🌇 or midnight 🌙, in every zone |
 | 📏 **Your size** | From a tiny 25% 🐭 to a towering 300% 🦖 |
-| 👗 **Loadouts & favourites** | Save whole looks ⭐ and star your best finds, shared by all your characters |
+| 👗 **Loadouts & favourites** | Save whole looks ⭐, drag them onto your action bar, shared by all your characters |
 | 👯 **Share with friends** | Other DMorph users see your model, items, mount skin and size, and you see theirs |
-| 🚀 **Optional ported packs** | Thousands more creatures, mounts, armour, sets and glows from The Burning Crusade to Midnight, with sharper HD body textures and real 3D armour pieces |
 
 Your look stays through /reload, loading screens and logging in. 💾
 
 
-## 📸 Screenshots
-
-One window and your character front and centre: the dressing room on the left always shows you as you'll look in the world, with your weapons and every race one click away under it, and every list has its own preview box that turns, zooms and moves, so you see everything before you click it. 👀 The window opens on **My look**: everything you have on, your glows, extras and saved loadouts, each a click away from changing. The tabs: My look · Sets · Items (+ Slutmog) · Extras · Glows · Models (+ Favourites) · Races · Mounts · Loadouts · World.
-
-> 📷 Some screenshots below still show the window from before 3.0.
-
-### 🐲 Models: become anything
-![Models tab](docs/models.jpg)
-
-16,000+ creatures to become (13,000+ different models, every one in the game), plus 8,157 more from later expansions with a ported pack. Search by name, sort A-Z or by ID, filter for bosses, rares or mounts, and watch each one turn in the preview before you commit. Grow or shrink yourself from 25% to 300% with the size slider. Here: Supremus, at 125%. 😈
-
-### 🐎 Mounts: ride anything
-![Mounts tab](docs/mounts.jpg)
-
-Pick any model as the skin for all your mounts, or for just one of them. It goes on the moment you mount and comes off when you get down, and you still use your own mount keys. 950 mount models to choose from, and 3,143 with the pack (2,193 more), from Ashes of Al'ar to the Venomous Gladiator's Goredrake turning in the preview. 🐉
-
-### 🧝 Races: any race, still you
-![Races tab](docs/races.jpg)
-
-Every race and gender, wearing your own face, skin and hair. The arrows step through real skin colours, faces, hair styles, hair colours and facial hair, and the dice 🎲 rolls a whole new look. Your faction, languages, flight paths and reputation stay your own, so a Horde character can be a dwarf and still talk to Orgrimmar.
-
-### ✨ Glows: every enchant, any weapon
-![Glows tab](docs/glows.jpg)
-
-Every weapon glow in the game for main hand, off hand and ranged. With the pack, 54 more from The Burning Crusade onwards: Sunfire, Mongoose, Berserking, Crackling Lightning ⚡, Jade Spirit, Rune of Razorice and more. Hover one and the preview puts it on your weapon.
-
-### 🪽 Extras: wear more on top
-
-Spell looks worn over everything else, several at once: Shadowform, shields, auras and glows from the game itself. **Arrows** and **Missiles** change what your bow, gun, crossbow or wand shoots, from flaming arrows to a fire bolt. With the pack there's far more: wings, bags, quivers, banners, 3D cloaks, flower trails, elements, horns, orbs and halos, plus Retail's legendary arrows (Thori'dal, Rae'shalare...). Other DMorph users see them too.
-
-### 🗡️ Items: every weapon and armour piece
-![Items tab](docs/items.jpg)
-
-13,000+ weapons and armour pieces, and 45,213 more with the pack. Filter by slot, type, quality and source, hover to try it on, click to wear it. **Invisible** 👻 hides a slot completely. Here: the Scythe of Elune, on a dwarf.
-
-### 👙 Slutmog: show some skin
-![Slutmog tab](docs/slutmog.jpg)
-
-Every revealing piece in one list: chests, shirts, legs and feet, measured from how much body each one actually covers, not guessed from its name. Chainkinis, halter tops, loincloths, tropical skirts 🌺 and airy sandals, plus OctoWoW's invisible Unseen Fashion pieces. Hit **Birthday suit** 🎂 and build your look up from bare skin.
-
-### 🛡️ Sets: a whole outfit in one click
-![Sets tab](docs/sets.jpg)
-
-351 sets, and 1,717 with the pack, sorted by expansion with every colour of a set under it. One click wears every piece, and the slots a set doesn't cover go bare, so your own gear never peeks through. Hover a set to see every piece on your character first.
-
-### 👗 Loadouts: save your looks
-![Loadouts tab](docs/wardrobe.jpg)
-
-Save your whole look as a loadout: model, items, glows, extras, missile, mount skin and size. Loadouts are shared by all your characters and come back in one click, also from My look.
-
-### ⭐ Favourites: your best finds at hand
-![Favourites tab](docs/favourites.jpg)
-
-Right-click any model or mount skin to star it. Your favourites follow you to every character.
-
-### ⛈️ World: your sky, your time
-![World tab](docs/weather.jpg)
-
-Clear skies, rain 🌧️, snow ❄️ or a sandstorm 🌪️, from light to heavy, and any time of day: dawn, noon, dusk or midnight. It stays on in every zone, and only you see it.
-
-### 🌍 Out in the world
-![In the world](docs/world.jpg)
-![More morphs](docs/morphs.jpg)
-
-Other DMorph users see your model, items, mount skin and size, and you see theirs. 👯
-
-With a ported pack (optional, see below) 🚀:
-
-![A ported goblin gunner mount](docs/ported-gunner.jpg)
-![A ported war machine mount in Orgrimmar](docs/ported-mount.jpg)
-![Crackling Lightning glow on a ported sword](docs/ported-glow.jpg)
-![Ported armour and weapons](docs/ported-armour.jpg)
-![Ported winged shoulders and a glowing sword](docs/ported-glow.webp)
-![A ported set and greatsword](docs/ported-pandaria.jpg)
-![A ported flying machine](docs/ported-owl.jpg)
-![A ported jet bike](docs/ported-jetbike.jpg)
-
+<a name="install"></a>
 
 ## 🛠️ How to install
 
-It takes about two minutes. ⏱️
+It takes about two minutes. ⏱️ The **Octo Installer** (see the top) does steps 2 and 3 for you, and puts in the packs.
 
 ### Step 1: Turn on VanillaHelpers ✅
 
@@ -238,13 +222,13 @@ Item slots: 1 head, 3 shoulder, 4 shirt, 5 chest, 6 waist, 7 legs, 8 feet, 9 wri
 - Mount skins go on when you mount and come off when you dismount. Flight master birds keep their own look.
 - Picked faces are only on your own screen for now. Weapon glows show to other DMorph users with 2.23 or newer (glows from the Ported Pack only to friends who have it).
 - Shapeshifting shows your morph instead of the form. Reset your model first if you want the form.
-- Models, glows and races from The Burning Crusade onwards aren't in the 1.12 game files. A ported pack (below) adds many models, items and glows; later races can't be added.
+- Models, glows and races from The Burning Crusade onwards aren't in the 1.12 game files. The packs (below) add them: models, items, glows and 13 later races.
 - A ported item borrows a normal item while it's on you. The first time you wear one after logging in, the game may still be loading that item: click it again a second later.
 
 
 ## 🚀 Ported Pack (optional)
 
-Want a LOT more models? The ported packs add later-expansion looks to DMorph: **8,157 creature looks** (2,193 of them mounts), **12,798 weapons and shields**, **32,415 armour looks**, **1,366 armour sets** (sorted by expansion, every colour), **54 weapon glows**, wings, bags, cloaks, auras, hats, held props and Retail arrows for Extras, real 3D armour pieces and sharper HD body textures. They show in DMorph's lists under **Ported (later expansions)**.
+Want a LOT more models? The ported packs add later-expansion looks to DMorph: **8,157 creature looks** (2,193 of them mounts), **13 more races**, **11,683 weapons and shields**, **33,530 armour looks**, **3,520 armour sets** (sorted by expansion, every colour), **150 weapon glows** (48 of them paint the weapon itself), wings, bags, cloaks, auras, hats, held props and Retail arrows for Extras, real 3D armour pieces and sharper HD body textures. They show in DMorph's lists under **Ported (later expansions)**.
 
 **How to get them:**
 

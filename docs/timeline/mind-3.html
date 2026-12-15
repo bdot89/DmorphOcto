@@ -1,0 +1,55 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><link rel="stylesheet" href="mm.css"></head><body>
+<div class="title"><b>DMorph</b> <span>· 13 new playable races</span></div><div class="pg">14–15 DEC 2026 · PAGE 3 / 5</div>
+<div class="hub"><h1>Ported races</h1><p>Draenei first, then 12 more in one night · race 11 → 23</p></div>
+
+<div class="card TL" style="--c:#72F92B"><h2>🧬 How a race is built<span class="when">STEP BY STEP</span></h2><ul>
+<li><i class="s">1</i><span>Retail <b>HD body</b> + its skeleton folded into one 1.12 model</span></li>
+<li><i class="s">2</i><span>Skin re-cut from Retail's <b>1024×512</b> layout to 1.12's</span></li>
+<li><i class="s">3</i><span>Trimmed to fit 1.12's <b>65,536-index</b> limit (seams kept)</span></li>
+<li><i class="s">4</i><span>Bones split <b>≤55 per part</b> so hips draw in the world</span></li>
+<li><i class="s">5</i><span>Race + look tables added, <b>sorted the way 1.12 reads them</b></span></li>
+<li><i class="s">6</i><span><b>1,500 Retail helms</b> + every armour piece refit per race</span></li></ul>
+<div class="pics"><div class="tile hi" data-src="src/r-draeneif.png" data-full="2560,1600" data-crop="0,0,1150,1600"><div class="tag g">DRAENEI · RACES TAB</div><div class="cap">Own skin, face, hair <b>+ your gear</b></div></div>
+<div class="tile" data-src="src/r-armour.png" data-full="2560,1600" data-crop="650,450,1500,1150"><div class="tag t">FULL ARMOUR</div></div></div></div>
+
+<div class="card TM" style="--c:#43FADD"><h2>🌍 One night, 12 races<span class="when">15 DEC</span></h2>
+<div class="chips"><span><em>12</em>Worgen</span><span><em>13</em>Pandaren</span><span><em>14</em>Nightborne</span><span><em>15</em>Highmountain</span><span><em>16</em>Void Elf</span><span><em>17</em>Lightforged</span><span><em>18</em>Zandalari</span><span><em>19</em>Kul Tiran</span><span><em>20</em>Dark Iron</span><span><em>21</em>Vulpera</span><span><em>22</em>Mag'har</span><span><em>23</em>Mechagnome</span></div>
+<div class="stat"><div><b>26</b><small>bodies</small></div><div><b>335–407</b><small>animations each</small></div><div><b>1,500</b><small>helms per race</small></div></div>
+<div class="pics"><div class="tile hi" data-src="src/r-racetab.png" data-full="2560,1600" data-crop="10,0,1360,760"><div class="tag g">RACES TAB</div></div></div></div>
+
+<div class="card TR" style="--c:#CB70FF"><h2>📸 In Orgrimmar<span class="when">15 DEC</span></h2>
+<div class="grid">
+<div class="tile" data-src="src/r-pandarenf.png" data-full="2560,1600" data-crop="1010,680,520,580"><div class="cap">Pandaren</div></div>
+<div class="tile" data-src="src/r-vulpera.png" data-full="2560,1600" data-crop="900,500,760,1100"><div class="cap">Vulpera</div></div>
+<div class="tile" data-src="src/r-mechagnome.png" data-full="2560,1600" data-crop="650,250,900,1150"><div class="cap">Mechagnome</div></div>
+<div class="tile" data-src="src/r-zandalari.png" data-full="2560,1600" data-crop="800,100,1500,1500"><div class="cap">Zandalari</div></div>
+<div class="tile" data-src="src/r-kultiran.png" data-full="2560,1600" data-crop="1000,600,700,900"><div class="cap">Kul Tiran</div></div>
+<div class="tile" data-src="src/r-worgen.png" data-full="2560,1600" data-crop="750,250,1100,1250"><div class="cap">Worgen</div></div>
+</div></div>
+
+<div class="card BL" style="--c:#FFB03B"><h2>💥 Crash by crash<span class="when">14–15 DEC</span></h2><ul>
+<li><i>Test 1</i><span>Crash + <b>everyone's faces broke</b> → look tables sorted</span></li>
+<li><i>Load</i><span>Divide by zero → <b>no part with 0 bones</b></span></li>
+<li><i>Skins</i><span>Stepping skins crashed → colour lists filled</span></li>
+<li><i>Mecha</i><span>No animations → <b>parent skeletons merged</b></span></li>
+<li><i>Events</i><span>Event ranges per animation → all 26 bodies <b>OK</b></span></li></ul>
+<div class="pics"><div class="tile bad" data-src="src/b-face.png" data-full="739,645"><div class="tag r">BROKEN FACE</div></div>
+<div class="tile hi" data-src="src/b-facegood.png" data-full="568,442"><div class="tag g">FIXED</div></div></div></div>
+
+<div class="card BM" style="--c:#FF6FB5"><h2>✂ Body clean-up<span class="when">15 DEC</span></h2><ul>
+<li><i>Flaps</i><span><b>Dark flap</b> at the crotch: Retail's extra parts dropped</span></li>
+<li><i>Feet</i><span>Toes poked through boots → <b>under-boot feet</b></span></li>
+<li><i>Hair</i><span>Striped scalps → hair pictures tiled</span></li>
+<li><i>Faces</i><span>Palette pictures: <b>no black faces</b></span></li>
+<li><i>Ears</i><span>Worgen ears + Mechagnome limbs back</span></li></ul>
+<div class="pics"><div class="tile bad" data-src="src/b-flap.png" data-full="873,415" data-crop="130,0,620,415"><div class="tag r">THE FLAP</div></div>
+<div class="tile hi" data-src="src/b-facegood2.png" data-full="526,487"><div class="tag g">CLEAN</div></div></div></div>
+
+<div class="card BR" style="--c:#5AA9FF"><h2>⚔ Gear on new bodies<span class="when">15 DEC</span></h2><ul>
+<li><i>Draw</i><span>Weapons <b>draw + sheathe</b>: events rebuilt</span></li>
+<li><i>Round 3</i><span>Sheathe points moved to the <b>shoulder bones</b></span></li>
+<li><i>Size</i><span>patch-Z near 1.12's limit → tables only, models split out</span></li>
+<li><i>Sets</i><span>"<b>Fits my race</b>": never forced shapes</span></li></ul>
+<div class="pics"><div class="tile hi" data-src="src/r-pandarenarmour.png" data-full="2560,1600" data-crop="800,450,1050,1150"><div class="tag g">PANDAREN IN ARMOUR</div></div>
+<div class="tile" data-src="src/r-white.png" data-full="2560,1600" data-crop="880,420,780,1180"><div class="tag t">BARE BODY</div></div></div></div>
+<script src="crop.js"></script><script src="links.js"></script></body></html>

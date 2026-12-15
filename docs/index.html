@@ -3,187 +3,183 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>DMorph for OctoWoW</title>
-<meta name="description" content="Free morph addon for WoW 1.12 (OctoWoW): become any creature, ride any mount, wear any item.">
-<!-- What Discord (and other sites) show when the link is posted. Discord cuts the
-     description at about 350 characters: keep it under that, the pack line last.
-     Change ?v= on the image after a new banner, so Discord fetches it again.
-     This page follows README.md section by section, with the same words: change both together. -->
+<title>DMorph 4.0 for OctoWoW · become anything</title>
+<meta name="description" content="DMorph 4.0, the free morph addon for WoW 1.12 (OctoWoW): 24,000+ creatures, 23 races, 3,520 Retail sets, 11,683 weapons, 150 glows, 3,100+ mounts, PvP morphs and party tricks.">
+<!-- What Discord (and other sites) show when the link is posted. Discord cuts the description at about
+     350 characters. Change ?v= on the image after a new banner, so Discord fetches it again.
+     This page follows README.md (same numbers and words): change both together.
+     The posters and banners are made from docs/src/release/*.html by render.ps1. -->
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Free addon for WoW 1.12 · OctoWoW">
-<meta property="og:title" content="🦄 DMorph v3.1: become any creature, ride any mount, wear any item ✨">
-<meta property="og:description" content="🐲 16,000+ creatures to become, 3D previews&#10;🐎 950 mounts, any look on your own mount&#10;🧝 Real skin, face &amp; hair for every race&#10;🗡️ 13,000+ items, 351 sets, weapon glows ✨&#10;⛈️ Weather, time of day &amp; your size&#10;👯 Friends with DMorph see your morphs&#10;🚀 Want MORE? Optional pack: 8,157 creatures, 2,193 mounts, 45,213 items, 1,366 sets, wings">
+<meta property="og:title" content="🦄 DMorph 4.0: become anything ✨ the big re-release">
+<meta property="og:description" content="🐲 24,000+ creatures · 🧝 23 races, 13 new&#10;🛡️ 3,520 Retail sets · ⚔️ 11,683 weapons, guns on any race&#10;✨ 150 glows that light up the weapon&#10;🐎 3,100+ mounts · 🪽 1,215 extras&#10;⚔️ PvP morphs · 🎡 13 party tricks&#10;📦 One click with the Octo Installer">
 <meta property="og:url" content="https://bdot89.github.io/DmorphOcto/">
-<meta property="og:image" content="https://bdot89.github.io/DmorphOcto/banner.png?v=2221">
-<meta property="og:image:type" content="image/png">
+<meta property="og:image" content="https://bdot89.github.io/DmorphOcto/art/00-social.jpg?v=400">
+<meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1280">
 <meta property="og:image:height" content="640">
-<meta property="og:image:alt" content="DMorph for OctoWoW: three friends morphed in glowing armour and a winged mount, with the features and numbers">
+<meta property="og:image:alt" content="DMorph 4.0: the winged World of MorphCraft logo over a group of morphed players in glowing armour">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://bdot89.github.io/DmorphOcto/banner.png?v=2221">
+<meta name="twitter:image" content="https://bdot89.github.io/DmorphOcto/art/00-social.jpg?v=400">
 <meta name="theme-color" content="#b44cff">
 <style>
-:root{--bg:#0c0a11;--panel:#16111f;--panel2:#1d1529;--text:#f1ecff;--dim:#b3a7cb;
- --fel:#72f92b;--fel2:#9ffe3c;--pur:#b44cff;--pur2:#cb70ff;--pur3:#d192fd;--teal:#43fadd}
+:root{--bg:#0b0714;--panel:#140c20;--panel2:#1d1229;--text:#f1ecff;--dim:#bba6e6;
+ --fel:#72f92b;--pur:#b44cff;--pur2:#cb70ff;--teal:#43fadd;--gold:#ffc94d;--pink:#ff5fa2;--blue:#4da3ff;--red:#ff5a4d}
 *{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
 body{background:
-  radial-gradient(ellipse 900px 520px at 85% 0%,rgba(180,76,255,.22),transparent 70%),
-  radial-gradient(ellipse 700px 500px at 0% 0%,rgba(114,249,43,.12),transparent 70%),var(--bg);
- color:var(--text);font:17px/1.55 "Segoe UI",system-ui,-apple-system,sans-serif}
-main{max-width:1060px;margin:0 auto;padding:28px 16px 48px}
-a{color:var(--fel2)}
-.banner{display:block;width:100%;height:auto;border-radius:10px;border:2px solid transparent;
- background:linear-gradient(var(--bg),var(--bg)) padding-box,linear-gradient(90deg,var(--fel2),var(--teal),var(--pur2),var(--pur)) border-box;
- box-shadow:-12px 0 30px -10px rgba(114,249,43,.5),12px 0 30px -10px rgba(180,76,255,.6),0 18px 40px rgba(0,0,0,.6)}
-h1{font:900 40px/1.15 "Segoe UI Black","Segoe UI",sans-serif;margin:26px 0 2px;letter-spacing:-.5px}
-.d{color:var(--fel2);text-shadow:0 0 18px rgba(114,249,43,.6)}.m{color:var(--pur2);text-shadow:0 0 18px rgba(180,76,255,.7)}
-.slogan{font-size:22px;font-weight:700;color:#fff}
-.lead{margin-top:8px;color:#e6defa}
-.safe{margin-top:12px;padding:10px 14px;border-left:3px solid var(--teal);background:rgba(67,250,221,.06);border-radius:0 6px 6px 0;color:#dff}
-.buttons{display:flex;flex-wrap:wrap;gap:12px;margin:22px 0 6px}
-.btn{display:inline-block;padding:11px 20px;border-radius:10px;font-weight:700;text-decoration:none;color:#fff;border:2px solid transparent;
- background:linear-gradient(var(--panel2),var(--panel2)) padding-box,linear-gradient(90deg,var(--fel2),var(--teal),var(--pur2),var(--pur)) border-box}
-.btn.main{background:linear-gradient(90deg,#4fc21c,#2f9e8a 50%,#8f34d6) padding-box,linear-gradient(90deg,var(--fel2),var(--teal),var(--pur2),var(--pur)) border-box;
- box-shadow:-8px 0 20px -6px rgba(114,249,43,.6),8px 0 20px -6px rgba(180,76,255,.7)}
-.btn.discord{background:linear-gradient(#5865f2,#4752c4) padding-box,linear-gradient(90deg,#8ea1ff,#5865f2) border-box}
-.under{font-size:15px;color:var(--dim)}
-h2{font:800 26px/1.2 "Segoe UI",sans-serif;margin:38px 0 14px;color:#fff}
-h2 .hl{background:linear-gradient(90deg,var(--fel2),var(--teal),var(--pur3));-webkit-background-clip:text;background-clip:text;color:transparent}
-h3{font-size:19px;margin:0 0 6px;color:#fff}
-.pack{margin-top:30px;padding:18px 22px;border-radius:12px;border:2px solid transparent;
- background:linear-gradient(135deg,rgba(60,20,100,.92),rgba(22,14,36,.95) 60%,rgba(30,70,20,.85)) padding-box,
-            linear-gradient(90deg,var(--fel2),var(--teal),var(--pur2),var(--pur)) border-box;
- box-shadow:-12px 0 28px -10px rgba(114,249,43,.55),12px 0 28px -10px rgba(180,76,255,.7)}
-.pack h2{margin:0 0 8px}
-.nums{display:flex;flex-wrap:wrap;gap:8px 22px;margin:6px 0 10px}
-.nums div b{display:block;font:900 30px/1 "Segoe UI Black","Segoe UI",sans-serif;color:var(--fel2);text-shadow:0 0 12px rgba(114,249,43,.5)}
-.nums div span{font-size:15px;color:#e6d8ff}
-b.g{color:var(--fel2)}
-.features{list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:10px 18px}
-.features li{background:var(--panel);border:1px solid #2b1f3d;border-radius:8px;padding:11px 14px}
-.features li>b{display:block;color:#fff;font-size:17px}
-.features li span{color:var(--dim);font-size:15.5px}
-.intro{color:#e6defa;margin-bottom:16px}
-.tabs{display:grid;grid-template-columns:repeat(auto-fit,minmax(470px,1fr));gap:18px}
-.tab{background:var(--panel);border:1px solid #2b1f3d;border-radius:10px;overflow:hidden}
-.tab img{display:block;width:100%;height:auto;border-bottom:1px solid #2b1f3d}
-.tab div{padding:12px 15px 14px}
-.tab p{color:var(--dim);font-size:15.5px}
-.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px;margin-top:14px}
-.gallery img{display:block;width:100%;height:auto;border-radius:8px;border:1px solid #2b1f3d}
-.wide img{display:block;width:100%;height:auto;border-radius:8px;border:1px solid #2b1f3d;margin-top:14px}
-.steps{counter-reset:s;list-style:none;display:grid;gap:12px}
-.steps>li{background:var(--panel);border:1px solid #2b1f3d;border-radius:10px;padding:14px 16px 14px 62px;position:relative}
-.steps>li:before{counter-increment:s;content:counter(s);position:absolute;left:16px;top:13px;width:32px;height:32px;border-radius:8px;
- font:900 18px/32px "Segoe UI Black","Segoe UI",sans-serif;text-align:center;color:#0c0a11;background:linear-gradient(135deg,var(--fel2),var(--teal) 55%,var(--pur2))}
-.steps p,.steps ul{color:#e2d9f5;font-size:16px}
-.steps ul{margin:6px 0 0 18px}
-.warn{margin-top:8px;padding:8px 12px;border-left:3px solid #ffcc33;background:rgba(255,204,51,.07);border-radius:0 6px 6px 0;color:#ffe9a8;font-size:15.5px}
-code{background:#251b35;padding:1px 6px;border-radius:4px;font-size:15px;color:#fff}
-.note{margin-top:12px;color:var(--dim);font-size:15.5px}
-footer{margin-top:40px;color:var(--dim);font-size:14px;border-top:1px solid #2b1f3d;padding-top:14px}
+  radial-gradient(ellipse 1000px 600px at 85% 0%,rgba(180,76,255,.25),transparent 70%),
+  radial-gradient(ellipse 800px 600px at 0% 10%,rgba(114,249,43,.10),transparent 70%),var(--bg);
+ color:var(--text);font:17px/1.6 "Segoe UI",system-ui,-apple-system,sans-serif}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;background-image:radial-gradient(rgba(203,112,255,.10) 1.4px,transparent 1.4px);background-size:28px 28px}
+main{position:relative;max-width:1180px;margin:0 auto;padding:22px 18px 60px}
+a{color:var(--fel)}
+img{display:block;max-width:100%;height:auto}
+.banner{width:100%;border-radius:14px;border:2px solid transparent;
+ background:linear-gradient(var(--bg),var(--bg)) padding-box,linear-gradient(90deg,var(--fel),var(--teal),var(--pur2),var(--pur)) border-box;
+ box-shadow:-14px 0 34px -12px rgba(114,249,43,.5),14px 0 34px -12px rgba(180,76,255,.65),0 20px 44px rgba(0,0,0,.6)}
+nav{position:sticky;top:0;z-index:5;display:flex;flex-wrap:wrap;gap:6px 18px;justify-content:center;padding:10px;margin:14px 0 0;
+ background:rgba(11,7,20,.86);backdrop-filter:blur(8px);border-bottom:1px solid rgba(203,112,255,.25)}
+nav a{color:var(--dim);text-decoration:none;font-weight:700;font-size:15px}nav a:hover{color:#fff}
+h1{font:900 46px/1.1 "Segoe UI Black","Segoe UI",sans-serif;margin:28px 0 6px;letter-spacing:-.5px;text-align:center}
+h1 em{font-style:normal;color:var(--fel);text-shadow:0 0 22px rgba(114,249,43,.6)}
+.slogan{text-align:center;font-size:22px;font-weight:700;color:#fff}
+.lead{max-width:860px;margin:10px auto 0;text-align:center;color:#e6dcff}
+.safe{max-width:860px;margin:16px auto 0;padding:10px 14px;border-left:3px solid var(--teal);background:rgba(67,250,221,.06);border-radius:0 8px 8px 0;color:#dff}
+.buttons{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin:24px 0 8px}
+.btn{display:inline-block;padding:12px 22px;border-radius:12px;font-weight:800;text-decoration:none;color:#fff;border:2px solid transparent;
+ background:linear-gradient(var(--panel2),var(--panel2)) padding-box,linear-gradient(90deg,var(--fel),var(--teal),var(--pur2),var(--pur)) border-box}
+.btn.main{background:linear-gradient(90deg,#4fc21c,#2f9e8a 50%,#8f34d6) padding-box,linear-gradient(90deg,var(--fel),var(--teal),var(--pur2),var(--pur)) border-box;
+ box-shadow:-8px 0 22px -6px rgba(114,249,43,.6),8px 0 22px -6px rgba(180,76,255,.7)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:30px 0 10px}
+.stat{text-align:center;padding:14px 8px;border-radius:14px;background:var(--panel);border:2px solid var(--c);box-shadow:0 0 18px -4px var(--c)}
+.stat b{display:block;font:900 34px/1.1 "Segoe UI Black","Segoe UI",sans-serif;color:var(--c)}
+.stat small{color:#e6dcff;font-weight:600}
+h2{font:900 32px/1.2 "Segoe UI Black","Segoe UI",sans-serif;margin:56px 0 14px;text-align:center}
+h2 em{font-style:normal;color:var(--pur2)}
+.sub{text-align:center;color:var(--dim);max-width:820px;margin:-6px auto 20px}
+.new{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.new div{padding:14px 16px;border-radius:12px;background:var(--panel);border-left:4px solid var(--c)}
+.new b{color:#fff}
+.posters{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+.poster{margin:0;border-radius:14px;overflow:hidden;background:var(--panel);border:2px solid var(--c);box-shadow:0 0 26px -8px var(--c)}
+.poster a{display:block}
+.poster img{width:100%;aspect-ratio:1;object-fit:cover;transition:transform .25s}
+.poster a:hover img{transform:scale(1.02)}
+.poster figcaption{padding:10px 14px 12px;color:#e6dcff;font-size:15.5px}
+.poster figcaption b{display:block;color:#fff;font-size:18px}
+.wide{grid-column:1/-1}
+.steps{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start}
+ol.big{list-style:none;counter-reset:s;display:grid;gap:10px}
+ol.big li{counter-increment:s;display:flex;gap:14px;align-items:center;padding:12px 14px;border-radius:12px;background:var(--panel);border:2px solid var(--c)}
+ol.big li:before{content:counter(s);flex:none;width:40px;height:40px;border-radius:50%;background:var(--c);color:#0b0714;font:900 22px/40px "Segoe UI Black",sans-serif;text-align:center}
+.note{margin-top:14px;color:var(--dim);font-size:15.5px}
+.timeline{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.timeline a{display:block;border-radius:12px;overflow:hidden;border:2px solid rgba(203,112,255,.5)}
+.timeline a:hover{border-color:var(--fel)}
+details{margin:12px 0;padding:12px 16px;border-radius:12px;background:var(--panel);border:1px solid rgba(203,112,255,.3)}
+summary{cursor:pointer;font-weight:800;color:#fff}
+details ul,details ol{margin:10px 0 4px 22px}
+code{background:#24183a;padding:1px 6px;border-radius:5px;font-size:15px}
+footer{margin-top:60px;text-align:center;color:var(--dim);font-size:15px}
+@media (max-width:760px){.stats{grid-template-columns:repeat(2,1fr)}.posters,.new,.steps,.timeline{grid-template-columns:1fr}h1{font-size:34px}}
 </style>
 </head>
 <body>
 <main>
-<img class="banner" src="banner.png?v=2221" alt="DMorph for OctoWoW: three friends morphed in glowing armour and a winged mount, with the features and numbers">
+<img class="banner" src="art/00-banner.jpg" width="2048" height="820" alt="DMorph 4.0: the World of MorphCraft logo over a group of morphed players">
+<nav><a href="#new">What's new</a><a href="#tour">The tour</a><a href="#install">Install</a><a href="#work">The work</a><a href="#help">Help</a><a href="https://github.com/bdot89/DmorphOcto">GitHub</a></nav>
 
-<h1>🦄 <span class="d">D</span><span class="m">Morph</span> for OctoWoW</h1>
+<h1>DMorph <em>4.0</em> · become anything</h1>
 <p class="slogan">Become anything. Ride anything. Wear anything. ✨</p>
-<p class="lead"><b>DMorph</b> is a free morph addon for WoW 1.12 (OctoWoW), <b>version 2.26.0</b>. Turn into a dragon 🐉, ride a mechanical chicken 🐔, swap your race 🧝, light your blade on fire 🔥, make it snow in Orgrimmar ❄️, and dress up in any armour set in the game 🛡️, all from one slick purple window.</p>
+<p class="lead">The free morph addon for WoW 1.12 (OctoWoW), rebuilt from the bottom up. Turn into any of <b>24,000+ creatures</b>, play any of <b>23 races</b>, wear <b>3,520 Retail sets</b> and <b>11,683 weapons</b> (guns too!), light them up with <b>150 glows</b>, ride <b>3,100+ mounts</b>, turn your enemies into sheep in PvP and spin the party-trick wheel with your friends. Everything from Classic to Midnight, in one window.</p>
 <p class="safe">🔒 <b>100% client-side and safe:</b> morphs only change what <i>you</i> and other DMorph users see. Everyone else, and the server, sees your real character.</p>
+
 <div class="buttons">
-  <a class="btn main" href="https://github.com/bdot89/DmorphOcto/releases/latest/download/DmorphOcto.zip">⬇️ Download DMorph (ZIP)</a>
-  <a class="btn discord" href="https://discord.com/users/637439763040960564">💬 DM benito9295 on Discord</a>
-  <a class="btn" href="https://github.com/bdot89/DmorphOcto#readme">📖 Full guide on GitHub</a>
-  <a class="btn" href="https://github.com/bdot89/DmorphOcto/releases">📜 What's new</a>
-</div>
-<p class="under">Unzip, drop the <b>DmorphOcto</b> folder into your AddOns, done. Full steps below 👇</p>
-
-<section class="pack">
-  <h2>🚀 Want MORE? <span class="hl">The Ported Pack</span></h2>
-  <div class="nums">
-    <div><b>8,157</b><span>creatures</span></div><div><b>2,193</b><span>mounts</span></div><div><b>45,213</b><span>weapons &amp; armour</span></div>
-    <div><b>1,366</b><span>sets</span></div><div><b>54</b><span>glows</span></div>
-  </div>
-  <p>Plus wings, bags, cloaks, auras and Retail arrows, from <b>The Burning Crusade to Midnight</b>, right inside DMorph. Free and optional, and friends with the pack see your ported looks too 👯</p>
-  <div class="buttons"><a class="btn discord" href="https://discord.com/users/637439763040960564">💬 DM benito9295 on Discord to get the Ported Pack</a></div>
-  <p class="under">Send <b>benito9295</b> a message on Discord for the download links and help. How to install it: <a href="#pack">Ported Pack</a> below 👇</p>
-</section>
-
-<h2>🌟 <span class="hl">What you get</span></h2>
-<ul class="features">
-  <li><b>🐲 16,000+ creatures</b><span>13,000+ different models, every one in the game, with turning 3D previews, search, and filters for bosses 👑, rares 💎 and mounts</span></li>
-  <li><b>🐎 950 mounts</b><span>Any of 950 mount models (3,143 with the pack), or any other model, as the look of your mount, from Ashes of Al'ar 🔥🦅 to a giant crab. Mount and dismount with your own keys</span></li>
-  <li><b>🧝 Every race and gender</b><span>With real skin colours, faces, hair styles, hair colours and beards. You keep your own faction, languages, flight paths and reputation</span></li>
-  <li><b>🗡️ 13,000+ items &amp; 351 sets</b><span>Every weapon and armour piece, and whole sets in one click. Hover to try it on first</span></li>
-  <li><b>✨ Weapon glows</b><span>Crusader, Fiery, Icy and every other enchant glow in the game, on any weapon</span></li>
-  <li><b>🪽 Extras</b><span>Spell looks worn on top of everything (Shadowform, shields, auras), and any missile for your bow, gun or wand. With the pack: wings, bags, quivers, banners, 3D cloaks, trails, orbs and halos</span></li>
-  <li><b>👙 Slutmog</b><span>Every revealing piece in one list, plus <b class="g">Birthday suit</b> 🎂 and <b class="g">Invisible</b> slots</span></li>
-  <li><b>⛈️ Weather &amp; time of day</b><span>Rain, snow or a sandstorm 🌪️, dawn 🌅, noon ☀️, dusk 🌇 or midnight 🌙, in every zone</span></li>
-  <li><b>📏 Your size</b><span>From a tiny 25% 🐭 to a towering 300% 🦖</span></li>
-  <li><b>👗 Loadouts &amp; favourites</b><span>Save whole looks ⭐ and star your best finds, shared by all your characters</span></li>
-  <li><b>👯 Share with friends</b><span>Other DMorph users see your model, items, mount skin and size, and you see theirs</span></li>
-  <li><b>🚀 Optional ported packs</b><span>Thousands more creatures, mounts, armour, sets and glows from The Burning Crusade to Midnight, with sharper HD body textures and real 3D armour pieces</span></li>
-</ul>
-<p class="note">Your look stays through /reload, loading screens and logging in. 💾</p>
-
-<h2>📸 <span class="hl">Screenshots</span></h2>
-<p class="intro">One window and your character front and centre: the dressing room on the left always shows you as you'll look in the world, with your weapons and every race one click away under it. It opens on <b>My look</b>: everything you have on, your glows, extras and loadouts, each a click away from changing. Every list has its own preview box that turns, zooms and moves, so you see everything before you click it. 👀</p>
-<div class="tabs">
-  <div class="tab"><img src="models.jpg" alt="Models tab" loading="lazy"><div><h3>🐲 Models: become anything</h3><p>16,000+ creatures to become (13,000+ different models, every one in the game), plus 8,157 more from later expansions with a ported pack. Search by name, sort A-Z or by ID, filter for bosses, rares or mounts, and watch each one turn in the preview before you commit. Grow or shrink yourself from 25% to 300% with the size slider. Here: Supremus, at 125%. 😈</p></div></div>
-  <div class="tab"><img src="mounts.jpg" alt="Mounts tab" loading="lazy"><div><h3>🐎 Mounts: ride anything</h3><p>Pick any model as the skin for all your mounts, or for just one of them. It goes on the moment you mount and comes off when you get down, and you still use your own mount keys. 950 mount models to choose from, and 3,143 with the pack (2,193 more), from Ashes of Al'ar to the Venomous Gladiator's Goredrake turning in the preview. 🐉</p></div></div>
-  <div class="tab"><img src="races.jpg" alt="Races tab" loading="lazy"><div><h3>🧝 Races: any race, still you</h3><p>Every race and gender, wearing your own face, skin and hair. The arrows step through real skin colours, faces, hair styles, hair colours and facial hair, and the dice 🎲 rolls a whole new look. Your faction, languages, flight paths and reputation stay your own, so a Horde character can be a dwarf and still talk to Orgrimmar.</p></div></div>
-  <div class="tab"><img src="glows.jpg" alt="Glows tab" loading="lazy"><div><h3>✨ Glows: every enchant, any weapon</h3><p>Every weapon glow in the game for main hand, off hand and ranged. With the pack, 54 more from The Burning Crusade onwards: Sunfire, Mongoose, Berserking, Crackling Lightning ⚡, Jade Spirit, Rune of Razorice and more. Hover one and the preview puts it on your weapon.</p></div></div>
-  <div class="tab"><div><h3>🪽 Extras: wear more on top</h3><p>Spell looks worn over everything else, several at once: Shadowform, shields, auras and glows from the game itself. <b class="g">Arrows</b> and <b class="g">Missiles</b> change what your bow, gun, crossbow or wand shoots. With the pack: wings, bags, quivers, banners, 3D cloaks, flower trails, elements, horns, orbs and halos, plus Retail's legendary arrows (Thori'dal, Rae'shalare...). Other DMorph users see them too.</p></div></div>
-  <div class="tab"><img src="items.jpg" alt="Items tab" loading="lazy"><div><h3>🗡️ Items: every weapon and armour piece</h3><p>13,000+ weapons and armour pieces, and 45,213 more with the pack. Filter by slot, type, quality and source, hover to try it on, click to wear it. <b class="g">Invisible</b> 👻 hides a slot completely. Here: the Scythe of Elune, on a dwarf.</p></div></div>
-  <div class="tab"><img src="slutmog.jpg" alt="Slutmog tab" loading="lazy"><div><h3>👙 Slutmog: show some skin</h3><p>Every revealing piece in one list: chests, shirts, legs and feet, measured from how much body each one actually covers, not guessed from its name. Chainkinis, halter tops, loincloths, tropical skirts 🌺 and airy sandals, plus OctoWoW's invisible Unseen Fashion pieces. Hit <b class="g">Birthday suit</b> 🎂 and build your look up from bare skin.</p></div></div>
-  <div class="tab"><img src="sets.jpg" alt="Sets tab" loading="lazy"><div><h3>🛡️ Sets: a whole outfit in one click</h3><p>351 sets, and 1,717 with the pack, sorted by expansion with every colour of a set under it. One click wears every piece, and the slots a set doesn't cover go bare, so your own gear never peeks through. Hover a set to see every piece on your character first.</p></div></div>
-  <div class="tab"><img src="wardrobe.jpg" alt="Loadouts tab" loading="lazy"><div><h3>👗 Loadouts: save your looks</h3><p>Save your whole look as a loadout: model, items, glows, extras, missile, mount skin and size. Loadouts are shared by all your characters and come back in one click.</p></div></div>
-  <div class="tab"><img src="favourites.jpg" alt="Favourites tab" loading="lazy"><div><h3>⭐ Favourites: your best finds at hand</h3><p>Right-click any model or mount skin to star it. Your favourites follow you to every character.</p></div></div>
-  <div class="tab"><img src="weather.jpg" alt="World tab" loading="lazy"><div><h3>⛈️ World: your sky, your time</h3><p>Clear skies, rain 🌧️, snow ❄️ or a sandstorm 🌪️, from light to heavy, and any time of day: dawn, noon, dusk or midnight. It stays on in every zone, and only you see it.</p></div></div>
+ <a class="btn main" href="https://github.com/bdot89/OctoInstaller/releases/latest">📦 Get it with the Octo Installer</a>
+ <a class="btn" href="https://github.com/bdot89/DmorphOcto/releases/latest/download/DmorphOcto.zip">⬇️ Addon only (ZIP)</a>
+ <a class="btn" href="https://github.com/bdot89/DmorphOcto">💜 GitHub</a>
 </div>
 
-<h2>🌍 <span class="hl">Out in the world</span></h2>
-<p class="intro">Other DMorph users see your model, items, mount skin and size, and you see theirs. 👯</p>
-<div class="wide"><img src="world.jpg" alt="In the world" loading="lazy"><img src="morphs.jpg" alt="More morphs" loading="lazy"></div>
-<p class="intro" style="margin-top:16px">With a ported pack (optional, see below) 🚀:</p>
-<div class="gallery">
-  <img src="ported-gunner.jpg" alt="A ported goblin gunner mount" loading="lazy">
-  <img src="ported-mount.jpg" alt="A ported war machine mount in Orgrimmar" loading="lazy">
-  <img src="ported-glow.jpg" alt="Crackling Lightning glow on a ported sword" loading="lazy">
-  <img src="ported-armour.jpg" alt="Ported armour and weapons" loading="lazy">
-  <img src="ported-glow.webp" alt="Ported winged shoulders and a glowing sword" loading="lazy">
-  <img src="ported-pandaria.jpg" alt="A ported set and greatsword" loading="lazy">
-  <img src="ported-owl.jpg" alt="A ported flying machine" loading="lazy">
-  <img src="ported-jetbike.jpg" alt="A ported jet bike" loading="lazy">
+<div class="stats">
+ <div class="stat" style="--c:var(--fel)"><b>24,000+</b><small>creatures to become</small></div>
+ <div class="stat" style="--c:var(--teal)"><b>23</b><small>races, 13 new</small></div>
+ <div class="stat" style="--c:var(--pur2)"><b>3,520</b><small>Retail armour sets</small></div>
+ <div class="stat" style="--c:var(--gold)"><b>11,683</b><small>Retail weapons</small></div>
+ <div class="stat" style="--c:var(--pink)"><b>3,100+</b><small>mounts</small></div>
+ <div class="stat" style="--c:var(--blue)"><b>150</b><small>new weapon glows</small></div>
+ <div class="stat" style="--c:var(--fel)"><b>1,215</b><small>wings, hats, auras...</small></div>
+ <div class="stat" style="--c:var(--teal)"><b>13</b><small>party tricks</small></div>
 </div>
 
-<h2>🛠️ <span class="hl">How to install</span></h2>
-<p class="intro">It takes about two minutes. ⏱️</p>
-<ol class="steps">
-  <li><h3>Turn on VanillaHelpers ✅</h3><p>Open OctoLauncher and, in its list of mods, tick <b>vanillaHelpers</b>. DMorph needs it. Without it, nothing can morph.</p></li>
-  <li><h3>Put DMorph in your AddOns folder 📁</h3><p><a href="https://github.com/bdot89/DmorphOcto/releases/latest/download/DmorphOcto.zip"><b>Download DmorphOcto.zip</b></a>, right-click it and choose <b>Extract All</b>, then <b>Extract</b>. Move the <b>DmorphOcto</b> folder inside it into your game's AddOns folder, so it ends up like this: <code>OctoWoW\Interface\AddOns\DmorphOcto\DmorphOcto.toc</code></p>
-    <p class="warn">Used GitHub's green <b>Code &gt; Download ZIP</b> button instead? Then the folder is called <b>DmorphOcto-main</b>: rename it to <b>DmorphOcto</b>.</p></li>
-  <li><h3>Run the installer 🪄</h3><p>For glows, real skin, face and hair, size, weather and time of day. Close the game completely, open <code>OctoWoW\Interface\AddOns\DmorphOcto</code> and double-click <b>Install DmorphHelper.bat</b>. "Windows protected your PC": click <b>More info</b>, then <b>Run anyway</b>. A black window ends with "DmorphHelper is installed". You can skip this step: everything else still works.</p></li>
-  <li><h3>Play! 🎮</h3><p>Start the game from <b>OctoLauncher</b> (not WoW.exe). Click the polymorph button by the minimap 🐑, or type <code>/dmorph</code>. The <b>Setup</b> button at the bottom left:</p>
-    <ul><li>🟢 Green "Setup OK": you're ready (it shows the DmorphHelper version, for example "Helper v29").</li><li>🟡 Yellow "Old helper": close the game and run Install DmorphHelper.bat again.</li><li>🔴 Red "Setup: fix me": click it. It tells you what isn't working and how to fix it.</li></ul></li>
-</ol>
-<p class="note">Updating, fixes for common problems, every tab and the chat commands: <a href="https://github.com/bdot89/DmorphOcto#readme">the full guide on GitHub</a>.</p>
+<h2 id="new">🎉 What's <em>new</em> in 4.0</h2>
+<div class="new">
+ <div style="--c:var(--fel)">📦 <b>DMorph packs:</b> the old 40.5 GB of patches are now 54 packs, 29.8 GB, every file stored once. Pick what you want in the Octo Installer; only changed packs download again.</div>
+ <div style="--c:var(--pur2)">🖼️ <b>A whole new look:</b> the winged World of MorphCraft window, its own art on every page, expansion tiles from Classic to Midnight.</div>
+ <div style="--c:var(--teal)">🧝 <b>23 races:</b> the 10 of 1.12 plus 13 from later expansions, each with its own skin, face and hair, wearing your gear and any set.</div>
+ <div style="--c:var(--blue)">✨ <b>Surface glows:</b> 48 glows now paint the weapon itself, like the newer expansions.</div>
+ <div style="--c:var(--red)">⚔️ <b>PvP morphs:</b> turn enemies into anything when they cast, pop a cooldown or gain a buff. A paladin bubbles? He's a priest in Tier 1 until it ends.</div>
+ <div style="--c:var(--pink)">🎡 <b>Party tricks:</b> 13 roulettes and shows for you, your group, or both, plus Triggers that dress you when a buff, combat or stealth starts.</div>
+ <div style="--c:var(--gold)">🪽 <b>1,215 extras</b>, every one checked: wings, hats, held props, auras, banners, trails, halos...</div>
+ <div style="--c:var(--fel)">🛠️ <b>Rock solid:</b> no more popping (3.3.1), no loading-screen crash (3.2.9), 896 automatic tests.</div>
+</div>
 
-<h2 id="pack">🚀 <span class="hl">Ported Pack (optional)</span></h2>
-<p class="intro">Want a LOT more models? DMorph has no later-expansion models, and doesn't need them. The Ported Pack adds them: <b>8,157 creature looks</b> (2,193 of them mounts), <b>12,798 weapons and shields</b>, <b>32,415 armour looks</b>, <b>1,366 armour sets</b>, <b>54 weapon glows</b>, wings, bags, cloaks, auras and Retail arrows, real 3D armour pieces and sharper HD body textures, converted from a newer WoW install. They show in DMorph's lists under <b>Ported (later expansions)</b>. These are Blizzard's files, so the pack isn't on GitHub: 💬 <a href="https://discord.com/users/637439763040960564"><b>DM benito9295 on Discord</b></a> for the download links.</p>
-<p class="note" style="margin-bottom:14px">✅ <b>Before you start:</b> DMorph 2.19.0 or newer installed (see above), about <b>50 GB of free space</b> (the download is about 15 GB, most of it can be deleted afterwards), and the <b>game closed</b>.</p>
-<ol class="steps">
-  <li><h3>Download BOTH parts</h3><p>Get <b>Part 1</b> and <b>Part 2</b> from the links <b>benito9295</b> sends you on Discord. Pick one site, MEGA or File Insane: the files are the same.</p></li>
-  <li><h3>Unzip both parts into ONE folder</h3><p>Make a folder, for example <code>C:\DMorphPack</code>. Right-click <b>Part 1</b> → <b>Extract All</b>, change the path to <code>C:\DMorphPack</code> → <b>Extract</b>. Do the same with <b>Part 2</b>, into the <b>same</b> folder.</p>
-    <p class="warn">⚠️ Windows adds the zip's name to the path: delete that part, so both parts land in the same folder. Don't unzip into the game folder. The folder then has <b>Install Ported.bat</b>, <b>manifest.txt</b>, <b>Ported.lua</b> and 17 patch files.</p></li>
-  <li><h3>Install</h3><p>Double-click <b>Install Ported.bat</b> in that folder ("Windows protected your PC": <b>More info</b>, then <b>Run anyway</b>). It finds your game, checks every file (a few minutes), never replaces OctoWoW's own patches, and installs DmorphHelper. Wait for <b>"The ported models are installed"</b>.</p></li>
-  <li><h3>Play! 🎮</h3><p>Start the game from <b>OctoLauncher</b>, type <code>/dmorph</code> and pick <b>Ported (later expansions)</b>.</p></li>
-</ol>
-<p class="note">🧹 Afterwards you can delete the two zips and the patch-?.mpq files in your pack folder (the game has its own copy). Keep <b>Remove Ported.bat</b> and <b>install_ported.ps1</b>: double-click <b>Remove Ported.bat</b> to take the pack out again. DMorph users with the same pack see each other's ported models, mounts and items; everyone else sees your normal look.</p>
+<h2 id="tour">🖼️ The <em>tour</em></h2>
+<p class="sub">Every picture is from the game, taken with DMorph 4.0. Click one to see it full size.</p>
+<div class="posters">
+ <figure class="poster wide" style="--c:var(--pur)"><a href="art/01-cover.jpg"><img src="art/01-cover.jpg" loading="lazy" width="2048" height="2048" alt="DMorph 4.0 cover with all the numbers"></a><figcaption><b>🦄 DMorph 4.0</b>Everything from Classic to Midnight, in one window.</figcaption></figure>
+ <figure class="poster" style="--c:var(--fel)"><a href="art/02-races.jpg"><img src="art/02-races.jpg" loading="lazy" width="2048" height="2048" alt="Sixteen races side by side"></a><figcaption><b>🧝 23 races to be</b>Your own face, skin and hair on every race; 13 new ones.</figcaption></figure>
+ <figure class="poster" style="--c:var(--teal)"><a href="art/03-weapons.jpg"><img src="art/03-weapons.jpg" loading="lazy" width="2048" height="2048" alt="The same glowing axe on six races"></a><figcaption><b>🔫 Any weapon. Any race. Guns too.</b>11,683 Retail weapons, dual-wield two-handers, Retail arrows and bullets.</figcaption></figure>
+ <figure class="poster" style="--c:var(--pur2)"><a href="art/04-sets.jpg"><img src="art/04-sets.jpg" loading="lazy" width="2048" height="2048" alt="The Sets page and Retail armour sets"></a><figcaption><b>🛡️ 3,520 Retail sets</b>Every colour, refitted for every race, sorted by expansion.</figcaption></figure>
+ <figure class="poster" style="--c:var(--blue)"><a href="art/05-glows.jpg"><img src="art/05-glows.jpg" loading="lazy" width="2048" height="2048" alt="Glowing weapons and the Glows page"></a><figcaption><b>✨ 150 new glows</b>102 Retail glows and 48 that paint the weapon itself.</figcaption></figure>
+ <figure class="poster" style="--c:var(--pink)"><a href="art/06-mounts.jpg"><img src="art/06-mounts.jpg" loading="lazy" width="2048" height="2048" alt="Dragon, bat and wolf mounts"></a><figcaption><b>🐎 3,100+ mounts</b>Ride anything, become anything: 24,000+ creatures.</figcaption></figure>
+ <figure class="poster" style="--c:var(--red)"><a href="art/07-pvp.jpg"><img src="art/07-pvp.jpg" loading="lazy" width="2048" height="2048" alt="The PvP morphs page and its rules"></a><figcaption><b>⚔️ PvP morphs</b>Rules that change enemies while a spell, cooldown or aura is up. Only on your screen.</figcaption></figure>
+ <figure class="poster" style="--c:var(--gold)"><a href="art/08-fun.jpg"><img src="art/08-fun.jpg" loading="lazy" width="2048" height="2048" alt="The party tricks and Fun page"></a><figcaption><b>🎡 13 party tricks</b>Roulettes, chaos, disco glows, for you and your whole group.</figcaption></figure>
+ <figure class="poster" style="--c:var(--teal)"><a href="art/09-extras.jpg"><img src="art/09-extras.jpg" loading="lazy" width="2048" height="2048" alt="Extras and the World page"></a><figcaption><b>🪽 1,215 extras</b>Wings, hats, auras, banners and trails, plus your own weather.</figcaption></figure>
+ <figure class="poster" style="--c:var(--pur)"><a href="art/10-window.jpg"><img src="art/10-window.jpg" loading="lazy" width="2048" height="2048" alt="All twelve pages of the window"></a><figcaption><b>🪟 One window, twelve pages</b>/dmorph or the minimap button; Reset Everything is always one click away.</figcaption></figure>
+</div>
 
-<footer>Made with 💜 for the OctoWoW community · <a href="https://github.com/bdot89/DmorphOcto">GitHub</a> · Discord: <a href="https://discord.com/users/637439763040960564">benito9295</a><br>Morphs change only what DMorph users see; everyone else sees your real character. Made for the OctoWoW 1.12.1 client. Not affiliated with Blizzard Entertainment.</footer>
+<h2 id="install">📦 Install in <em>one click</em></h2>
+<div class="steps">
+ <a href="art/11-installer.jpg"><img src="art/11-installer.jpg" loading="lazy" width="2048" height="2048" alt="The Octo Installer and its steps" style="border-radius:14px;border:2px solid var(--teal)"></a>
+ <div>
+  <ol class="big">
+   <li style="--c:var(--fel)"><span><b>Close the game.</b> Get the <a href="https://github.com/bdot89/OctoInstaller/releases/latest">Octo Installer</a>, unzip it and run <b>Octo Installer.bat</b>.</span></li>
+   <li style="--c:var(--teal)"><span>Open the <b>DMorph packs</b> tab. <b>Standard</b> (about 5 GB) is ticked for you.</span></li>
+   <li style="--c:var(--pur2)"><span>Want more? Tick <b>Later armour</b> for your races, <b>Mounts</b> or <b>Creatures</b>.</span></li>
+   <li style="--c:var(--gold)"><span>Had DMorph before? Tick <b>Also delete my old DMorph patches</b>.</span></li>
+   <li style="--c:var(--pink)"><span>Press <b>Install</b>, start the game from OctoLauncher and type <b>/dmorph</b>. Done! 🎮</span></li>
+  </ol>
+  <p class="note">DMorph needs <b>vanillaHelpers</b> ticked in OctoLauncher's mods. The installer checks every file (SHA-256), carries on where it stopped, and puts in DMorph's helper DLL for you. <b>Remove all DMorph packs</b> takes them out again; the server's patches are never touched.</p>
+  <details><summary>Only want the addon, without the packs?</summary><ol>
+   <li>Tick <b>vanillaHelpers</b> in OctoLauncher's mods.</li>
+   <li><a href="https://github.com/bdot89/DmorphOcto/releases/latest/download/DmorphOcto.zip">Download DmorphOcto.zip</a>, extract it and move the <b>DmorphOcto</b> folder to <code>OctoWoW\Interface\AddOns</code>.</li>
+   <li>Close the game and double-click <b>Install DmorphHelper.bat</b> in that folder (for glows, real looks, size, weather and time of day).</li>
+   <li>Start the game from OctoLauncher and type <b>/dmorph</b>. The <b>Setup</b> button (bottom left) says whether everything works.</li>
+  </ol></details>
+ </div>
+</div>
+
+<h2 id="work">🕰️ The <em>work</em> behind it</h2>
+<p class="sub">About 200 hours over 50 days: 249 commits, 37 versions of our own helper DLL, 58,154 lines of Lua, a 22,621-line model converter and 896 automatic tests.</p>
+<div class="posters"><figure class="poster wide" style="--c:var(--fel)"><a href="art/12-the-work.jpg"><img src="art/12-the-work.jpg" loading="lazy" width="2048" height="2048" alt="The numbers and the timeline behind DMorph"></a><figcaption><b>💪 From one morph window to this</b>Every release played in game; crashes and pops chased down frame by frame.</figcaption></figure></div>
+<h2 style="font-size:26px;margin-top:36px">📜 The whole story, page by page</h2>
+<div class="timeline">
+ <a href="art/timeline-1.jpg"><img src="art/timeline-1.jpg" loading="lazy" width="2400" height="1500" alt="Timeline page 1: how it started"></a>
+ <a href="art/timeline-2.jpg"><img src="art/timeline-2.jpg" loading="lazy" width="2400" height="1500" alt="Timeline page 2: meshing to new races"></a>
+ <a href="art/timeline-3.jpg"><img src="art/timeline-3.jpg" loading="lazy" width="2400" height="1500" alt="Timeline page 3: 13 new playable races"></a>
+ <a href="art/timeline-4.jpg"><img src="art/timeline-4.jpg" loading="lazy" width="2400" height="1500" alt="Timeline page 4: glows, PvP and the final build"></a>
+ <a href="art/timeline-5.jpg" style="grid-column:1/-1"><img src="art/timeline-5.jpg" loading="lazy" width="2400" height="1500" alt="Timeline page 5: packs, the Octo Installer and 4.0"></a>
+</div>
+
+<h2 id="help">🆘 <em>Help</em></h2>
+<details><summary>Nothing morphs / "VanillaHelpers isn't running"</summary><p>Close the game completely, tick <b>vanillaHelpers</b> in OctoLauncher's mods and press Play there (don't start WoW.exe directly).</p></details>
+<details><summary>Setup says DmorphHelper is "not running" or "older"</summary><p>Close the game and run the Octo Installer again (or double-click <b>Install DmorphHelper.bat</b>).</p></details>
+<details><summary>My character pops (blinks) by itself</summary><p>Click <b>Setup</b> (bottom left of the window), then <b>Pop watch: off</b> to turn it on. When it happens again, click <b>Setup &gt; Copy pop report</b> and send us the text.</p></details>
+<details><summary>I turned invisible</summary><p>That model can't show in your game: press <b>Reset Model</b>, or install the pack it comes from.</p></details>
+<p class="note" style="text-align:center">Everything else, every chat command and the developer notes are in the <a href="https://github.com/bdot89/DmorphOcto#readme">README</a>.</p>
+
+<footer>Made with 💜 for the OctoWoW community by Upsilon-Keenhoof-Rag · <a href="https://github.com/bdot89/DmorphOcto">github.com/bdot89/DmorphOcto</a> · <a href="https://github.com/bdot89/DmorphOcto/releases">all versions</a></footer>
 </main>
 </body>
 </html>

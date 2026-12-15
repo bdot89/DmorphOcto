@@ -6,3 +6,7 @@ __pycache__/
 # Layout wireframes drawn by tests/layout.lua.
 tests/layout/
 Data/PortedRaces.lua
+
+# timeline sources and renders (the site uses docs/art/timeline-*.jpg)
+docs/timeline/*.png
+docs/timeline/src/
