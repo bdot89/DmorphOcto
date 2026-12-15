@@ -1230,7 +1230,8 @@ press(DmorphOctoSlutmogListRow1)
 check(vh.items[7] == 3309, "clicking it wears it in its slot")
 Mock.Type(DmorphOctoSlutmogSearch, "")
 Mock.Click(DmorphOctoSlutmogShow6)
-check(contains(DmorphOctoSlutmogCount.text, "Unseen Fashion"), "Unseen says when the server hasn't sent those items yet")
+check(DmorphOctoSlutmogListRow1:IsVisible() and contains(DmorphOctoSlutmogListRow1.text.text, "Unseen Fashion"),
+	"Unseen lists the invisible pieces the item data knows (4.2.0 item lists from the game's cache)")
 Mock.Click(DmorphOctoSlutmogShow1)
 press(DmorphOctoBirthdaySuit)
 check(vh.items[5] == 0 and vh.items[7] == 0 and vh.items[1] == 0, "Birthday suit (by Reset view) leaves every armour slot bare")
@@ -2793,6 +2794,48 @@ end)()
 	Mock.Tick(0.3)
 	check(DmorphOcto.IsProjectile("arrowfireflight_01", "fire-soaked arrow") and not DmorphOcto.IsProjectile("fireball_missile_low", "fireball"),
 		"arrows are told from spell missiles by their model")
+	-- 4.2.0 Shop: the realm shop's answers (Turtle_ShopUI's TW_SHOP format) are kept and listed with
+	-- the server/shop skin colours; a click wears an item in its slot or a mount skin.
+	local savedDwarf = DmorphOcto_CharOptions and DmorphOcto_CharOptions["3:0"]
+	DmorphOcto_CharOptions = DmorphOcto_CharOptions or {}
+	DmorphOcto_CharOptions["3:0"] = { skin = { 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12 }, face = {}, hairStyle = { 0 }, hairColour = {}, facialHair = { 0 } }
+	DmorphOcto.Shop.catalog = nil
+	Mock.Click(DmorphOctoExtraCat20)
+	Mock.Tick(0.3)
+	check(row:IsVisible() and strfind(row.text.text, "skin colour", 1, true) and row.info.text == "Server + shop skins",
+		"before the shop answers, Shop lists the server's skin colours")
+	Mock.serverItems[83700] = { "Shop Spaulders", 4, "INVTYPE_SHOULDER" }
+	Mock.Fire("CHAT_MSG_ADDON", "TW_SHOP", "Categories:5=0=Mounts=mounts;8=0=Fashion=fashion;2=0=Skins=skins", "GUILD", "")
+	Mock.Fire("CHAT_MSG_ADDON", "TW_SHOP", "Entries:8=start", "GUILD", "")
+	Mock.Fire("CHAT_MSG_ADDON", "TW_SHOP", "Entries:8=0=Shop Spaulders=500=Shiny=83800=0=83700=0=0=0=0=0==0", "GUILD", "")
+	Mock.Fire("CHAT_MSG_ADDON", "TW_SHOP", "Entries:5=0=Swift Shop Tiger=900=Fast=83801=14329=0=0=0=0=0=0==0", "GUILD", "")
+	Mock.Fire("CHAT_MSG_ADDON", "TW_SHOP", "Entries:2=0=Mark of the Wildhammer Clan I=300=Tattoos=50204=0=0=0=0=0=0=0==0", "GUILD", "")
+	Mock.Fire("CHAT_MSG_ADDON", "TW_SHOP", "Entries:8=end", "GUILD", "")
+	Mock.Fire("CHAT_MSG_ADDON", "OTHER", "Entries:8=0=Not shop=1=x=1=0=1=0=0=0=0=0==0", "GUILD", "")
+	Mock.Tick(0.6)
+	local shopCat = DmorphOcto.Shop.GetCatalog()
+	check(DmorphOcto.Shop.EntryCount() == 3 and shopCat.rows[1].name == "Mark of the Wildhammer Clan I" and shopCat.rows[2].kind == "mount"
+		and shopCat.rows[3].kind == "item" and shopCat.rows[3].info == "Fashion", "the shop's entries are kept, by category, other prefixes ignored")
+	check(type(DmorphOctoAccount.shop) == "table" and DmorphOctoAccount.shop.entries[83800] ~= nil, "the shop list is saved for the next session")
+	check(row.text.text == "Mark of the Wildhammer Clan I" and DmorphOctoExtraCat20.text == "Shop  " .. shopCat.count,
+		"the open Shop list redraws when the shop answers")
+	Mock.Click(DmorphOctoExtraListRow3)
+	check(DmorphOcto.GetState().items[3] == 83700 and DmorphOctoExtraListRow3.tick:IsVisible(), "clicking a shop item wears it in its slot")
+	Mock.Tick(0.5)
+	Mock.Click(DmorphOctoExtraListRow2)
+	check(DmorphOcto.GetState().mount == 14329, "clicking a shop mount makes it your mount skin")
+	local skins = 0
+	for i = 1, shopCat.count do
+		if shopCat.rows[i].kind == "serverskin" then
+			skins = skins + 1
+		end
+	end
+	check(skins == 3, "server skins list only the colours the game's tables have (dwarf 10-12 here, not 13)")
+	DmorphOcto_CharOptions["3:0"] = savedDwarf
+	DmorphOcto.Shop.catalog = nil
+	Mock.Tick(0.5)
+	DmorphOcto.ResetAll()
+	Mock.Tick(0.5)
 	Mock.Click(DmorphOctoExtraCat1)
 	Mock.Type(DmorphOctoExtraSearch, "shadowform")
 	Mock.Tick(0.3)
@@ -3365,7 +3408,7 @@ do
 	Mock.Click(DmorphOctoSetupPopCopy)
 	DmorphHelper_GetQuietItems = nil
 	local report = DmorphOctoSetupPopReport:GetText() or ""
-	check(DmorphOctoSetupPopReport:IsShown() and DmorphOctoSetupPopReport.focus and contains(report, "DMorph 4.1.0")
+	check(DmorphOctoSetupPopReport:IsShown() and DmorphOctoSetupPopReport.focus and contains(report, "DMorph 4.2.0")
 		and contains(report, "race byte repaired") and contains(report, "VanillaHelpers"),
 		"Copy pop report shows the versions and the latest pops, selected to copy")
 	Mock.Click(DmorphOctoSetupPopWatch)

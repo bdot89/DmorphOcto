@@ -3655,7 +3655,12 @@ P.EXTRA_CATS = {
 	-- 15 Dec (extras audit): the game's own body tints (coloured glow, stone, see-through).
 	{ text = "Body", prefix = "Body: " },
 	{ text = "Spells", spells = true }, { text = "Arrows", ammo = "arrows" }, { text = "Missiles", ammo = "all" },
+	-- 4.2.0 (user: "a shop list in extras with all skins on and shop items"): the realm shop's entries
+	-- (Shop.lua) and every server/shop skin colour.
+	{ text = "Shop", shop = true },
 }
+-- 20 buttons: 16 apart, 15 high (was 17 / 16), so the last stays above "Take all off".
+P.EXTRA_CAT_STEP = 16
 -- Row labels per missile kind (M.GetShotCatalog).
 P.SHOT_KINDS = { Retail = "Retail arrow (ported pack)", Arrow = "arrow / shot", Missile = "spell missile" }
 P.extraCat = 1
@@ -3665,7 +3670,25 @@ function P.FilterExtra(keep)
 	local text = strlower(ui.extraSearch:GetText() or "")
 	local result, m = {}, 0
 	local cat = P.EXTRA_CATS[P.extraCat]
-	ui.extraAmmo = nil
+	ui.extraAmmo, ui.extraShop = nil, nil
+	if cat.shop then
+		ui.extraShop = M.Shop.GetCatalog()
+		for i = 1, ui.extraShop.count do
+			local row = ui.extraShop.rows[i]
+			if text == "" or strfind(strlower(row.name .. " " .. row.info), text, 1, true) then
+				m = m + 1
+				result[m] = i
+			end
+		end
+		ui.extraResult = result
+		local sent = M.Shop.EntryCount()
+		ui.extraCount:SetText(Count(m, "look") .. (sent > 0 and " - click to put it on"
+			or " - shop items show after your next login"))
+		ui.extraList.SetCount(m, keep)
+		ui.extraWorn:SetText(sent > 0 and "Items go in their slot, mounts on your mount, pets on you; skins on your race."
+			or "The realm's shop sends its list when you log in: /reload or relog once, then open Shop again.")
+		return
+	end
 	if cat.ammo then
 		ui.extraAmmo = M.GetShotCatalog()
 		for i = 1, ui.extraAmmo.count do
@@ -3710,12 +3733,19 @@ function P.BuildExtraPage(page)
 	ui.extraCats = {}
 	for i = 1, table.getn(P.EXTRA_CATS) do
 		local index = i
-		ui.extraCats[i] = Button(page, P.EXTRA_CATS[i].text, 112, 8, -8 - (i - 1) * 17, function()
+		ui.extraCats[i] = Button(page, P.EXTRA_CATS[i].text, 112, 8, -8 - (i - 1) * P.EXTRA_CAT_STEP, function()
 			P.extraCat = index
 			P.PaintExtraCats()
 			P.FilterExtra()
 		end, "DmorphOctoExtraCat" .. i)
-		ui.extraCats[i]:SetHeight(16)
+		ui.extraCats[i]:SetHeight(P.EXTRA_CAT_STEP - 1)
+	end
+	-- The shop's list arrives a moment after login: redraw when it does.
+	M.Shop.onChange = function()
+		P.PaintExtraCats()
+		if ui.extraShop and ui.extraResult then
+			P.FilterExtra(true)
+		end
 	end
 	Label(page, "Search", "GameFontNormalSmall", 130, -12)
 	ui.extraSearch = EditBox(page, "DmorphOctoExtraSearch", 200, 172, -8)
@@ -3729,6 +3759,16 @@ function P.BuildExtraPage(page)
 	ui.extraCount = Label(page, "", "GameFontDisableSmall", 380, -12, "DmorphOctoExtraCount")
 	ui.extraList = List(page, "DmorphOctoExtraList", 128, -34, 170, function(row, index)
 		local i = ui.extraResult[index]
+		if ui.extraShop then
+			local shopRow = ui.extraShop.rows[i]
+			row.text:SetText(shopRow.name)
+			row.info:SetText(shopRow.info)
+			if M.Shop.IsWorn(shopRow) then
+				row:LockHighlight()
+				row.tick:Show()
+			end
+			return
+		end
 		if ui.extraAmmo then
 			-- Arrows: the ammo items; the ticked one is what you shoot.
 			local ammo = ui.extraAmmo
@@ -3748,6 +3788,11 @@ function P.BuildExtraPage(page)
 			row.tick:Show()
 		end
 	end, function(index)
+		if ui.extraShop then
+			Morph(M.WearShopRow, ui.extraResult[index])
+			P.FilterExtra(true)
+			return
+		end
 		if ui.extraAmmo then
 			local id = ui.extraAmmo.ids[ui.extraResult[index]]
 			Morph(M.SetShot, M.GetShot() == id and 0 or id) -- clicking the one you shoot goes back to your own
@@ -3773,7 +3818,9 @@ function P.PaintExtraCats()
 	local catalog = M.GetExtraWearCatalog()
 	for k = 1, table.getn(ui.extraCats) do
 		local cat, n = P.EXTRA_CATS[k], 0
-		if cat.ammo then
+		if cat.shop then
+			n = M.Shop.GetCatalog().count
+		elseif cat.ammo then
 			local shots = M.GetShotCatalog()
 			for i = 1, shots.count do
 				if cat.ammo == "all" or shots.kinds[i] ~= "Missile" then

@@ -23,6 +23,13 @@ Only want the addon? [**Download DmorphOcto.zip**](https://github.com/bdot89/Dmo
 ![Install in one click](docs/art/11-installer.jpg)
 
 
+## 🛍️ New in 4.2: the Shop list
+
+- 🛍️ **Extras > Shop** lists everything in the realm's shop: fashion items go in their slot, mounts become your mount skin, pets turn you into them. The list arrives when you log in and is remembered.
+- 🎨 **Every server and shop skin colour**, race by race, one click to wear.
+- 🧥 **6,427 extra items** in the item lists (was 3,060): every new server item, like the **Bloody Gladiator** sets.
+- 🩹 The shop looks themselves now show on everyone (core pack update in the Octo Installer, 15 Dec).
+
 ## 🎉 What's new in 4.0
 
 - 📦 **DMorph packs:** the old 40.5 GB of patches are now **54 packs, 29.8 GB**, every file stored once. Pick what you want in the **Octo Installer**; only changed packs download again.
@@ -182,7 +189,7 @@ Open the window with the minimap button, /dmorph, or a key under Key Bindings > 
 - **Mounts tab:** pick which mount gets the skin, then click a model. Previous / Next step through the list. Remove skin takes it off.
 - **Favourites tab:** your starred models and mount skins.
 - **Races tab:** click a portrait to become that race with your own face. The arrow rows change skin colour, face, hair and facial hair. The dice picks a random look.
-- **Extras tab:** pick a category on the left, then click a look to put it on or take it off (several at once). **Arrows** / **Missiles** pick what your ranged attacks shoot; click the picked one again for your own.
+- **Extras tab:** pick a category on the left, then click a look to put it on or take it off (several at once). **Arrows** / **Missiles** pick what your ranged attacks shoot; click the picked one again for your own. **Shop** lists the realm shop's items, mounts and pets plus every server and shop skin colour; click one to put it on.
 - **Glows tab:** pick main hand, off hand or ranged, then click a glow. Glows from a ported pack say "Ported"; type "ported" in the search box to list only those.
 - **Items and Sets tabs:** filter by type, quality and source (ported items and sets have their own "Ported" filter). Hover an item or set to see your character wearing it, then click to wear it. **Invisible** (Items tab) shows nothing in that slot. **Hold** (Items tab, main and off hand) wears a weapon as a one-hander (one-hand stance, sheathed at your side) or a two-hander (two-hand stance, on your back), whatever it really is. The off hand also lists two-handers, held one-handed there, so you can dual-wield two of them. The preview keeps your zoom from item to item. **Own gear: hidden / shown** (Sets tab) picks whether the slots a set has no piece for show nothing (the default) or your own gear.
 - **Slutmog tab:** revealing pieces of every slot; the buttons narrow it to chest, shirt, legs, feet or OctoWoW's Unseen Fashion items. **Birthday suit** (also at the top of the dressing room) shows no armour at all.

@@ -8,7 +8,10 @@ param(
   [string]$ItemDisplays = (Join-Path $PSScriptRoot "data\classic_item_displays.tsv"),
   [string]$HiddenFile = (Join-Path $PSScriptRoot "..\Data\HiddenItems.lua"),
   [string[]]$Caches = @(),
-  [string]$Atlas = ""
+  [string]$Atlas = "",
+  # 4.2.0: keep this hidden list (a HiddenItems.lua) instead of checking: some items draw nothing on
+  # purpose (Summer Collection of Unseen Fashion, guild tabards) and must stay listed.
+  [string]$KeepHidden = ""
 )
 # Adds the items that the 1.12.1 database behind Data/Items.lua doesn't have:
 #
@@ -177,6 +180,10 @@ if ($displayInfo) {
   }
 } else {
   Write-Output "warning: no ItemDisplayInfo.dbc in the MPQs, so no items were checked"
+}
+if ($KeepHidden) {
+  $hiddenItems = @{}
+  if ([IO.File]::ReadAllText($KeepHidden) -match '"([0-9,]*)"') { foreach ($v in $matches[1].Split(",")) { if ($v) { $hiddenItems[[int]$v] = $true } } }
 }
 
 # Per slot, the items the base list doesn't have yet, sorted like Lua compares

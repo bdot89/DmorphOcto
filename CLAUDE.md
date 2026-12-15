@@ -173,3 +173,19 @@ below and Read history.md at that line (offset) instead of guessing. Line number
 - DmorphHelper v38 `DmorphHelper_GetPlayers()` (ClntObjMgrEnumVisibleObjects 0x468380, checked by disassembly): every other player
   in view, visited once a second as a GUID token, asked without target/mouseover; in view also counts for answering questions.
 - Lua pitfall hit here: `local a, b = x and f()` keeps only f's first value.
+
+## Shop list (4.2.0, 15 Dec 2026, untested in game)
+
+- User: "a shop list in extras with all skins on and shop items", "make sure all the skin types are in for all races".
+- `Shop.lua` (after Tricks.lua): listens to CHAT_MSG_ADDON prefix TW_SHOP (FrameXML Turtle_ShopUI in patch-5 asks at every login and
+  /reload; DMorph never asks itself - a second "Categories" answer would double the shop window's category buttons). Keeps
+  DmorphOctoAccount.shop.cats / .entries; Entries fields: cat=sub=name=price=text=id=modelid=itemid=...=gender(15). Category 2 =
+  skins ("Mark of ..." barbershop unlocks, no client data maps them to a colour), 5 = mounts. Extras > Shop (button 20; buttons
+  now 16 apart, 15 high): items -> M.SetItem(slot), mounts -> M.SetMount, other creatures -> M.SetDisplay, plus `M.Shop.SERVER_SKINS`
+  (CharSections colours beyond stock 1.12, patch-4 5 Dec) -> M.SetRace + M.SetOwnLook. Recheck SERVER_SKINS after server patch-4 updates.
+- Skins checked 15 Dec: CharOptions.lua rebuilt from today's files is identical (every shop skin/face colour is in for races 1-10);
+  ported races match their CharSections (Draenei female lists one colour, 17, the table lacks).
+- Item lists: `tools/build_items.ps1 -KeepHidden Data\HiddenItems.lua` (the new check hides Unseen Fashion + guild tabards, which
+  must stay), then merged with the old ItemsExtra.lua (scratch merge: union per slot, sorted like the builder): 3,060 -> 6,427 items.
+- The shop items' looks (ItemDisplayInfo 69177+) were missing because the core pack replaces whole tables: wowport `dbcservermerge`
+  (see the packs section), core pack re-uploaded 15 Dec 23:20.

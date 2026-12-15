@@ -8,6 +8,7 @@ DmorphOcto_ItemExtra[1] = [[
 41314	2	Agatestone Crown
 58107	3	Ancestor's Wisdom
 47078	4	Arcanist Circlet
+1002392	4	Arcanist Crown
 51019	1	Armet of the Templar
 83286	2	Augerer's Hat
 47037	4	Avenger's Helm
@@ -18,67 +19,165 @@ DmorphOcto_ItemExtra[1] = [[
 91761	1	Black Rogue Mask
 81007	3	Blackened Defias Mask
 83565	4	Blackstone Crown
+33043	3	Blackwind Facemask
 60414	3	Blademaster's Blindfold
 84005	4	Blindfold of the Scarlet Marksman
+55189	3	Blood Crown
 83216	3	Blood-Spattered Helm
+104217	3	Blooddrenched Mask
+1001320	3	Blooddrenched Mask
+1001764	3	Blooddrenched Mask
+1001916	3	Blooddrenched Mask
+1021012	3	Blooddrenched Mask
+1032194	3	Blooddrenched Mask
+104652	4	Bloodfang Hood
+1001578	4	Bloodfang Hood
+1001822	4	Bloodfang Hood
+1002207	4	Bloodfang Hood
+1002466	4	Bloodfang Hood
+1010958	4	Bloodfang Hood
+1011862	4	Bloodfang Hood
+1013973	4	Bloodfang Hood
+1024670	4	Bloodfang Hood
+1030311	4	Bloodfang Hood
+1031613	4	Bloodfang Hood
 55339	2	Bloodfire Circlet
 51897	2	Bloodsail Eyepatch
+1017122	3	Bloodstained Coif
 83428	4	Bloody Gladiator's Circlet
+1019108	4	Bloody Gladiator's Circlet
+1026271	4	Bloody Gladiator's Circlet
+83593	4	Bloody Gladiator's Dragonhide Helm
 83436	4	Bloody Gladiator's Headband
+1001855	4	Bloody Gladiator's Headband
+1002232	4	Bloody Gladiator's Headband
+1002469	4	Bloody Gladiator's Headband
+1002503	4	Bloody Gladiator's Headband
+1019464	4	Bloody Gladiator's Headband
+1024093	4	Bloody Gladiator's Headband
+1028250	4	Bloody Gladiator's Headband
+1030615	4	Bloody Gladiator's Headband
 60365	4	Bloody Gladiator's Helm
 60357	4	Bloody Gladiator's Helmet
+1002525	4	Bloody Gladiator's Helmet
+1026779	4	Bloody Gladiator's Helmet
+83601	4	Bloody Gladiator's Lamellar Faceguard
+1030073	2	Bonelink Helmet
 83071	3	Brave's Tribal Headdress
 58140	2	Broken Goldrimmed Monocle
 60183	3	Bushstalker Mask
 60489	4	Cap of the Cow Savant
+1030623	2	Catseye Ultra Goggles
 47330	4	Cenarion Circlet
+1002552	4	Cenarion Helm
 47338	4	Cenarion Helmet
+141698	4	Cenarion Helmet
+1031480	4	Cenarion Helmet
 60901	2	Centaur Skullcap
 58092	3	Champion's Sandhelm
 81223	3	Chieftain's Ceremonial Headdress
 56046	2	Circlet of Dampening
 51789	4	Circlet of Forlorn Spirits
+1002781	4	Circlet of Prophecy
+1017244	4	Circlet of Prophecy
 83208	3	Circlet of the Crescent Moon
 47114	4	Circlet of the Guardian
 80850	3	Circlet of the Living Volcano
 47396	4	Circlet of the Talon
 83258	3	Coif of the Lost Soul
+33440	3	Combatant's Chain Helm
 33716	3	Combatant's Chain Helm
 101950	3	Combatant's Chain Helm
+141230	3	Combatant's Chain Helm
+1000794	3	Combatant's Chain Helm
+1001732	3	Combatant's Chain Helm
+1002583	3	Combatant's Chain Helm
+1022935	3	Combatant's Chain Helm
+1027146	3	Combatant's Chain Helm
+33530	3	Combatant's Dragonhide Helmet
 33752	3	Combatant's Dragonhide Helmet
 102223	3	Combatant's Dragonhide Helmet
 104418	3	Combatant's Dragonhide Helmet
+1000383	3	Combatant's Dragonhide Helmet
+1002324	3	Combatant's Dragonhide Helmet
+1002787	3	Combatant's Dragonhide Helmet
 33584	3	Combatant's Lamellar Faceguard
+33656	3	Combatant's Leather Mask
+33842	3	Combatant's Leather Mask
+1001126	3	Combatant's Leather Mask
+1003081	3	Combatant's Leather Mask
+1021368	3	Combatant's Leather Mask
 33476	3	Combatant's Mail Helm
+102457	3	Combatant's Mail Helm
+103990	3	Combatant's Mail Helm
+1000171	3	Combatant's Mail Helm
+1002158	3	Combatant's Mail Helm
+1002542	3	Combatant's Mail Helm
+1002592	3	Combatant's Mail Helm
+1010595	3	Combatant's Mail Helm
+1033393	3	Combatant's Mail Helm
+1033398	3	Combatant's Mail Helm
 33404	3	Combatant's Plate Helm
 33680	3	Combatant's Plate Helm
 102180	3	Combatant's Plate Helm
+103145	3	Combatant's Plate Helm
 104483	3	Combatant's Plate Helm
+1000045	3	Combatant's Plate Helm
+1001993	3	Combatant's Plate Helm
+1002336	3	Combatant's Plate Helm
+1002354	3	Combatant's Plate Helm
 81262	4	Core Forged Helmet
+1004633	4	Core Forged Helmet
+1031542	4	Core Forged Helmet
 47219	4	Coronet of Faith
 47234	4	Coronet of Pestilence
 47198	4	Coronet of Prophecy
 103734	4	Coronet of Prophecy
 47206	4	Coronet of Transcendence
+33566	3	Corpsman's Dragonhide Helmet
+33788	3	Corpsman's Dragonhide Helmet
+33638	3	Corpsman's Headdress
 33824	3	Corpsman's Headdress
+1002216	3	Corpsman's Headdress
+33602	3	Corpsman's Lamellar Faceguard
+128092	3	Corpsman's Lamellar Faceguard
+1006464	3	Corpsman's Lamellar Faceguard
+1013569	3	Corpsman's Lamellar Faceguard
+1016923	3	Corpsman's Lamellar Faceguard
+1018316	3	Corpsman's Lamellar Faceguard
+1032794	3	Corpsman's Lamellar Faceguard
+1677849692	3	Corpsman's Lamellar Faceguard
+33512	3	Corpsman's Mail Helm
 102969	3	Corpsman's Mail Helm
+1000716	3	Corpsman's Mail Helm
 83472	3	Cover of the Necromancer
 61725	2	Cowl of Memento
 83451	3	Cowl of Mivax
+1000158	3	Cowl of Mivax
+58226	3	Cowl of Resolve
 103475	3	Cowl of Resolve
 80801	4	Cowl of Terror
+1001213	4	Cowl of Terror
 81006	3	Cowl of the Fang
 58120	3	Cowl of Whispering Shadows
 60490	4	Cowskin Chapeau
 81014	2	Crab Catcher's Hat
+55188	3	Crest of Elemental Harmony
+42384	3	Crown of An'she
+42340	2	Crown of Bandalar
 60258	4	Crown of Corruption
 60946	3	Crown of Corthan
+131023	3	Crown of Corthan
+1001146	4	Crown of Destruction
+1002487	4	Crown of Destruction
 83483	4	Crown of Divine Justice
 56069	3	Crown of Elegance
 70057	3	Crown of Eternal Sacrifice
 80761	3	Crown of Flowers
 60694	3	Crown of Grobi
 60408	3	Crown of Lost Memories
+102813	3	Crown of Lost Memories
+104186	3	Crown of Lost Memories
 47240	4	Crown of Might
 56060	4	Crown of Molten Ascension
 102195	4	Crown of Molten Ascension
@@ -87,41 +186,101 @@ DmorphOcto_ItemExtra[1] = [[
 47228	4	Crown of Pestilence
 33000	4	Crown of Prophecy
 104164	4	Crown of Prophecy
+1000079	4	Crown of Prophecy
 51740	4	Crown of Skittering Shadows
 47136	4	Crown of Ten Storms
+134081	4	Crown of Ten Storms
+1002114	4	Crown of Ten Storms
 80180	3	Crown of the Damned
 51769	4	Crown of the Dark Reaver
 81050	3	Crown of the Dark Reaver
 47108	4	Crown of the Guardian
 55368	3	Crown of the Illustrious Queen
 55083	4	Crown of the Wildpack
+33008	4	Crown of Transcendence
 60394	2	Crown of Unstable Nature
 47248	4	Crown of Wrath
+1002463	4	Crown of Wrath
+1005077	4	Crown of Wrath
+1028605	4	Crown of Wrath
+1030009	4	Crown of Wrath
+1032982	4	Crown of Wrath
 83469	3	Cryptstone Circlet
+120027	4	Crystal Adorned Crown
+1018769	4	Crystal Adorned Crown
+1022917	4	Crystal Adorned Crown
+1029299	4	Crystal Adorned Crown
+1030579	4	Crystal Adorned Crown
+55183	2	Crystalfall Cap
 60116	3	Dalaran Wizard's Hat
 60724	4	Dalarani Conjurer's Hat
 61291	4	Darkflame Helm
+102179	4	Darkflame Helm
 102540	4	Darkflame Helm
 102837	4	Darkflame Helm
 104504	4	Darkflame Helm
 104508	4	Darkflame Helm
+104545	4	Darkflame Helm
+121989	4	Darkflame Helm
+123407	4	Darkflame Helm
+134208	4	Darkflame Helm
+1000442	4	Darkflame Helm
+1000807	4	Darkflame Helm
+1000927	4	Darkflame Helm
+1000987	4	Darkflame Helm
+1001198	4	Darkflame Helm
+1001517	4	Darkflame Helm
+1002214	4	Darkflame Helm
+1002413	4	Darkflame Helm
+1002588	4	Darkflame Helm
+1002661	4	Darkflame Helm
+1005448	4	Darkflame Helm
+1015452	4	Darkflame Helm
+1018665	4	Darkflame Helm
+1023188	4	Darkflame Helm
+1026659	4	Darkflame Helm
+1032293	4	Darkflame Helm
+1033190	4	Darkflame Helm
+1002052	4	Darkmantle Cap
+1024197	4	Darkmantle Cap
+1024596	4	Darkmantle Cap
 50507	1	Darkmaster's Cowl
 50506	1	Darkmaster's Helmet (Human Male Only)
 50341	1	Darnassus Sentinel Faceguard
 50356	1	Deathguard's Hood
 83265	3	Demon Hunter's Blindfold
 65026	4	Depthstalker Helm
+1014738	4	Depthstalker Helm
+1022645	4	Depthstalker Helm
 83282	2	Diviner's Cowl
 47292	4	Doomcaller's Crown
 58099	3	Dragonmaw Helmet
+103477	3	Dragonskin Cowl
+100873	4	Dragonstalker's Helm
+142311	4	Dragonstalker's Helm
+1002678	4	Dragonstalker's Helm
+1005694	4	Dragonstalker's Helm
+1011061	4	Dragonstalker's Helm
+1012906	4	Dragonstalker's Helm
+1020387	4	Dragonstalker's Helm
+1022273	4	Dragonstalker's Helm
+1024074	4	Dragonstalker's Helm
+1026177	4	Dragonstalker's Helm
+1026462	4	Dragonstalker's Helm
+1027330	4	Dragonstalker's Helm
+1027547	4	Dragonstalker's Helm
+1678723027	4	Dragonstalker's Helm
 81272	2	Dreadguard's Shawl
 47261	4	Dreadnaught Crown
 55113	4	Dreadslayer Horns
 61757	4	Dreambreeze Cowl
 47381	4	Dreamwalker Helmet
+1033068	3	Dreamweave Circlet
 50349	1	Dun Morogh Mountaineer Hood
 47120	4	Earthfury Crown
+1002807	4	Earthfury Crown
 47128	4	Earthfury Visor
+1028206	4	Earthfury Visor
 47162	4	Earthshatter Crown
 60614	3	Emissary's Cap
 81328	3	Energyseekers Cover
@@ -129,73 +288,172 @@ DmorphOcto_ItemExtra[1] = [[
 81377	3	Enfused Moon Crown
 47094	4	Enigma Crown
 55267	2	Ethereal Frostspark Crown
+41636	1	Evergreen Hood
 81352	2	Executioner's Cowl
 81353	2	Executioner's Cowl
+33470	4	Executor's Coronal
+33746	4	Executor's Coronal
+33434	4	Executor's Coronet
+33710	4	Executor's Coronet
+33560	4	Executor's Dragonhide Helmet
+33782	4	Executor's Dragonhide Helmet
+33632	4	Executor's Headdress
+33818	4	Executor's Headdress
+33506	4	Executor's Mail Helm
 58200	3	Eyes of the Beholder
+55187	2	Facetop Crown
 58295	3	Fel-Touched Crown
+1024471	2	Felcloth Hood
 60428	3	Felguard's Visage
 47276	4	Felheart Crown
+41637	1	Festive Top Hat
+33578	4	Field Medic's Dragonhide Helmet
+33800	4	Field Medic's Dragonhide Helmet
+33650	4	Field Medic's Headdress
+33836	4	Field Medic's Headdress
+33614	4	Field Medic's Lamellar Faceguard
+33524	4	Field Medic's Mail Helm
 61260	4	Flamescorched Hood
+1000450	4	Flamescorched Hood
+1001470	4	Flamescorched Hood
+1002046	4	Flamescorched Hood
+1004370	4	Flamescorched Hood
+1023841	4	Flamescorched Hood
+1028647	4	Flamescorched Hood
+1029288	4	Flamescorched Hood
+1031093	4	Flamescorched Hood
 93091	2	Flamewoven Ceremonial Mask
 81110	1	Flourishing Lovely Rose
 80221	1	Forever-Lovely Rose
 55119	4	Forgotten Hide Helm
 61575	2	Forgotten Veil
 104264	4	Foror's Eyepatch
+104338	4	Foror's Eyepatch
+1001685	4	Foror's Eyepatch
+1002562	4	Foror's Eyepatch
+1002585	4	Foror's Eyepatch
+1027899	4	Foror's Eyepatch
 83244	2	Freebooter's Pirate Hat
 47099	4	Frostfire Crown
 81216	2	Fur-Lined Orcish Helm
+41635	1	Fur-trimmed Fir Hood
+55186	2	Gemfire Visage
 47362	4	Genesis Helm
 47367	4	Genesis Helmet
+1001339	4	Giantstalker's Helmet
+1001597	4	Giantstalker's Helmet
 61602	2	Gilneas Brigade Helmet
 55145	2	Goldenshade Quartz Crown
 70070	2	Grayson’s Hat
 61313	3	Greymane Helmet
+1023989	3	Greymane Helmet
 83250	2	Grifter's Cover
 83400	2	Grifter's Cover
+42371	2	Grimtotem Feathers Helm
 103376	4	Halo of Transcendence
+125822	4	Halo of Transcendence
+136773	4	Halo of Transcendence
+139022	4	Halo of Transcendence
+1011952	4	Halo of Transcendence
+1031936	4	Halo of Transcendence
 60216	3	Hat of Forest Medicine
 42106	3	Hat of the Junior Chef
+1006254	3	Hat of the Junior Chef
+1007713	3	Hat of the Junior Chef
 60573	3	Hateforge Helmet
+42277	4	Hawkfeather Crown
 70014	2	Hawkspear's Ceremonial Headdress
 60233	2	Hazzuri Primalist Headdress
 61156	2	Headband of a Hundred Feathers
 84002	4	Headguard of the Scarlet Bastion
 80833	2	Hellcaller's Diadem
+1002315	4	Helm of Endless Rage
+1027246	4	Helm of Endless Rage
+1033670	4	Helm of Endless Rage
+1013604	3	Helm of Fire
 104265	4	Helm of Heroism
+1002342	4	Helm of Might
+1034651	4	Helm of Narv
 60636	2	Helm of Nethergarde
+33354	2	Helm of Resonating Crystals
+42372	2	Helm of the Earthen Circle
+1002108	3	Helm of the Executioner
+1002669	3	Helm of the Executioner
+1026396	3	Helm of the Executioner
+1027045	3	Helm of the Executioner
+102885	4	Helm of the Lifegiver
 47390	4	Helm of the Talon
+102122	4	Helm of Wrath
+1001131	4	Helm of Wrath
+41955	2	Helmet of Dun Kithas
 47144	4	Helmet of Ten Storms
+1002502	4	Helmet of Ten Storms
 47270	4	Helmet of the Brotherhood
 61590	3	Helmet of the Elite Guard
+1029448	3	Helmet of the Elite Guard
+1032457	3	Helmet of the Elite Guard
 81124	3	Helmet of the Scarlet Avenger
 81131	3	Helmet of the Scarlet Avenger
 47402	4	Helmet of the Talon
 50036	1	High Inquisitor's Chapeau
+58002	2	Honeypot
 65102	4	Hood of Delusional Power
+41817	2	Hood of Foresight
+58159	3	Hood of Lifebinding
+58029	2	Hood of the Pyremaster
 70056	3	Horned Helm of Ancient Kings
+58077	2	Hydromancer Cowl
 60452	3	Hydromancer's Peak
+1030478	3	Icemetal Barbute
+1002428	4	Infernal Headcage
 61187	4	Intricate Gyroscope Goggles
 50306	1	Ironforge Guard's Helmet
 61207	4	Jadestone Helmet
+55185	2	Jeweled Helm
 47024	4	Judgement Crown
+135576	4	Judgement Crown
+1007013	4	Judgement Crown
+142001	4	Judgement Helm
+1001473	4	Judgement Helm
+1009982	4	Judgement Helm
+1025548	4	Judgement Helm
+1026993	4	Judgement Helm
+1027708	4	Judgement Helm
+1678723073	4	Judgement Helm
 47016	4	Judgement Helmet
+1023353	4	Judgement Helmet
 61070	2	Kabuto of the Protector
 61069	2	Kabuto of the Senshi
+33179	3	Kodo Skull Crown
+58272	3	Kor'kron Crown
 50322	1	Kul Tiras Marine Helmet
 60451	3	Kul Tiras Marine Helmet
 58110	3	Lantern-Helm of the Deep
 47008	4	Lawbringer Crown
+134534	4	Lawbringer Crown
+1017831	4	Lawbringer Crown
+125797	4	Lawbringer Helm
 47000	4	Lawbringer Helmet
+1021310	4	Lawbringer Helmet
+1021840	4	Lawbringer Helmet
 83276	3	Lens of the Gorge Explorer
 47072	4	Lionheart Crown
 47060	4	Lionheart Headpiece
+103992	4	Lionheart Helm
+104506	4	Lionheart Helm
+1034089	4	Lionheart Helm
 47066	4	Lionheart Helmet
 80810	3	Lost Defender's Helmet
 163	2	Lucky Top Hat
+41967	2	Magistrate's Brim Hat
 56064	4	Mastercrafted Diamond Crown
+58264	2	Memory of Fenris
 60620	2	Mining Helmet
+1002264	4	Mish'undare, Circlet of the Mind Flayer
+1022887	4	Mish'undare, Circlet of the Mind Flayer
+1029810	4	Mish'undare, Circlet of the Mind Flayer
 55337	2	Mistwood Tiara
+1001372	2	Mistwood Tiara
 55382	3	Mitre of the First Light
 60612	3	Mixologist Goggles
 61047	3	Monolith Headguard
@@ -206,16 +464,46 @@ DmorphOcto_ItemExtra[1] = [[
 47312	4	Nathrezim Skullcap
 80770	3	Necrolyte Skullcap
 60419	3	Necrolyte's Visage
+1002649	3	Necrolyte's Visage
 50519	1	Necromancer's Cowl
 51748	3	Necromancer's Skullcap
 51777	4	Necromancer's Visage
 47284	4	Nemesis Crown
+1001565	4	Nemesis Crown
+1001870	4	Nemesis Crown
+1002852	4	Nemesis Crown
+1019825	4	Nemesis Crown
+1027898	4	Nemesis Crown
+1031825	4	Nemesis Crown
+103745	4	Nemesis Skullcap
 47086	4	Netherwind Circlet
+1002346	4	Netherwind Circlet
+1005921	4	Netherwind Circlet
+1029300	4	Netherwind Circlet
+1001036	4	Netherwind Crown
+1002474	4	Netherwind Crown
+1016745	4	Netherwind Crown
+1031590	4	Netherwind Crown
 61570	3	Old Champion's Helmet
 56089	2	Ornate Mithril Crown
 36017	2	Outland Exile Hood
 61535	2	Outlaw's Pirate Hat
+33446	4	Partisan's Chain Helm
 33722	4	Partisan's Chain Helm
+33536	4	Partisan's Dragonhide Helmet
+33758	4	Partisan's Dragonhide Helmet
+33590	4	Partisan's Lamellar Faceguard
+33662	4	Partisan's Leather Mask
+33848	4	Partisan's Leather Mask
+33482	4	Partisan's Mail Helm
+33410	4	Partisan's Plate Helm
+33686	4	Partisan's Plate Helm
+33572	4	Physician's Dragonhide Helmet
+33794	4	Physician's Dragonhide Helmet
+33644	4	Physician's Headdress
+33830	4	Physician's Headdress
+33608	4	Physician's Lamellar Faceguard
+33518	4	Physician's Mail Helm
 83490	3	Pillager Captain's Hat
 83292	2	Pillager's Hood
 47297	4	Plagueheart Crown
@@ -224,21 +512,31 @@ DmorphOcto_ItemExtra[1] = [[
 55054	3	Prismatic Scale Barbute
 81217	2	Protective Orcish Helm
 60554	3	Quarry Miner's Cap
+55190	4	Radiant Crown of the Elders
+55184	2	Radiant Veil
 60562	3	Ragereaver's Helm
 83492	3	Raider Captain's Hat
 47318	4	Ravenstalker Headpiece
 61252	3	Red Hat of Destruction
 103799	3	Red Hat of Destruction
+104140	3	Red Hat of Destruction
 104151	3	Red Hat of Destruction
+1001639	3	Red Hat of Destruction
+1002073	3	Red Hat of Destruction
+1002727	3	Red Hat of Destruction
+1002735	3	Red Hat of Destruction
+1025303	3	Red Hat of Destruction
 47051	4	Redemption Crown
 47042	4	Redemption Helmet
 61086	3	Reveler's Hat
 60437	4	Righteous Crusader's Helmet
 60291	3	Rune-Etched Crown
 51050	2	S.W.A.G Goggles
+33042	3	Sacred Windhorn Headdress
 60453	3	Sailor's Headband
 61550	2	Sanctified Helm
 60827	2	Satin Blindfold
+1023856	3	Savage Gladiator Helm
 61513	2	Savage Helmet
 50095	1	Scholomance Academy Hood
 60700	2	Scrapforged Helmet
@@ -248,24 +546,64 @@ DmorphOcto_ItemExtra[1] = [[
 83078	3	Seer's Headdress of Visions
 50415	1	Sen'jin Guard's Mask
 60748	2	Sentinel's Crown
+55061	2	Shadowed Mask
 80789	3	Sharpsight Eyepatch
+41794	2	Siege Engineer Goggles
 60436	3	Sightless Leather Hood
+117922	3	Sightless Leather Hood
+1020912	3	Sightless Leather Hood
+1024969	3	Sightless Leather Hood
 50028	1	Simple Red Blindfold
+1001515	4	Skyfury Helm
+1023650	4	Skyfury Helm
+1024682	4	Skyfury Helm
+1030324	2	Slayer's Skullcap
+1030642	2	Slayer's Skullcap
+1026018	4	Soulforge Helm
+33095	4	Spellpower Goggles Xtreme Plus+
+1001251	4	Spellpower Goggles Xtreme Plus+
+1028209	4	Spellpower Goggles Xtreme Plus+
+100130	3	Spellweaver's Turban
 100743	3	Spellweaver's Turban
 100949	3	Spellweaver's Turban
+103052	3	Spellweaver's Turban
 104136	3	Spellweaver's Turban
+1000140	3	Spellweaver's Turban
+1000552	3	Spellweaver's Turban
+1001564	3	Spellweaver's Turban
+1002266	3	Spellweaver's Turban
+1028919	3	Spellweaver's Turban
+33873	2	Starglass Monocle
 83415	3	Steel Plate Barbute
+1025449	3	Steel Plate Barbute
 47152	4	Stormcaller's Crown
 47157	4	Stormcaller's Helmet
 47180	4	Stormhowl Crown
 47192	4	Stormhowl Headpiece
 47186	4	Stormhowl Helmet
 47346	4	Stormrage Circlet
+142820	4	Stormrage Cover
+1000492	4	Stormrage Cover
 47354	4	Stormrage Helmet
+101218	4	Stormrage Helmet
+1001325	4	Stormrage Helmet
+1004573	4	Stormrage Helmet
+1004921	4	Stormrage Helmet
 58176	2	Stormreaver Hood
+1026093	2	Stormreaver Hood
 50314	1	Stormwind Guard's Helmet
+33464	4	Strategist's Coronal
+33740	4	Strategist's Coronal
+33428	4	Strategist's Coronet
+33704	4	Strategist's Coronet
+33554	4	Strategist's Dragonhide Helmet
+33776	4	Strategist's Dragonhide Helmet
+33626	4	Strategist's Headdress
+33812	4	Strategist's Headdress
+33500	4	Strategist's Mail Helm
 50336	1	Stromgarde Guard's Helmet
 55266	2	Sunburst Tiara
+55191	2	Sunset Tiara
 42118	2	Sunshade Hat
 60283	2	Swamphunter's Eye
 83491	3	Swashbuckler Captain's Hat
@@ -273,101 +611,269 @@ DmorphOcto_ItemExtra[1] = [[
 81080	1	Syndicate Mask
 33458	3	Tactician's Coronal
 33734	3	Tactician's Coronal
+1014003	3	Tactician's Coronal
+33422	3	Tactician's Coronet
 33698	3	Tactician's Coronet
 103313	3	Tactician's Coronet
+111603	3	Tactician's Coronet
+1001133	3	Tactician's Coronet
+1031238	3	Tactician's Coronet
+33548	3	Tactician's Dragonhide Helmet
+33770	3	Tactician's Dragonhide Helmet
+1001763	3	Tactician's Dragonhide Helmet
+1002817	3	Tactician's Dragonhide Helmet
+1002836	3	Tactician's Dragonhide Helmet
+33620	3	Tactician's Headdress
 33806	3	Tactician's Headdress
 101188	3	Tactician's Headdress
+1000967	3	Tactician's Headdress
+1002422	3	Tactician's Headdress
+1002589	3	Tactician's Headdress
+1033596	3	Tactician's Headdress
+33494	3	Tactician's Mail Helm
+101001	3	Tactician's Mail Helm
 101675	3	Tactician's Mail Helm
+102201	3	Tactician's Mail Helm
+1001642	3	Tactician's Mail Helm
+1002611	3	Tactician's Mail Helm
 70036	2	Tattered Defias Mask
+58006	2	Tattered Gnoll Bandana
 60974	2	Tel Co. Protective Helmet
+33865	2	Tempestria's Crown
 60540	3	The Creator's Goggles
 83443	3	The Crown of Shattering
 8	1	The Greatest Wizzard Hat
 60786	4	The Night Watchman
 50329	1	Theramore Guard's Helmet
 61060	3	Thornweave Mask
+1002339	3	Thornweave Mask
 47214	4	Tiara of the Oracle
 61039	3	Timeless Artificier's Optics
 61053	3	Timeloop Headguard
 101446	3	Timeloop Headguard
 102578	3	Timeloop Headguard
+1000425	3	Timeloop Headguard
+1028379	3	Timeloop Headguard
 61003	3	Timeskipper's Helm of Alacrity
+1027867	3	Timeskipper's Helm of Alacrity
+58274	3	Totemic Headdress
 60007	4	Towerforge Crown
 51036	1	Trade Co. Standard-Issue Helmet
 103509	3	Tribal War Feathers
+1002371	3	Tribal War Feathers
 47324	4	Trickster Helmet
 83530	4	Turban of Veiled Mists
 84037	2	Undercity Bucket Hat
 61481	2	Vagrant Coif
 80672	2	Venomsight Mask
 55338	3	Venomspire Diadem
+33452	4	Veteran's Chain Helm
+33728	4	Veteran's Chain Helm
+33542	4	Veteran's Dragonhide Helmet
+33764	4	Veteran's Dragonhide Helmet
+33596	4	Veteran's Lamellar Faceguard
+33668	4	Veteran's Leather Mask
+33854	4	Veteran's Leather Mask
+33488	4	Veteran's Mail Helm
+33416	4	Veteran's Plate Helm
+33692	4	Veteran's Plate Helm
 80756	3	Vinebound Headband
 51788	4	Visage of the Forgotten
 60566	3	Visor of Command
+1002486	4	Visor of Ten Storms
+1002620	4	Visor of Ten Storms
 60385	3	Westwind's Bicorne
 60888	2	Whelpling Tiara
+1002041	3	Wildheart Cowl
 50744	2	Winterax Disguise
+41634	1	Wintry Hood
 61548	2	Witch Doctor's Mask
 61580	2	Wolf's Skull
+33128	3	Wolfsong's Cowl
 51219	1	Woolen Cowl
 33136	2	Wraps of the Rift Traveler
 61701	3	Wraps of the Transmogrified
 104606	3	Wraps of the Transmogrified
+1001966	3	Wraps of the Transmogrified
+1025563	3	Wraps of the Transmogrified
+1028203	3	Wraps of the Transmogrified
 61420	2	Wreath of Worgen Blood
 82950	3	X-51 Arcane Ocular Implants
 82951	3	X-52 Stealth Ocular Implants
 82952	3	X-53 Ranger Ocular Implants
 82953	3	X-54 Guardian Ocular Implants
+55018	2	Yellowed Mask
 41077	4	Yshgo'lar, Cowl of Fanatical Devotion
 104180	3	Zulian Headdress
+1000420	3	Zulian Headdress
+1000597	3	Zulian Headdress
+1001291	3	Zulian Headdress
+1001956	3	Zulian Headdress
+1002150	3	Zulian Headdress
+1027537	3	Zulian Headdress
 ]]
 DmorphOcto_ItemExtra[3] = [[
+104096	3	Abyssal Plate Epaulets
 83448	3	Amice of the Webweaver
+1031963	3	Amice of the Webweaver
+1000330	3	Animist's Spaulders
+1001481	3	Animist's Spaulders
+1020608	3	Animist's Spaulders
 47079	4	Arcanist Epaulets
+102803	4	Arcanist Epaulets
+108698	4	Arcanist Epaulets
+1002415	4	Arcanist Epaulets
+1006378	4	Arcanist Epaulets
+102855	4	Arcanist Mantle
+103129	4	Arcanist Mantle
+104496	4	Arcanist Mantle
+1000514	4	Arcanist Mantle
+1001294	4	Arcanist Mantle
+1024642	4	Arcanist Mantle
+1030559	4	Arcanist Mantle
 81342	2	Archivist Mantle
 83278	3	Ash Explorer Pauldrons
 80790	3	Attuned Shoulders
 83290	2	Augerer's Mantle
 47033	4	Avenger's Shoulderguards
 47038	4	Avenger's Spaulders
+1030399	2	Barbaric Shoulders
+1022695	4	Beastmaster's Mantle
+1029884	4	Beastmaster's Mantle
+1023703	3	Berylline Pads
+1019866	4	Black Brood Pauldrons
 26322	1	Blackened Leather Spaulders
 60567	3	Blackhammer Pauldrons
 81366	3	Blackrock Clan Mantle
 60275	2	Blatarg's Mantle
+1028380	3	Bloodsoaked Pauldrons
 83427	4	Bloody Gladiator's Amice
+1001869	4	Bloody Gladiator's Amice
+83586	4	Bloody Gladiator's Chain Spaulders
+1002450	4	Bloody Gladiator's Chain Spaulders
+83594	4	Bloody Gladiator's Dragonhide Spaulders
+83602	4	Bloody Gladiator's Lamellar Pauldrons
 60356	4	Bloody Gladiator's Pauldrons
+1001835	4	Bloody Gladiator's Pauldrons
+1001971	4	Bloody Gladiator's Pauldrons
 83435	4	Bloody Gladiator's Shoulders
+1002567	4	Bloody Gladiator's Shoulders
+1021392	4	Bloody Gladiator's Shoulders
+1030621	4	Bloody Gladiator's Shoulders
 60364	4	Bloody Gladiator's Spaulders
+1001737	3	Bone Golem Shoulders
 83065	3	Brave's Feathered Mantle
+1002385	3	Burial Shawl
+129642	2	Captain's Shoulderguards
 47331	4	Cenarion Mantle
+1015511	4	Cenarion Mantle
 47339	4	Cenarion Shoulderpads
+100546	4	Cenarion Shoulderpads
+104035	4	Cenarion Shoulderpads
+1002783	4	Cenarion Shoulderpads
+1010336	4	Cenarion Shoulderpads
+1021267	4	Cenarion Shoulderpads
+1021826	4	Cenarion Shoulderpads
+1031481	4	Cenarion Shoulderpads
 100843	4	Cenarion Spaulders
+1002553	4	Cenarion Spaulders
 81167	3	Chieftain's Ceremonial Mantle
 60439	3	Chieftain's Mantle
 60555	3	Cloudweaver Mantle
+33441	3	Combatant's Chain Spaulders
 33717	3	Combatant's Chain Spaulders
+101640	3	Combatant's Chain Spaulders
 102590	3	Combatant's Chain Spaulders
+1000227	3	Combatant's Chain Spaulders
+1023736	3	Combatant's Chain Spaulders
+1032979	3	Combatant's Chain Spaulders
+1034197	3	Combatant's Chain Spaulders
+33531	3	Combatant's Dragonhide Epaulets
 33753	3	Combatant's Dragonhide Epaulets
+103041	3	Combatant's Dragonhide Epaulets
 104360	3	Combatant's Dragonhide Epaulets
+1002327	3	Combatant's Dragonhide Epaulets
+1002504	3	Combatant's Dragonhide Epaulets
+1002639	3	Combatant's Dragonhide Epaulets
 33585	3	Combatant's Lamellar Pauldrons
+1023285	3	Combatant's Lamellar Pauldrons
+33657	3	Combatant's Leather Epaulets
 33843	3	Combatant's Leather Epaulets
+1000210	3	Combatant's Leather Epaulets
+1001633	3	Combatant's Leather Epaulets
+1016882	3	Combatant's Leather Epaulets
 33477	3	Combatant's Mail Spaulders
+102458	3	Combatant's Mail Spaulders
+103991	3	Combatant's Mail Spaulders
+1002229	3	Combatant's Mail Spaulders
+1010589	3	Combatant's Mail Spaulders
+1033259	3	Combatant's Mail Spaulders
 33405	3	Combatant's Plate Shoulderguards
 33681	3	Combatant's Plate Shoulderguards
+101065	3	Combatant's Plate Shoulderguards
+1000046	3	Combatant's Plate Shoulderguards
+1002355	3	Combatant's Plate Shoulderguards
+1032983	3	Combatant's Plate Shoulderguards
+33567	3	Corpsman's Dragonhide Epaulets
+33789	3	Corpsman's Dragonhide Epaulets
+33603	3	Corpsman's Lamellar Pauldrons
+1003483	3	Corpsman's Lamellar Pauldrons
+1010135	3	Corpsman's Lamellar Pauldrons
+1013570	3	Corpsman's Lamellar Pauldrons
+1018317	3	Corpsman's Lamellar Pauldrons
+1032795	3	Corpsman's Lamellar Pauldrons
+1678725083	3	Corpsman's Lamellar Pauldrons
+1678731735	3	Corpsman's Lamellar Pauldrons
+33513	3	Corpsman's Mail Spaulders
 102172	3	Corpsman's Mail Spaulders
+1001906	3	Corpsman's Mail Spaulders
+33639	3	Corpsman's Satin Mantle
 33825	3	Corpsman's Satin Mantle
+1002443	3	Corpsman's Satin Mantle
 50418	3	Corrupted Plate Pauldrons
+58255	3	Crystal Pauldrons
 102131	3	Crystal Pauldrons
+41296	3	Damp Pauldrons
 81361	3	Dampener's Pauldrons
+133255	4	Darkmantle Spaulders
+1001915	4	Darkmantle Spaulders
+1021013	4	Darkmantle Spaulders
+1029576	4	Darkmantle Spaulders
 50505	1	Darkmaster's Shoulders
 104262	4	Deep Earth Spaulders
+1002721	4	Deep Earth Spaulders
+1015533	4	Deep Earth Spaulders
+58008	2	Defias Amice
 70037	2	Defias Enforcer Shoulderguards
 104385	4	Defiler's Chain Pauldrons
+1000768	4	Defiler's Chain Pauldrons
+1002296	4	Defiler's Chain Pauldrons
+103666	4	Defiler's Epaulets
+1001488	4	Defiler's Epaulets
+1001566	4	Defiler's Epaulets
+1002263	4	Defiler's Epaulets
+1005317	4	Defiler's Epaulets
+1014096	4	Defiler's Epaulets
 104437	4	Defiler's Leather Shoulders
+1001181	4	Defiler's Leather Shoulders
+1002506	4	Defiler's Leather Shoulders
+1000550	4	Defiler's Plate Spaulders
+1001979	4	Defiler's Plate Spaulders
+1001999	4	Defiler's Plate Spaulders
+1028421	4	Defiler's Plate Spaulders
+1002533	3	Denwatcher's Shoulders
+1002728	3	Denwatcher's Shoulders
 83285	2	Diviner's Epaulets
+1033069	2	Diviner's Epaulets
 47293	4	Doomcaller's Spaulders
 61335	3	Dragonbane Pauldrons
 41724	3	Dragonmaw Shoulders
+1018590	4	Dragonstalker's Spaulders
+1022397	4	Dragonstalker's Spaulders
+1025752	4	Dragonstalker's Spaulders
+1026366	4	Dragonstalker's Spaulders
+1030809	4	Dragonstalker's Spaulders
+1030027	4	Drake Talon Pauldrons
 47262	4	Dreadnaught Pauldrons
 80722	2	Dreadskull Pauldrons
 55108	4	Dreadslayer Shoulderblades
@@ -378,37 +884,102 @@ DmorphOcto_ItemExtra[3] = [[
 47382	4	Dreamwalker Shoulderpads
 61708	3	Dreamwind Spaulders
 47129	4	Earthfury Epaulets
+1001138	4	Earthfury Epaulets
+1001428	4	Earthfury Epaulets
+1002621	4	Earthfury Epaulets
+1004161	4	Earthfury Epaulets
 47121	4	Earthfury Pauldrons
+101162	4	Earthfury Pauldrons
+137548	4	Earthfury Pauldrons
+1001675	4	Earthfury Pauldrons
+1032623	4	Earthfury Pauldrons
+1001809	4	Earthfury Spaulders
 47172	4	Earthshatter Epaulets
 47163	4	Earthshatter Pauldrons
 47095	4	Enigma Epaulets
 70064	3	Epaulets of Courage
 60182	3	Epaulets of Forest Wisdom
 33001	4	Epaulets of Prophecy
+1001139	4	Epaulets of Prophecy
+1001260	4	Epaulets of Prophecy
+1034476	4	Epaulets of Prophecy
 80186	3	Epaulets of the Damned
 81051	3	Epaulets of the Dark Reaver
 61027	3	Epaulets of the Forgotten Past
 104511	3	Epaulets of the Forgotten Past
 47115	4	Epaulets of the Guardian
+33009	4	Epaulets of Transcendence
+33561	4	Executor's Dragonhide Epaulets
+33783	4	Executor's Dragonhide Epaulets
+33471	4	Executor's Dreadweave Shoulders
+33747	4	Executor's Dreadweave Shoulders
+33507	4	Executor's Mail Spaulders
+33633	4	Executor's Satin Mantle
+33819	4	Executor's Satin Mantle
+33435	4	Executor's Silk Spaulders
+33711	4	Executor's Silk Spaulders
 61586	2	Explorer's Shoulders
+1033518	2	Felcloth Shoulders
 47277	4	Felheart Mantle
+120861	4	Felheart Mantle
+1000774	4	Felheart Mantle
 104137	4	Felheart Shoulder Pads
+138552	4	Felheart Shoulder Pads
+33579	4	Field Medic's Dragonhide Epaulets
+33801	4	Field Medic's Dragonhide Epaulets
+33615	4	Field Medic's Lamellar Pauldrons
+33525	4	Field Medic's Mail Spaulders
+33651	4	Field Medic's Satin Mantle
+33837	4	Field Medic's Satin Mantle
+1020237	4	Fireguard Shoulders
+1002526	4	Flarecore Mantle
 60209	2	Fleet Pauldrons
+42248	2	Forefather Mantle
 60215	3	Foreststrider Spaulders
 55512	4	Forgotten Hide Pauldrons
 80841	3	Frostbitten Shoulders
 60529	3	Frostlink Shoulders
 47368	4	Genesis Shoulderpads
 47363	4	Genesis Spaulders
+101833	4	Giantstalker's Epaulets
+104114	4	Giantstalker's Epaulets
+139964	4	Giantstalker's Epaulets
+1001571	4	Giantstalker's Epaulets
+1001865	4	Giantstalker's Epaulets
+1011065	4	Giantstalker's Epaulets
+1012354	4	Giantstalker's Epaulets
+1014704	4	Giantstalker's Epaulets
+1020660	4	Giantstalker's Epaulets
+1026178	4	Giantstalker's Epaulets
+1026277	4	Giantstalker's Epaulets
+1678728577	4	Giantstalker's Epaulets
+1026257	3	Golem Fitted Pauldrons
+1034652	3	Golem Fitted Pauldrons
 84601	3	Grass of Eternity
 100279	3	Grass of Eternity
 100753	3	Grass of Eternity
+100936	3	Grass of Eternity
+101208	3	Grass of Eternity
 103245	3	Grass of Eternity
 103912	3	Grass of Eternity
+1001078	3	Grass of Eternity
+1001273	3	Grass of Eternity
+1002012	3	Grass of Eternity
+1002202	3	Grass of Eternity
+1020406	3	Grass of Eternity
+1020850	3	Grass of Eternity
+1024257	3	Grass of Eternity
+1025295	3	Grass of Eternity
+1026347	3	Grass of Eternity
+1028437	3	Grass of Eternity
+1028920	3	Grass of Eternity
+1030043	3	Grass of Eternity
 50193	3	Gravewalker Pauldrons
 61324	3	Greymane Shoulders
 61604	2	Greyshire Pauldrons
 55034	2	Grim Batol Mountaineer Pauldrons
+1031489	2	Grim Batol Mountaineer Pauldrons
+55480	3	Harborage Defender Pauldrons
 60617	3	Hatefury Mantle
 83514	3	Hermit's Mantle
 83064	3	Hexed Voodoo Pads
@@ -417,24 +988,55 @@ DmorphOcto_ItemExtra[3] = [[
 83542	1	Hidden Mail Shoulders
 83543	1	Hidden Plate Shoulders
 50040	1	High Inquisitor's Shoulders
+1023749	4	Highlander's Chain Pauldrons
+1016838	4	Highlander's Epaulets
+1028162	4	Highlander's Lamellar Spaulders
+1024099	4	Highlander's Leather Shoulders
+1028251	4	Highlander's Leather Shoulders
 33368	3	Hydracoil Spaulders
 60572	3	Incendosaur Skin Pauldrons
 102892	3	Incendosaur Skin Pauldrons
+133786	3	Incendosaur Skin Pauldrons
+1001752	3	Incendosaur Skin Pauldrons
 58299	3	Invoker's Hollow Mantle
+1001401	3	Ironfeather Shoulders
 50305	1	Ironforge Guard's Shoulders
+47025	4	Judgement Pauldrons
+1027651	4	Judgement Pauldrons
 47017	4	Judgement Shoulderguards
+1029849	4	Judgement Spaulders
+1029080	3	Kentic Amice
 50321	1	Kul Tiras Marine Shoulders
 47009	4	Lawbringer Pauldrons
 47001	4	Lawbringer Shoulderguards
+1002823	4	Lawbringer Shoulderguards
+1028289	4	Lawbringer Shoulderguards
+1031544	4	Lawbringer Shoulderguards
 70006	2	Leafcovered Spaulders
 47073	4	Lionheart Pauldrons
 47067	4	Lionheart Shoulderguards
 47061	4	Lionheart Spaulders
+102814	3	Living Shoulders
 81354	2	Mantle of Arcane Art
 60908	3	Mantle of Centaur Authority
 60405	3	Mantle of Dag'grak
+55070	3	Mantle of Falling Knives
 61309	3	Mantle of Law
+104185	3	Mantle of Lost Hope
+1000052	3	Mantle of Lost Hope
+1002042	3	Mantle of Lost Hope
+1002430	3	Mantle of Lost Hope
+1010029	3	Mantle of Lost Hope
+1011953	3	Mantle of Lost Hope
+1033765	3	Mantle of Lost Hope
 47229	4	Mantle of Pestilence
+1001422	4	Mantle of Prophecy
+1002699	4	Mantle of Prophecy
+1002748	4	Mantle of Prophecy
+1013463	4	Mantle of Prophecy
+1001706	4	Mantle of the Blackwing Cabal
+1029088	4	Mantle of the Blackwing Cabal
+1031815	4	Mantle of the Blackwing Cabal
 55126	4	Mantle of the Drifting Stars
 47109	4	Mantle of the Guardian
 60228	2	Mantle of the Ogre Slayer
@@ -450,62 +1052,163 @@ DmorphOcto_ItemExtra[3] = [[
 51781	4	Necrotic Wake Mantle
 47285	4	Nemesis Mantle
 47087	4	Netherwind Epaulets
+1018362	4	Netherwind Epaulets
+1026559	4	Netherwind Epaulets
 61045	3	Nexus Shoulderpads
+1002047	3	Nexus Shoulderpads
+1001580	4	Nightslayer Shoulder Pads
+1001613	4	Nightslayer Shoulder Pads
+1002467	4	Nightslayer Shoulder Pads
+1028954	4	Nightslayer Shoulder Pads
+1030312	4	Nightslayer Shoulder Pads
 61756	4	Nordanaar Guardian Spaulders
 60610	2	Ogre-Head Pauldrons
 50367	1	Orgrimmar Grunt Pauldrons
+33447	4	Partisan's Chain Spaulders
 33723	4	Partisan's Chain Spaulders
+33537	4	Partisan's Dragonhide Epaulets
+33759	4	Partisan's Dragonhide Epaulets
+33591	4	Partisan's Lamellar Pauldrons
+33663	4	Partisan's Leather Epaulets
+33849	4	Partisan's Leather Epaulets
+33483	4	Partisan's Mail Spaulders
+33411	4	Partisan's Plate Shoulderguards
+33687	4	Partisan's Plate Shoulderguards
 65014	4	Pauldron of Deflection
+103784	3	Pauldrons of Elements
 60792	3	Pauldrons of Elusiveness
 101447	3	Pauldrons of Elusiveness
+1000247	3	Pauldrons of Elusiveness
+1002174	3	Pauldrons of Elusiveness
+1002692	3	Pauldrons of Elusiveness
 47241	4	Pauldrons of Might
+1002076	4	Pauldrons of Might
+1024724	4	Pauldrons of Might
 60727	3	Pauldrons of Sealed Magics
 47137	4	Pauldrons of Ten Storms
+1678739772	4	Pauldrons of Ten Storms
 60433	3	Pauldrons of the Elite Guard
+1024624	3	Pauldrons of the Elite Guard
+1033135	3	Pauldrons of the Elite Guard
 61339	3	Pauldrons of the Justicar
 51018	1	Pauldrons of the Templar
 61649	3	Pauldrons of the Timbermaw
+1001531	3	Pauldrons of the Timbermaw
+1031626	3	Pauldrons of the Timbermaw
 61038	3	Pauldrons of the Timeless
+1004634	3	Pauldrons of the Timeless
+1027121	3	Pauldrons of the Timeless
+1029449	3	Pauldrons of the Timeless
+1001896	4	Pauldrons of Transcendence
+1001897	4	Pauldrons of Transcendence
+1021065	4	Pauldrons of Transcendence
 58164	2	Pauldrons of War
 47249	4	Pauldrons of Wrath
+1000935	4	Pauldrons of Wrath
+33573	4	Physician's Dragonhide Epaulets
+33795	4	Physician's Dragonhide Epaulets
+33609	4	Physician's Lamellar Pauldrons
+33519	4	Physician's Mail Spaulders
+33645	4	Physician's Satin Mantle
+33831	4	Physician's Satin Mantle
 83293	2	Pillager's Amice
 47298	4	Plagueheart Mantle
 81062	2	Primalist's Shoulders
 58187	3	Primordial Pauldrons
 47319	4	Ravenstalker Spaulders
+1008233	3	Razorsteel Shoulders
 65001	3	Red Dragonscale Shoulders
+1021784	3	Red Dragonscale Shoulders
 47052	4	Redemption Pauldrons
+33040	3	Reedwoven Epaulets
+1002652	3	Reedwoven Epaulets
+1001437	2	Rough Bronze Shoulders
 60292	3	Rune-Etched Mantle
+1033534	2	Runecloth Shoulders
+33026	2	Sacred Windhorn Shoulders
+1000614	2	Sacred Windhorn Shoulders
 51047	3	Sacrosanct Epaulets
+142041	3	Sacrosanct Epaulets
+1021468	3	Sacrosanct Epaulets
+1027745	3	Sacrosanct Epaulets
+1678743068	3	Sacrosanct Epaulets
 61539	2	Scaleshard Shoulders
 50099	1	Scholomance Academy Shoulders
 58170	2	Scrap Metal Pauldrons
+49991	1	Sea Turtle Shell Pauldrons
+58066	2	Seabreeze Mantle
 83072	3	Seer's Feathered Mantle
 50414	1	Sen'jin Guard's Shoulders
 60751	2	Sentinel's Pauldrons
 51008	1	Sentinel's Sholders
+1023391	3	Shadowcraft Spaulders
+41787	2	Shatterblade Pauldrons
+1026854	3	Sheepshear Mantle
 47271	4	Shoulderguards of the Brotherhood
 51770	4	Shoulderguards of the Dark Reaver
+1000303	4	Shoulderguards of the Dark Reaver
 61017	3	Shoulderguards of the Defiler
+102841	3	Shoulderguards of the Defiler
+106770	3	Shoulderguards of the Defiler
+140761	3	Shoulderguards of the Defiler
+1000269	3	Shoulderguards of the Defiler
+1000938	3	Shoulderguards of the Defiler
+1001208	3	Shoulderguards of the Defiler
+1002343	3	Shoulderguards of the Defiler
+1012123	3	Shoulderguards of the Defiler
+1021085	3	Shoulderguards of the Defiler
+1024681	3	Shoulderguards of the Defiler
+1033308	3	Shoulderguards of the Defiler
 83417	4	Shoulderguards of the Lightbringer
+41952	2	Shoulderpads of Dun Kithas
 47220	4	Shoulderpads of Faith
 60691	3	Shoulderpads of Gazzirik
+1030323	3	Shoulderpads of Gazzirik
+1030328	3	Shoulderpads of Gazzirik
 47199	4	Shoulderpads of Prophecy
+1000141	4	Shoulderpads of Prophecy
 47403	4	Shoulderpads of the Talon
 47207	4	Shoulderpads of Transcendence
 81264	4	Shoulderpads of True Flight
+102461	4	Shoulderpads of True Flight
 103130	4	Shoulderpads of True Flight
+104398	4	Shoulderpads of True Flight
+1002091	4	Shoulderpads of True Flight
+1024643	4	Shoulderpads of True Flight
 70050	3	Shoulderplates of Misfortune
+131739	4	Soulforge Spaulders
+1005873	4	Soulforge Spaulders
+1007014	4	Soulforge Spaulders
+1011241	4	Soulforge Spaulders
+1015442	4	Soulforge Spaulders
+1033490	4	Soulforge Spaulders
 104266	4	Spaulders of Heroism
+1000988	4	Spaulders of Heroism
+1002423	4	Spaulders of Heroism
+1027722	4	Spaulders of Heroism
 51787	4	Spaulders of Insight
 103079	4	Spaulders of Might
+104070	4	Spaulders of Might
+104275	4	Spaulders of Might
 104560	4	Spaulders of Might
+1000511	4	Spaulders of Might
+1001356	4	Spaulders of Might
+1001777	4	Spaulders of Might
+1002601	4	Spaulders of Might
+1005234	4	Spaulders of Might
+1025053	4	Spaulders of Might
+1032284	4	Spaulders of Might
 47145	4	Spaulders of Ten Storms
 47215	4	Spaulders of the Oracle
 47391	4	Spaulders of the Talon
+1027206	3	Spaulders of the Unseen
+1016929	4	Spaulders of Wrath
+1030010	4	Spaulders of Wrath
 81005	3	Spiked Defias Spaulders
+1025985	3	Spiked Defias Spaulders
 83414	2	Steel Plate Pauldrons
 80832	2	Steelscale Shoulders
+41968	2	Stolgaz Shoulderpads
 61510	2	Stonehewn Pauldrons
 47153	4	Stormcaller's Pauldrons
 47158	4	Stormcaller's Spaulders
@@ -514,31 +1217,120 @@ DmorphOcto_ItemExtra[3] = [[
 47193	4	Stormhowl Spaulders
 47347	4	Stormrage Mantle
 47355	4	Stormrage Shoulderpads
+1014199	4	Stormrage Shoulderpads
 58147	3	Stormreaver Mantle
+1027781	3	Stormreaver Mantle
+58288	3	Stormshade Spaulders
+131611	3	Stormshroud Shoulders
+141736	3	Stormshroud Shoulders
+1000177	3	Stormshroud Shoulders
+1001182	3	Stormshroud Shoulders
+1016536	3	Stormshroud Shoulders
+1022885	3	Stormshroud Shoulders
 50313	1	Stormwind Guard's Shoulders
+33555	4	Strategist's Dragonhide Epaulets
+33777	4	Strategist's Dragonhide Epaulets
+33465	4	Strategist's Dreadweave Shoulders
+33741	4	Strategist's Dreadweave Shoulders
+33501	4	Strategist's Mail Spaulders
+33627	4	Strategist's Satin Mantle
+33813	4	Strategist's Satin Mantle
+33429	4	Strategist's Silk Spaulders
+33705	4	Strategist's Silk Spaulders
+131012	3	Stratholme Militia Shoulderguard
+1002681	3	Stratholme Militia Shoulderguard
 50335	1	Stromgarde Guard's Shoulders
 58267	2	Sunkissed Shoulderpads
+33549	3	Tactician's Dragonhide Epaulets
+33771	3	Tactician's Dragonhide Epaulets
+1002815	3	Tactician's Dragonhide Epaulets
 33459	3	Tactician's Dreadweave Shoulders
 33735	3	Tactician's Dreadweave Shoulders
+103746	3	Tactician's Dreadweave Shoulders
+1002394	3	Tactician's Dreadweave Shoulders
+1014004	3	Tactician's Dreadweave Shoulders
+33495	3	Tactician's Mail Spaulders
 101676	3	Tactician's Mail Spaulders
+102202	3	Tactician's Mail Spaulders
+1001641	3	Tactician's Mail Spaulders
+33621	3	Tactician's Satin Mantle
 33807	3	Tactician's Satin Mantle
+1000968	3	Tactician's Satin Mantle
+1033592	3	Tactician's Satin Mantle
+33423	3	Tactician's Silk Spaulders
 33699	3	Tactician's Silk Spaulders
+102800	3	Tactician's Silk Spaulders
+1031224	3	Tactician's Silk Spaulders
+1033057	2	Talbar Mantle
+58072	2	Tarred Shoulderpads
+1033394	4	Taut Dragonhide Shoulderpads
 60975	2	Tel Co. Huntsman Pauldrons
+1031973	2	Tel Co. Huntsman Pauldrons
 60346	3	The Ogre Mantle
+1013451	3	The Ogre Mantle
 50328	1	Theramore Guard's Shoulders
 61672	2	Thinker's Shoulders
 50420	1	Thrall's Shoulders
 50373	1	Thunder Bluff Guard's Shoulders
+100713	3	Thuzadin Mantle
 60009	4	Towerforge Pauldrons
 51035	1	Trade Co. Standard-Issue Pauldrons
+55025	3	Trand's Lightweight Shoulder Pads
 47325	4	Trickster Pauldrons
+1025368	3	Truestrike Shoulders
 60316	3	Truthkeeper Mantle
 80710	2	Turtle Scale Shoulderguards
+49990	1	Turtle Shell Pauldrons
+33453	4	Veteran's Chain Spaulders
+33729	4	Veteran's Chain Spaulders
+33543	4	Veteran's Dragonhide Epaulets
+33765	4	Veteran's Dragonhide Epaulets
+33597	4	Veteran's Lamellar Pauldrons
+33669	4	Veteran's Leather Epaulets
+33855	4	Veteran's Leather Epaulets
+33489	4	Veteran's Mail Spaulders
+33417	4	Veteran's Plate Shoulderguards
+33693	4	Veteran's Plate Shoulderguards
 80753	3	Vileplate Pauldrons
+1001319	4	Virtuous Mantle
+1025847	4	Virtuous Mantle
+122724	4	Wild Growth Spaulders
+1000030	4	Wild Growth Spaulders
+1000561	4	Wild Growth Spaulders
+1000891	4	Wild Growth Spaulders
+1000979	4	Wild Growth Spaulders
+1001098	4	Wild Growth Spaulders
+1002131	4	Wild Growth Spaulders
+1002624	4	Wild Growth Spaulders
+1010118	4	Wild Growth Spaulders
+1024834	4	Wild Growth Spaulders
+1025216	4	Wild Growth Spaulders
+1030580	4	Wild Growth Spaulders
 33210	3	Withered Bark Pauldrons
+1023672	2	Wrangling Spaulders
+1026829	3	Wyrmslayer Spaulders
+1002693	4	Zandalar Confessor's Mantle
+1027117	4	Zandalar Confessor's Mantle
+1031937	4	Zandalar Confessor's Mantle
+104609	4	Zandalar Demoniac's Mantle
+1001948	4	Zandalar Demoniac's Mantle
+1002267	4	Zandalar Demoniac's Mantle
+1033207	4	Zandalar Demoniac's Mantle
+1000584	4	Zandalar Illusionist's Mantle
+1001405	4	Zandalar Illusionist's Mantle
+1002416	4	Zandalar Illusionist's Mantle
+1002475	4	Zandalar Illusionist's Mantle
+1001343	4	Zandalar Madcap's Mantle
+1001471	4	Zandalar Madcap's Mantle
+1001912	4	Zandalar Madcap's Mantle
+1002197	4	Zandalar Madcap's Mantle
+1005160	4	Zandalar Madcap's Mantle
 ]]
 DmorphOcto_ItemExtra[4] = [[
+1029005	1	Acolyte's Shirt
 51890	3	Adventurer's Shirt
+134366	3	Adventurer's Shirt
+1029657	3	Adventurer's Shirt
 41293	1	All Black Waistcoat Set
 41271	1	Black Darcy Shirt
 41268	1	Black Dress Shirt
@@ -560,16 +1352,20 @@ DmorphOcto_ItemExtra[4] = [[
 41291	1	Black Tie White Waistcoat
 41292	1	Black Tie Yellow Waistcoat
 51857	2	Blackrock's Lord Shirt
+1001594	1	Blackrock's Lord Shirt
+1017999	1	Blackrock's Lord Shirt
 69101	1	Blood Illidari Tattoos
 69111	1	Bloodied Bandages
 69105	1	Bloodscale Markings
 50508	1	Darkmaster's Shirt
+1031043	1	Deckhand's Shirt
 51898	2	Fearless Traveler's Shirt
 964	1	Finely-Tailored Linen Shirt
 51904	1	Frayed Tunic of Unrelenting Food Crumbs
 51894	3	Free T-Shirt
 69109	1	Fresh Bandages
 51899	2	Frostweave Shirt of Frozen Souls
+98731	4	Gladiator's Tunic
 50045	1	Goldweave Vest
 69100	1	Illidari Warbrands
 24143	0	Initiate's Shirt
@@ -582,12 +1378,15 @@ DmorphOcto_ItemExtra[4] = [[
 69106	1	Nightscale Markings
 69110	1	Old Bandages
 51435	1	Old-Fashioned Loose Shirt
+132032	1	Orange Mageweave Shirt
+1018333	1	Primitive Mantle
 81142	3	Qiraji Ceremonial Shirt
 41273	1	Rolled-Sleeve Black Darcy Shirt
 41269	1	Rolled-Sleeve Black Dress Shirt
 41272	1	Rolled-Sleeve White Darcy Shirt
 41267	1	Rolled-Sleeve White Dress Shirt
 41275	1	Rolled-Sleeve White Shirt with Black Cravat
+51901	4	Scarab Lord's Garments
 69107	1	Sigil of the Air Elemental
 69104	1	Spectral Warbrands
 50425	1	Thrall's Chestguard
@@ -596,47 +1395,101 @@ DmorphOcto_ItemExtra[4] = [[
 41270	1	White Darcy Shirt
 41266	1	White Dress Shirt
 41274	1	White Shirt with Black Cravat
+1002351	1	White Swashbuckler's Shirt
 69112	1	Worryingly Bloodied Bandages
 ]]
 DmorphOcto_ItemExtra[5] = [[
 69133	1	Alseid Gown
 41151	1	Amice of Eternal Autumn
+1008759	2	Ancient Chestpiece
 65104	4	Ancient Corroded Chainmail
 51848	3	Ancient Elven Robes
 41091	1	Apparel of the Bells
 20893	0	Apprentice's Robe
+33077	4	Apron of Fuming Protection
+1000160	4	Arcanist Robes
+1000260	4	Arcanist Robes
+1002203	4	Arcanist Robes
+1002417	4	Arcanist Robes
+1014650	4	Arcanist Robes
+1030560	4	Arcanist Robes
 47080	4	Arcanist Vestments
+102804	4	Arcanist Vestments
+1020783	4	Arcanist Vestments
 80111	1	Ash-covered Tunic
 69139	1	Asteriae Gown
 55052	3	Astronomer Raiments
+1021569	3	Atal'ai Breastplate
 83287	3	Augerer's Robe
 41188	2	Autumnal Chestplate
+1022379	3	Avenger's Armor
 47039	4	Avenger's Breastplate
 47034	4	Avenger's Chestguard
 81310	3	Backwater Bruiser's Cuirass
 60794	3	Battle Bishop's Robe
 51825	2	Beer-Stained Tunic
+1031166	3	Beguiler Robes
 41210	1	Black Dress Coat
+41530	1	Black Formal Suit
 41220	1	Black Full Embroidered Waistcoat
 41229	1	Black Hem Embroidered Waistcoat
 41225	1	Black Vert Embroidered Waistcoat
+41491	1	Black Widow's Guise
 41727	2	Blackheart Armor
+1000920	4	Bloodfang Chestpiece
+1002153	4	Bloodfang Chestpiece
+1024198	4	Bloodfang Chestpiece
+1028117	4	Bloodfang Chestpiece
+1033260	3	Bloodmail Hauberk
 80133	2	Bloodstained Robe
+1002521	3	Bloodvine Vest
 60355	4	Bloody Gladiator's Armor
 60363	4	Bloody Gladiator's Breastplate
+83595	4	Bloody Gladiator's Dragonhide Tunic
+1002189	4	Bloody Gladiator's Dragonhide Tunic
+83603	4	Bloody Gladiator's Lamellar Breastplate
+83611	4	Bloody Gladiator's Mooncloth Vestments
 83434	4	Bloody Gladiator's Tunic
+1002344	4	Bloody Gladiator's Tunic
+1002505	4	Bloody Gladiator's Tunic
+1023759	4	Bloody Gladiator's Tunic
+1024100	4	Bloody Gladiator's Tunic
+1026463	4	Bloody Gladiator's Tunic
+1028252	4	Bloody Gladiator's Tunic
 83426	4	Bloody Gladiator's Vestments
+1014535	4	Bloody Gladiator's Vestments
+1016839	4	Bloody Gladiator's Vestments
+1021517	4	Bloody Gladiator's Vestments
 69132	1	Blooming Wisteria Robes
+41531	1	Blue Formal Suit
 41221	1	Blue Full Embroidered Waistcoat
 41230	1	Blue Hem Embroidered Waistcoat
 51052	1	Blue Summer Shirt
 81113	1	Blue Summer Shirt
 41226	1	Blue Vert Embroidered Waistcoat
 61616	2	Boldercrest Breastplate
+131013	3	Bonebrace Hauberk
 83066	3	Brave's Battle Harness
 60784	4	Breastplate of Beast Mastery
+1019317	4	Breastplate of Beast Mastery
+1022552	4	Breastplate of Beast Mastery
 61275	4	Breastplate of Earthen Might
 100953	4	Breastplate of Earthen Might
+101069	4	Breastplate of Earthen Might
+102464	4	Breastplate of Earthen Might
+125536	4	Breastplate of Earthen Might
+126862	4	Breastplate of Earthen Might
+1000845	4	Breastplate of Earthen Might
+1001507	4	Breastplate of Earthen Might
+1002442	4	Breastplate of Earthen Might
+1005874	4	Breastplate of Earthen Might
+1009266	4	Breastplate of Earthen Might
+1015861	4	Breastplate of Earthen Might
+1024066	4	Breastplate of Earthen Might
+1029458	4	Breastplate of Earthen Might
+1029798	4	Breastplate of Earthen Might
+1032984	4	Breastplate of Earthen Might
+1033309	4	Breastplate of Earthen Might
 70055	3	Breastplate of Forgotten Valor
 70058	3	Breastplate of Fortitutde
 104301	4	Breastplate of Heroism
@@ -645,6 +1498,8 @@ DmorphOcto_ItemExtra[5] = [[
 81052	3	Breastplate of the Dark Reaver
 65022	3	Breastplate of the Earth
 61037	3	Breastplate of the Lost Champion
+1002109	3	Breastplate of the Lost Champion
+1015453	3	Breastplate of the Lost Champion
 61023	3	Breastplate of the Wild Hunt
 60579	3	Bronze Dragonscale Breastplate
 41212	1	Brown Dress Coat
@@ -656,49 +1511,119 @@ DmorphOcto_ItemExtra[5] = [[
 61514	2	Camouflaged Tunic
 83494	3	Captain's Overcoat
 80758	3	Carapace of the Spider Queen
+42358	2	Celestial Garments
 47340	4	Cenarion Raiments
+1002048	4	Cenarion Raiments
+1002726	4	Cenarion Raiments
+1002784	4	Cenarion Raiments
+1010337	4	Cenarion Raiments
+1031482	4	Cenarion Raiments
+1033478	4	Cenarion Raiments
 47332	4	Cenarion Vest
+1002554	4	Cenarion Vestments
 60910	3	Centaur Battle Harness
 70005	2	Ceremonial Robes
 80132	2	Chainmail Harness
+58280	2	Chainmail of Many Pockets
 58203	3	Chainmail of Writhing Miasma
 80108	1	Charred Chainmail
+55342	1	Cherry Spring Vest
+41966	2	Chestguard of Dun Kithas
 47272	4	Chestguard of the Brotherhood
 47146	4	Chestpiece of Ten Storms
 47242	4	Chestplate of Might
+104143	4	Chestplate of Might
 104421	4	Chestplate of Might
+1001909	4	Chestplate of Might
+1002602	4	Chestplate of Might
+1014236	4	Chestplate of Might
 51771	4	Chestplate of the Dark Reaver
+1029111	3	Chestplate of Tranquility
 47250	4	Chestplate of Wrath
+1002736	4	Chestplate of Wrath
+1028606	4	Chestplate of Wrath
+1032285	4	Chestplate of Wrath
+1678741151	4	Chestplate of Wrath
 81218	2	Chieftain's Ceremonial Harness
 61079	2	Chillwind Armor
 60556	3	Cloudweaver Vest
 61269	3	Clutchweave Robe
+104339	3	Clutchweave Robe
 58106	3	Coal-Dusted Worker's Vest
+33442	3	Combatant's Chain Breastplate
 33718	3	Combatant's Chain Breastplate
+100522	3	Combatant's Chain Breastplate
 102591	3	Combatant's Chain Breastplate
+104087	3	Combatant's Chain Breastplate
+1000275	3	Combatant's Chain Breastplate
+1001225	3	Combatant's Chain Breastplate
+1023737	3	Combatant's Chain Breastplate
+1024690	3	Combatant's Chain Breastplate
+1678728561	3	Combatant's Chain Breastplate
+33532	3	Combatant's Dragonhide Hauberk
 33754	3	Combatant's Dragonhide Hauberk
 102224	3	Combatant's Dragonhide Hauberk
 104351	3	Combatant's Dragonhide Hauberk
+1002328	3	Combatant's Dragonhide Hauberk
+1030617	3	Combatant's Dragonhide Hauberk
 33586	3	Combatant's Lamellar Chestplate
+1027039	3	Combatant's Lamellar Chestplate
+33658	3	Combatant's Leather Chestpiece
+33844	3	Combatant's Leather Chestpiece
 104308	3	Combatant's Leather Chestpiece
+1016883	3	Combatant's Leather Chestpiece
+1744932767	3	Combatant's Leather Chestpiece
 33478	3	Combatant's Mail Armor
+102466	3	Combatant's Mail Armor
+104006	3	Combatant's Mail Armor
+1002352	3	Combatant's Mail Armor
+1002456	3	Combatant's Mail Armor
+1002507	3	Combatant's Mail Armor
+1002539	3	Combatant's Mail Armor
+1002593	3	Combatant's Mail Armor
+1010591	3	Combatant's Mail Armor
 33406	3	Combatant's Plate Armor
 33682	3	Combatant's Plate Armor
 103037	3	Combatant's Plate Armor
+103136	3	Combatant's Plate Armor
 104485	3	Combatant's Plate Armor
+1000047	3	Combatant's Plate Armor
+1001030	3	Combatant's Plate Armor
+1001357	3	Combatant's Plate Armor
+1025883	3	Combatant's Plate Armor
 80213	1	Comfy Robe
 81015	2	Cook's Apron
 80708	2	Cookie's Apron
+33568	3	Corpsman's Dragonhide Hauberk
+33790	3	Corpsman's Dragonhide Hauberk
+33604	3	Corpsman's Lamellar Chestplate
+142765	3	Corpsman's Lamellar Chestplate
+1013289	3	Corpsman's Lamellar Chestplate
+1013571	3	Corpsman's Lamellar Chestplate
+1018318	3	Corpsman's Lamellar Chestplate
+1029875	3	Corpsman's Lamellar Chestplate
+1032796	3	Corpsman's Lamellar Chestplate
+1677864365	3	Corpsman's Lamellar Chestplate
+1678734889	3	Corpsman's Lamellar Chestplate
+33514	3	Corpsman's Mail Armor
+1000718	3	Corpsman's Mail Armor
+1002258	3	Corpsman's Mail Armor
+33640	3	Corpsman's Satin Vestments
 33826	3	Corpsman's Satin Vestments
+1001990	3	Corpsman's Satin Vestments
 61516	2	Corrupt Chainmail
+58030	2	Crawford Hauberk
 41213	1	Cream Dress Coat
 51741	3	Cryptbone Hauberk
 51786	4	Cryptbone Hauberk
 61608	2	Crystaltouched Breastplate
 60117	3	Cuirass of the Kirin-Eye
+33126	3	Cyclone Hauberk
 69123	1	Dalaran Archmage Robe
 60421	3	Damien's Sorrow
 80773	3	Damien's Sorrow
+1031492	3	Damien's Sorrow
+1021340	4	Darkmantle Tunic
 50500	1	Darkmaster's Cuirass
 60742	2	Darkseer Acolyte Robe
 50337	1	Darnassus Sentinel Chestguard
@@ -710,7 +1635,16 @@ DmorphOcto_ItemExtra[5] = [[
 47294	4	Doomcaller's Raiments
 36018	2	Draenic Wanderer Harness
 58111	2	Dragonmaw Hauberk
+1015183	4	Dragonstalker's Breastplate
+1017680	4	Dragonstalker's Breastplate
+1019323	4	Dragonstalker's Breastplate
+1026179	4	Dragonstalker's Breastplate
+1028395	4	Dragonstalker's Breastplate
+1030810	4	Dragonstalker's Breastplate
 47263	4	Dreadnaught Chestplate
+1002534	3	Dreamwalker Armor
+1002729	3	Dreamwalker Armor
+1002732	3	Dreamwalker Armor
 47383	4	Dreamwalker Raiments
 47374	4	Dreamwalker Vest
 50343	1	Dun Morogh Mountaineer Chestguard
@@ -718,22 +1652,55 @@ DmorphOcto_ItemExtra[5] = [[
 69149	1	Dusk Star Gown
 41017	1	Dust-covered Robe
 47122	4	Earthfury Breastplate
+1000343	4	Earthfury Breastplate
+1001676	4	Earthfury Breastplate
+1002272	4	Earthfury Breastplate
+1026995	4	Earthfury Breastplate
+1001541	4	Earthfury Chestpiece
 47130	4	Earthfury Raiments
+1002622	4	Earthfury Raiments
 65024	4	Earthguard Tunic
+1027207	4	Earthguard Tunic
 47164	4	Earthshatter Breastplate
 58237	4	Emberwoven Binding Garments
+122112	4	Emberwoven Binding Garments
+1002030	4	Emberwoven Binding Garments
+1002193	4	Emberwoven Binding Garments
+1002723	4	Emberwoven Binding Garments
+1027740	4	Emberwoven Binding Garments
+1023286	4	Embrace of the Wind Serpent
 83082	3	Enchanted Keeper's Robes
 41045	2	Enchanted Scalemail
 47096	4	Enigma Vestments
 69147	1	Evening Star Gown
 41087	1	Evergreen Gown
+33562	4	Executor's Dragonhide Hauberk
+33784	4	Executor's Dragonhide Hauberk
+33472	4	Executor's Dreadweave Robe
+33748	4	Executor's Dreadweave Robe
+33508	4	Executor's Mail Armor
+33634	4	Executor's Satin Vestments
+33820	4	Executor's Satin Vestments
+33436	4	Executor's Silk Vestments
+33712	4	Executor's Silk Vestments
+41946	2	Farstrider Chestpiece
 41206	1	Father Frost's Finery
 47278	4	Felheart Raiments
+104008	4	Felheart Raiments
+1000087	4	Felheart Raiments
 83207	3	Feymist Robe
+33580	4	Field Medic's Dragonhide Hauberk
+33802	4	Field Medic's Dragonhide Hauberk
+33616	4	Field Medic's Lamellar Chestplate
+33526	4	Field Medic's Mail Armor
+33652	4	Field Medic's Satin Vestments
+33838	4	Field Medic's Satin Vestments
 65039	4	Fiery Chain Breastplate
 60542	3	Figgle's Coveralls
 102686	3	Figgle's Coveralls
+1026917	3	Figgle's Coveralls
 41578	3	Flamekeeper's Robe
+1000806	4	Flarecore Robe
 81021	2	Flashfreeze Robe
 83260	3	Footman's Breastplate
 41242	1	Formal Black Waistcoat
@@ -754,10 +1721,19 @@ DmorphOcto_ItemExtra[5] = [[
 41256	1	Formal White Waistcoat
 41257	1	Formal Yellow Waistcoat
 103055	3	Freezing Lich Robes
+41507	1	Frock of Thirty-Two Fouettes
+33973	3	Frostbound Breastplate
 47101	4	Frostfire Vestments
 41088	1	Fur-Trimmed Fir Gown
+1030424	3	Gahz'rilla Scale Armor
+55478	3	Garbs of the Riftwalker
 47369	4	Genesis Raiments
 47364	4	Genesis Vestments
+101834	4	Giantstalker's Breastplate
+102519	4	Giantstalker's Breastplate
+1001347	4	Giantstalker's Breastplate
+1022390	4	Giantstalker's Breastplate
+1024350	4	Giantstalker's Breastplate
 60153	3	Gigno's Overalls
 69118	1	Gilnean Archmage Robe
 61646	3	Gladeforge Breastplate
@@ -767,6 +1743,13 @@ DmorphOcto_ItemExtra[5] = [[
 50392	1	Gnomeregan Guard's Chestpiece
 60865	2	Goblin Chain Hauberk
 80803	2	Goblin Mail Hauberk
+42060	1	Gold Embroidered Black Doublet
+42058	1	Gold Embroidered Crimson Doublet
+42063	1	Gold Embroidered Emerald Doublet
+42065	1	Gold Embroidered Peacock Doublet
+42057	1	Gold Embroidered Sapphire Doublet
+42064	1	Gold Embroidered Violet Doublet
+42062	1	Gold Embroidered White Doublet
 50512	1	Goldweave Sash
 81380	3	Gordunni War Harness
 81341	2	Gowlfang's Vest
@@ -777,18 +1760,29 @@ DmorphOcto_ItemExtra[5] = [[
 41204	1	Greatfather's Garb
 41207	1	Greatfather's Raiment
 41214	1	Green Dress Coat
+41532	1	Green Formal Suit
 41223	1	Green Full Embroidered Waistcoat
 41232	1	Green Hem Embroidered
+1006450	3	Green Iron Hauberk
 41228	1	Green Vert Embroidered Waistcoat
 50059	2	Green Winter Vest
 41215	1	Grey Dress Coat
 83251	2	Grifter's Tunic
 83401	2	Grifter's Tunic
+1017424	3	Grizzled Pelt
 60931	2	Grumnir's Hauberk
 60426	3	Guard-Captain's Chestplate
+1000928	3	Guard-Captain's Chestplate
+1002658	3	Guard-Captain's Chestplate
+1027450	3	Guard-Captain's Chestplate
+1028381	3	Guard-Captain's Chestplate
 61287	3	Gusthewn Chestplate
+33190	2	Harness of Her Favored
 55043	4	Harness of the High Thane
+112305	4	Harness of the High Thane
+1004158	4	Harness of the High Thane
 60574	3	Hateforge Cuirass
+42264	2	Hauberk of Bloodshed
 51013	1	Hauberk of the Templar
 69142	1	Hesperide Gown
 50037	1	High Inquisitor's Chest
@@ -797,45 +1791,80 @@ DmorphOcto_ItemExtra[5] = [[
 41078	1	Holly King's Raiment
 83045	1	Icy Lace Camisole
 55102	4	Insomnius' Retribution
+1002068	3	Ironfeather Breastplate
 50300	1	Ironforge Guard's Chest
 61765	2	Ironwood Vest
 60390	4	Jacket of the Scarlet Admiral
+1000896	4	Jade Inlaid Vestments
 69117	1	Jaina Proudmoore Robe
 41092	1	Jingle Belle Frock
 102893	3	Jinxed Hoodoo Skin
+1019183	4	Judgement Breastplate
 47018	4	Judgement Chestguard
+1029450	4	Judgement Chestguard
 47026	4	Judgement Chestplate
+1028215	4	Judgement Chestplate
 61345	2	Kimono of the Sea
 83407	2	Kodo Hide Vest
+41661	1	Krampus's Little Helper Suit
 69122	1	Kul Tiras Archmage Robe
 50316	1	Kul Tiras Marine Chestplate
 41055	2	Labor Union Tunic
+41505	1	Lady Cavatica's Gown
 80704	2	Lavadrenched Chainmail
+106980	4	Lawbringer Breastplate
+1017013	4	Lawbringer Breastplate
+1028163	4	Lawbringer Breastplate
+1033766	4	Lawbringer Breastplate
 47002	4	Lawbringer Chestguard
+1028290	4	Lawbringer Chestguard
+47010	4	Lawbringer Chestplate
+131740	4	Lawbringer Chestplate
+1007015	4	Lawbringer Chestplate
+1023148	3	Lightforge Breastplate
+55343	1	Lilac Spring Vest
 47062	4	Lionheart Breastplate
 47068	4	Lionheart Chestguard
 47074	4	Lionheart Chestplate
 69124	1	Lordaeron Archmage Robe
 46600	2	Lordaeron Breastplate
+58020	2	Lumberjack Vest
+1011138	2	Lumberjack Vest
+1001305	4	Malfurion's Blessed Bulwark
+1026964	4	Malfurion's Blessed Bulwark
+41494	1	Mantle of the Night Lord
 69134	1	Meliae Gown
 69146	1	Midnight Star Gown
 61543	3	Miner's Vest
 41086	1	Mistletoe Gown
+33872	2	Moonlit Hauberk
+42369	2	Moonlit Tunic
 69151	1	Morning Star Gown
 42101	2	Murloc Scale Coat
 69135	1	Naiad Gown
+33137	2	Narak'la Padded Breastplate
 47308	4	Nathrezim Raiments
 47314	4	Nathrezim Robes
 61524	4	Naturecaller's Tunic
 41211	1	Navy Dress Coat
 50514	1	Necromancer's Cuirass
 47286	4	Nemesis Raiments
+1002065	4	Nemesis Raiments
+1017651	4	Nemesis Raiments
+1024258	4	Nemesis Raiments
+1022800	4	Nemesis Robes
 105	0	Neophyte's Robe
 20891	0	Neophyte's Robe
 69137	1	Nephelae Gown
 69141	1	Nereid Gown
 47088	4	Netherwind Vestments
+1030044	4	Netherwind Vestments
 50357	1	Night Watch Guard Chestpiece
+1012288	2	Nightscape Tunic
+1001913	4	Nightslayer Chestpiece
+1002167	4	Nightslayer Chestpiece
+1002259	4	Nightslayer Chestpiece
+1030313	4	Nightslayer Chestpiece
 51300	2	Oakweave Vestments
 80109	1	Oil-splattered Robe
 69144	1	Ophne Gown
@@ -844,8 +1873,23 @@ DmorphOcto_ItemExtra[5] = [[
 60213	3	Outrider Chain
 60880	2	Packrunner Harness
 80713	2	Padded Keeper Tunic
+33448	4	Partisan's Chain Breastplate
+33724	4	Partisan's Chain Breastplate
+33538	4	Partisan's Dragonhide Hauberk
+33760	4	Partisan's Dragonhide Hauberk
+33592	4	Partisan's Lamellar Chestplate
+33664	4	Partisan's Leather Chestpiece
 33850	4	Partisan's Leather Chestpiece
+33484	4	Partisan's Mail Armor
+33412	4	Partisan's Plate Armor
+33688	4	Partisan's Plate Armor
 69131	1	Peach Garden Robes
+33574	4	Physician's Dragonhide Hauberk
+33796	4	Physician's Dragonhide Hauberk
+33610	4	Physician's Lamellar Chestplate
+33520	4	Physician's Mail Armor
+33646	4	Physician's Satin Vestments
+33832	4	Physician's Satin Vestments
 83294	3	Pillager's Robe
 51736	4	Plague-Infected Robe
 47299	4	Plagueheart Raiments
@@ -862,6 +1906,7 @@ DmorphOcto_ItemExtra[5] = [[
 41227	1	Plum Vert Embroidered Waistcoat
 80212	1	Polished Scalemail
 81066	3	Primalist's Vest
+41533	1	Purple Formal Suit
 80517	3	Quel'dorei Assassin's Tunic
 80507	3	Quel'dorei Guardian's Chestplate
 80512	3	Quel'dorei Magister's Robe
@@ -877,6 +1922,7 @@ DmorphOcto_ItemExtra[5] = [[
 47208	4	Raiments of Transcendence
 55079	4	Ravenkeeper's Frenzied Embrace
 47320	4	Ravenstalker Tunic
+41785	2	Reachhide Harness
 41218	1	Red Dress Coat
 41224	1	Red Full Embroidered Waistcoat
 41231	1	Red Hem Embroidered Waistcoat
@@ -887,8 +1933,15 @@ DmorphOcto_ItemExtra[5] = [[
 61250	3	Reedwoven Tunic
 104059	3	Reedwoven Tunic
 104512	3	Reedwoven Tunic
+1000562	3	Reedwoven Tunic
+1025451	3	Reedwoven Tunic
+1027118	3	Reedwoven Tunic
+1031938	3	Reedwoven Tunic
 41186	2	Reefscale Robe
 61325	3	Regal Goldforged Breastplate
+1002566	3	Regal Goldforged Breastplate
+1002653	3	Regal Goldforged Breastplate
+1031969	3	Regal Goldforged Breastplate
 61319	3	Regal Robes of the Regent
 61061	3	Regenerating Robe
 80612	3	Revantusk Mystic's Robe
@@ -899,30 +1952,91 @@ DmorphOcto_ItemExtra[5] = [[
 80791	3	Robe of Divinity
 61396	2	Robe of Humility
 61326	3	Robe of Light's Ambassador
+1033070	3	Robe of Light's Ambassador
+1028204	3	Robe of Power
 65003	4	Robe of Sacrifice
 103246	4	Robe of Sacrifice
+103968	4	Robe of Sacrifice
+111418	4	Robe of Sacrifice
+139106	4	Robe of Sacrifice
+1001967	4	Robe of Sacrifice
+1026717	4	Robe of Sacrifice
 100159	4	Robe of the Archmage
+100934	4	Robe of the Archmage
+1000805	4	Robe of the Archmage
+1033535	4	Robe of the Archmage
 80816	2	Robe of the Burning Blade
 61002	3	Robe of the Custodian
 102352	3	Robe of the Custodian
+103870	3	Robe of the Custodian
+1000135	3	Robe of the Custodian
+1000892	3	Robe of the Custodian
+1001482	3	Robe of the Custodian
+1002043	3	Robe of the Custodian
+1027149	3	Robe of the Custodian
 61206	4	Robe of the Dreamways
+33196	2	Robe of the Lady's Maid
 41056	2	Robe of the Obedient
+41911	3	Robe of the Skardyn Darkcaster
+142269	4	Robe of Volatile Power
+1001295	4	Robe of Volatile Power
+1002386	3	Robe of Winter Night
+1002651	3	Robe of Winter Night
+58056	2	Robes of Creeping Tendrils
+33868	2	Robes of Nox
 47230	4	Robes of Pestilence
+133227	4	Robes of Prophecy
+1000053	4	Robes of Prophecy
+1001310	4	Robes of Prophecy
+1002700	4	Robes of Prophecy
+1017245	4	Robes of Prophecy
 61603	2	Robes of Ravenshire
 69128	1	Robes of Spring
 83079	3	Robes of the Archdruid
 42360	2	Robes of the Bonerattler
 58142	3	Robes of the Dukedom
 80776	3	Robes of the Eredar
+102815	3	Robes of the Exalted
+139944	3	Robes of the Exalted
+1000186	3	Robes of the Exalted
+1001099	3	Robes of the Exalted
+1001758	3	Robes of the Exalted
+1002393	3	Robes of the Exalted
+1011954	3	Robes of the Exalted
+1020606	3	Robes of the Exalted
+1022973	3	Robes of the Exalted
+1678744573	3	Robes of the Exalted
 47110	4	Robes of the Guardian
 69127	1	Robes of the Lotus Pond
 68070	1	Robes of the Moonless Night
+1029087	3	Robes of the Royal Crown
+58028	2	Robes of the Wailing Nun
+1001651	4	Robes of Transcendence
+1002749	4	Robes of Transcendence
+1011910	4	Robes of Transcendence
+1012792	4	Robes of Transcendence
+1023722	4	Robes of Transcendence
 83479	1	Romantic Pink Corset Dress
 83478	1	Romantic Red Corset Dress
+55032	4	Royal Robes of the Alteraci Princess
 41113	1	Royalist Chain Armor
 41114	1	Royalist Ranger Chestpiece
 41112	1	Royalist Robe
 60290	3	Rune-Etched Breastplate
+1002580	4	Runed Bloodstained Hauberk
+33037	3	Sacred Windhorn Robe
+55345	1	Sage Spring Vest
+90052	1	Samurai Robe
+4	4	Savage Gladiator Chain
+117047	4	Savage Gladiator Chain
+1000989	4	Savage Gladiator Chain
+1002424	4	Savage Gladiator Chain
+1002810	4	Savage Gladiator Chain
+1017402	4	Savage Gladiator Chain
+1020167	4	Savage Gladiator Chain
+1025057	4	Savage Gladiator Chain
+1029289	4	Savage Gladiator Chain
+41816	2	Scarforged Hauberk
 69121	1	Scarlet Archmage Robe
 50103	1	Scholomance Academy Robe
 50096	1	Scholomance Academy Vest
@@ -931,15 +2045,21 @@ DmorphOcto_ItemExtra[5] = [[
 50409	1	Sen'jin Guard's Harness
 60180	3	Sentinel Chain
 60746	2	Sentinel's Breastplate
+2189	2	Serpent Scale Mantle
 83047	1	Shadow Lace Bodice
 36004	1	Shadow Lace Camisole
 60425	3	Shadowguard Robe
+1001261	3	Shadowguard Robe
 60237	2	Shawl of the Hazu Leaf
+1031037	2	Shimmering Robe
 69140	1	Silver Asteriae Gown
+42059	1	Silver Embroidered Black Doublet
+42061	1	Silver Embroidered White Doublet
 69143	1	Silver Hesperide Gown
 69136	1	Silver Naiad Gown
 69138	1	Silver Nephelae Gown
 69145	1	Silver Orphne Gown
+2190	2	Snakeswarm Robe
 41089	1	Snow Queen's Gown
 81329	3	Spark-Charged Cuirass
 83441	3	Splintercage Breastplate
@@ -953,17 +2073,50 @@ DmorphOcto_ItemExtra[5] = [[
 47182	4	Stormhowl Breastplate
 47188	4	Stormhowl Raiments
 47194	4	Stormhowl Tunic
+47356	4	Stormrage Raiments
+1000964	4	Stormrage Raiments
+1001326	4	Stormrage Raiments
+1014192	4	Stormrage Raiments
 47348	4	Stormrage Vest
+58177	3	Stormreaver Robe
+1001183	3	Stormshroud Armor
+1027405	3	Stormshroud Armor
+1028540	3	Stormshroud Armor
 69119	1	Stormwind Archmage Robe
 50308	1	Stormwind Guard's Chestplate
+33556	4	Strategist's Dragonhide Hauberk
+33778	4	Strategist's Dragonhide Hauberk
+33466	4	Strategist's Dreadweave Robe
+33742	4	Strategist's Dreadweave Robe
+33502	4	Strategist's Mail Armor
+33628	4	Strategist's Satin Vestments
+33814	4	Strategist's Satin Vestments
+33430	4	Strategist's Silk Vestments
+33706	4	Strategist's Silk Vestments
 60659	2	Strom Defender's Vest
 50330	1	Stromgarde Guard's Chestplate
+50480	1	Summer Collection of Unseen Fashion: Chest
 60284	2	Swamplink Harness
+33550	3	Tactician's Dragonhide Hauberk
+33772	3	Tactician's Dragonhide Hauberk
+1001874	3	Tactician's Dragonhide Hauberk
+1002837	3	Tactician's Dragonhide Hauberk
 33460	3	Tactician's Dreadweave Robe
 33736	3	Tactician's Dreadweave Robe
+1001211	3	Tactician's Dreadweave Robe
+1002395	3	Tactician's Dreadweave Robe
+1014005	3	Tactician's Dreadweave Robe
 33496	3	Tactician's Mail Armor
+102204	3	Tactician's Mail Armor
+33622	3	Tactician's Satin Vestments
 33808	3	Tactician's Satin Vestments
+1033593	3	Tactician's Satin Vestments
+33424	3	Tactician's Silk Vestments
 33700	3	Tactician's Silk Vestments
+102801	3	Tactician's Silk Vestments
+106896	3	Tactician's Silk Vestments
+1001089	3	Tactician's Silk Vestments
+1025296	3	Tactician's Silk Vestments
 41217	1	Tan Dress Coat
 80131	2	Tanned Hide Vest
 108	2	Tattered Defias Rags
@@ -975,22 +2128,54 @@ DmorphOcto_ItemExtra[5] = [[
 50323	1	Theramore Guard's Chestplate
 51827	1	Thornmantle Harness
 50368	1	Thunder Bluff Guard's Chestpiece
+58070	2	Tidecaller Chestpiece
 61456	2	Timbermaw Battle Vest
 50427	3	Time-blackened Chestpiece
+102858	3	Time-blackened Chestpiece
+120023	3	Time-blackened Chestpiece
+1001191	3	Time-blackened Chestpiece
+1001472	3	Time-blackened Chestpiece
+1001753	3	Time-blackened Chestpiece
+1020283	3	Time-blackened Chestpiece
+1021014	3	Time-blackened Chestpiece
+1024971	3	Time-blackened Chestpiece
+1030553	3	Time-blackened Chestpiece
+1033193	3	Time-blackened Chestpiece
 69120	1	Tirisfal Archmage Robe
+134190	3	Tombstone Breastplate
 60008	4	Towerforge Breastplate
 51030	1	Trade Co. Standard-Issue Breastplate
 69130	1	Traditional New Year Robes
 47326	4	Trickster Breastplate
+126249	4	Truefaith Vestments
+130367	4	Truefaith Vestments
+142042	4	Truefaith Vestments
+1002160	4	Truefaith Vestments
+1002431	4	Truefaith Vestments
+1026822	3	Truesilver Breastplate
 81212	2	Tunic of Anvilmar
 55513	4	Tunic of Demonic Deception
 51738	4	Tunnel Fiend Carapace
 69148	1	Twilight Star Gown
 65021	4	Verdant Dreamer's Breastplate
+1000582	4	Verdant Dreamer's Breastplate
+1009083	4	Verdant Dreamer's Breastplate
+1022638	4	Verdant Dreamer's Breastplate
+1026311	4	Verdant Dreamer's Breastplate
 58192	3	Vest of Dark Desires
+103023	3	Vest of Elements
 61284	4	Vest of Encroaching Darkness
 101990	4	Vest of Encroaching Darkness
+102333	4	Vest of Encroaching Darkness
 102445	4	Vest of Encroaching Darkness
+1000380	4	Vest of Encroaching Darkness
+1002265	4	Vest of Encroaching Darkness
+1006379	4	Vest of Encroaching Darkness
+1027968	4	Vest of Encroaching Darkness
+1028438	4	Vest of Encroaching Darkness
+1028921	4	Vest of Encroaching Darkness
+1031225	4	Vest of Encroaching Darkness
+1033208	4	Vest of Encroaching Darkness
 197	2	Vest of the Beastkeeper
 41157	1	Vest of the Covenant
 60609	2	Vest of the Messenger
@@ -999,66 +2184,191 @@ DmorphOcto_ItemExtra[5] = [[
 51737	4	Vestments of Eternal Autumn
 83081	2	Vestments of Natural Prowess
 33002	4	Vestments of Prophecy
+1002775	4	Vestments of Prophecy
 47116	4	Vestments of the Guardian
 41081	1	Vestments of the Long Night
 47216	4	Vestments of the Oracle
 47392	4	Vestments of the Talon
+33010	4	Vestments of Transcendence
+1026141	4	Vestments of Transcendence
+33454	4	Veteran's Chain Breastplate
+33730	4	Veteran's Chain Breastplate
+33544	4	Veteran's Dragonhide Hauberk
+33766	4	Veteran's Dragonhide Hauberk
+33598	4	Veteran's Lamellar Chestplate
+33670	4	Veteran's Leather Chestpiece
+33856	4	Veteran's Leather Chestpiece
+33490	4	Veteran's Mail Armor
+33418	4	Veteran's Plate Armor
+33694	4	Veteran's Plate Armor
+58273	3	Voodoo Jerkin
+1001439	2	War Paint Chestpiece
 83230	2	Warden's Vest
 80783	3	Warder's Chestplate
 41084	1	Wassailing Gown
 60678	2	Westfall Hauberk
 36014	1	White Lace Camisole
+55344	1	Willow Spring Vest
+33022	2	Windserpent Hauberk
 41094	1	Winter Night's Gown
 41082	1	Winter Veil Velvet Gown
 61581	2	Wolffur Armor
 69129	1	Year of the Dragon Robes
+104608	4	Zandalar Demoniac's Robe
+1001949	4	Zandalar Demoniac's Robe
+1001406	4	Zandalar Illusionist's Robe
+1002476	4	Zandalar Illusionist's Robe
+1026560	4	Zandalar Illusionist's Robe
+1029129	4	Zandalar Madcap's Tunic
+1000873	4	Zandalar Vindicator's Breastplate
+1005235	4	Zandalar Vindicator's Breastplate
 ]]
 DmorphOcto_ItemExtra[6] = [[
+33201	2	Ancient Beast Sash
 50428	3	Ancient Clutch
+1001292	4	Angelista's Grasp
+1029090	4	Angelista's Grasp
+101946	4	Arcanist Belt
 103740	4	Arcanist Belt
+1002320	4	Arcanist Belt
+1014902	4	Arcanist Belt
+1030561	4	Arcanist Belt
+1033536	4	Arcanist Belt
 47083	4	Arcanist Cord
+58076	2	Archivist's Belt
 80846	3	Arena Belt
 80847	3	Arena Cord
+1020001	3	Arena Cord
 80845	3	Arena Girdle
 80848	3	Arena Sash
 81265	4	Ashskin Belt
+103004	4	Ashskin Belt
+1001796	4	Ashskin Belt
+117662	4	Beastmaster's Belt
+1029888	4	Beastmaster's Belt
+131014	3	Beaststalker's Belt
 51784	4	Belt of Archaic Power
 116	3	Belt of Binding
+33194	2	Belt of Broken Vows
+58021	2	Belt of Compassion
 41127	2	Belt of Forgiving
+1000990	4	Belt of Heroism
+104358	3	Belt of Preserved Heads
+1000610	3	Belt of Preserved Heads
+1002803	3	Belt of Preserved Heads
+1023408	3	Belt of Preserved Heads
+1027406	3	Belt of Preserved Heads
+1032910	3	Belt of Preserved Heads
 47149	4	Belt of Ten Storms
+112923	3	Belt of the Ordained
+1022639	3	Belt of the Ordained
+1013465	4	Belt of Transcendence
+1021066	4	Belt of Transcendence
+1027614	4	Belt of Transcendence
+1031943	4	Belt of Transcendence
+33347	2	Belt of Unclouded Guidance
 80714	3	Binding Chain
 61331	3	Blackcowl Sash
 42268	3	Bloodhoof Sash
+1033261	3	Bloodmail Belt
 83429	3	Bloody Gladiator's Belt
 60350	3	Bloody Gladiator's Cord
+1001846	3	Bloody Gladiator's Cord
 60358	3	Bloody Gladiator's Girdle
+1016117	3	Bloody Gladiator's Lamellar Girdle
 83420	3	Bloody Gladiator's Sash
 50800	3	Bramblethorn Girdle
 83069	3	Brave's Leather Belt
 60927	2	Breen's Girdle
+1033310	3	Brigam Girdle
 35009	4	Campaigner's Belt
 35010	4	Campaigner's Belt
 35011	4	Campaigner's Belt
 35012	4	Campaigner's Belt
 35013	4	Campaigner's Belt
 35014	4	Campaigner's Belt
+100715	4	Campaigner's Belt
+100727	4	Campaigner's Belt
+101408	4	Campaigner's Belt
+101568	4	Campaigner's Belt
+102205	4	Campaigner's Belt
+102468	4	Campaigner's Belt
 104486	4	Campaigner's Belt
+107546	4	Campaigner's Belt
+138721	4	Campaigner's Belt
+142307	4	Campaigner's Belt
+1000867	4	Campaigner's Belt
+1001214	4	Campaigner's Belt
+1001991	4	Campaigner's Belt
+1002268	4	Campaigner's Belt
+1004162	4	Campaigner's Belt
+1004371	4	Campaigner's Belt
+1011899	4	Campaigner's Belt
+1014007	4	Campaigner's Belt
+1016879	4	Campaigner's Belt
+1016884	4	Campaigner's Belt
+1018319	4	Campaigner's Belt
+1022608	4	Campaigner's Belt
+1022936	4	Campaigner's Belt
+1023287	4	Campaigner's Belt
+1030618	4	Campaigner's Belt
+1030720	4	Campaigner's Belt
+1033594	4	Campaigner's Belt
+1678744208	4	Campaigner's Belt
+1744932768	4	Campaigner's Belt
+1008789	2	Captain's Waistguard
+1001483	4	Cenarion Belt
+1027744	4	Cenarion Belt
 47343	4	Cenarion Girdle
+1002049	4	Cenarion Girdle
+1002331	4	Cenarion Girdle
+1010338	4	Cenarion Girdle
+1031483	4	Cenarion Girdle
 47335	4	Cenarion Sash
 80125	1	Charred Belt
 81221	2	Chieftain's Ceremonial Belt
+33125	3	Clasp of Molten Rage
 61758	4	Cloverlink Belt
 104422	4	Cloverlink Belt
 83447	3	Clutch of Hivaxxis
+1020281	3	Clutch of Hivaxxis
 61628	2	Clutch of Joshua
 83531	4	Clutch of Mending Winds
+103024	3	Cord of Elements
 33005	4	Cord of Prophecy
+1001141	4	Cord of Prophecy
+1002776	4	Cord of Prophecy
+33013	4	Cord of Transcendence
+138830	4	Corehound Belt
+142823	4	Corehound Belt
+1000187	4	Corehound Belt
+1001100	4	Corehound Belt
+1017015	4	Corehound Belt
 61062	3	Corroded Plate Belt
+123145	3	Corroded Plate Belt
+1027451	3	Corroded Plate Belt
 61355	3	Dark Footpad Belt
+133257	4	Darkmantle Belt
+1009057	4	Darkmantle Belt
+1021015	4	Darkmantle Belt
+1028541	4	Darkmantle Belt
+1029130	4	Darkmantle Belt
 50501	1	Darkmaster's Belt
 50188	3	Deathforge Belt
 50351	1	Deathguard's Belt
+1002451	3	Defiler's Chain Girdle
+103665	3	Defiler's Cloth Girdle
+1000902	3	Defiler's Cloth Girdle
+1005318	3	Defiler's Cloth Girdle
+123877	3	Defiler's Mail Girdle
+1001358	3	Defiler's Plate Girdle
+1002000	3	Defiler's Plate Girdle
+1028360	3	Defiler's Plate Girdle
+1028808	3	Devout Belt
+1033071	3	Devout Belt
 65101	4	Dragonbone Waistguard
+1002768	4	Dragonstalker's Belt
+1026180	4	Dragonstalker's Belt
 55284	4	Dragunovi's Sash of Domination
 58103	3	Drakeflame Girdle
 47266	4	Dreadnaught Girdle
@@ -1069,27 +2379,59 @@ DmorphOcto_ItemExtra[6] = [[
 60837	2	Dunewind Sash
 60909	3	Dustguider Sash
 61273	4	Earthbreaker Belt
+1014300	4	Earthbreaker Belt
+1021103	4	Earthbreaker Belt
+1032286	4	Earthbreaker Belt
+1001548	4	Earthfury Belt
 47125	4	Earthfury Girdle
+103933	4	Earthfury Girdle
+126782	4	Earthfury Girdle
+1002176	4	Earthfury Girdle
 47133	4	Earthfury Sash
+1000518	4	Earthfury Sash
+1000758	4	Earthfury Sash
 47167	4	Earthshatter Girdle
 47176	4	Earthshatter Sash
 81295	1	Energy Resistant Belt
+55019	2	Enforcer Guard Belt
 55374	2	Enraging Waistwraps
 82955	2	Explorer's League Cinch
+1002044	3	Eyestalk Cord
 51401	2	Farmer's Sash
+1002489	4	Felheart Belt
+1026718	4	Felheart Belt
 47281	4	Felheart Sash
 100755	4	Felheart Sash
+1019214	4	Firemaw's Clutch
+41832	3	Flameweave Sash
 60161	2	Flaxwhisker Sash
 80115	1	Frayed Sash
 47104	4	Frostfire Cord
 61648	3	Fury of the Timbermaw
+41840	2	Gemlaced Sash
+104260	4	Giantstalker's Belt
+104546	4	Giantstalker's Belt
+115407	4	Giantstalker's Belt
+139966	4	Giantstalker's Belt
+1002597	4	Giantstalker's Belt
+1003407	4	Giantstalker's Belt
+1011687	4	Giantstalker's Belt
 81214	2	Girdle of Anvilmar
 61048	3	Girdle of Distant Stars
 81017	3	Girdle of Fading Hope
 60774	2	Girdle of Galron
+1006404	3	Girdle of Golem Strength
 70063	3	Girdle of Hope
 47245	4	Girdle of Might
+104144	4	Girdle of Might
+1031490	4	Girdle of Might
+1032985	4	Girdle of Might
+133228	4	Girdle of Prophecy
+1002194	4	Girdle of Prophecy
+1002432	4	Girdle of Prophecy
+1010026	4	Girdle of Prophecy
 47141	4	Girdle of Ten Storms
+1002421	4	Girdle of Ten Storms
 80184	3	Girdle of the Damned
 51773	4	Girdle of the Dark Reaver
 81054	3	Girdle of the Dark Reaver
@@ -1097,7 +2439,9 @@ DmorphOcto_ItemExtra[6] = [[
 84034	4	Girdle of the Insane Zealot
 51014	1	Girdle of the Templar
 60730	3	Girdle of the Warden
+58157	2	Girdle of Venoms
 47253	4	Girdle of Wrath
+1031737	4	Girdle of Wrath
 58132	2	Gluttonous Buckle
 61678	2	Gnoll Seer Belt
 50393	1	Gnomeregan Guard's Belt
@@ -1107,59 +2451,105 @@ DmorphOcto_ItemExtra[6] = [[
 51850	2	Greenweave Sash
 83253	2	Grifter's Belt
 83403	2	Grifter's Belt
+41956	2	Grim Girdle
 83202	2	Grizzlehide Belt
 81384	4	Grug'thok's Sash
 51880	1	Grunt's Belt
 55386	3	Harbinger Girdle
+1023393	3	Harbinger Girdle
 60576	3	Hateforge Belt
 41020	1	Hauling Belt
 80703	2	Heated Leather Belt
+1017081	3	Highlander's Cloth Girdle
+1028164	3	Highlander's Lamellar Girdle
+1024101	3	Highlander's Leather Girdle
+1028253	3	Highlander's Leather Girdle
 61734	2	Horsemaster Belt
 60210	2	Hydromancer Sash
 61041	3	Imbued Planar Belt
 50301	1	Ironforge Guard's Waistguard
 60590	2	Isle Watcher's Sash
+42376	2	Jaw of Spellstriker
+42375	2	Jaw of Starcaller
 47029	4	Judgement Girdle
 47021	4	Judgement Waistguard
+42254	2	Kralt's Forage Belt
 50317	1	Kul Tiras Marine Girgle
+1001540	4	Lawbringer Belt
+1025217	4	Lawbringer Belt
 47013	4	Lawbringer Girdle
 47005	4	Lawbringer Waistguard
+1011149	4	Lawbringer Waistguard
+1022843	4	Lawbringer Waistguard
+1031934	4	Lawbringer Waistguard
 61583	2	Light Ogre Belt
 55086	4	Magehunter Belt
+123131	4	Mana Igniting Cord
+1004348	4	Mana Igniting Cord
+1028439	4	Mana Igniting Cord
 41189	2	Manacore Belt
 55355	4	Memory of the Last Guardian
 58297	3	Mindburrow Girdle
 81376	3	Moontouched Girdle
 41149	2	Mort's Backup Belt
+41826	2	Mosshide Cinch
 61536	2	Mystical Girdle
 50515	1	Necromancer's Belt
+1001950	4	Nemesis Belt
 47289	4	Nemesis Sash
+1024514	4	Nemesis Sash
+1031816	4	Nemesis Sash
+1001895	4	Netherwind Belt
 47091	4	Netherwind Cord
+1028761	4	Netherwind Cord
 50358	1	Night Watch Guard Waist
+1001579	4	Nightslayer Belt
+1024674	4	Nightslayer Belt
+1030314	4	Nightslayer Belt
 61288	3	Nightwoven Belt
+1033230	3	Nightwoven Belt
 58184	3	Obedient Shackles
+103348	4	Onslaught Girdle
 104472	4	Onslaught Girdle
+110277	4	Onslaught Girdle
+142688	4	Onslaught Girdle
+1000874	4	Onslaught Girdle
+1002425	4	Onslaught Girdle
+1005236	4	Onslaught Girdle
+1014724	4	Onslaught Girdle
+1025054	4	Onslaught Girdle
 50363	1	Orgrimmar Grunt Girdle
 61568	3	Overcharged Belt
+106044	3	Overcharged Belt
+132520	3	Overcharged Belt
+1020371	3	Overcharged Belt
+1026349	3	Overcharged Belt
+1030045	3	Overcharged Belt
 47302	4	Plagueheart Sash
 60873	2	Powder Town Sash
 55499	4	Primal Murloc Scale Belt
+1032624	4	Primalist's Linked Waistguard
 80749	3	Pysan's Lost Girdle
 80519	3	Quel'dorei Assassin's Belt
 80509	3	Quel'dorei Guardian's Girdle
 80514	3	Quel'dorei Magister's Belt
 80524	3	Quel'dorei Ranger's Belt
 80204	1	Ragged Cloth Sash
+55062	2	Ravenholdt Guard Belt
 61497	3	Ravenwood Belt
 47047	4	Redemption Waistguard
 61254	3	Reedmesh Belt
 100844	3	Reedmesh Belt
+1002345	3	Reedmesh Belt
+1011957	3	Reedmesh Belt
 41105	1	Refugee's Sash
 60626	3	Regal Goldthreaded Sash
+1029934	3	Regal Goldthreaded Sash
 80614	3	Revantusk Mystic's Belt
 80624	3	Revantusk Shadow Hunter's Belt
 80619	3	Revantusk Stalker's Belt
 80609	3	Revantusk Watcher's Girdle
+41999	2	Rotbark Sash
 41075	1	Rusty Chain Belt
 50024	2	Sandfury Sash
 80782	3	Sash of Burning Vengeance
@@ -1167,35 +2557,53 @@ DmorphOcto_ItemExtra[6] = [[
 47224	4	Sash of Faith
 41579	3	Sash of Flamebinding
 61076	2	Sash of Goblin Luck
+42324	2	Sash of Illumination
 61419	2	Sash of Innocent Blood
+1000032	4	Sash of Mercy
 47203	4	Sash of Prophecy
 58118	3	Sash of Ritual Scars
 55357	4	Sash of the Grand Betrayal
 60386	3	Sash of the Northrend Expedition
+33185	3	Sash of the Wind Serpents
 47211	4	Sash of Transcendence
 60380	2	Sash of Upperson
 41158	1	Sash of Vengeance
+1031807	4	Sash of Whispered Secrets
+41714	3	Sash of Zarm'geth
 50102	1	Scholomance Academy Belt
 80124	1	Scorched Belt
 83076	3	Seer's Adorned Girdle
 50410	1	Sen'jin Guard's Belt
 60550	3	Shadowruned Girdle
+58061	3	Sharkskin Sash
 70052	3	Skorgrim's Lost Belt
 60272	2	Smuggler's Sash
 58218	3	Sootsoaked Sash
 60318	3	Sorrowguard Clutch
+131741	4	Soulforge Belt
+1005875	4	Soulforge Belt
+1011243	4	Soulforge Belt
+58248	2	Sparked Sash
 60889	2	Speckled Sapphire Sash
+1030620	3	Stonefist Girdle
+1030624	3	Stonefist Girdle
 60615	3	Stoneforge Girdle
 51749	3	Stonescale Girdle
 51785	4	Stoneslate Belt
 47359	4	Stormrage Girdle
+1014200	4	Stormrage Girdle
+1023039	4	Stormrage Girdle
 47351	4	Stormrage Sash
 58131	2	Stormreaver Belt
+1002387	2	Stormreaver Belt
 50309	1	Stormwind Guard's Waistguard
 50331	1	Stromgarde Guard's Waistguard
+80463	1	Summer Collection of Unseen Fashion: Waist
 41116	1	Sunstrider Leather Belt
 60285	2	Swampguard Girdle
 51875	1	Tapered Belt
+1000965	4	Taut Dragonhide Belt
+1033482	4	Taut Dragonhide Belt
 41154	1	Thalassian Sentinel Belt
 83273	3	The Dire Clasp
 50324	1	Theramore Guard's Waistguard
@@ -1212,80 +2620,198 @@ DmorphOcto_ItemExtra[6] = [[
 61486	3	Violet Sash
 80735	3	Warded Boarleather Belt
 60900	2	Warleader Sash
+142043	3	Whipvine Cord
+1020265	3	Whipvine Cord
+1678741865	3	Whipvine Cord
 61504	2	Wildfire Girdle
 55371	2	Windborne Sash
+42252	2	Windplate Belt
 60881	2	Windwatcher Sash
 61727	2	Wolfwood Sash
 60717	2	Worg Rider Sash
 55506	4	Worldbreaker Girdle
+1002750	4	Zandalar Confessor's Bindings
+1010137	4	Zandalar Freethinker's Belt
+1002215	4	Zandalar Vindicator's Belt
+1002291	4	Zandalar Vindicator's Belt
+1002470	4	Zandalar Vindicator's Belt
+1023639	4	Zandalar Vindicator's Belt
+1031454	4	Zandalar Vindicator's Belt
 61290	3	Zephyrian Girdle
+1004636	3	Zephyrian Girdle
+1007746	3	Zephyrian Girdle
+1015454	3	Zephyrian Girdle
+1028382	3	Zephyrian Girdle
 ]]
 DmorphOcto_ItemExtra[7] = [[
+104277	3	Abyssal Cloth Pants
+104098	3	Abyssal Plate Legplates
+1029290	3	Abyssal Plate Legplates
 58259	4	Advisor's Trousers of the Eldreth
 100649	4	Advisor's Trousers of the Eldreth
 61239	4	Ancient Jade Leggings
 58045	3	Ancient Legplates
+1029762	3	Ancient Legplates
+1031195	3	Ancient Legplates
+1002119	3	Animist's Leggings
 60223	2	Aquaweave Leggings
 47084	4	Arcanist Trousers
+1028675	4	Arcanist Trousers
+55024	3	Arnella's Silken Trousers
 61320	3	Ashen Leggings
 83291	2	Augerer's Trousers
 47035	4	Avenger's Legguards
 47040	4	Avenger's Legplates
+41514	1	Azure Silk Skirt
 61054	3	Azurite Legguards
+41666	1	Balsam Tree Kilt
 83466	3	Baneforged Leggings
+1000321	4	Beastmaster's Pants
+1025427	4	Beastmaster's Pants
+1029892	4	Beastmaster's Pants
 41265	1	Black Fall-Front Trousers
+42026	1	Black Silk Skirt
 80779	3	Blackened Scale Leggings
 51745	3	Blighted Mind Leggings
+102622	4	Bloodfang Pants
+102922	4	Bloodfang Pants
+103524	4	Bloodfang Pants
+133258	4	Bloodfang Pants
+1001658	4	Bloodfang Pants
+1001754	4	Bloodfang Pants
+1001914	4	Bloodfang Pants
+1021016	4	Bloodfang Pants
+1026908	4	Bloodfang Pants
+1029131	4	Bloodfang Pants
+1030315	4	Bloodfang Pants
+1025806	4	Bloodsoaked Legplates
+1027721	4	Bloodsoaked Legplates
+1022454	3	Bloodstained Legplates
+1002490	3	Bloodvine Leggings
+1002809	3	Bloodvine Leggings
 83423	3	Bloody Gladiator's Britches
+83606	3	Bloody Gladiator's Lamellar Legplates
 60352	3	Bloody Gladiator's Leggings
+1026781	3	Bloody Gladiator's Leggings
 60360	3	Bloody Gladiator's Legguards
 83431	3	Bloody Gladiator's Pants
+1023760	3	Bloody Gladiator's Pants
+1028254	3	Bloody Gladiator's Pants
+58000	2	Boarhide Leggings
+58156	2	Bonesplitter Loincloth
 83068	3	Brave's War Leggings
 41125	2	Breaches of Commitment
+129629	2	Brigade Leggings
 60580	3	Bronze Dragonscale Leggings
 41264	1	Brown Fall-Front Trousers
+42249	2	Bulrok's Leggings
 51763	2	Burnout Leggings
 58043	3	Cavern Silk Trousers
+1001484	4	Cenarion Leggings
 47344	4	Cenarion Pants
+1010339	4	Cenarion Pants
+1021268	4	Cenarion Pants
+1021825	4	Cenarion Pants
+1031484	4	Cenarion Pants
 47336	4	Cenarion Trousers
+33180	3	Chains of the Secluded Canyon
 80712	3	Charged Leggings
 80183	3	Chausses of the Damned
 51015	1	Chausses of the Templar
 81220	2	Chieftain's Ceremonial Legwraps
 65036	4	Chromatic Leggings
 41846	3	Cindermaw Leggings
+1032041	3	Cindermaw Leggings
+117863	4	Cloudkeeper Legplates
+42276	3	Cloudrender Pants
 60557	3	Cloudweaver Kilt
+33444	3	Combatant's Chain Legguards
 33720	3	Combatant's Chain Legguards
+100523	3	Combatant's Chain Legguards
+101487	3	Combatant's Chain Legguards
 102592	3	Combatant's Chain Legguards
+1023738	3	Combatant's Chain Legguards
+1678747179	3	Combatant's Chain Legguards
+33534	3	Combatant's Dragonhide Leggings
 33756	3	Combatant's Dragonhide Leggings
+101835	3	Combatant's Dragonhide Leggings
+1001933	3	Combatant's Dragonhide Leggings
+1019229	3	Combatant's Dragonhide Leggings
 33588	3	Combatant's Lamellar Legplates
+33660	3	Combatant's Leather Leggings
+33846	3	Combatant's Leather Leggings
+1002260	3	Combatant's Leather Leggings
+1016885	3	Combatant's Leather Leggings
 33480	3	Combatant's Mail Leggings
+104004	3	Combatant's Mail Leggings
+1002333	3	Combatant's Mail Leggings
+1002457	3	Combatant's Mail Leggings
+1002508	3	Combatant's Mail Leggings
+1002540	3	Combatant's Mail Leggings
+1002594	3	Combatant's Mail Leggings
 33408	3	Combatant's Plate Legguards
 33684	3	Combatant's Plate Legguards
+101477	3	Combatant's Plate Legguards
 101793	3	Combatant's Plate Legguards
+103138	3	Combatant's Plate Legguards
 104487	3	Combatant's Plate Legguards
+1000048	3	Combatant's Plate Legguards
+1001359	3	Combatant's Plate Legguards
+1001818	3	Combatant's Plate Legguards
+1001994	3	Combatant's Plate Legguards
+1002356	3	Combatant's Plate Legguards
+1031491	3	Combatant's Plate Legguards
+1032986	3	Combatant's Plate Legguards
 61597	3	Conspirator's Trickpockets
+1000644	1	Copper Chain Pants
 51877	1	Copper Scale Leggings
+33570	3	Corpsman's Dragonhide Leggings
+33792	3	Corpsman's Dragonhide Leggings
+33606	3	Corpsman's Lamellar Legplates
+140073	3	Corpsman's Lamellar Legplates
+1013572	3	Corpsman's Lamellar Legplates
+1018320	3	Corpsman's Lamellar Legplates
+1677861673	3	Corpsman's Lamellar Legplates
 33516	3	Corpsman's Mail Leggings
+1000719	3	Corpsman's Mail Leggings
+33642	3	Corpsman's Satin Pants
 33828	3	Corpsman's Satin Pants
 60481	2	Corsair's Leggings
 55380	2	Craftsman's Pants
 81123	3	Crimson Defender's Leggings
+1031999	3	Crimson Defender's Leggings
+41515	1	Crimson Silk Skirt
 61609	2	Crystalforged Leggings
 51051	1	Daisy Hot Pants
+1006168	4	Darkmantle Pants
 50502	1	Darkmaster's Pants
 61305	2	Darkwatch Pants
 50338	1	Darnassus Sentinel Leggings
 50352	1	Deathguard's Pants
+1033241	4	Deathmist Leggings
 83454	3	Deathrune Leggings
 60277	2	Deepfrond Leggings
 50033	1	Demon Hunter Kilt
 41917	2	Desert Seeker's Pants
+1024263	3	Devilsaur Leggings
+1032867	3	Devilsaur Leggings
 41035	1	Dirty Trousers
 83280	2	Diviner's Pantaloons
 47295	4	Doomcaller's Leggings
 58114	2	Dragonmaw Leggings
 65019	3	Dragonscale Leggings
+102520	4	Dragonstalker's Legguards
+127735	4	Dragonstalker's Legguards
+139967	4	Dragonstalker's Legguards
+142306	4	Dragonstalker's Legguards
+1001954	4	Dragonstalker's Legguards
+1003408	4	Dragonstalker's Legguards
+1010872	4	Dragonstalker's Legguards
+1012599	4	Dragonstalker's Legguards
+1021516	4	Dragonstalker's Legguards
+1024645	4	Dragonstalker's Legguards
+1026195	4	Dragonstalker's Legguards
+1029415	4	Dragonstalker's Legguards
 47267	4	Dreadnaught Leggings
 61358	4	Dreamhide Leggings
 61365	4	Dreamsteel Leggings
@@ -1293,81 +2819,182 @@ DmorphOcto_ItemExtra[7] = [[
 47387	4	Dreamwalker Pants
 50345	1	Dun Morogh Mountaineer Breeches
 61285	3	Duskwrapped Leggings
+1028922	3	Duskwrapped Leggings
 80701	2	Dusty Leather Pants
 47126	4	Earthfury Leggings
+1001513	4	Earthfury Leggings
+1001678	4	Earthfury Leggings
+1002173	4	Earthfury Leggings
 47134	4	Earthfury Legplates
+1000501	4	Earthfury Legplates
+1000980	4	Earthfury Legplates
+1002623	4	Earthfury Legplates
 55122	4	Earthquake Leggings
 47168	4	Earthshatter Leggings
 47177	4	Earthshatter Legplates
 41720	3	Earthweaver Kilt
+41516	1	Emerald Silk Skirt
 47097	4	Enigma Trousers
+33564	4	Executor's Dragonhide Leggings
+33786	4	Executor's Dragonhide Leggings
+33474	4	Executor's Dreadweave Leggings
+33750	4	Executor's Dreadweave Leggings
+33510	4	Executor's Mail Leggings
+33636	4	Executor's Satin Pants
+33822	4	Executor's Satin Pants
+33438	4	Executor's Silk Leggings
+33714	4	Executor's Silk Leggings
 81355	3	Fallen Crusader Legguards
+41947	2	Farstrider Leggings
+1026634	2	Farstrider Leggings
 47282	4	Felheart Leggings
+1002680	4	Felheart Leggings
+1028171	4	Felheart Leggings
+1000904	4	Felheart Pants
+41663	1	Festive Frostwolf Kilt
+33582	4	Field Medic's Dragonhide Leggings
+33804	4	Field Medic's Dragonhide Leggings
+33618	4	Field Medic's Lamellar Legplates
+33528	4	Field Medic's Mail Leggings
+33654	4	Field Medic's Satin Pants
+33840	4	Field Medic's Satin Pants
 60872	2	Firecracker Trousers
 60667	3	Firepike's Lucky Trousers
 41150	2	Flame-retardant Britches
+1027452	4	Flamewaker Legplates
+1033311	4	Flamewaker Legplates
 65025	4	Flamewrath Leggings
 83242	2	Freebooter's Pantaloons
 47105	4	Frostfire Trousers
 47365	4	Genesis Leggings
 47370	4	Genesis Pants
+104643	4	Giantstalker's Leggings
+1001307	4	Giantstalker's Leggings
+1029945	4	Giantstalker's Leggings
 61471	2	Gilneas Brigade Leggings
 50394	1	Gnomeregan Guard's Pants
 50398	1	Goldweave Pants
+41838	2	Gravelweave Pantaloons
 60492	2	Graypaw Leggings
 70060	3	Greaves of Servitude
 81056	3	Greaves of the Dark Reaver
 60434	3	Greaves of the Elite Guard
+41517	1	Green Silk Skirt
 50060	2	Green Winter Pants
 41262	1	Grey Fall-Front Trousers
 61378	2	Greymane Legplates
 83402	2	Grifter's Leggings
+1023487	3	Gryphon Rider's Leggings
 60575	3	Hateforge Leggings
 50025	2	Heavy Desert Leggings
 50041	1	High Inquisitor's Pants
 61490	2	Hollow-Thread Trousers
 33366	3	Hydracoil Trousers
 55502	4	Iceplated Leggings
+1002513	4	Iceplated Leggings
 83036	1	Icy Lace Skirt
+41518	1	Indigo Silk Skirt
+1002655	3	Infernal Trickster Leggings
+1024083	3	Infernal Trickster Leggings
 24145	0	Initiate's Pants
 50302	1	Ironforge Guard's Pants
 61077	2	Island Dungarees
 47030	4	Judgement Leggings
+1007016	4	Judgement Leggings
 47022	4	Judgement Legguards
+1022844	4	Judgement Legguards
+1023312	4	Judgement Legguards
+1023344	4	Judgement Legguards
+1017016	4	Judgement Legplates
+1019607	4	Judgement Legplates
+1678741207	4	Judgement Legplates
 81365	3	Kargron's Leggings
+103025	3	Kilt of Elements
 84032	4	Kilt of the Devoted
+41664	1	Kilt of the Winter Hunter
 83409	2	Kodo Hide Leggings
 50318	1	Kul Tiras Marine Breeches
+41529	1	Lavender Silk Skirt
 47014	4	Lawbringer Leggings
 47006	4	Lawbringer Legguards
+141552	4	Lawbringer Legplates
+1030752	4	Lawbringer Legplates
 61515	2	Leafcovered Leggings
+41715	3	Legging's of Geth'kar
 60503	3	Leggings of Alacrity
 101449	3	Leggings of Alacrity
+1002578	3	Leggings of Alacrity
 61505	2	Leggings of Fiery Temper
 103300	2	Leggings of Fiery Temper
 47246	4	Leggings of Might
+1000940	4	Leggings of Might
 47231	4	Leggings of Pestilence
 33006	4	Leggings of Prophecy
 61244	3	Leggings of Shrouding Winds
+1005241	3	Leggings of Shrouding Winds
+1028383	3	Leggings of Shrouding Winds
 60608	2	Leggings of Stonard
 47142	4	Leggings of Ten Storms
+131194	4	Leggings of Ten Storms
+1000262	4	Leggings of Ten Storms
+1002115	4	Leggings of Ten Storms
+1002419	4	Leggings of Ten Storms
+1002808	4	Leggings of Ten Storms
+1023917	4	Leggings of Ten Storms
 58243	4	Leggings of the Deep Delve
+1022640	4	Leggings of the Deep Delve
 61591	3	Leggings of the Elite Guard
 61546	2	Leggings of the Fallen Knight
+1001435	3	Leggings of the Fang
 47111	4	Leggings of the Guardian
 61265	4	Leggings of the Inferno
+141104	4	Leggings of the Inferno
+1004796	4	Leggings of the Inferno
+1015534	4	Leggings of the Inferno
+1016832	4	Leggings of the Inferno
+1021673	4	Leggings of the Inferno
+1030554	4	Leggings of the Inferno
 61256	4	Leggings of the Misty Marsh
+102763	4	Leggings of the Misty Marsh
+1000188	4	Leggings of the Misty Marsh
+1002636	4	Leggings of the Misty Marsh
 61058	3	Leggings of the Nullifier
+117090	3	Leggings of the Nullifier
+58228	3	Leggings of the Redeemer
+1008128	3	Leggings of the Redeemer
 47393	4	Leggings of the Talon
+1001262	4	Leggings of Transcendence
+1002433	4	Leggings of Transcendence
+1002668	4	Leggings of Transcendence
+1017627	4	Leggings of Transcendence
+1029939	4	Leggings of Transcendence
+1678751539	4	Leggings of Transcendence
 47254	4	Leggings of Wrath
 102947	4	Leggings of Wrath
+103702	4	Leggings of Wrath
 104423	4	Leggings of Wrath
+1000929	4	Leggings of Wrath
+1001385	4	Leggings of Wrath
+1001911	4	Leggings of Wrath
+1005237	4	Leggings of Wrath
+1029439	4	Leggings of Wrath
+1032287	4	Leggings of Wrath
+1032463	4	Leggings of Wrath
+1032828	4	Leggings of Wrath
+1678728435	4	Leggings of Wrath
+41959	2	Legguards of Dun Kithas
 47273	4	Legguards of the Brotherhood
 51775	4	Legguards of the Dark Reaver
+1002316	4	Legguards of the Fallen Crusader
+1002608	4	Legguards of the Fallen Crusader
 61035	3	Legguards of the Last Stand
 104366	4	Legplates of Heroism
+1000991	4	Legplates of Heroism
+1025055	4	Legplates of Heroism
+1034099	4	Legplates of Heroism
 104062	4	Legplates of Might
 60407	3	Legplates of the Raider
+1025660	4	Legplates of Wrath
 55109	4	Legwraps of Meticulous Planning
 196	1	Lemon Spring Shorts
 55099	4	Leysteel Legplates
@@ -1376,52 +3003,104 @@ DmorphOcto_ItemExtra[7] = [[
 47063	4	Lionheart Legplates
 20896	0	Lookout's Pants
 55085	4	Magispark Leggings
+41519	1	Maroon Silk Skirt
 60274	2	Maul'ogg Thighguards
+41520	1	Mint Silk Skirt
 65037	4	Molten Leggings
+33874	2	Moonstride Leggings
+131843	2	Moonstride Leggings
+41573	2	Mosshide Trousers
+58124	2	Mountaineer's Breaches
 80673	2	Murkwater Leggings
 47309	4	Nathrezim Leggings
 47315	4	Nathrezim Pants
 41263	1	Navy Fall-Front Trousers
 50516	1	Necromancer's Pants
 47290	4	Nemesis Leggings
+1002313	4	Nemesis Leggings
+1000161	4	Netherwind Pants
+1000299	4	Netherwind Pants
+1000515	4	Netherwind Pants
+1001462	4	Netherwind Pants
 47092	4	Netherwind Trousers
+1019499	4	Netherwind Trousers
+1020782	4	Netherwind Trousers
+1030046	4	Netherwind Trousers
 50359	1	Night Watch Guard Breeches
+1002637	4	Nightslayer Pants
 61033	3	Nightwind Leggings
+1001968	3	Nightwind Leggings
+1002551	3	Nightwind Leggings
+1031817	3	Nightwind Leggings
 51887	1	Nomadic Pants
 58197	3	Northwind Guard Breaches
+1023395	3	Northwind Guard Breeches
 61578	2	Old Knight's Leggings
 41016	1	Old Venture Co. Pants
 50364	1	Orgrimmar Grunt Pants
+1002512	4	Outrider's Plate Legguards
+103983	4	Outrider's Silk Leggings
+142044	3	Padre's Trousers
+1019922	3	Padre's Trousers
+58063	2	Pantaloons of Torture
 81213	2	Pants of Anvilmar
 47225	4	Pants of Faith
 58189	3	Pants of Forgotten Ages
 47237	4	Pants of Pestilence
 47204	4	Pants of Prophecy
+122113	4	Pants of Prophecy
+1024623	4	Pants of Prophecy
 47150	4	Pants of Ten Storms
 104554	4	Pants of Ten Storms
+1001673	4	Pants of Ten Storms
+1001992	4	Pants of Ten Storms
 81112	1	Pants of the Fire Festival
 81111	1	Pants of the Midsummer Solstice
 47405	4	Pants of the Talon
 47212	4	Pants of Transcendence
+33450	4	Partisan's Chain Legguards
+33726	4	Partisan's Chain Legguards
+33540	4	Partisan's Dragonhide Leggings
+33762	4	Partisan's Dragonhide Leggings
+33594	4	Partisan's Lamellar Legplates
+33666	4	Partisan's Leather Leggings
 33852	4	Partisan's Leather Leggings
+33486	4	Partisan's Mail Leggings
+33414	4	Partisan's Plate Legguards
+33690	4	Partisan's Plate Legguards
+1018773	3	Peacekeeper Leggings
 204	1	Peach Spring Shorts
+33576	4	Physician's Dragonhide Leggings
+33798	4	Physician's Dragonhide Leggings
+33612	4	Physician's Lamellar Legplates
+33522	4	Physician's Mail Leggings
+33648	4	Physician's Satin Pants
+33834	4	Physician's Satin Pants
 83297	2	Pillager's Pantaloons
 83029	1	Pink Lace Skirt
+41521	1	Pink Silk Skirt
 51776	4	Plagued Mind Leggings
 47303	4	Plagueheart Leggings
 60921	2	Prancing Dryad Dress-Skirt
+1000926	4	Primalist's Linked Legguards
 81064	2	Primalist's Pants
 60933	2	Prospect Leggings
+41528	1	Purple Silk Skirt
 80521	3	Quel'dorei Assassin's Leggings
 80511	3	Quel'dorei Guardian's Legplates
 80516	3	Quel'dorei Magister's Leggings
+1026562	3	Quel'dorei Magister's Leggings
 80526	3	Quel'dorei Ranger's Legguards
 80734	3	Quilguard Legguards
+1006403	3	Quilguard Legguards
 80203	1	Ragged Cloth Pants
 41108	1	Ranger Leggings
 47321	4	Ravenstalker Legguards
 60268	2	Razzari Tribal Slacks
+1013456	2	Razzari Tribal Slacks
 65000	3	Red Dragonscale Leggings
+1021786	3	Red Dragonscale Leggings
+41522	1	Red Silk Skirt
 51061	2	Red Winter Pants
 47057	4	Redemption Leggings
 47048	4	Redemption Legguards
@@ -1436,16 +3115,34 @@ DmorphOcto_ItemExtra[7] = [[
 41192	2	Royalist Legguards
 60289	3	Rune-Etched Legplates
 55058	4	Rune-Inscribed Plate Leggings
+33035	3	Sacred Windhorn Pants
 102385	4	Salamander Scale Pants
+1002599	4	Salamander Scale Pants
 60765	2	Sandmoon Greaves
+41523	1	Sapphire Silk Skirt
 61553	3	Satyrkin Leggings
+41786	2	Scarweave Leggings
 50100	1	Scholomance Academy Pants
 83075	3	Seer's Ceremonial Loincloth
 50411	1	Sen'jin Guard's Pants
+1023753	4	Sentinel's Chain Leggings
+1024102	4	Sentinel's Leather Pants
 60749	2	Sentinel's Leggings
 83041	1	Shadow Lace Skirt
+1028809	3	Skullsmoke Pants
+1678750409	3	Skullsmoke Pants
 103057	3	Skyshroud Leggings
+1001142	3	Skyshroud Leggings
+1001407	3	Skyshroud Leggings
 61279	3	Slateplate Leggings
+1029795	3	Slateplate Leggings
+41662	1	Solstice Kilt
+131742	4	Soulforge Legplates
+134185	4	Soulforge Legplates
+1005876	4	Soulforge Legplates
+1011242	4	Soulforge Legplates
+1028216	4	Soulforge Legplates
+41524	1	Spring Green Silk Skirt
 83412	2	Steel Plate Legguards
 41719	2	Stonelink Leggings
 47155	4	Stormcaller's Leggings
@@ -1453,20 +3150,53 @@ DmorphOcto_ItemExtra[7] = [[
 47183	4	Stormhowl Leggings
 47195	4	Stormhowl Legguards
 47189	4	Stormhowl Legplates
+1012021	4	Stormrage Legguards
 47360	4	Stormrage Pants
+101953	4	Stormrage Pants
+104082	4	Stormrage Pants
+1000557	4	Stormrage Pants
+1000865	4	Stormrage Pants
+1021142	4	Stormrage Pants
 47352	4	Stormrage Trousers
+1020041	4	Stormrage Trousers
 65006	4	Stormscale Leggings
+1001184	3	Stormshroud Pants
+1027407	3	Stormshroud Pants
+1028542	3	Stormshroud Pants
+1032911	3	Stormshroud Pants
 50310	1	Stormwind Guard's Greaves
+33558	4	Strategist's Dragonhide Leggings
+33780	4	Strategist's Dragonhide Leggings
+33468	4	Strategist's Dreadweave Leggings
+33744	4	Strategist's Dreadweave Leggings
+33504	4	Strategist's Mail Leggings
+33630	4	Strategist's Satin Pants
+33816	4	Strategist's Satin Pants
+33432	4	Strategist's Silk Leggings
+33708	4	Strategist's Silk Leggings
 50332	1	Stromgarde Guard's Greaves
+50391	1	Summer Collection of Unseen Fashion: Leggings
 60286	2	Swampseeker's Kilt
 55472	3	Swiftstrike Kilt
+33552	3	Tactician's Dragonhide Leggings
+33774	3	Tactician's Dragonhide Leggings
+1001610	3	Tactician's Dragonhide Leggings
+1002838	3	Tactician's Dragonhide Leggings
 33462	3	Tactician's Dreadweave Leggings
 33738	3	Tactician's Dreadweave Leggings
+1019759	3	Tactician's Dreadweave Leggings
 33498	3	Tactician's Mail Leggings
+102206	3	Tactician's Mail Leggings
 104535	3	Tactician's Mail Leggings
+1004159	3	Tactician's Mail Leggings
+33624	3	Tactician's Satin Pants
 33810	3	Tactician's Satin Pants
+1032445	3	Tactician's Satin Pants
+33426	3	Tactician's Silk Leggings
 33702	3	Tactician's Silk Leggings
+1031226	3	Tactician's Silk Leggings
 41261	1	Tan Fall-Front Trousers
+41525	1	Teal Silk Skirt
 60972	2	Tel Co. Jungle Pants
 50325	1	Theramore Guard's Greaves
 50423	1	Thrall's Leggings
@@ -1474,122 +3204,303 @@ DmorphOcto_ItemExtra[7] = [[
 80102	1	Torn Pants
 51032	1	Trade Co. Standard-Issue Leggings
 47327	4	Trickster Leggings
+33206	3	Tricolored Scalepants
 47117	4	Trousers of the Guardian
 47217	4	Trousers of the Oracle
 47399	4	Trousers of the Talon
+33353	2	Trousers of the Unruly Youth
+33014	4	Trousers of Transcendence
+1026142	4	Trousers of Transcendence
+41898	2	Ursan Trousers
 58144	3	Vander Legguards
+33456	4	Veteran's Chain Legguards
+33732	4	Veteran's Chain Legguards
+33546	4	Veteran's Dragonhide Leggings
+33768	4	Veteran's Dragonhide Leggings
+33600	4	Veteran's Lamellar Legplates
+33672	4	Veteran's Leather Leggings
+33858	4	Veteran's Leather Leggings
+33492	4	Veteran's Mail Leggings
+33420	4	Veteran's Plate Legguards
+33696	4	Veteran's Plate Legguards
 51025	3	Vilebranch Seer's Dress
+1025849	4	Virtuous Skirt
 50377	1	Wanderer's Pants
 20899	0	Warder's Pants
 51795	1	Warm Pants
 41260	1	White Fall-Front Trousers
 83048	1	White Lace Skirt
+41526	1	White Silk Skirt
+41854	2	Wildbranch Leggings
 241	2	Windcrest Pants
+41665	1	Winter Veil Kilt
 83470	3	Wraithscale Leggings
+41527	1	Yellow Silk Skirt
 ]]
 DmorphOcto_ItemExtra[8] = [[
+131016	2	Abyssal Mail Sabatons
+58013	2	Academy Dropout Slippers
 69153	1	Alseid Slippers
+33181	3	Ancestral Greaves
 20895	0	Apprentice's Boots
 102822	4	Arcanist Boots
 103739	4	Arcanist Boots
+104497	4	Arcanist Boots
+1000043	4	Arcanist Boots
+1001408	4	Arcanist Boots
+1026563	4	Arcanist Boots
+1030562	4	Arcanist Boots
+1030972	4	Arcanist Boots
 47085	4	Arcanist Slippers
 61056	3	Arcanoweave Boots
 58215	4	Ash-Forged Greaves
+135583	4	Ash-Forged Greaves
+1001329	4	Ash-Forged Greaves
+1005877	4	Ash-Forged Greaves
+1006969	4	Ash-Forged Greaves
+1016257	4	Ash-Forged Greaves
+1029440	4	Ash-Forged Greaves
+1031261	4	Ash-Forged Greaves
 69159	1	Asteriae Slippers
 83288	2	Augerer's Boots
 61289	3	Aurious Boots
+123146	3	Aurious Boots
 47041	4	Avenger's Boots
 47036	4	Avenger's Greaves
 81362	3	Azure-Scale Sabatons
 80738	3	Basilisk Scale Boots
+1000322	4	Beastmaster's Boots
+1022696	4	Beastmaster's Boots
+1029893	4	Beastmaster's Boots
+1033011	4	Beastmaster's Boots
+1024973	3	Beaststalker's Boots
+1020370	4	Betrayer's Boots
+1028923	4	Betrayer's Boots
 41258	1	Black Riding Boots
+41492	1	Black Widow's Treads
 61634	2	Blackheart Boots
 60563	3	Blackstone Stompers
 41021	1	Blackstone Work Boots
 51762	2	Blazerunner Boots
+1024821	3	Blooddrenched Footpads
+1001344	4	Bloodfang Boots
+1002208	4	Bloodfang Boots
+1029132	4	Bloodfang Boots
+1002491	3	Bloodvine Boots
 83432	3	Bloody Gladiator's Boots
 83424	3	Bloody Gladiator's Footwraps
 60361	3	Bloody Gladiator's Greaves
+83607	3	Bloody Gladiator's Lamellar Sabatons
 60353	3	Bloody Gladiator's Trudgeons
 65015	3	Blue Dragonscale Boots
 60988	2	Bomarn's Lucky Socks
 81211	2	Boots of Anvilmar
 61271	3	Boots of Blazing Steps
+1004372	3	Boots of Blazing Steps
+1015342	3	Boots of Blazing Steps
+1020289	3	Boots of Blazing Steps
 81261	4	Boots of Blistering Flames
 60411	3	Boots of Crying Rivers
 55280	4	Boots of Elemental Fury
 61327	3	Boots of Espionage
+126739	3	Boots of Espionage
 61005	3	Boots of Flowing Sands
+104099	3	Boots of Flowing Sands
+119079	3	Boots of Flowing Sands
+1001475	3	Boots of Flowing Sands
+1001679	3	Boots of Flowing Sands
 104305	4	Boots of Heroism
+1001662	4	Boots of Heroism
+33877	2	Boots of Krethis
 102536	4	Boots of Might
+1000084	4	Boots of Might
+1000941	4	Boots of Might
+1005238	4	Boots of Might
+1029796	4	Boots of Might
 47232	4	Boots of Pestilence
+1017232	4	Boots of Prophecy
+1030568	4	Boots of Prophecy
+1001102	4	Boots of Pure Thought
+1002434	4	Boots of Pure Thought
+1012350	4	Boots of Pure Thought
 58141	2	Boots of Silence
 47151	4	Boots of Ten Storms
+1002625	4	Boots of Ten Storms
+131828	3	Boots of the Full Moon
 55282	4	Boots of the Grand Crusader
 47112	4	Boots of the Guardian
 60728	3	Boots of the Hermit Magi
 50190	3	Boots of the Holy Mentor
+1023274	3	Boots of the Holy Mentor
 61036	3	Boots of the Riftwalker
+1002077	3	Boots of the Riftwalker
+1023025	4	Boots of the Shadow Flame
+58296	3	Boots of the Slime Path
+135202	3	Boots of the Slime Path
+1000950	3	Boots of the Slime Path
 47394	4	Boots of the Talon
 65023	3	Boots of the Wind
+1002018	4	Boots of Transcendence
+1002770	4	Boots of Transcendence
+1031939	4	Boots of Transcendence
+1031736	4	Boots of Wrath
+1032987	4	Boots of Wrath
 83067	3	Brave's Beaded Anklewraps
 41259	1	Brown-Topped Riding Boots
 41097	1	Candy Cane Boots
 41567	2	Cavernrock Stompers
+1001485	4	Cenarion Boots
+1002557	4	Cenarion Boots
 47337	4	Cenarion Slippers
+1002372	4	Cenarion Slippers
 47345	4	Cenarion Treads
+1010340	4	Cenarion Treads
+1021269	4	Cenarion Treads
+1031930	4	Cenarion Treads
 60879	2	Centaur Stompers
 80117	1	Charred Boots
 81219	2	Chieftain's Ceremonial Anklewraps
+1000934	4	Chromatic Boots
+1025056	4	Chromatic Boots
+1025764	4	Chromatic Boots
+1034092	4	Chromatic Boots
+58125	2	Cinderfist Treads
 41013	1	Coal Drudgers
+58252	3	Coalescing Sabatons
 42074	2	Coastwalker Boots
+33445	3	Combatant's Chain Boots
 33721	3	Combatant's Chain Boots
 102593	3	Combatant's Chain Boots
+102724	3	Combatant's Chain Boots
+142308	3	Combatant's Chain Boots
+1023739	3	Combatant's Chain Boots
+1027283	3	Combatant's Chain Boots
+1032868	3	Combatant's Chain Boots
+1678728563	3	Combatant's Chain Boots
+33535	3	Combatant's Dragonhide Boots
 33757	3	Combatant's Dragonhide Boots
 102225	3	Combatant's Dragonhide Boots
+103043	3	Combatant's Dragonhide Boots
+1002329	3	Combatant's Dragonhide Boots
+1019230	3	Combatant's Dragonhide Boots
 33589	3	Combatant's Lamellar Boots
+1023289	3	Combatant's Lamellar Boots
+33661	3	Combatant's Leather Footguards
+33847	3	Combatant's Leather Footguards
 33481	3	Combatant's Mail Boots
+104002	3	Combatant's Mail Boots
+1002353	3	Combatant's Mail Boots
+1002458	3	Combatant's Mail Boots
+1002509	3	Combatant's Mail Boots
+1002538	3	Combatant's Mail Boots
 33409	3	Combatant's Plate Boots
 33685	3	Combatant's Plate Boots
 104488	3	Combatant's Plate Boots
+1000049	3	Combatant's Plate Boots
+1001778	3	Combatant's Plate Boots
 80717	2	Commander's Greaves
 80730	2	Convict Moccasins
+1000645	1	Copper Chain Boots
+136421	4	Core Forged Greaves
+1025807	4	Core Forged Greaves
+33571	3	Corpsman's Dragonhide Boots
+33793	3	Corpsman's Dragonhide Boots
+33607	3	Corpsman's Lamellar Boots
+140072	3	Corpsman's Lamellar Boots
+1000412	3	Corpsman's Lamellar Boots
+1018321	3	Corpsman's Lamellar Boots
+1032797	3	Corpsman's Lamellar Boots
+1677861672	3	Corpsman's Lamellar Boots
 33517	3	Corpsman's Mail Boots
+33643	3	Corpsman's Satin Sandals
 33829	3	Corpsman's Satin Sandals
+41297	2	Corrosive Sabatons
 41049	2	Cracked Tin Boots
+1021017	4	Darkmantle Boots
+1028543	4	Darkmantle Boots
 50503	1	Darkmaster's Boots
 50339	1	Darnassus Sentinel Boots
 61668	2	Dawnstone Sabatons
 51886	1	Deathguard Boots
 50353	1	Deathguard's Boots
 80720	3	Deep Striders
+1026636	3	Deep Striders
+1029770	3	Deep Striders
+1031178	3	Deep Striders
 61272	3	Deepstone Boots
+101571	3	Deepstone Boots
 104386	3	Defiler's Chain Greaves
+1001694	3	Defiler's Chain Greaves
+1002250	3	Defiler's Chain Greaves
+1005319	3	Defiler's Cloth Boots
+1014099	3	Defiler's Cloth Boots
+1021776	3	Defiler's Leather Boots
+1001836	3	Defiler's Mail Greaves
+1002001	3	Defiler's Plate Greaves
+1028361	3	Defiler's Plate Greaves
 50032	1	Demon Hunter Sandals
 51882	1	Demon Skin Boots
+41997	2	Denkeeper Sabatons
 83283	2	Diviner's Boots
 47296	4	Doomcaller's Slippers
 58115	2	Dragonmaw Greaves
 65100	4	Dragonspur Boots
+1002447	4	Dragonstalker's Greaves
+1012176	4	Dragonstalker's Greaves
+1025753	4	Dragonstalker's Greaves
+1025796	4	Dragonstalker's Greaves
+1026196	4	Dragonstalker's Greaves
+1033035	4	Dragonstalker's Greaves
 47268	4	Dreadnaught Sabatons
 61367	4	Dreamsteel Boots
 47379	4	Dreamwalker Slippers
 47388	4	Dreamwalker Treads
+58057	2	Drenched Demon Treads
 50346	1	Dun Morogh Mountaineer Snowboots
 60199	2	Duskmind Boots
+42374	2	Earthen Circle Sandals
+1001542	4	Earthfury Boots
 47135	4	Earthfury Greaves
+1000498	4	Earthfury Greaves
 47127	4	Earthfury Sabatons
+1001511	4	Earthfury Sabatons
+1002177	4	Earthfury Sabatons
 47178	4	Earthshatter Greaves
 47169	4	Earthshatter Sabatons
 80754	3	Earthsong Treaders
+1002683	3	Elven Chain Boots
 47098	4	Enigma Slippers
+33565	4	Executor's Dragonhide Boots
+33787	4	Executor's Dragonhide Boots
+33475	4	Executor's Dreadweave Boots
+33751	4	Executor's Dreadweave Boots
+33511	4	Executor's Mail Boots
+33637	4	Executor's Satin Sandals
+33823	4	Executor's Satin Sandals
+33439	4	Executor's Silk Footwraps
+33715	4	Executor's Silk Footwraps
+41851	2	Expedition Boots
 104536	3	Faith Healer's Boots
+1027742	3	Faith Healer's Boots
 61767	2	Feathermoon Runners
 47283	4	Felheart Boots
+123571	4	Felheart Boots
 104523	4	Felheart Slippers
+1001212	4	Felheart Slippers
 58123	3	Felhoof Sabatons
+33583	4	Field Medic's Dragonhide Boots
+33805	4	Field Medic's Dragonhide Boots
+33619	4	Field Medic's Lamellar Boots
+33529	4	Field Medic's Mail Boots
+33655	4	Field Medic's Satin Sandals
+33841	4	Field Medic's Satin Sandals
+1002730	3	Firemoss Boots
+41563	3	Flamelash Boots
 65035	4	Flarecore Boots
+1000884	4	Flarecore Boots
+1026262	3	Fleetfoot Greaves
 81370	3	Footpads of the Corruptor
+33033	3	Footwraps of Perfect Form
 83241	2	Freebooter's Footpads
 83455	3	Frostchain Greaves
 47106	4	Frostfire Slippers
@@ -1598,9 +3509,17 @@ DmorphOcto_ItemExtra[8] = [[
 47366	4	Genesis Boots
 47371	4	Genesis Treads
 55389	3	Ghoulskin Treads
+1002679	4	Giantstalker's Boots
+1024351	4	Giantstalker's Boots
+1027348	4	Giantstalker's Boots
+1029459	4	Giantstalker's Boots
+1029960	4	Giantstalker's Boots
+1034392	4	Giantstalker's Boots
 50395	1	Gnomeregan Guard's Boots
 80802	2	Goblin Mail Boots
+41647	1	Gold Jingle Bell Anklet
 50397	1	Goldweave Shoes
+58220	3	Golem Stompers
 60807	3	Grave Robber's Treads
 80726	3	Gravedigger Boots
 60493	2	Graypaw Boots
@@ -1608,6 +3527,7 @@ DmorphOcto_ItemExtra[8] = [[
 47274	4	Greaves of the Brotherhood
 61024	3	Greaves of the Elusive
 101450	3	Greaves of the Elusive
+42370	2	Greaves of the Moon
 41100	1	Green Winter Slippers
 61377	2	Greymane Sabatons
 83255	2	Grifter's Boots
@@ -1616,23 +3536,43 @@ DmorphOcto_ItemExtra[8] = [[
 80838	3	Hardened Scorpid Boots
 51881	1	Hardlink Boots
 60578	3	Hateforge Boots
+1029663	2	Hawkeye's Shoes
 41191	2	Hawkstrider Boots
 61065	3	Hellfire Sabatons
 69162	1	Hesperide Slippers
 50039	1	High Inquisitor's Boots
+1028166	3	Highlander's Lamellar Greaves
+1024103	3	Highlander's Leather Boots
+1028255	3	Highlander's Leather Boots
 60524	2	Horseskin Boots
 41098	1	Icefur Boots
+68	3	Incendosaur Skin Boots
 60568	3	Incendosaur Skin Boots
 102363	3	Incendosaur Skin Boots
+1001797	3	Incendosaur Skin Boots
+1030426	3	Incendosaur Skin Boots
 24146	0	Initiate's Boots
 61348	2	Inlaid Plate Boots
 50303	1	Ironforge Guard's Boots
+1026351	1	Journeyman's Boots
 47023	4	Judgement Greaves
+1028291	4	Judgement Greaves
+1029451	4	Judgement Greaves
 47031	4	Judgement Sabatons
+42339	2	Keeper's Boots
 83406	2	Kodo Hide Boots
 50319	1	Kul Tiras Marine Boots
+116323	4	Lawbringer Boots
+129082	4	Lawbringer Boots
+1010122	4	Lawbringer Boots
+1010606	4	Lawbringer Boots
+1018667	4	Lawbringer Boots
+1025218	4	Lawbringer Boots
+1030581	4	Lawbringer Boots
+1678732206	4	Lawbringer Boots
 47007	4	Lawbringer Greaves
 47015	4	Lawbringer Sabatons
+58074	2	Lightfooted Mokassins
 60596	2	Lighthouse Keeper Boots
 61476	2	Lightkeeping Boots
 47064	4	Lionheart Boots
@@ -1640,38 +3580,71 @@ DmorphOcto_ItemExtra[8] = [[
 47076	4	Lionheart Sabatons
 20898	0	Lookout's Boots
 51284	2	Lynxstep Boots
+132035	4	Magma Tempered Boots
 55081	4	Manadrenched Feather Slippers
 55092	4	Manahide Slippers
 61297	4	Marshtreader Slippers
 100846	4	Marshtreader Slippers
 103910	4	Marshtreader Slippers
+135123	4	Marshtreader Slippers
+1000565	4	Marshtreader Slippers
+1011304	4	Marshtreader Slippers
+1017628	4	Marshtreader Slippers
+1022641	4	Marshtreader Slippers
 69154	1	Meliae Slippers
+33208	3	Memory of Leywinds
+41842	3	Menethil Greaves
 83442	3	Miasma Walkers
 51791	2	Mountaineer's Boots
+41899	2	Mournshade Sandals
 65028	2	Murloc's Flippers
 69155	1	Naiad Slippers
 47310	4	Nathrezim Boots
 47316	4	Nathrezim Slippers
 80769	3	Necrolyte Boots
 50517	1	Necromancer's Boots
+1002314	4	Nemesis Boots
+1024260	4	Nemesis Boots
+1031818	4	Nemesis Boots
 47291	4	Nemesis Slippers
+1019648	4	Nemesis Slippers
 69157	1	Nephelae Slippers
 69161	1	Nereid Slippers
 47093	4	Netherwind Slippers
+1030047	4	Netherwind Slippers
 50360	1	Night Watch Guard Boots
 80122	1	Oil Splattered Boots
 80123	1	Oilrag Boots
 61587	2	Old Hunter's Boots
 61579	2	Old Knight's Sabatons
+100899	3	Omnicast Boots
+1029935	3	Omnicast Boots
 80707	2	Operator Boots
 50365	1	Orgrimmar Grunt Boots
 69164	1	Orphne Slippers
 51888	1	Painted Chain Boots
+33451	4	Partisan's Chain Boots
 33727	4	Partisan's Chain Boots
+33541	4	Partisan's Dragonhide Boots
+33763	4	Partisan's Dragonhide Boots
+33595	4	Partisan's Lamellar Boots
+33667	4	Partisan's Leather Footguards
+33853	4	Partisan's Leather Footguards
+33487	4	Partisan's Mail Boots
+33415	4	Partisan's Plate Boots
+33691	4	Partisan's Plate Boots
 55104	4	Pawn's Advance
 81306	3	Petrolspill Boots
+33577	4	Physician's Dragonhide Boots
+33799	4	Physician's Dragonhide Boots
+33613	4	Physician's Lamellar Boots
+33523	4	Physician's Mail Boots
+33649	4	Physician's Satin Sandals
+33835	4	Physician's Satin Sandals
 83296	2	Pillager's Shoes
 47304	4	Plagueheart Boots
+58230	3	Plaguewalker Boots
+1026397	3	Plaguewalker Boots
 80218	1	Polished Scale Boots
 81065	2	Primalist's Boots
 60982	4	Programmer Socks
@@ -1680,17 +3653,26 @@ DmorphOcto_ItemExtra[8] = [[
 80508	3	Quel'dorei Guardian's Boots
 80513	3	Quel'dorei Magister's Boots
 80523	3	Quel'dorei Ranger's Boots
+33131	4	Ragefury Stompers
+1000759	4	Ragefury Stompers
 41106	1	Ranger Training Boots
+1006451	3	Ravasaur Scale Boots
 47322	4	Ravenstalker Boots
 65002	3	Red Dragonscale Boots
+1021787	3	Red Dragonscale Boots
 41099	1	Red Winter Slippers
 47049	4	Redemption Greaves
 47058	4	Redemption Sabatons
+41789	2	Renegade Battle Boots
 80613	3	Revantusk Mystic's Boots
 80623	3	Revantusk Shadow Hunter's Boots
 80618	3	Revantusk Stalker's Boots
 80608	3	Revantusk Watcher's Boots
+1001988	3	Ribsteel Footguards
+1002340	4	Ringo's Blizzard Boots
+1018738	4	Ringo's Blizzard Boots
 83495	3	Rogue Magus' Boots
+33861	2	Rootbark Treads
 61614	2	Ruk'thok Slippers
 60288	3	Rune-Etched Greaves
 60430	3	Runewarder's Boots
@@ -1698,14 +3680,31 @@ DmorphOcto_ItemExtra[8] = [[
 47247	4	Sabatons of Might
 70059	3	Sabatons of Protection
 47143	4	Sabatons of Ten Storms
+1002420	4	Sabatons of Ten Storms
+1024704	4	Sabatons of Ten Storms
 80182	3	Sabatons of the Damned
 51774	4	Sabatons of the Dark Reaver
 81055	3	Sabatons of the Dark Reaver
 60435	3	Sabatons of the Elite Guard
 61246	4	Sabatons of the Endless March
 102134	4	Sabatons of the Endless March
+123062	4	Sabatons of the Endless March
+1018666	4	Sabatons of the Endless March
+1032000	4	Sabatons of the Endless March
+1032288	4	Sabatons of the Endless March
+1033312	4	Sabatons of the Endless March
+103026	4	Sabatons of the Flamewalker
+103453	4	Sabatons of the Flamewalker
+103865	4	Sabatons of the Flamewalker
+1002093	4	Sabatons of the Flamewalker
+1002579	4	Sabatons of the Flamewalker
+1009874	4	Sabatons of the Flamewalker
+1023648	4	Sabatons of the Flamewalker
 51016	1	Sabatons of the Templar
 47255	4	Sabatons of Wrath
+1000930	4	Sabatons of Wrath
+1002605	4	Sabatons of Wrath
+33029	3	Sacred Windhorn Footwraps
 47226	4	Sandals of Faith
 60788	4	Sandals of Inner Peace
 61211	4	Sandals of Lucidity
@@ -1714,20 +3713,30 @@ DmorphOcto_ItemExtra[8] = [[
 50047	1	Sandals of Summer
 83266	3	Sandals of the Demon Stalker
 47213	4	Sandals of Transcendence
+1001440	2	Savage Trodders
 50098	1	Scholomance Academy Boots
 80118	1	Scrapmetal Boots
+1001899	3	Seafury Boots
 83074	3	Seer's Blessed Wrappings
 50412	1	Sen'jin Guard's Anklets
 60747	2	Sentinel's Boots
 61301	2	Shaderun Boots
 61281	4	Shadeweave Boots
+112588	4	Shadeweave Boots
+1000239	4	Shadeweave Boots
+1000381	4	Shadeweave Boots
+1001970	4	Shadeweave Boots
+1025197	4	Shadeweave Boots
+1678746797	4	Shadeweave Boots
 100991	3	Shadowcraft Boots
 65009	3	Shadowskin Boots
 55039	3	Sharpshooter's Boots
+139968	3	Sharpshooter's Boots
 81115	1	Shoes of the Fire Festival
 61501	2	Silent Sneakers
 69160	1	Silver Asteriae Slippers
 69163	1	Silver Hesperide Slippers
+41648	1	Silver Jingle Bell Anklet
 69156	1	Silver Nalad Slippers
 69158	1	Silver Nephelae Slippers
 69165	1	Silver Orphne Slippers
@@ -1735,11 +3744,20 @@ DmorphOcto_ItemExtra[8] = [[
 33007	4	Slippers of Prophecy
 47118	4	Slippers of the Guardian
 47400	4	Slippers of the Talon
+33015	4	Slippers of Transcendence
 80670	2	Sludge-drenched Sabatons
+1001951	4	Snowblind Shoes
+1025298	4	Snowblind Shoes
 60718	2	Sootwalker Sandals
+131743	4	Soulforge Boots
+139211	4	Soulforge Boots
+1011244	4	Soulforge Boots
+1028214	4	Soulforge Boots
+42322	2	Spare Mountain Boots
 83410	2	Steel Plate Boots
 60666	3	Sternrock Trudgers
 80217	1	Stitched Leather Boots
+42270	3	Stonemane Boots
 47161	4	Stormcaller's Boots
 47156	4	Stormcaller's Sabatons
 47196	4	Stormhowl Boots
@@ -1750,42 +3768,93 @@ DmorphOcto_ItemExtra[8] = [[
 47361	4	Stormrage Treads
 58178	2	Stormreaver Boots
 50311	1	Stormwind Guard's Sabatons
+33559	4	Strategist's Dragonhide Boots
+33781	4	Strategist's Dragonhide Boots
+33469	4	Strategist's Dreadweave Boots
+33745	4	Strategist's Dreadweave Boots
+33505	4	Strategist's Mail Boots
+33631	4	Strategist's Satin Sandals
+33817	4	Strategist's Satin Sandals
+33433	4	Strategist's Silk Footwraps
+33709	4	Strategist's Silk Footwraps
 50333	1	Stromgarde Guard's Sabatons
 61521	2	Strongstep Boots
 84004	4	Subjugator's Boots
+33553	3	Tactician's Dragonhide Boots
+33775	3	Tactician's Dragonhide Boots
 33463	3	Tactician's Dreadweave Boots
 33739	3	Tactician's Dreadweave Boots
+1014008	3	Tactician's Dreadweave Boots
 33499	3	Tactician's Mail Boots
+102207	3	Tactician's Mail Boots
+33625	3	Tactician's Satin Sandals
 33811	3	Tactician's Satin Sandals
+1001969	3	Tactician's Satin Sandals
+33427	3	Tactician's Silk Footwraps
 33703	3	Tactician's Silk Footwraps
+1031227	3	Tactician's Silk Footwraps
+33074	4	Taut Dragonhide Boots
+1001248	4	Taut Dragonhide Boots
 61007	4	Temporal Bronze Boots
+102125	4	Temporal Bronze Boots
 102666	4	Temporal Bronze Boots
+1002411	4	Temporal Bronze Boots
+1002618	4	Temporal Bronze Boots
+1002831	4	Temporal Bronze Boots
+1027868	4	Temporal Bronze Boots
+1028384	4	Temporal Bronze Boots
 41107	1	Thalassian Sentinel Boots
 60553	3	The Soot Boots
 50326	1	Theramore Guard's Sabatons
+41508	1	Thirty-Two Fouette Pointe Shoes
 50422	1	Thrall's Boots
 50371	1	Thunder Bluff Guard's Boots
 60220	2	Tidehunter Greaves
 80843	3	Tideturner Boots
 51033	1	Trade Co. Standard-Issue Greaves
 58204	3	Treads of Forgotten Empathy
+1033072	3	Treads of Forgotten Empathy
 55476	3	Treads of Renewal
 58212	4	Treads of Scalding Rage
+1000866	4	Treads of Scalding Rage
+1021676	4	Treads of Scalding Rage
+1029291	4	Treads of Scalding Rage
 83228	3	Treads of the Keeper
 47218	4	Treads of the Oracle
 47406	4	Treads of the Talon
 58148	3	Treads of the Unknown
+33358	2	Treads of Traditions
 47328	4	Trickster Sabatons
 51824	2	Trogg Kickers
 83488	4	Uldum Construct Stompers
+55029	4	Valea's Alacrity
 51851	2	Verdant Boots
 84502	4	Verdant Dreamer's Boots
+33457	4	Veteran's Chain Boots
+33733	4	Veteran's Chain Boots
+33547	4	Veteran's Dragonhide Boots
+33769	4	Veteran's Dragonhide Boots
+33601	4	Veteran's Lamellar Boots
+33673	4	Veteran's Leather Footguards
+33859	4	Veteran's Leather Footguards
+33493	4	Veteran's Mail Boots
+33421	4	Veteran's Plate Boots
+33697	4	Veteran's Plate Boots
+1025850	4	Virtuous Sandals
 20900	0	Warder's Boots
+58293	3	Wardwalker's Treads
 42111	3	Water Trudgers
+1031019	3	Water Trudgers
 51885	1	Web Covered Shoes
 60679	2	Westfall Rancher Boots
 60863	2	Wet Socks
+1027761	3	Windreaver Greaves
 65027	4	Windwalker Boots
+141233	4	Windwalker Boots
+1016371	4	Windwalker Boots
+1019429	4	Windwalker Boots
+1027408	4	Windwalker Boots
+1032912	4	Windwalker Boots
 51062	2	Winter Boots
 41102	1	Winter Night Slippers
 51876	1	Wolfskin Boots
@@ -1793,80 +3862,181 @@ DmorphOcto_ItemExtra[8] = [[
 70054	3	Wyrmheart Boots
 ]]
 DmorphOcto_ItemExtra[9] = [[
+58031	2	Amberwood Bracers
 61528	3	Aquis' Bindings
 61592	3	Arcanic Bracers
+1002477	4	Arcanist Bindings
+1022660	4	Arcanist Bindings
+47081	4	Arcanist Wristbands
+1026785	4	Arcanist Wristbands
+1028676	4	Arcanist Wristbands
 60429	3	Arcanite Shackles
 80774	3	Arcanite Shackles
 41014	1	Ash Covered Shackles
 84604	3	Aurastone Bracers
+1001681	3	Aurastone Bracers
+1002178	3	Aurastone Bracers
+41646	1	Balsam Tree Bands
 83226	3	Bands of Ranathos
 55089	4	Bands of the Surgebreaker
+41644	1	Bands of the Winter Hunter
+42373	2	Bands of Water
 61440	3	Barkskin Elder Cuffs
+55500	4	Barnacle Vambraces
+1016740	4	Barnacle Vambraces
 61723	2	Bearbane Cuffs
+117663	4	Beastmaster's Bindings
+100468	3	Beaststalker's Bindings
 55106	4	Bindings of Contained Magic
 55367	3	Bindings of Luminance
+47243	4	Bindings of Might
+1000978	4	Bindings of Might
+1027084	4	Bindings of Might
+1032989	4	Bindings of Might
 33003	4	Bindings of Prophecy
+58105	3	Bindings of the Forebearer
+1002436	4	Bindings of Transcendence
+1031944	4	Bindings of Transcendence
+47251	4	Bindings of Wrath
+1002464	4	Bindings of Wrath
+1019879	4	Bindings of Wrath
 55331	3	Blackrock Ironclamps
+33870	2	Blackroot Wraps
 81368	3	Blackshackle Bracers
+1014945	4	Bladebane Armguards
+1016372	4	Bloodfang Bracers
+1027409	4	Bloodfang Bracers
+1030317	4	Bloodfang Bracers
+1032913	4	Bloodfang Bracers
 60395	2	Bloodfist Vambraces
 83433	3	Bloody Gladiator's Bands
+1028257	3	Bloody Gladiator's Bands
 60362	3	Bloody Gladiator's Bracers
+83600	3	Bloody Gladiator's Dragonhide Bracers
+83608	3	Bloody Gladiator's Lamellar Bracers
+1013967	3	Bloody Gladiator's Lamellar Bracers
+83613	3	Bloody Gladiator's Mooncloth Wraps
 83425	3	Bloody Gladiator's Wraps
 60354	3	Bloody Gladiator's Wristguards
+1002094	3	Bloody Gladiator's Wristguards
+1026780	3	Bloody Gladiator's Wristguards
 60928	2	Bogplate Shackles
+129630	2	Bonelink Bracers
+33361	3	Bracelet of the Defender
+33364	3	Bracelet of the Oracle
+33363	3	Bracelet of the Ravager
+33362	3	Bracelet of the Visionary
+47139	4	Bracelets of Ten Storms
+1025066	4	Bracelets of Wrath
 61245	3	Bracers of Brambled Vines
 104490	4	Bracers of Heroism
+1000993	4	Bracers of Heroism
+1002427	4	Bracers of Heroism
+1002811	4	Bracers of Heroism
+42255	2	Bracers of Hibernation
 60423	3	Bracers of Lost Souls
+1000931	4	Bracers of Might
 47201	4	Bracers of Prophecy
+117013	4	Bracers of Prophecy
+1000723	4	Bracers of Prophecy
+58122	3	Bracers of Sinister Rites
+47147	4	Bracers of Ten Storms
+58287	3	Bracers of the Binding Rune
+58119	3	Bracers of the Bloodbound
 83532	4	Bracers of the Crescent Moon
 83267	3	Bracers of the Demonic Hunt
 50432	3	Bracers of the Inevitable Fate
+47209	4	Bracers of Transcendence
 80711	3	Bracers of Wild Growth
 41310	1	Bronze Cuffed Bangles
+58040	2	Cavernweb Cuffs
+47333	4	Cenarion Wristbands
+47341	4	Cenarion Wristguards
 104355	4	Cenarion Wristguards
+1002280	4	Cenarion Wristguards
+1010342	4	Cenarion Wristguards
+1021279	4	Cenarion Wristguards
+1031486	4	Cenarion Wristguards
+58065	2	Clasps of Subterfuge
 61257	4	Cloudplate Wristguards
+1004640	4	Cloudplate Wristguards
 83459	3	Consumer Shackles
 55157	1	Copper Bangle
 61565	3	Crochide Wrists
 55180	2	Crystalfire Armlets
 55273	2	Crystalweft Braces
+41833	3	Cuffs of Burning Rage
 60548	3	Cuffs of Dawnfall
+55475	3	Cuffs of Evocation
+70240	2	Cuffs of Integrity
 60673	2	Cuffs of Justice
 61647	3	Cuffs of Nordanaar
 61259	2	Cuffs of Sanctitude
 83263	3	Cuffs of the Justicar
+42251	2	Darkhide Bracers
+1006171	4	Darkmantle Bracers
+1021019	4	Darkmantle Bracers
+1028544	4	Darkmantle Bracers
 56045	2	Dawnbright Cuffs
 50355	1	Deathguard's Bracers
+1015476	4	Deathmist Bracers
 61282	3	Deepshadow Bracers
 50035	1	Demon Hunter Bracers
+1028811	3	Devout Bracers
+1678750411	3	Devout Bracers
 61493	2	Dockmaster Cuffs
+41713	3	Doomsong Cuffs
 58113	2	Dragonmaw Bracers
+1002445	4	Dragonstalker's Bracers
+1022392	4	Dragonstalker's Bracers
 61357	4	Dreamhide Bracers
 61366	4	Dreamsteel Bracers
 61362	4	Dreamthread Bracers
+1000228	4	Dryad's Wrist Bindings
 50348	1	Dun Morogh Mountaineer Armplates
 41074	1	Dusty Cuffs
 80851	3	Earthclad Bracers
 47131	4	Earthfury Bindings
+137523	4	Earthfury Bindings
 47123	4	Earthfury Bracelets
+126864	4	Earthfury Bracelets
+1001426	4	Earthfury Bracelets
+1033262	4	Earthfury Bracelets
+1001543	4	Earthfury Bracers
 61630	2	Ebonmere Vambraces
 56050	2	Elaborate Golden Bracelets
 56061	4	Embergem Cuffs
+1002284	4	Embergem Cuffs
 41318	2	Enchanted Bracelets
 55161	2	Encrusted Copper Bangle
 41126	2	Energized Shackles
 83256	2	Explorer's League Wristprotectors
 50431	3	Extremely Well Crafted Cuffs
+1000189	3	Extremely Well Crafted Cuffs
+55177	2	Faceted Armcuffs
+33187	2	Fallen One Shackles
 47279	4	Felheart Bindings
+107501	4	Felheart Bindings
+131938	4	Felheart Bindings
+41643	1	Festive Frostwolf Bands
 61677	2	Foulhide Cuffs
+33032	3	Galvanized Wrists
+101488	4	Giantstalker's Bracers
+102876	4	Giantstalker's Bracers
+1011688	4	Giantstalker's Bracers
 61304	2	Gilneas Shackles
 55329	2	Gloomweed Bindings
+41575	2	Gnoll Hide Cuffs
+41638	1	Gold Jingle Bell Bracelet
 55144	2	Goldfire Crystal Bracelet
 61280	3	Granitized Bracers
+104000	3	Granitized Bracers
 61379	2	Greymane Vambraces
 42204	3	Grimtotem Bracers
 83222	3	Groveweald Elder Cuffs
 60591	2	Hallister's Cuffs
+58133	3	Handmaiden's Bracelet
+42323	2	Heavy Chain Bracers
 80721	2	Heavy Prison Cuffs
 55330	2	Hydrathorn Bracers
 213	2	Ice-Stitched Cuffs
@@ -1874,219 +4044,570 @@ DmorphOcto_ItemExtra[9] = [[
 84505	4	Infused Wildthorn Bracers
 60887	2	Inlaid Wristwraps
 61188	4	Inscribed Runic Bracers
+47027	4	Judgement Bindings
+1027653	4	Judgement Bindings
+1029850	4	Judgement Bracers
+1030582	4	Judgement Bracers
+47019	4	Judgement Wristguards
+1029452	4	Judgement Wristguards
+47011	4	Lawbringer Bindings
+1003484	4	Lawbringer Bracers
+1019456	4	Lawbringer Bracers
+1678725084	4	Lawbringer Bracers
+47003	4	Lawbringer Wristguards
+1001103	3	Loomguard Armbraces
 55036	3	Lorekeeper Cuffs
+55179	2	Luminescent Cufflinks
+58219	3	Magmascale Shackles
 60388	3	Mariner's Cuffs
 56096	4	Mastercrafted Diamond Bangles
 55332	2	Monastery Emberbrace
+55181	2	Moonlit Gemchains
+41828	2	Mosschain Bracers
 60795	3	Naturalist Wristbands
+1002389	3	Necropile Cuffs
+47287	4	Nemesis Bindings
+1031819	4	Nemesis Bindings
+1000915	4	Netherwind Bindings
+1002341	4	Netherwind Bindings
+47089	4	Netherwind Wristbands
+1019497	4	Netherwind Wristbands
+1029303	4	Netherwind Wristbands
+55356	4	Netherwrought Bracers
+1002199	4	Nightslayer Bracelets
 60920	2	Oaken Braid Bands
 61584	2	Ogre Fighter's Bracers
+55182	3	Ogre Rings of Might
 56068	3	Opal Guided Bangles
 56070	3	Ornate Mithril Bracelets
 41103	1	Refugee's Bracers
+41722	3	Rockspeaker Bracers
 51744	3	Rothide Armguards
 60211	2	Rowdy Sailor Wraps
 41193	2	Royalist Wraps
 60685	2	Safety Wraps
 61212	4	Sanctum Bark Wraps
 61449	3	Searhide Bracers
+1020294	3	Searhide Bracers
 81356	2	Shackles of Arcana
 61021	3	Shadowshifter Armguards
 51783	4	Shadowskin Bracers
 56044	2	Shining Copper Cuffs
+41639	1	Silver Jingle Bell Bracelet
+58051	2	Slimy Wristbands
+41642	1	Solstice Bands
 41148	2	Sootstone Shackles
+131745	4	Soulforge Bracers
+1005878	4	Soulforge Bracers
+1009585	4	Soulforge Bracers
 70004	2	Stalker's Bands
+1001438	2	Steel-clasped Bracers
 55178	2	Stellar Gemguards
 56092	2	Stormcloud Shackles
+42269	3	Stormhoof Shackles
+1002571	4	Stormrage Bracers
+47349	4	Stormrage Wristbands
+47357	4	Stormrage Wristguards
+1014194	4	Stormrage Wristguards
 80116	1	Studded Bracers
 80205	1	Studded Bracers
+50481	1	Summer Collection of Unseen Fashion: Bracers
 61311	3	Sutherland's Cuffs
 50372	1	Thunder Bluff Guard's Bracers
+41844	3	Torwyll's Cuffs
 51037	1	Trade Co. Standard-Issue Vambraces
 83213	3	Trickster's Wraps
 60229	2	Tyrant Cuffs
 80784	3	Unbroken Prisoner's Cuffs
 60438	3	Vambraces of Kin'Tozo
+1002019	4	Vambraces of Prophecy
+1008531	4	Vambraces of Prophecy
+1010030	4	Vambraces of Prophecy
+1013466	4	Vambraces of Prophecy
+1026889	4	Vambraces of Prophecy
 104272	3	Vambraces of the Sadist
 104425	3	Vambraces of the Sadist
+1033314	3	Vambraces of the Sadist
+33124	3	Warden's Bracers
 60379	2	Whispering Cuffs
 61321	3	Wildfeather Bracers
 41153	1	Winestained Bracers
+33080	4	Wingbone Vambraces
+1023641	4	Wingbone Vambraces
+1032289	4	Wingbone Vambraces
+41645	1	Winter Veil Bands
 41182	1	Withered Bracers
 61598	3	Wraps of the Pauper
+58251	3	Wristbands of Excellency
+33011	4	Wristbands of Transcendence
+1028659	4	Wristguards of Stability
+1015179	4	Wristguards of True Flight
+1024255	4	Wristguards of True Flight
+1029542	4	Wristguards of True Flight
 55130	4	Wristwraps of Exiled Radiance
+1002069	4	Zandalar Augur's Bracers
+1011955	4	Zandalar Confessor's Wraps
+1000906	4	Zandalar Demoniac's Wraps
+1678723074	4	Zandalar Freethinker's Armguards
+1002559	4	Zandalar Haruspex's Bracers
+1026564	4	Zandalar Illusionist's Wraps
 104563	4	Zandalar Vindicator's Armguards
+1000786	4	Zandalar Vindicator's Armguards
+1002471	4	Zandalar Vindicator's Armguards
+1002609	4	Zandalar Vindicator's Armguards
 ]]
 DmorphOcto_ItemExtra[10] = [[
 61253	4	Aetherforged Gauntlets
+1004641	4	Aetherforged Gauntlets
+1025808	4	Aetherforged Gauntlets
+1028386	4	Aetherforged Gauntlets
+102921	4	Aged Core Leather Gloves
+103299	4	Aged Core Leather Gloves
+103541	4	Aged Core Leather Gloves
+1000530	4	Aged Core Leather Gloves
+1002011	4	Aged Core Leather Gloves
+1002243	4	Aged Core Leather Gloves
+1015526	4	Aged Core Leather Gloves
+1021020	4	Aged Core Leather Gloves
+1006259	3	Algae Fists
+1026635	3	Algae Fists
+1026769	3	Algae Fists
+29955	1	Amethyst Pearl Gloss
+129631	2	Ancient Gauntlets
 61518	2	Apefist Pummelers
 61057	3	Arcanic Gloves
 104493	4	Arcanist Gloves
+1001921	4	Arcanist Gloves
+1002478	4	Arcanist Gloves
+1008031	4	Arcanist Gloves
+1022661	4	Arcanist Gloves
 47082	4	Arcanist Handwraps
+1002074	4	Arcanist Handwraps
 81215	2	Armguards of Anvilmar
+1031298	3	Atal'ai Gloves
 83289	2	Augerer's Gloves
+29951	1	Azureveil Tint
 80831	2	Battlemaster's Gloves
+117664	4	Beastmaster's Gloves
+1000323	4	Beastmaster's Gloves
+1011915	4	Beastmaster's Gloves
+1026278	4	Beastmaster's Gloves
+1029889	4	Beastmaster's Gloves
+1033013	4	Beastmaster's Gloves
+131017	3	Beaststalker's Gloves
 80755	3	Befouled Handwraps
+58003	2	Big Scary Mittens
+41536	1	Black Dress Gloves
+41534	1	Black Evening Gloves
+41493	1	Black Widow's Clutch
 61353	3	Blackthorn Gauntlets
+1002514	3	Blooddrenched Grips
+1002535	3	Blooddrenched Grips
+1018182	4	Bloodfang Gloves
+1028258	4	Bloodfang Gloves
 69115	1	Bloodied Bandage Gloves
+1033263	3	Bloodmail Gauntlets
+1001143	3	Bloodtinged Gloves
+1001421	3	Bloodtinged Gloves
+1001538	3	Bloodtinged Gloves
+1002777	3	Bloodtinged Gloves
+1026565	3	Bloodtinged Gloves
 60359	3	Bloody Gladiator's Gauntlets
 83430	3	Bloody Gladiator's Gloves
 60351	3	Bloody Gladiator's Handguards
+1026782	3	Bloody Gladiator's Handguards
 83421	3	Bloody Gladiator's Handwraps
+1002275	3	Bloody Gladiator's Handwraps
+83604	3	Bloody Gladiator's Lamellar Gauntlets
+41537	1	Blue Dress Gloves
+33199	2	Bluetide Gauntles
 80732	2	Boar Tamer Gloves
 83070	3	Brave's Fitted Gloves
 60581	3	Bronze Dragonscale Gloves
+42275	3	Canyonhide Gloves
 55554	4	Carapace Handguards
+1000163	4	Cenarion Gloves
+1002560	4	Cenarion Gloves
+1027743	4	Cenarion Gloves
 47342	4	Cenarion Handguards
+100640	4	Cenarion Handguards
+101836	4	Cenarion Handguards
+1010343	4	Cenarion Handguards
+1020293	4	Cenarion Handguards
+1031488	4	Cenarion Handguards
+1033483	4	Cenarion Handguards
 47334	4	Cenarion Handwraps
+1001293	4	Cenarion Handwraps
 81222	2	Chieftain's Ceremonial Handwraps
 60558	3	Cloudweaver Gloves
 41019	1	Coal Miner Gloves
+33443	3	Combatant's Chain Grips
 33719	3	Combatant's Chain Grips
 102595	3	Combatant's Chain Grips
+102682	3	Combatant's Chain Grips
+102758	3	Combatant's Chain Grips
+1023740	3	Combatant's Chain Grips
+33533	3	Combatant's Dragonhide Gloves
 33755	3	Combatant's Dragonhide Gloves
 101707	3	Combatant's Dragonhide Gloves
+102061	3	Combatant's Dragonhide Gloves
 102226	3	Combatant's Dragonhide Gloves
+104084	3	Combatant's Dragonhide Gloves
+1002330	3	Combatant's Dragonhide Gloves
+1030622	3	Combatant's Dragonhide Gloves
 33587	3	Combatant's Lamellar Gloves
+1023290	3	Combatant's Lamellar Gloves
+33659	3	Combatant's Leather Handgrips
+33845	3	Combatant's Leather Handgrips
 100992	3	Combatant's Leather Handgrips
+1024104	3	Combatant's Leather Handgrips
 33479	3	Combatant's Mail Gauntlets
+102467	3	Combatant's Mail Gauntlets
+104001	3	Combatant's Mail Gauntlets
+1002334	3	Combatant's Mail Gauntlets
+1002541	3	Combatant's Mail Gauntlets
+1002595	3	Combatant's Mail Gauntlets
+1002806	3	Combatant's Mail Gauntlets
+1010592	3	Combatant's Mail Gauntlets
 33407	3	Combatant's Plate Gauntlets
 33683	3	Combatant's Plate Gauntlets
 103038	3	Combatant's Plate Gauntlets
+103149	3	Combatant's Plate Gauntlets
 104491	3	Combatant's Plate Gauntlets
+1000050	3	Combatant's Plate Gauntlets
+1002253	3	Combatant's Plate Gauntlets
 65038	4	Corehound Gloves
+1026312	4	Corehound Gloves
+33569	3	Corpsman's Dragonhide Gloves
+33791	3	Corpsman's Dragonhide Gloves
+33605	3	Corpsman's Lamellar Gloves
+136879	3	Corpsman's Lamellar Gloves
+1000649	3	Corpsman's Lamellar Gloves
+1018323	3	Corpsman's Lamellar Gloves
+1032798	3	Corpsman's Lamellar Gloves
+1677858479	3	Corpsman's Lamellar Gloves
 33515	3	Corpsman's Mail Gauntlets
+1000715	3	Corpsman's Mail Gauntlets
+33641	3	Corpsman's Satin Gloves
 33827	3	Corpsman's Satin Gloves
+1002537	3	Corpsman's Satin Gloves
+29958	1	Crimson Kiss Stain
 55285	4	Crite's Holy Hands
+58032	2	Dark Iron Gloves
 80771	3	Dark Paladin's Gauntlets
 80743	3	Darkcaster Gloves
 61283	3	Darkgrasp Gloves
+1028924	3	Darkgrasp Gloves
+112234	4	Darkmantle Gloves
 50504	1	Darkmaster's Gloves
 50340	1	Darnassus Sentinel Gloves
 50354	1	Deathguard's Gloves
+1001952	4	Deathmist Wraps
+1016841	4	Deathmist Wraps
+1033242	4	Deathmist Wraps
 60278	2	Deepfrond Gloves
+29959	1	Deepwater Sapphire Polish
+126254	3	Desert Bloom Gloves
+1017429	3	Devilsaur Gauntlets
+1028396	3	Devilsaur Gauntlets
+1032869	3	Devilsaur Gauntlets
 60371	2	Digger's Gloves
 83284	2	Diviner's Mitts
+101837	4	Doomhide Gauntlets
+1002106	4	Doomhide Gauntlets
+117095	3	Dracorian Gauntlets
 55088	4	Dragonclaw Gauntlets
 58112	3	Dragonmaw Gloves
+1002446	4	Dragonstalker's Gauntlets
+1002767	4	Dragonstalker's Gauntlets
+1012394	4	Dragonstalker's Gauntlets
+1012777	4	Dragonstalker's Gauntlets
+1022974	4	Dragonstalker's Gauntlets
+1024352	4	Dragonstalker's Gauntlets
+1026970	4	Dragonstalker's Gauntlets
 58108	3	Drakeskin Gloves
 47265	4	Dreadnaught Gloves
 60504	3	Dreadskin Gloves
 61363	4	Dreamthread Gloves
 47376	4	Dreamwalker Handwraps
 47385	4	Dreamwalker Handwraps
+1026856	3	Dreamweave Gloves
+1033073	3	Dreamweave Gloves
 50347	1	Dun Morogh Mountaineer Handguards
 47124	4	Earthfury Fists
+1001677	4	Earthfury Fists
+1026996	4	Earthfury Fists
 47132	4	Earthfury Gauntlets
+1000496	4	Earthfury Gauntlets
+1028207	4	Earthfury Gauntlets
+1001547	4	Earthfury Gloves
 47166	4	Earthshatter Fists
 47175	4	Earthshatter Gauntlets
+1011973	4	Ebony Flame Gloves
 80747	3	Electrified Gloves
 60541	3	Electroconductive Mitts
 60755	2	Elven Repair Gloves
 55050	3	Essence Infused Leather Gloves
 81378	3	Eveningstar Gloves
+33563	4	Executor's Dragonhide Gloves
+33785	4	Executor's Dragonhide Gloves
+33473	4	Executor's Dreadweave Gloves
+33749	4	Executor's Dreadweave Gloves
+33509	4	Executor's Mail Gauntlets
+33635	4	Executor's Satin Gloves
+33821	4	Executor's Satin Gloves
+33437	4	Executor's Silk Gloves
+33713	4	Executor's Silk Gloves
 51400	2	Farmer's Gloves
 102985	3	Felcloth Gloves
 47280	4	Felheart Handwraps
+1024270	4	Felheart Handwraps
+41827	2	Fenwater Gloves
+41855	2	Fenweave Gloves
+33581	4	Field Medic's Dragonhide Gloves
+33803	4	Field Medic's Dragonhide Gloves
+33617	4	Field Medic's Lamellar Gloves
+33527	4	Field Medic's Mail Gauntlets
+33653	4	Field Medic's Satin Gloves
+33839	4	Field Medic's Satin Gloves
 47140	4	Fists of Ten Storms
+1002418	4	Fists of Ten Storms
 83485	4	Fists of the Makers
 84035	4	Fists of the Red Dawn
 60970	2	Fizzwack's Gloves of Enforcement
+101476	4	Flameguard Gauntlets
+125458	4	Flameguard Gauntlets
+138115	4	Flameguard Gauntlets
+142323	4	Flameguard Gauntlets
+1000858	4	Flameguard Gauntlets
+1002317	4	Flameguard Gauntlets
+1028609	4	Flameguard Gauntlets
+1029460	4	Flameguard Gauntlets
+1029797	4	Flameguard Gauntlets
+1031738	4	Flameguard Gauntlets
 81267	2	Flameskin Gloves
 69113	1	Fresh Bandage Gloves
 50191	3	Frostchain Gauntlets
 47103	4	Frostfire Handwraps
+29954	1	Frostleaf Shine
 83223	3	Furbolg Battle Grips
 60876	2	Fusemaster Mitts
 42095	2	Gardening Gloves
+100957	3	Gargoyle Slashers
 55281	4	Gauntlets of Elemental Fury
 70062	3	Gauntlets of Force
 104273	4	Gauntlets of Heroism
+121990	4	Gauntlets of Heroism
+1001663	4	Gauntlets of Heroism
+1002426	4	Gauntlets of Heroism
+1009551	4	Gauntlets of Heroism
 61487	3	Gauntlets of Insight
 81019	3	Gauntlets of Myrmidon
 61013	3	Gauntlets of Temporal Guidance
+1001068	3	Gauntlets of Temporal Guidance
+1027002	3	Gauntlets of Temporal Guidance
 61050	3	Gauntlets of the Bogbeast
+1000760	3	Gauntlets of the Bogbeast
 60432	3	Gauntlets of the Elite Guard
 102314	3	Gauntlets of the Elite Guard
 55283	4	Gauntlets of the Grand Crusader
 60883	3	Gauntlets of the Khan
 60799	3	Gauntlets of the Lost Crusader
+128247	3	Gauntlets of the Lost Crusader
 51017	1	Gauntlets of the Templar
 104522	3	Gauntlets of Valor
 70051	3	Gauntlets of Wrangling
+102523	4	Giantstalker's Gloves
+102971	4	Giantstalker's Gloves
+1001596	4	Giantstalker's Gloves
+1014706	4	Giantstalker's Gloves
+1022393	4	Giantstalker's Gloves
+1024974	4	Giantstalker's Gloves
+1678728579	4	Giantstalker's Gloves
 61762	2	Gladewind Gloves
 55107	4	Gloves of Leyline Convergence
 51256	2	Gloves of Manathirst
 47244	4	Gloves of Might
 102537	4	Gloves of Might
+103456	4	Gloves of Might
+104278	4	Gloves of Might
+1005239	4	Gloves of Might
+1015450	4	Gloves of Might
+1032290	4	Gloves of Might
 55098	4	Gloves of Nourishment
+132808	4	Gloves of Prophecy
+133230	4	Gloves of Prophecy
+1002771	4	Gloves of Prophecy
+1018004	4	Gloves of Prophecy
+1023131	4	Gloves of Prophecy
+1002524	4	Gloves of Rapid Evolution
+1002045	3	Gloves of Restoration
+102856	4	Gloves of Spell Mastery
 47148	4	Gloves of Ten Storms
+1002205	3	Gloves of the Atal'ai Prophet
+1014242	3	Gloves of the Dawn
+101989	4	Gloves of the Hypnotic Flame
 104138	4	Gloves of the Hypnotic Flame
+1000516	4	Gloves of the Hypnotic Flame
+1004349	4	Gloves of the Hypnotic Flame
 80715	3	Gloves of the Lifted Cup
 55553	4	Gloves of the Primordial Burrower
+1001166	3	Gloves of the Tormented
+1023758	3	Gloves of the Tormented
 61040	3	Gloves of the Unknown
+102816	3	Gloves of the Unknown
+1000569	3	Gloves of the Unknown
+1001959	3	Gloves of the Unknown
+1010028	3	Gloves of the Unknown
 61186	4	Gloves of Unwinding Mystery
 101490	4	Gloves of Unwinding Mystery
 101943	4	Gloves of Unwinding Mystery
 101991	4	Gloves of Unwinding Mystery
+102887	4	Gloves of Unwinding Mystery
+103588	4	Gloves of Unwinding Mystery
+103667	4	Gloves of Unwinding Mystery
 103911	4	Gloves of Unwinding Mystery
+104370	4	Gloves of Unwinding Mystery
 104537	4	Gloves of Unwinding Mystery
+1000142	4	Gloves of Unwinding Mystery
+1000712	4	Gloves of Unwinding Mystery
+1000767	4	Gloves of Unwinding Mystery
+1001079	4	Gloves of Unwinding Mystery
+1002321	4	Gloves of Unwinding Mystery
+1006380	4	Gloves of Unwinding Mystery
+1020164	4	Gloves of Unwinding Mystery
+1030048	4	Gloves of Unwinding Mystery
+1030707	4	Gloves of Unwinding Mystery
+1031820	4	Gloves of Unwinding Mystery
 47252	4	Gloves of Wrath
+1002322	4	Gloves of Wrath
+1002399	4	Gloves of Wrath
+1025065	4	Gloves of Wrath
 41574	2	Gnoll Battle Gloves
 50396	1	Gnomeregan Guard's Gloves
 60625	3	Golden Gauntlets of Stormwind
 60692	3	Golemslayer Mitts
 51772	4	Grasp of the Dark Reaver
 58210	4	Grasps of Sundering Power
+1001693	4	Grasps of Sundering Power
+1002610	4	Grasps of Sundering Power
 80185	3	Grasps of the Damned
 81053	3	Grasps of the Dark Reaver
+41538	1	Green Dress Gloves
 60424	3	Grellskin Gloves
 61376	2	Greymane Gauntlets
 83254	2	Grifter's Gauntlets
 83404	2	Grifter's Gauntlets
+58075	2	Grips of Mending
+58166	2	Grips of the Overseer
 81351	2	Grips of the Scorpid King
 60899	2	Grips of the Unified Storm
 83201	2	Grizzlehide Brawlers
 47223	4	Handguards of Faith
 47202	4	Handguards of Prophecy
 47210	4	Handguards of Transcendence
+1002437	4	Handguards of Transcendence
+1031941	4	Handguards of Transcendence
 41159	1	Handguards of Vengeance
+102930	3	Hands of Power
+101603	3	Hands of the Exalted Herald
 102384	3	Hands of the Exalted Herald
+1001486	3	Hands of the Exalted Herald
+1002273	3	Hands of the Exalted Herald
+1002724	3	Hands of the Exalted Herald
+1004510	3	Hands of the Exalted Herald
+1021470	3	Hands of the Exalted Herald
+1678743070	3	Hands of the Exalted Herald
 55125	4	Handwraps of Dead Winds
 33004	4	Handwraps of Prophecy
+33012	4	Handwraps of Transcendence
+1026143	4	Handwraps of Transcendence
+1001104	3	Harmonious Gauntlets
+1002722	3	Harmonious Gauntlets
 60577	4	Hateforge Grips
+58229	3	Hierophant Gloves
+142048	3	Hierophant Gloves
 50042	1	High Inquisitor's Gloves
 51765	3	Highlord's Grasp
+41912	3	Hollowed Handguards
+41958	2	Hollowgrip Gloves
+1011300	2	Huntsman's Gloves
 33367	3	Hydracoil Gauntlets
 65007	2	Imperial Plate Gauntlets
 80777	3	Impskin Gloves
 60582	3	Incendosaur Skin Gloves
 102727	3	Incendosaur Skin Gloves
+1001799	3	Incendosaur Skin Gloves
 55378	3	Inventor's Mitts
 61384	3	Ionized Metal Grips
 50304	1	Ironforge Guard's Gloves
 47028	4	Judgement Gauntlets
+1012583	4	Judgement Gauntlets
+1021139	4	Judgement Gloves
 47020	4	Judgement Handguards
+1029453	4	Judgement Handguards
+58167	2	Kalke's Slicked Mitts
 55354	4	Khadgar's Guidance
 60118	3	Kirin Tor Watch Grips
 61336	3	Knife Juggler Gloves
+1026354	1	Knitted Gloves
+33030	3	Knuckles of Vortalus
 83408	2	Kodo Hide Gloves
 55369	3	Kolkar Marauder Gauntlets
+1001436	3	Kolkar Marauder Gauntlets
 50320	1	Kul Tiras Marine Gauntlets
+41506	1	Lady Cavatica's Clutch
+47012	4	Lawbringer Gauntlets
+1003720	4	Lawbringer Gauntlets
+1007614	4	Lawbringer Gauntlets
+1005497	4	Lawbringer Gloves
+1025219	4	Lawbringer Gloves
+1028167	4	Lawbringer Gloves
+1030583	4	Lawbringer Gloves
 47004	4	Lawbringer Handguards
+1028292	4	Lawbringer Handguards
 83206	3	Living Moss Gauntlets
+58223	4	Molten Tempered Gloves
+104100	4	Molten Tempered Gloves
+29953	1	Mossbloom Coating
 80101	1	Mud Covered Gloves
+1029811	4	Nemesis Gloves
 47288	4	Nemesis Handwraps
+1012488	4	Nemesis Handwraps
+1001595	4	Netherwind Gloves
 47090	4	Netherwind Handwraps
+1020926	4	Netherwind Handwraps
 50361	1	Night Watch Guard Gloves
+1026425	2	Nightfall Gloves
+1031167	2	Nightsky Gloves
+1002200	4	Nightslayer Gloves
+1030318	4	Nightslayer Gloves
 80706	3	Ogremight Gauntlets
+1025986	3	Ogremight Gauntlets
 80120	1	Oil Splattered Gloves
 60308	2	Oilfused Gloves
 69114	1	Old Bandage Gloves
 50366	1	Orgrimmar Grunt Gauntlets
 61298	3	Overgrown Gloves
 61300	2	Packmaster Gloves
+33449	4	Partisan's Chain Grips
 33725	4	Partisan's Chain Grips
+33539	4	Partisan's Dragonhide Gloves
+33761	4	Partisan's Dragonhide Gloves
+33593	4	Partisan's Lamellar Gloves
+33665	4	Partisan's Leather Handgrips
+33851	4	Partisan's Leather Handgrips
+33485	4	Partisan's Mail Gauntlets
+33413	4	Partisan's Plate Gauntlets
+33689	4	Partisan's Plate Gauntlets
+1019457	4	Peacekeeper Gauntlets
+1022643	4	Peacekeeper Gauntlets
+33575	4	Physician's Dragonhide Gloves
+33797	4	Physician's Dragonhide Gloves
+33611	4	Physician's Lamellar Gloves
+33521	4	Physician's Mail Gauntlets
+33647	4	Physician's Satin Gloves
+33833	4	Physician's Satin Gloves
 83295	2	Pillager's Grips
 41046	2	Pincer Mitts
 47301	4	Plagueheart Handwraps
@@ -2112,70 +4633,160 @@ DmorphOcto_ItemExtra[10] = [[
 60632	2	Riftseeker Gloves
 60631	2	Riftwatcher Gloves
 42075	2	Riverflow Gloves
+29956	1	Rosepetal Varnish
 83463	3	Rotworm Grips
 61266	4	Rune Infused Gauntlets
 101451	4	Rune Infused Gauntlets
+102465	4	Rune Infused Gauntlets
+103027	4	Rune Infused Gauntlets
+103117	4	Rune Infused Gauntlets
+132053	4	Rune Infused Gauntlets
+1000249	4	Rune Infused Gauntlets
+1002095	4	Rune Infused Gauntlets
+1002577	4	Rune Infused Gauntlets
 60287	3	Rune-Etched Grips
+1002390	2	Runecloth Gloves
+33021	2	Sacred Windhorn Gloves
+141103	3	Sacrificial Gauntlets
+1000005	3	Sacrificial Gauntlets
+1002292	3	Sacrificial Gauntlets
+1002412	3	Sacrificial Gauntlets
+1004776	3	Sacrificial Gauntlets
+1019778	3	Sacrificial Gauntlets
+1032990	3	Sacrificial Gauntlets
+1033315	3	Sacrificial Gauntlets
 50097	1	Scholomance Academy Gloves
 80121	1	Scorched Gloves
 60480	2	Sea Brigand's Grips
+1001512	4	Seafury Gauntlets
+1001907	4	Seafury Gauntlets
+1002175	4	Seafury Gauntlets
+1033395	4	Seafury Gauntlets
 83077	3	Seer's Runed Handwraps
 50413	1	Sen'jin Guard's Bracers
 60750	2	Sentinel's Gauntlets
 51761	2	Shadowforge Runed Gauntlets
+29950	1	Shadowgloss Lacquer
+41709	2	Shatterblade Gauntlets
 60729	3	Skulker's Gloves
 60791	3	Skullcrushing Gauntlets
 41726	3	Slaver's Gauntlets
+102030	4	Sorcerer's Gloves
+131746	4	Soulforge Gauntlets
+134188	4	Soulforge Gauntlets
+1007937	4	Soulforge Gauntlets
+1028213	4	Soulforge Gauntlets
 61267	3	Sparkgrasp Gloves
 60406	3	Spiritual Mitts
 58294	3	Sporeblight Talons
 83411	2	Steel Plate Gauntlets
 80220	1	Stitched Leather Gloves
+35999	2	Stonewrought Grips
+1030425	3	Storm Gauntlets
+1025460	4	Stormrage Gloves
 47358	4	Stormrage Handguards
+1021146	4	Stormrage Handguards
 47350	4	Stormrage Handwraps
 58134	3	Stormreaver Gloves
+142149	3	Stormshroud Gloves
+1001186	3	Stormshroud Gloves
+1027412	3	Stormshroud Gloves
+1028545	3	Stormshroud Gloves
 50312	1	Stormwind Guard's Gauntlets
+33557	4	Strategist's Dragonhide Gloves
+33779	4	Strategist's Dragonhide Gloves
+33467	4	Strategist's Dreadweave Gloves
+33743	4	Strategist's Dreadweave Gloves
+33503	4	Strategist's Mail Gauntlets
+33629	4	Strategist's Satin Gloves
+33815	4	Strategist's Satin Gloves
+33431	4	Strategist's Silk Gloves
+33707	4	Strategist's Silk Gloves
 50334	1	Stromgarde Guard's Gauntlets
+1000994	4	Stronghold Gauntlets
+1001360	4	Stronghold Gauntlets
+29960	1	Sunstone Sheen
 70048	2	Surgeon's Gloves
+33551	3	Tactician's Dragonhide Gloves
+33773	3	Tactician's Dragonhide Gloves
 33461	3	Tactician's Dreadweave Gloves
 33737	3	Tactician's Dreadweave Gloves
+1002396	3	Tactician's Dreadweave Gloves
+1015477	3	Tactician's Dreadweave Gloves
 33497	3	Tactician's Mail Gauntlets
+101003	3	Tactician's Mail Gauntlets
+102208	3	Tactician's Mail Gauntlets
+33623	3	Tactician's Satin Gloves
 33809	3	Tactician's Satin Gloves
+101315	3	Tactician's Satin Gloves
+1000969	3	Tactician's Satin Gloves
+1028682	3	Tactician's Satin Gloves
+33425	3	Tactician's Silk Gloves
 33701	3	Tactician's Silk Gloves
+118579	3	Tactician's Silk Gloves
+1001671	3	Tactician's Silk Gloves
+1031228	3	Tactician's Silk Gloves
 61213	4	Talonwind Gauntlets
+41539	1	Teal Dress Gloves
 81294	1	Technician's Field Gloves
 41115	1	Thalassian Handguards
 50327	1	Theramore Guard's Gauntlets
+1006405	2	Thick Scale Gauntlets
 61671	2	Thief's Mitts
 58173	3	Thorngorged Fleshgloves
 50424	1	Thrall's Handguards
+41495	1	Tortoise-shell Tint
+1002657	2	Tough Scorpid Gloves
 51034	1	Trade Co. Standard-Issue Gauntlets
 150	2	Tribal War Gauntlets
+29957	1	Twilight Enamel
 60699	2	Varlag's Clutches
+126740	2	Varlag's Clutches
+33357	2	Vengeance Gauntlets
 58042	2	Venomtouched Gloves
+29952	1	Verdant Gleam
+33455	4	Veteran's Chain Grips
+33731	4	Veteran's Chain Grips
+33545	4	Veteran's Dragonhide Gloves
+33767	4	Veteran's Dragonhide Gloves
+33599	4	Veteran's Lamellar Gloves
+33671	4	Veteran's Leather Handgrips
+33857	4	Veteran's Leather Handgrips
+33491	4	Veteran's Mail Gauntlets
+33419	4	Veteran's Plate Gauntlets
+33695	4	Veteran's Plate Gauntlets
 51023	3	Vilebranch Grips
 102128	3	Voone's Vice Grips
 60224	2	Waveguard Gauntlets
+41540	1	White Dress Gloves
+41535	1	White Evening Gloves
 60907	3	Windbinder Gloves
 41183	1	Withered Gloves
 61306	2	Worgen Hunter Grips
 80202	1	Worn Gloves
 69116	1	Worryingly Bloodied Bandage Gloves
+33127	3	Wraps of the Spirit Guide
 61399	2	Xtra-Protective Gloves
 ]]
 DmorphOcto_ItemExtra[15] = [[
+58033	2	Amber Shawl
 60675	2	Anvilrage Shroud
 81270	2	Araga's Pelt
 41018	1	Ash Shawl
 70008	2	Ashenvale Shawl
+58265	2	Ashkin
 41070	1	Ashpaw Mantle
 60409	3	Banshee's Veil
 103075	3	Banshee's Veil
+35008	4	Battlemaster's Cape
 61261	3	Battlescarred Cloak
 80234	1	Bear Hide Cape
 81122	3	Bloodfallen Cloak
 80818	2	Boarskin Cape
+33348	2	Brutalist Shroud
 83204	2	Canopy Cloak
+1024718	3	Cape of the Black Baron
+1031132	3	Cape of the Black Baron
 80752	3	Cape of Unbridled Growth
 55274	4	Chain-Cloak of the Rookguard
 61316	3	Chainlinked Cloak
@@ -2183,58 +4794,149 @@ DmorphOcto_ItemExtra[15] = [[
 60528	3	Cloak of Arctic Winds
 60500	3	Cloak of Atonement
 58152	3	Cloak of Black Fortitude
+1002546	4	Cloak of Consumption
+1018736	4	Cloak of Consumption
+1031821	4	Cloak of Consumption
+1033608	4	Cloak of Consumption
 41565	3	Cloak of Draconic Madness
 61018	3	Cloak of Elemental Warding
+1018324	3	Cloak of Elemental Warding
+58224	4	Cloak of Flowing Fire
 55352	4	Cloak of Rapid Regeneration
 55095	4	Cloak of the Bloody Ravager
+1020266	3	Cloak of the Cosmos
 61334	3	Cloak of the Dark Veil
+1002132	3	Cloak of the Hakkari Worshipers
+1002816	3	Cloak of the Hakkari Worshipers
 60487	4	Cloak of the Moo Lord
 80759	3	Cloak of the Protector
+1001739	3	Cloak of the Protector
+102923	4	Cloak of the Shrouded Mists
+133261	4	Cloak of the Shrouded Mists
+1022216	4	Cloak of the Shrouded Mists
+1022924	4	Cloak of the Shrouded Mists
+1026185	4	Cloak of the Shrouded Mists
+1033014	4	Cloak of the Shrouded Mists
+33209	3	Cloak of the Veteran
+1002370	3	Cloak of the Veteran
 42265	2	Cloudtotem Cloak
+1024473	2	Councillor's Cloak
+33178	2	Crystalwoven Drape
 83277	3	Dark Iron Adventurer Shawl
+1014948	3	Dark Iron Adventurer Shawl
+1000551	4	Deathguard's Cloak
+1001980	4	Deathguard's Cloak
+1002295	4	Deathguard's Cloak
+42325	2	Deep-Thread Shawl
 41194	2	Deepmurk Cloak
 9496	2	Defias Mage Drape
+103042	4	Dragon's Blood Cape
+1002332	4	Dragon's Blood Cape
+1002383	4	Drape of Benediction
+33864	2	Drape of Elusiveness
 60938	2	Drape of Flickering Flame
+41718	2	Drape of Groldan
 61753	4	Drape of Nordrassil
+33129	3	Drape of the Far Seer
+1002581	3	Drape of the Far Seer
 60488	4	Drape of the Herd
 60843	2	Drape of Westfall
 60369	2	Farmhand's Cloak
 55515	4	Felforged Nathrezan Veil
 64	2	Fiery Cloak
+1014335	4	Fireproof Cloak
 61492	2	Fisherman's Shawl
 162	2	Frigid Cloak
 60772	2	Fur of Navakesh
 61622	2	Glaymore Shawl
+1002731	3	Gracious Cape
+41953	2	Grim Mantle
 60181	3	Groveweave Cloak
+1022886	3	Groveweave Cloak
+1018776	3	Hakkari Loa Cloak
+1030584	3	Hakkari Loa Cloak
+102765	4	Hide of the Wild
+104192	4	Hide of the Wild
+104371	4	Hide of the Wild
+105148	4	Hide of the Wild
+136779	4	Hide of the Wild
+139931	4	Hide of the Wild
+142827	4	Hide of the Wild
+1000570	4	Hide of the Wild
+1000893	4	Hide of the Wild
+1000975	4	Hide of the Wild
+1001105	4	Hide of the Wild
+1001313	4	Hide of the Wild
+1001544	4	Hide of the Wild
+1002706	4	Hide of the Wild
+1002801	4	Hide of the Wild
+1020595	4	Hide of the Wild
+1027119	4	Hide of the Wild
+1031942	4	Hide of the Wild
 60650	2	Highmane Shawl
 61736	2	Horse Rustler Drape
 60647	3	Kirin Tor Shawl of Authority
 60649	3	Kirin Tor Shawl of Oppresion
 60648	3	Kirin Tor Shawl of Persecution
 60646	3	Kirin Tor Shawl of Potency
+70224	3	Kolkar Drape
 55118	4	Kum'isha's Tattered Drape
 42113	2	Lined Wintercloak
 50430	3	Magic-infused Cloak
 58104	3	Magmascarred Cloak
 41156	1	Mana Wyrm Cape
 58201	3	Mantle of the Disciple
+1001887	3	Might of the Tribe
+1002078	3	Might of the Tribe
 41041	2	Moonfeather Cloak
+42364	2	Mothsilk Cape
+42363	2	Mothsilk Guard
 80835	2	Nagascale Cloak
+58024	2	Operative Cape
+70239	2	Operative Cloak
+1027455	3	Overlord's Embrace
+41998	2	Palefur Cloak
 61249	4	Pelt of the Great Howler
 104274	4	Pelt of the Great Howler
+1003265	4	Pelt of the Great Howler
+1009618	4	Pelt of the Great Howler
+1014409	4	Pelt of the Great Howler
+1025765	4	Pelt of the Great Howler
+1027865	4	Puissant Cape
 60929	2	Quagmire Shawl
 80505	3	Quel'dorei Hero's Cape
+1022161	3	Quel'dorei Hero's Cape
 80506	3	Quel'dorei Hero's Cloak
+1016118	3	Quel'dorei Hero's Cloak
+1023857	3	Quel'dorei Hero's Cloak
+1024975	3	Quel'dorei Hero's Cloak
+1026030	3	Quel'dorei Hero's Cloak
 80527	3	Quel'dorei Hero's Drape
 58190	3	Razorskin Cape
 80605	3	Revantusk Hero's Cape
 80606	3	Revantusk Hero's Cloak
 80627	3	Revantusk Hero's Drape
 58258	4	Royal Guard Chain Cloak
+102135	4	Royal Guard Chain Cloak
+1001561	4	Royal Guard Chain Cloak
 83486	4	Sandstalker's Shroud
 60762	2	Sandwalker Shawl
+103777	4	Sapphiron Drape
+119922	4	Sapphiron Drape
+135584	4	Sapphiron Drape
+1000510	4	Sapphiron Drape
+1001297	4	Sapphiron Drape
+1001322	4	Sapphiron Drape
+1002825	4	Sapphiron Drape
+1013866	4	Sapphiron Drape
+1017234	4	Sapphiron Drape
+1017411	4	Sapphiron Drape
+1028440	4	Sapphiron Drape
+1030479	4	Sapphiron Drape
 60804	3	Shade of Reminisce
 58136	3	Shadeweave Drape
+141236	3	Shadow Prowler's Cloak
+1011685	3	Shadow Prowler's Cloak
 61593	3	Shadow Silk Cloak
 51733	4	Shadow-Weaver's Cape
 83218	3	Shadowthread Cloak
@@ -2244,15 +4946,32 @@ DmorphOcto_ItemExtra[15] = [[
 60802	2	Shawl of the Forgotten
 61544	3	Shawl of the Magician
 81373	3	Shawl of the Satyr
+33096	4	Shimmering Chromatic Cloak
 58208	4	Shroud of Flowing Magma
+1000378	4	Shroud of Flowing Magma
 83465	3	Shroud of Haunted Torment
+1021067	4	Shroud of Pure Thought
+1025042	4	Shroud of Pure Thought
 83456	3	Shroud of the Archlich
 51732	4	Silken Mantle of Dying Hope
 55040	4	Skyfall Mantle
+58004	2	Slick Scale Cloak
 55056	4	Spellwoven Nobility Drape
+102883	4	Spellwoven Nobility Drape
+103775	4	Spellwoven Nobility Drape
+138163	4	Spellwoven Nobility Drape
+1002206	4	Spellwoven Nobility Drape
+1002778	4	Spellwoven Nobility Drape
+1011062	4	Spellwoven Nobility Drape
+1013566	4	Spellwoven Nobility Drape
+1025301	4	Spellwoven Nobility Drape
+1026355	4	Spellwoven Nobility Drape
 50236	2	Stormborn's Cape
+41843	3	Stoutheart Shawl
+1031176	3	Stoutheart Shawl
 60214	3	Strongwind Cloak
 80796	3	Tattered Cloak of the Insurgency
+58053	2	Tattered Crimson Shabrack
 41569	2	Tattered Orcish Shawl
 158	2	Thalassian Silk Cape
 51048	3	The Veil of Hatred
@@ -2262,14 +4981,47 @@ DmorphOcto_ItemExtra[15] = [[
 92053	2	Traveler's Backpack
 61210	4	Veil of Nightmare
 51731	4	Venom Covered Cloak
+58067	2	Verix' Navigator Cloak
 51224	1	Warm Woolen Drape
 51829	1	Windfeather Poncho
+103701	4	Windshear Cape
 61709	3	Windtalker Cape
 61010	4	Wing of the Time-Lord
+100625	4	Wing of the Time-Lord
+101257	4	Wing of the Time-Lord
+101434	4	Wing of the Time-Lord
 102132	4	Wing of the Time-Lord
 102315	4	Wing of the Time-Lord
+102459	4	Wing of the Time-Lord
+102494	4	Wing of the Time-Lord
+102781	4	Wing of the Time-Lord
 103143	4	Wing of the Time-Lord
+117866	4	Wing of the Time-Lord
+123147	4	Wing of the Time-Lord
+126599	4	Wing of the Time-Lord
+131041	4	Wing of the Time-Lord
+132541	4	Wing of the Time-Lord
+133304	4	Wing of the Time-Lord
+1001161	4	Wing of the Time-Lord
+1001682	4	Wing of the Time-Lord
+1001686	4	Wing of the Time-Lord
+1002641	4	Wing of the Time-Lord
+1005856	4	Wing of the Time-Lord
+1008412	4	Wing of the Time-Lord
+1010344	4	Wing of the Time-Lord
+1011028	4	Wing of the Time-Lord
+1015528	4	Wing of the Time-Lord
+1022724	4	Wing of the Time-Lord
+1023087	4	Wing of the Time-Lord
+1025142	4	Wing of the Time-Lord
+1027720	4	Wing of the Time-Lord
+1028652	4	Wing of the Time-Lord
+1029605	4	Wing of the Time-Lord
+1030142	4	Wing of the Time-Lord
+1031931	4	Wing of the Time-Lord
 51757	3	Woven Ivy Cloak
+1001918	3	Zulian Tigerhide Cloak
+1032464	3	Zulian Tigerhide Cloak
 ]]
 DmorphOcto_ItemExtra[16] = [[
 60198	2	Acolyte's Staff
@@ -2277,13 +5029,38 @@ DmorphOcto_ItemExtra[16] = [[
 55120	4	Al'Kazeth, Claw of Ruptured Elements
 33148	4	Alar'tar, Born from Hope
 104352	4	Alar'tar, Born from Hope
+1000567	4	Alar'tar, Born from Hope
+1000596	4	Alar'tar, Born from Hope
+1001266	4	Alar'tar, Born from Hope
+1001480	4	Alar'tar, Born from Hope
+1002435	4	Alar'tar, Born from Hope
+1002626	4	Alar'tar, Born from Hope
+1027969	4	Alar'tar, Born from Hope
+128599	4	Alcor's Sunrazor
+1028260	4	Alcor's Sunrazor
 41845	3	Algo'rath the Unbinder
+55030	4	Aliden's Prejudice
+55026	3	Alteraci Hunting Spear
+55021	3	Alvelo's Reinforced Bludgeon
+58035	2	Amberwood Great-Axe
 61453	4	Anasterian's Legacy
 102133	4	Anasterian's Legacy
+102141	4	Anasterian's Legacy
+1000085	4	Anasterian's Legacy
+1000521	4	Anasterian's Legacy
+1001808	4	Anasterian's Legacy
+1012532	4	Anasterian's Legacy
+1015195	4	Anasterian's Legacy
+1017689	4	Anasterian's Legacy
+1031746	4	Anasterian's Legacy
+1024697	4	Anathema
 81199	3	Ancestral War Totem
 55504	4	Anchor of the Wavecutter
 81003	3	Ancient Hakkari Flayer
 61264	4	Ansirem's Runeweaver
+58279	2	Antiquated Slasher
+33047	3	Ar'pora, the Chieftain's Judgement
+1031156	3	Ar'pora, the Chieftain's Judgement
 41109	1	Arcanist Dagger
 55272	2	Arcanum Baton
 51753	3	Archaic Slicer
@@ -2291,34 +5068,71 @@ DmorphOcto_ItemExtra[16] = [[
 41076	4	Aspect of Seradane
 61448	4	Axe of Dormant Slumber
 60719	2	Axe of Fargosh
+58128	2	Axe of Raging Winds
+1021325	3	Axe of Rin'ji
 104017	4	Axe of the Deep Woods
 60124	2	Axe of the Wildtusk
 60333	3	Azshara Keeper's Staff
 104551	4	Azuresong Mageblade
+139788	4	Azuresong Mageblade
+1002832	4	Azuresong Mageblade
+1025306	4	Azuresong Mageblade
+1026835	4	Azuresong Mageblade
+1028342	4	Azuresong Mageblade
 80129	2	Balanced Hand Blade
 70011	2	Baneful Edge
 84507	2	Barkskin Fisher
 41024	1	Barnacle-covered Scimitar
 60099	3	Battery-Powered Crowd Pummeler
 60905	4	Batu'kar of the Second Khan
+1001560	4	Benediction
+1011959	4	Benediction
+1013476	4	Benediction
+1021009	4	Benediction
+1021862	4	Benediction
 83214	3	Betrayer
 60773	2	Blackrock Authority
+58015	2	Blackrock Cleaver
+33193	2	Blackroot Warhammer
 41135	2	Blackstone Basher
 84600	4	Blackthorn's Blackjack
+1000951	4	Blackthorn's Blackjack
 61467	2	Blade of Caliban
 102906	4	Blade of Eternal Darkness
+1000757	4	Blade of Eternal Darkness
+1001932	4	Blade of Eternal Darkness
 61006	4	Blade of Infinite Mysteries
 100302	4	Blade of Infinite Mysteries
 100477	4	Blade of Infinite Mysteries
+101375	4	Blade of Infinite Mysteries
+104290	4	Blade of Infinite Mysteries
 104531	4	Blade of Infinite Mysteries
+111548	4	Blade of Infinite Mysteries
+112130	4	Blade of Infinite Mysteries
+117092	4	Blade of Infinite Mysteries
+1000458	4	Blade of Infinite Mysteries
+1015072	4	Blade of Infinite Mysteries
+1016070	4	Blade of Infinite Mysteries
+1025376	4	Blade of Infinite Mysteries
+1026352	4	Blade of Infinite Mysteries
+1026572	4	Blade of Infinite Mysteries
+1027454	4	Blade of Infinite Mysteries
+1027658	4	Blade of Infinite Mysteries
+1028385	4	Blade of Infinite Mysteries
+1029809	4	Blade of Infinite Mysteries
+1031237	4	Blade of Infinite Mysteries
 60947	2	Blade of Marauder Kings
+58225	3	Blade of Purity
 60796	2	Blade of Rotting
 60845	2	Blade of Sentinel Hill
 81369	4	Blade of the Blademaster
 83487	4	Blade of the Fallen Star
+58036	2	Blade of the Overlord
 41184	1	Blade of the Warden
 60734	3	Blade of the Warleader
 61633	2	Bleaktalon
+1027150	4	Bloodcaller
+33082	3	Bloodcaller's Decapitator
 83063	3	Bloodhoof Totem
 80809	3	Bloodhowler
 65005	3	Bloodletter Razor
@@ -2326,16 +5140,34 @@ DmorphOcto_ItemExtra[16] = [[
 58116	3	Bloodstained Fangblade
 60294	2	Bloodstone Warblade
 61372	2	Bloody Pick
+90051	1	Bokken
 60808	3	Bone Fracture
+103346	4	Bonereaver's Edge
 104562	4	Bonereaver's Edge
+1000512	4	Bonereaver's Edge
+1019775	4	Bonereaver's Edge
+1022904	4	Bonereaver's Edge
+1030840	4	Bonereaver's Edge
+1031612	4	Bonereaver's Edge
+1032827	4	Bonereaver's Edge
+1032847	4	Bonereaver's Edge
+1001852	3	Bonescraper
 83440	3	Boneshatter Maul
+33038	3	Bonespeaker Cane
+1012322	3	Bonespeaker Cane
 61667	2	Branch of the Great Tree
 81339	2	Brightwater Cutlass
 80727	2	Broken Bottle
 65012	2	Bronze Bruiser
 60475	2	Bronze Naga Trident
 33157	4	Broodwarden's Bulwarkblade
+1011680	4	Broodwarden's Bulwarkblade
+1012159	4	Broodwarden's Bulwarkblade
+1027378	4	Broodwarden's Bulwarkblade
+1029769	4	Broodwarden's Bulwarkblade
+1030533	4	Broodwarden's Bulwarkblade
 80105	1	Bruiser Club
+1000370	4	Brutality Blade
 51046	3	Call of Shadow
 80211	1	Camping Knife
 61166	2	Captain's Moonglaive
@@ -2348,20 +5180,27 @@ DmorphOcto_ItemExtra[16] = [[
 80798	3	Charged Servo Arm
 55100	4	Checkmate
 61049	4	Chronobreaker
+1019837	4	Claw of Chromaggus
 61740	4	Claw of Senthos
 81360	3	Claw of Taranassz
+58129	2	Claw of Tempered Fire
+1021540	4	Claw of the Black Drake
 61001	3	Claw of the Infinite
+1025730	3	Claw of the Infinite
 51797	4	Claw of the Wildshifter
 80716	3	Claw of the Worgen
 51040	1	Claymore of the Templar
 61690	0	Cleric's Bent Staff
+42247	2	Cloudhoof Claymore
 60527	3	Coldheart Icicle
 60806	3	Coldheart Icicle
 55128	4	Comet Signaller
 61730	2	Copper Infused Bludgeon
 65010	1	Copper Knuckles
 81092	1	Copper Staff
+1006406	3	Corpsemaker
 61552	3	Corrupted Sword
+33130	4	Crackling Earthfury Claw
 83231	2	Crescent Grove Staff
 81018	3	Crimson Spellblade
 80208	1	Crooked Tree Branch
@@ -2371,9 +5210,12 @@ DmorphOcto_ItemExtra[16] = [[
 42091	1	Crude Hatchet
 42090	1	Crude Machete
 42089	1	Crude Walking Stick
+1017663	4	Crul'shorukh, Edge of Chaos
+1026183	4	Crul'shorukh, Edge of Chaos
 51752	3	Crusader's Redemption
 83461	3	Cryptkeeper's Pike
 61523	4	Crystal Sword of the Blossom
+41723	2	Cudgel of Binding
 50187	2	Cursed Shinbone
 80733	3	Cursed Thornblade
 80502	2	Curved Ceremonial Staff
@@ -2383,7 +5225,10 @@ DmorphOcto_ItemExtra[16] = [[
 61330	3	Dagger of Sinister Secrets
 61022	3	Dagger of the Currents
 58135	3	Dagger of Whispered Madness
+1021292	3	Dal'Rend's Sacred Charge
 60885	4	Dar'kar of the Third Khan
+1010442	4	Dar'kar of the Third Khan
+41717	2	Dark Iron Bludgeon
 81057	3	Dark Reaver
 60536	3	Darkwind Glaive
 50342	1	Darnassus Sentinel Glaive
@@ -2391,28 +5236,54 @@ DmorphOcto_ItemExtra[16] = [[
 61295	3	Dawnstone Bludgeon
 102089	3	Dawnstone Bludgeon
 61185	4	Dawnstone Hammer
+1030316	4	Deathbringer
 58150	3	Deathedge Sabre
 41026	1	Deckman's Cudgel
+67004	1	Decorative Flail
+33349	2	Defender's Cudgel
 61596	3	Defender's Glaive
 50621	3	Deflecting Broadaxe
+58249	2	Defunct Hole Puncher
+58232	4	Demonbane
+1031644	4	Demonbane
 60743	2	Demonblood Dirk
 81266	3	Demonic Scimitar
 50186	2	Demoralization Club
 55129	4	Desecration
 60552	3	Dig Master's Pick
+1002326	2	Dimensional Blade
+1002362	2	Dimensional Blade
+1002375	2	Dimensional Blade
+42368	2	Dirk of the Blue Moon
 58198	3	Dissolved Hookblade
+1002156	4	Doom's Edge
+1013223	4	Doom's Edge
+1030319	4	Doom's Edge
 60546	3	Doomcaller Staff
+33139	3	Draenethyst Blade
+33140	3	Draenethyst Juggernaut
+33138	3	Draenethyst Kris
+33876	2	Dragonbane
 65008	4	Dream's Herald
 104287	4	Dream's Herald
+1015039	4	Dream's Herald
 7010	1	Driftwood Fishing Pole
 4950	2	Dustwrought Cleaver
 61349	2	Dwarven Battle Bludgeon
 61542	3	Dwarven Pickaxe
 61502	2	Earthcaller Staff
+55238	2	Earthen Advisor Cane
+103778	4	Earthshaker
+1001736	4	Earthshaker
+1002323	4	Earthshaker
 61601	2	Ebonmere Axe
 61627	2	Ebonmere Reaver
 42108	1	Edged Machete
+33093	4	Elementium Champion
+33094	4	Elementium Reaper
 41564	3	Emberclaw
+58262	3	Enchanted Glass Kopis
+1013939	3	Enchanted Glass Kopis
 55175	2	Encrusted Bronze Staff
 80811	3	Energized Spear
 83496	3	Enforcer's Blackjack
@@ -2423,26 +5294,44 @@ DmorphOcto_ItemExtra[16] = [[
 80781	3	Experiment D2X3
 51041	1	Falchion of the Templar
 58039	3	Fang of the Broodmother
+1001823	4	Fang of the Faceless
+1008025	4	Fang of the Faceless
+1014664	4	Fang of the Faceless
+1014983	4	Fang of Venoxis
+1034127	4	Fang of Venoxis
 55327	3	Farraki Ceremony Totem
 80222	2	Farstrider Lodge Protector's Sword
 50624	3	Feather Garbed Spear
 60800	2	Femur Club
 51833	3	Femur Staff
+1001851	3	Finkle's Skinner
+1021018	3	Finkle's Skinner
 60486	4	Fishbringer
 61534	3	Fisher's Harpoon
 61277	4	Fist of the Forgotten Order
+104015	4	Fist of the Forgotten Order
 104271	4	Fist of the Forgotten Order
 104482	4	Fist of the Forgotten Order
+137963	4	Fist of the Forgotten Order
+1000172	4	Fist of the Forgotten Order
+1000300	4	Fist of the Forgotten Order
+1001061	4	Fist of the Forgotten Order
+1001683	4	Fist of the Forgotten Order
 61669	2	Flameforged Handaxe
 41562	3	Flamescale Pike
 60384	3	Fleet Scimitar
 60383	3	Fleetmaster's Cane
 80601	2	Flesh Cutter
+33039	3	Fleshrender
 61318	3	Fleshslasher
 81316	2	Foe Chopper
 55276	4	Forgotten Raven's Mallet
 50256	1	Fractured Sword
+1002261	3	Frightalon
+1002262	3	Frightalon
 205	2	Frost Seer Dirk
+33974	3	Frost-Tipped Pike
+1002793	3	Frostbite
 2541	2	Gamemaster's Blade of Frost
 2540	2	Gamemaster's Blade of Silence
 10	1	Gamemaster's Broom of Doom
@@ -2457,17 +5346,21 @@ DmorphOcto_ItemExtra[16] = [[
 61308	3	Gavel of Gilnean Justice
 61044	3	Gavel of the Northwind
 102587	3	Gavel of the Northwind
+1000223	3	Gavel of the Northwind
 60902	3	Gelkis Earthbinder
 80823	2	Gemstone Dagger
 80812	4	Gift of the Spider God
 60152	3	Gigno's Spanner
 58094	3	Gilded Blade of Razjal
+33360	2	Glaive of the Royal Guard
 50531	3	Glyphed Baton
 51810	2	Gnoll Slammer
+42259	2	Gordnak's Respite
 61532	3	Grand Slammer
 55060	4	Grandstaff of the Shen'dralar Elder
 51779	4	Greataxe of the Decrepit Crypt
 51766	2	Greatblade of Quel'Danil
+58161	2	Grim Claws
 61717	3	Groveslicer Glaive
 61374	2	Grungy Firestick
 55037	3	Gryphon Tamer Longstaff
@@ -2476,13 +5369,21 @@ DmorphOcto_ItemExtra[16] = [[
 60498	3	Halberd of the Bronze Defender
 50062	1	Half-Eaten Mutton Chop
 60864	2	Half-O-Staff
+58127	2	Hammer of Earthfury
+1024634	3	Hammer of the Vesper
+102381	4	Hand of Edward the Odd
 58216	3	Hansel's Gavel
 36019	2	Harborage War-Mace
 80504	2	Hardened Root Staff
+41793	2	Harlekk's Battle Wrench
+58058	3	Harpoon of Ahab
 60686	2	Harvest Golem Arm
+33028	2	Hatchet of the Long Hunt
 60565	3	Hateforged Cleaver
 80821	2	Hatetalon
+58163	2	Headsplitter Axe
 42120	1	Heavy Duty Machete
+1002804	4	Herald of Woe
 60522	2	Hexxer Staff
 42116	1	Hiking Staff
 55384	3	Hilt of Radiance
@@ -2491,8 +5392,10 @@ DmorphOcto_ItemExtra[16] = [[
 40065	3	Horde Defender's Axe
 42097	1	Hunting Spear
 80792	3	Hushblade
+1002294	3	Hydrocane
 60200	2	Infantry Shortblade
 70010	2	Infused Briarwood Staff
+58018	2	Inheritance Blade
 83513	3	Insomnius' Wrath
 42109	1	Iron Spear
 80794	3	Ironfist
@@ -2502,8 +5405,15 @@ DmorphOcto_ItemExtra[16] = [[
 50622	3	Jagged Sharp Axe
 58188	3	Jaw of the Ancient
 60828	2	Jeweled Letter Opener
+55239	2	Jeweled Magiwand
+1001549	4	Jin'do's Hexxer
+1023540	4	Jin'do's Hexxer
+1025161	4	Jin'do's Hexxer
+1033767	4	Jin'do's Hexxer
 61163	2	Kaldorei Side-Blade
+33972	3	Kan'za's Skinner
 61346	2	Katana of the Senshi
+58081	3	Kinrial's Scalpel
 55348	4	Kirel'narak, the Death Sentence
 50615	3	Knife of Rites
 60951	3	Krog's Pike
@@ -2514,19 +5424,27 @@ DmorphOcto_ItemExtra[16] = [[
 60317	3	Lightgraced Mallet
 60656	2	Livingstone Pitchfork
 51754	3	Lodestone Blade
+41295	2	Lost Excavation Pickaxe
 84500	4	Lucid Nightmare
 41155	1	Lynx Sword
+58019	2	Mace of Devotion
+33866	2	Mace of Natural Communion
 61594	3	Magus Blade
 42094	1	Makeshift Knife
+1001606	4	Maladath, Runed Blade of the Black Flight
 61237	4	Mallet of the Awakening
 58130	2	Maneater Cleaver
 41111	1	Marauder Blade
+58282	2	Mariner's Cutlass
 83445	3	Marrowclaw Knuckles
+1030722	3	Mass of McGowan
 42123	3	Mastercraft Fishing Rod
+1032001	3	Mastersmith's Hammer
 61551	2	Mathrengyl's Lost Staff
 81288	3	Mechanist's Bonechopper Replica
 50527	3	Medic's Cane
 50627	3	Mender's Walking Cane
+41790	2	Mirefang Staff
 55376	3	Mixologist
 58214	4	Modrag'zan, Heart of the Mountain
 84017	0	Monster - Fist Weapon, Zul'jin
@@ -2541,6 +5459,7 @@ DmorphOcto_ItemExtra[16] = [[
 50433	0	Monster, Sword Spear Red
 41040	2	Moonclaw
 41315	2	Moonlight Staff
+42367	2	Moonsbane
 61411	2	Moonseeker Staff
 61538	2	Moonsteel Zweihander
 61447	2	Mossgrove Family Broom
@@ -2548,21 +5467,133 @@ DmorphOcto_ItemExtra[16] = [[
 51832	3	Nathrezim Wedge
 84503	4	Nature's Gift
 58194	3	Nethershard Sickle
+1000995	4	Nightfall
+58257	4	Noble's Letter Opener
+1025729	4	Noble's Letter Opener
+58007	2	Obedient Whacker
 184	2	Oboka's Axe
+1007500	4	Obsidian Edged Blade
+55064	3	Ol' Biggin's Substitute Broom
 61610	2	Old Farmer's Pitchfork
 83259	3	Old Knighthood Blade
 55242	3	Opaline Illuminator
 65004	4	Ornate Bloodstone Dagger
 60820	3	Ornate Dagger of Jalvan
 51793	2	Otherworldly Blade
+58037	2	Ozuk's Piercer
+33188	2	Pan of Po'rool
+33903	4	Partisan's Battle Axe
+1000933	4	Partisan's Battle Axe
+1000958	4	Partisan's Battle Axe
+1001060	4	Partisan's Battle Axe
+1002162	4	Partisan's Battle Axe
+1002186	4	Partisan's Battle Axe
+1002798	4	Partisan's Battle Axe
+1033687	4	Partisan's Battle Axe
+1678738234	4	Partisan's Battle Axe
+33880	4	Partisan's Battle Hammer
+33907	4	Partisan's Blade
+1001657	4	Partisan's Blade
+1002067	4	Partisan's Blade
+1002452	4	Partisan's Blade
+1002453	4	Partisan's Blade
+1014526	4	Partisan's Blade
+1021400	4	Partisan's Blade
+1026186	4	Partisan's Blade
+33908	4	Partisan's Bludgeon
+1002298	4	Partisan's Bludgeon
+1678740104	4	Partisan's Bludgeon
+33879	4	Partisan's Claymore
+1021393	4	Partisan's Claymore
+1026068	4	Partisan's Claymore
+1032988	4	Partisan's Claymore
+1033313	4	Partisan's Claymore
+33909	4	Partisan's Cleaver
+1001096	4	Partisan's Cleaver
+1002032	4	Partisan's Cleaver
+1002155	4	Partisan's Cleaver
+1002325	4	Partisan's Cleaver
+1002361	4	Partisan's Cleaver
+1002374	4	Partisan's Cleaver
+1002543	4	Partisan's Cleaver
+1002733	4	Partisan's Cleaver
+1002734	4	Partisan's Cleaver
+1002753	4	Partisan's Cleaver
+1021504	4	Partisan's Cleaver
+1025620	4	Partisan's Cleaver
+33893	4	Partisan's Dirk
+33884	4	Partisan's Glaive
+1001196	4	Partisan's Glaive
+33900	4	Partisan's Greatsword
+1001779	4	Partisan's Greatsword
+1002335	4	Partisan's Greatsword
+1002659	4	Partisan's Greatsword
+33888	4	Partisan's Handaxe
+33886	4	Partisan's Longsword
+1022240	4	Partisan's Longsword
+1025170	4	Partisan's Longsword
+1025171	4	Partisan's Longsword
+1025340	4	Partisan's Longsword
+1026869	4	Partisan's Longsword
+1026870	4	Partisan's Longsword
+1027284	4	Partisan's Longsword
+1027285	4	Partisan's Longsword
+1028494	4	Partisan's Longsword
+1029881	4	Partisan's Longsword
+1029882	4	Partisan's Longsword
+33905	4	Partisan's Pig Sticker
+1002520	4	Partisan's Pig Sticker
+1030619	4	Partisan's Pig Sticker
+33901	4	Partisan's Pulverizer
+33887	4	Partisan's Punisher
+33913	4	Partisan's Quickblade
+1001656	4	Partisan's Quickblade
+1014527	4	Partisan's Quickblade
+33914	4	Partisan's Razor
+33911	4	Partisan's Right Claw
+1001163	4	Partisan's Right Claw
+33890	4	Partisan's Right Hand Blade
+1024490	4	Partisan's Right Hand Blade
+33882	4	Partisan's Sunderer
+33892	4	Partisan's Swiftblade
 80128	2	Pearltip Staff
+58069	2	Penny's Crabcracker
+33912	4	Physician's Battle Mace
+1000913	4	Physician's Battle Mace
+1001230	4	Physician's Battle Mace
+1001905	4	Physician's Battle Mace
+1002558	4	Physician's Battle Mace
+1002612	4	Physician's Battle Mace
+1026952	4	Physician's Battle Mace
+33891	4	Physician's Warhammer
+1002255	4	Physician's Warhammer
+1011821	4	Physician's Warhammer
+1011900	4	Physician's Warhammer
+1012544	4	Physician's Warhammer
+1016007	4	Physician's Warhammer
+1018322	4	Physician's Warhammer
+1020605	4	Physician's Warhammer
+1022431	4	Physician's Warhammer
+1022609	4	Physician's Warhammer
+1022895	4	Physician's Warhammer
+1030753	4	Physician's Warhammer
+1031880	4	Physician's Warhammer
+1678744209	4	Physician's Warhammer
+55381	3	Phytolance
 80813	2	Piercing Spear
+42321	2	Pilot's Knife
 61371	2	Pious Blade
 61529	2	Pirate's Scimitar
 80744	3	Plaguemaw's Staff of Rotting
 80113	1	Pocket Knife
 50243	4	Pompa's Scratching Stick
 60495	2	Powered Iron Staff
+33152	4	Prestor's Rod of Command
+104458	4	Prestor's Rod of Command
+127814	4	Prestor's Rod of Command
+1001301	4	Prestor's Rod of Command
+1008693	4	Prestor's Rod of Command
+1017745	4	Prestor's Rod of Command
 61164	2	Priestess of Elune's Staff
 84000	4	Pulseseeker
 80740	3	Pummeler Gauntlet
@@ -2580,6 +5611,7 @@ DmorphOcto_ItemExtra[16] = [[
 80529	3	Quel'dorei Magister's Channeling Blade
 80541	3	Quel'dorei Magister's Staff
 80538	3	Quel'dorei Ranger's Spear
+1000307	4	Quel'Serrar
 110	3	Rak'uhz the Coldbinder
 55116	4	Raka'shishi, Spear of the Adrift Hunt
 50031	1	Raytaf's Claw
@@ -2588,6 +5620,7 @@ DmorphOcto_ItemExtra[16] = [[
 42110	1	Reinforced Fishing Rod
 42105	1	Reliable Fishing Rod
 60003	4	Remnants of an Old God
+58169	2	Remodeled Venture Co. Shiv
 58271	2	Repurposed Si:7 Dagger
 60138	2	Rethress Myrmidon Trident
 80635	3	Revantusk Defender's Deflector
@@ -2603,22 +5636,32 @@ DmorphOcto_ItemExtra[16] = [[
 80631	3	Revantusk Watcher's Maul
 80633	3	Revantusk Watcher's Slicer
 80637	3	Revantusk Watcher's Warblade
+1025741	3	Ribsplitter
 55115	4	Riftcarver's Implement
 61031	3	Riftweaver
 101464	3	Riftweaver
+58269	3	Right
 61537	3	Ripjaw's Tooth
 41559	2	Rock Carver
 80739	3	Rockbiter
 50623	3	Rockcleaver
 80600	2	Rockslicer
 61454	4	Rod of Resuscitation
+1001487	4	Rod of Resuscitation
+1002252	4	Rod of Resuscitation
 58183	3	Rod of Subjugation
 84603	3	Rod of the Churning Hourglass
+1000626	3	Rod of the Churning Hourglass
+1027205	3	Rod of the Churning Hourglass
 61063	3	Rotmaw's Tooth
+104891	3	Rotmaw's Tooth
+58155	2	Rotten Dwarven Shinbone
 41345	2	Royal Gemstone Staff
 60696	3	Rubyheart Mallet
 55365	4	Rudeus' Focusing Cane
+58080	3	Rufus' Trusty Tankard
 50631	3	Rune-etched Baton
+41831	3	Runebound Dagger
 80731	3	Runed Hookblade
 58182	3	Rusted Anchor
 80206	1	Rusted Bastard Sword
@@ -2632,7 +5675,10 @@ DmorphOcto_ItemExtra[16] = [[
 61154	2	Savage Spear
 51834	3	Scarlet Pillar
 83262	3	Scarlet Wanderer's Hammer
+58054	2	Scepter of Nazjatar
 103900	3	Scepter of the Unholy
+41818	2	Scepter of Yor'thegg
+58014	2	Scolding Rod
 80817	2	Scorched Bastard Sword
 60701	2	Scrapforged Greataxe
 60150	1	Scroll of Cow Portal
@@ -2645,39 +5691,64 @@ DmorphOcto_ItemExtra[16] = [[
 80819	2	Serrated Handaxe
 61391	2	Servocharged Wrench
 61500	2	Shadestaff
+1001180	4	Shadow Wing Focus Staff
+1002462	4	Shadow Wing Focus Staff
 61247	4	Shadowbringer
 60616	3	Shadowcaller Axe
 60896	3	Shadowforge Skinner
 61046	3	Shadowreaper
+1014444	3	Shadowreaper
+1026019	4	Shadowstrike
 55127	4	Shar'tateth, the Shattered Edge
 80126	2	Sharpened Bastard Sword
 65011	2	Sharpened Claw
 61595	3	Sharpened Iron Bar
+58017	2	Shiv of Nobility
 41029	1	Shoreman's Staff
+58048	2	Shovel of Loneliness
+93223	1	Simple Bronze Katana
+90053	1	Simple Katana
 83562	4	Skaldrenox's Rage
 60416	3	Skull of Grarr
 80767	3	Skull of Grarr
 61452	3	Skycleaver
+102444	3	Skycleaver
+1024646	3	Skycleaver
 81325	2	Skystormer Axe
 83219	3	Slayer's Edge
 55165	2	Small Pearlstone Staff
 50616	3	Smashing Mallet
 70047	2	Smoldering Brand
 80107	1	Smooth Wooden Staff
+41571	3	Snickerclaw
 41051	2	Snitch Shank
+58126	2	Snow Wanderer's Staff
+142550	4	Sorcerous Dagger
 60169	2	Sorrowguard Shortsword
 50429	3	Spear of the Endless Hunt
+33191	2	Spear of the First Dryad
 55271	2	Spellweaver Rod
 80861	3	Spellweaving Dagger
 55328	2	Sphinx's Wisdom Staff
+104150	4	Spinal Reaper
+115683	4	Spinal Reaper
+1002151	4	Spinal Reaper
+1002747	4	Spinal Reaper
 58199	4	Spine of Dentarg
 55366	3	Spire of Channeled Power
+33203	2	Spire of Unwoven Mysteries
 50618	3	Spirit-blessed Dagger
 61735	2	Stablehand Broom
 83471	3	Staff of Alarus
 81363	4	Staff of Azure Domination
 55148	2	Staff of Blossomed Jade
+33075	4	Staff of Cleansing Vapors
+1025461	4	Staff of Cleansing Vapors
+1031940	4	Staff of Cleansing Vapors
 103115	4	Staff of Dominance
+1001449	4	Staff of Dominance
+1001666	4	Staff of Dominance
+1033591	4	Staff of Dominance
 56052	2	Staff of Gallitrea
 61729	2	Staff of Shackled Lightning
 51764	3	Staff of Spreading Twilight
@@ -2692,25 +5763,48 @@ DmorphOcto_ItemExtra[16] = [[
 41044	2	Staff of Withering Power
 60560	3	Steamrigged Servohammer
 60952	3	Stonemaul Seer Club
+42377	2	Stonetotem's Cleaver
+42378	2	Stonetotem's Knuckle Duster
 61042	3	Stormfist
+1002660	3	Stormfist
+1002689	3	Stormfist
+1024460	3	Stormfist
 51790	2	Stormpike
+58286	3	Stormreaver Fang
+58292	3	Stormreaver Warhatchet
 80728	2	Stormwind Guard Spear
 33881	4	Strategist's Demolisher
+1024414	4	Strategist's Demolisher
+33902	4	Strategist's Destroyer
 33894	4	Strategist's Mageblade
+1029936	4	Strategist's Mageblade
+33915	4	Strategist's Spellblade
+1001215	4	Strategist's Spellblade
+1001378	4	Strategist's Spellblade
+1001708	4	Strategist's Spellblade
+1002039	4	Strategist's Spellblade
+1002071	4	Strategist's Spellblade
+1011965	4	Strategist's Spellblade
 33883	4	Strategist's Stave
+1012436	4	Strategist's Stave
 33904	4	Strategist's War Staff
 42104	2	Sturdy Blade
 80501	2	Sturdy Broadsword
 42102	1	Sturdy Cane
 42103	2	Sturdy Knife
+33189	2	Sun's Tail
+33867	2	Sunsworn Glaive
 7009	1	Survivalist's Skinning Knife
+41669	1	Sweet Winter Cane
 50094	1	Sword of a Thousand Truths
 60392	3	Sword of Laneron
 61091	2	Telraz's Jeweled Staff
 80500	2	Tempered Argus Mace
 81060	4	Tempered Runeblade
+1007017	4	Tempered Runeblade
 83564	4	Tempest's Rage
 102127	4	Tempest's Rage
+1000270	4	Tempest's Rage
 83269	4	Terrorblade Glaive
 27	1	Thalassian Dagger
 28	1	Thalassian Mace
@@ -2720,10 +5814,13 @@ DmorphOcto_ItemExtra[16] = [[
 60613	3	The Backup
 41581	3	The Bane of Althazz
 81372	3	The Black Claw
+33045	3	The Blackwind Pillar
 60413	3	The Cruel Blade
 51842	2	The Dark Knife
 60764	2	The Dune Blade
 55277	4	The End of All Ambitions
+55075	4	The Frigid Whisper
+58001	2	The Goldtusk
 81350	2	The Longshank
 61030	3	The Murkfisher
 60601	2	The Murloc Clubber
@@ -2733,26 +5830,35 @@ DmorphOcto_ItemExtra[16] = [[
 80775	3	The Ripper
 60629	2	The Skull Smasher
 41558	2	The Slagbinder
+1016206	4	The Untamed Blade
 42121	2	Thorium Edged Machete
 42122	1	Thorium Spear
 80751	3	Thornclad Warhammer
 80750	3	Thornfist
 83221	3	Thornroot Maul
+58172	3	Thornspine
 83205	2	Thornwood Claw
 50619	3	Thrashing Cutlass
 50374	1	Thunder Bluff Guard's Totem
 55347	4	Thunderfall, Stormhammer of the Chief Thane
 40080	3	Thunderforge Lance
 51849	3	Thunderhorn
+33031	3	Thunderstrike Pike
 61016	3	Time-Lost Claymore
 61567	3	Timewarper's Staff
+33024	3	Tooth of Ahgk'tos
+55240	2	Topaz Tempest Rod
+41910	3	Tor Nagaz
+58270	3	Totem of An'she
 60010	4	Towerforge Demolisher
 80671	2	Toxic Ripper
+41971	2	Trashtalon
 42117	1	Tree Hatchet
 80700	2	Tribal Trogg Club
 60657	2	Troll Hunter's Axe
 60939	2	Truthforge Handaxe
 61255	3	Tuning Fork of Charged Lightning
+1025984	3	Twisted Sabre
 60293	3	Untempered Runeblade
 61278	3	Vampiric Kris
 61661	3	Varimathras' Cunning
@@ -2762,54 +5868,107 @@ DmorphOcto_ItemExtra[16] = [[
 83200	3	Verdant Cane
 80649	3	Vile Sting
 42115	2	Vine Cutter
+1001255	4	Vis'kag the Bloodletter
+1018710	4	Vis'kag the Bloodletter
+1027377	4	Vis'kag the Bloodletter
+1020906	4	Warblade of the Hakkari
+1028961	4	Warblade of the Hakkari
+1030503	4	Warblade of the Hakkari
 41048	2	Whirring Shredder Saw
+33198	2	Whispershell Tooth
 61589	3	Widow's Kiss
 55041	4	Wildhammer Stormcaller
+1029000	4	Will of Arlokk
 60410	3	Willbreaker
 80763	3	Willbreaker
 61566	3	Windchanneler
+33184	3	Windward Protector
+41668	1	Winter Shepherd's Cane
 61087	3	Winter Veil Branch
+41667	1	Winter Veil Tree
 80604	2	Withered Root Staff
 61328	3	Wolfblood
+58263	2	Wolfbrother
+36700	1	Woodcutting Axe
 61688	0	Worgen Claw
 61619	2	Worgen Cleaver
 23556	1	Worn Thalassian Sword
 60543	3	Wrench of Creation
 60544	3	Wrench of Creation
+55471	3	Wystan's Steel Fist
+1031044	3	Wystan's Steel Fist
+33150	4	Yoxtez, Black Breath of the Dragonflight
+1001245	4	Yoxtez, Black Breath of the Dragonflight
+1001931	4	Yoxtez, Black Breath of the Dragonflight
+1010341	4	Yoxtez, Black Breath of the Dragonflight
+1014705	4	Yoxtez, Black Breath of the Dragonflight
+1020306	4	Yoxtez, Black Breath of the Dragonflight
+1022437	4	Yoxtez, Black Breath of the Dragonflight
+1025094	4	Yoxtez, Black Breath of the Dragonflight
+1027607	4	Yoxtez, Black Breath of the Dragonflight
 50030	1	Zaman's Claw
 55495	4	Zandalar Predator's Glaive
+1009271	4	Zandalar Predator's Glaive
+1009369	4	Zandalar Predator's Glaive
 ]]
 DmorphOcto_ItemExtra[17] = [[
+104054	4	Aegis of the Blood God
 104288	4	Aegis of the Blood God
+1001636	4	Aegis of the Blood God
+1002690	4	Aegis of the Blood God
+1025133	4	Aegis of the Blood God
+1028387	4	Aegis of the Blood God
 51818	2	Agal's Ambusher
 55120	4	Al'Kazeth, Claw of Ruptured Elements
+128599	4	Alcor's Sunrazor
+1028260	4	Alcor's Sunrazor
+58027	2	Almanac of Prayer
 60431	3	Almanac of Savagery
 102824	3	Almanac of Savagery
+103227	3	Almanac of Savagery
+1000179	3	Almanac of Savagery
 41309	2	Amber Orb
 61453	4	Anasterian's Legacy
 102133	4	Anasterian's Legacy
+102141	4	Anasterian's Legacy
+1000085	4	Anasterian's Legacy
+1000521	4	Anasterian's Legacy
+1001808	4	Anasterian's Legacy
+1012532	4	Anasterian's Legacy
+1015195	4	Anasterian's Legacy
+1017689	4	Anasterian's Legacy
+1031746	4	Anasterian's Legacy
+1005962	4	Ancient Cornerstone Grimoire
+1030085	4	Ancient Cornerstone Grimoire
 12798	3	Annihilator
 80804	3	Arcane Core
 41042	2	Arcane-infused Branch
 41109	1	Arcanist Dagger
 136	2	Archaeologist's Lantern
 51753	3	Archaic Slicer
+112393	3	Argent Defender
+1026695	3	Arlokk's Hoodoo Stick
 61448	4	Axe of Dormant Slumber
+1021325	3	Axe of Rin'ji
 41043	2	Bark Buckler
 41047	2	Barnacle Targe
 41024	1	Barnacle-covered Scimitar
 81257	3	Basic Guide on Necromancy
 83214	3	Betrayer
 60773	2	Blackrock Authority
+58015	2	Blackrock Cleaver
 84600	4	Blackthorn's Blackjack
+1000951	4	Blackthorn's Blackjack
 61467	2	Blade of Caliban
 60796	2	Blade of Rotting
+58036	2	Blade of the Overlord
 51264	2	Blast Shield
 61633	2	Bleaktalon
 58196	3	Bloodied Almanac
 65005	3	Bloodletter Razor
 55080	4	Bloodmoon, Sickle of the Murderous Flight
 58116	3	Bloodstained Fangblade
+1001852	3	Bonescraper
 83444	3	Bonewall
 50625	3	Book of Advanced Mojobending
 80785	3	Bottle of Good Mojo
@@ -2820,21 +5979,50 @@ DmorphOcto_ItemExtra[17] = [[
 65012	2	Bronze Bruiser
 41313	2	Bronze Scepter
 33157	4	Broodwarden's Bulwarkblade
+1011680	4	Broodwarden's Bulwarkblade
+1012159	4	Broodwarden's Bulwarkblade
+1027378	4	Broodwarden's Bulwarkblade
+1029769	4	Broodwarden's Bulwarkblade
+1030533	4	Broodwarden's Bulwarkblade
+1000370	4	Brutality Blade
+42361	2	Brutesguard Shield
 55121	4	Bulwark of Enduring Earth
+58233	4	Bulwark of Holy Resolve
 61028	3	Bulwark of the Crimson Guard
 101037	3	Bulwark of the Crimson Guard
 102556	3	Bulwark of the Crimson Guard
+1000483	3	Bulwark of the Crimson Guard
+1012873	3	Bulwark of the Crimson Guard
+1026809	3	Bulwark of the Crimson Guard
+1032008	3	Bulwark of the Crimson Guard
+1033487	3	Bulwark of the Crimson Guard
+1678734473	3	Bulwark of the Crimson Guard
 84033	4	Bulwark of the Light
+41721	3	Bulwark of the Old Horde
 33135	4	Bulwark of Unshaken Earth
+123498	4	Bulwark of Unshaken Earth
+125461	4	Bulwark of Unshaken Earth
+1029454	4	Bulwark of Unshaken Earth
+1031741	4	Bulwark of Unshaken Earth
+33046	3	Canyon's Barricade
 80724	2	Cell Heater
 55350	4	Censer of Soulwarding
 60884	3	Ceremonial Magram Dagger
+33197	2	Cerulean Shell Bulwark
 58049	2	Charred Candle
 41847	3	Chieftain's Baton
+55514	2	Clam Shield
 55498	4	Clamshell of the Depths
+1017018	4	Clamshell of the Depths
+1021790	4	Clamshell of the Depths
+1023291	4	Clamshell of the Depths
+1026664	4	Clamshell of the Depths
+1027613	4	Clamshell of the Depths
+1019837	4	Claw of Chromaggus
 60803	3	Claw of Darkness
 81360	3	Claw of Taranassz
 61001	3	Claw of the Infinite
+1025730	3	Claw of the Infinite
 55133	4	Claw of the Mageweaver
 61645	3	Clutch of Renewal
 102410	3	Clutch of Renewal
@@ -2847,6 +6035,8 @@ DmorphOcto_ItemExtra[17] = [[
 61552	3	Corrupted Sword
 42091	1	Crude Hatchet
 42090	1	Crude Machete
+1017663	4	Crul'shorukh, Edge of Chaos
+1026183	4	Crul'shorukh, Edge of Chaos
 61523	4	Crystal Sword of the Blossom
 81307	2	Cursed Tome
 50614	3	Curved Subtle Needler
@@ -2858,39 +6048,88 @@ DmorphOcto_ItemExtra[17] = [[
 60757	2	Dawnshield Mace
 61295	3	Dawnstone Bludgeon
 102089	3	Dawnstone Bludgeon
+1030316	4	Deathbringer
 58150	3	Deathedge Sabre
+33041	3	Deathtotem Relic
+67004	1	Decorative Flail
 60539	3	Decoy Dragonling Remote
+41839	2	Defender of Dorgal
 61710	3	Defender of Nordrassil
+1002297	3	Defender of Nordrassil
+33349	2	Defender's Cudgel
+58249	2	Defunct Hole Puncher
+1002326	2	Dimensional Blade
+1002362	2	Dimensional Blade
+1002375	2	Dimensional Blade
 58198	3	Dissolved Hookblade
+129389	3	Distracting Dagger
+142814	3	Distracting Dagger
+1014984	3	Distracting Dagger
+1016542	3	Distracting Dagger
+1021021	3	Distracting Dagger
+1024652	3	Distracting Dagger
+1029749	3	Distracting Dagger
+1031275	3	Distracting Dagger
+1034128	3	Distracting Dagger
 83482	4	Distress Signal Pulser
+1002156	4	Doom's Edge
+1013223	4	Doom's Edge
+1030319	4	Doom's Edge
+133166	3	Draconian Aegis of the Legion
+1002613	3	Draconian Aegis of the Legion
 56055	2	Draenethyst Baton
+33139	3	Draenethyst Blade
+33138	3	Draenethyst Kris
+33142	3	Draenethyst Scepter
 58102	3	Dragonmaw Bulwark
 65008	4	Dream's Herald
 104287	4	Dream's Herald
+1015039	4	Dream's Herald
+102129	4	Drillborer Disk
+1002461	4	Drillborer Disk
+1002473	4	Drillborer Disk
+1027456	4	Drillborer Disk
 60819	3	Dustwallow Defender
+103886	4	Earthen Guard
+104182	4	Earthen Guard
 61601	2	Ebonmere Axe
 61627	2	Ebonmere Reaver
 42108	1	Edged Machete
+1023343	4	Elementium Reinforced Bulwark
+55270	3	Elixir Vessel
 61540	2	Emberscale Shield
 84509	4	Emerald Rod
 55361	4	Empowered Domination Rod
+58262	3	Enchanted Glass Kopis
+1013939	3	Enchanted Glass Kopis
 41134	2	Enforcer's Fist
 83279	3	Everflame Torch
 83481	4	Failsafe Activation Key
 51041	1	Falchion of the Templar
 55038	3	Fallen Heroes' Hymnal
 58039	3	Fang of the Broodmother
+1001823	4	Fang of the Faceless
+1008025	4	Fang of the Faceless
+1014664	4	Fang of the Faceless
 55334	3	Fangclaw Relic
 83212	3	Felflame Shard
 60800	2	Femur Club
+102440	4	Fire Runed Grimoire
+1000335	4	Fire Runed Grimoire
+1001112	4	Fire Runed Grimoire
+1002561	4	Fire Runed Grimoire
+58160	3	Firebound Skull
 13699	2	Firestone
 58207	4	Fist of the Flamewaker
 102889	4	Fist of the Flamewaker
 80601	2	Flesh Cutter
 55276	4	Forgotten Raven's Mallet
 50379	1	Forsaken Guard's Shield
+1002261	3	Frightalon
+1002262	3	Frightalon
 70009	2	Frog Juice
 205	2	Frost Seer Dirk
+1002793	3	Frostbite
 65013	3	Frostbound Slasher
 2541	2	Gamemaster's Blade of Frost
 2540	2	Gamemaster's Blade of Silence
@@ -2899,6 +6138,7 @@ DmorphOcto_ItemExtra[17] = [[
 80823	2	Gemstone Dagger
 80718	2	Ghamoo-ra's Guard
 61241	0	Gilneas Rebel Shield - Monster
+41670	1	Gingerbread Bulwark
 55269	2	Glyph Codex
 56036	2	Golden Scepter of Authority
 51332	2	Gramma Stonefield's Lantern
@@ -2907,20 +6147,31 @@ DmorphOcto_ItemExtra[17] = [[
 61386	2	Gubblewire Shield
 50062	1	Half-Eaten Mutton Chop
 60864	2	Half-O-Staff
+1024634	3	Hammer of the Vesper
+102381	4	Hand of Edward the Odd
 58216	3	Hansel's Gavel
 36019	2	Harborage War-Mace
+33028	2	Hatchet of the Long Hunt
 60565	3	Hateforged Cleaver
 80821	2	Hatetalon
+55023	3	Hath's Stalwart Defense
 60234	2	Hazzuri Primalist Defender
 56051	2	Heart of the Sea
 51042	1	Heater Shield of the Templar
 42120	1	Heavy Duty Machete
 55384	3	Hilt of Radiance
 61333	3	Hookblade Cleaver
+41464	2	Hornfang Specialty Mug
 58276	4	Hull of Forlorn Souls
 80792	3	Hushblade
+58158	2	Husk of Arashna
 61276	4	Hyperchromatic Deflector
+101005	4	Hyperchromatic Deflector
+136429	4	Hyperchromatic Deflector
+1002665	4	Hyperchromatic Deflector
+41570	2	Idol of Nethalakk
 60200	2	Infantry Shortblade
+58018	2	Inheritance Blade
 81125	3	Inquisitor's Orb
 61617	2	Iron-plated Defender
 80828	2	Ironbark Branch
@@ -2931,11 +6182,20 @@ DmorphOcto_ItemExtra[17] = [[
 61526	4	Jadestone Protector
 50622	3	Jagged Sharp Axe
 60828	2	Jeweled Letter Opener
+1001386	4	Jin'do's Bag of Whammies
+1025302	4	Jin'do's Bag of Whammies
+1028925	4	Jin'do's Bag of Whammies
+1033174	4	Jin'do's Bag of Whammies
 61163	2	Kaldorei Side-Blade
 81357	2	Karnag's Old Mug
+58143	3	Kelpie's Legacy
+58081	3	Kinrial's Scalpel
 41136	2	Labor Union Defender
 81260	4	Lavashard Axe
+58034	2	Leafsguard
 61571	3	Leeching Fang
+58268	3	Left
+1001232	4	Lei of the Lifegiver
 58138	2	Librarian's Encyclopedia
 61577	2	Lieutenant's Sword
 58145	3	Light's Sermon
@@ -2944,12 +6204,22 @@ DmorphOcto_ItemExtra[17] = [[
 51778	4	Lost Crusader's Artifact
 51743	3	Lost Templar's Artifact
 41155	1	Lynx Sword
+33866	2	Mace of Natural Communion
+58012	2	Magilou's Tarot Compendium
 42094	1	Makeshift Knife
+1001606	4	Maladath, Runed Blade of the Black Flight
 102970	4	Malistar's Defender
 103184	4	Malistar's Defender
+128241	4	Malistar's Defender
+1001249	4	Malistar's Defender
+1011901	4	Malistar's Defender
+1019338	4	Malistar's Defender
+1020630	4	Malistar's Defender
 41111	1	Marauder Blade
 55336	2	Marine Root
+58282	2	Mariner's Cutlass
 61314	3	Marshal's Blocker
+1027113	4	Master Dragonslayer's Orb
 81288	3	Mechanist's Bonechopper Replica
 55376	3	Mixologist
 58214	4	Modrag'zan, Heart of the Mountain
@@ -2960,9 +6230,12 @@ DmorphOcto_ItemExtra[17] = [[
 81276	0	Monster - Item, Sword - Kheyna
 83009	0	Monster - Kael'Thas Staff
 61773	0	Monster - Kamio Fan
+33355	2	Moonwhisper Berry Bush
+1028448	3	Mountainside Buckler
 55335	2	Netherbane Rod
 58194	3	Nethershard Sickle
 55349	4	Nethraka, Wing of Oblivion
+58082	3	Noppsy's Compendium
 80840	2	Obsidian Sphere
 61303	3	Orb of Aka'thar
 55362	3	Orb of Clairvoyance
@@ -2972,7 +6245,87 @@ DmorphOcto_ItemExtra[17] = [[
 41343	2	Ornate Mithril Scepter
 81411	2	Oscilation Inhibited Disk
 51793	2	Otherworldly Blade
+33188	2	Pan of Po'rool
+33885	4	Partisan's Aegis
+33907	4	Partisan's Blade
+1001657	4	Partisan's Blade
+1002067	4	Partisan's Blade
+1002452	4	Partisan's Blade
+1002453	4	Partisan's Blade
+1014526	4	Partisan's Blade
+1021400	4	Partisan's Blade
+1026186	4	Partisan's Blade
+33908	4	Partisan's Bludgeon
+1002298	4	Partisan's Bludgeon
+1678740104	4	Partisan's Bludgeon
+33909	4	Partisan's Cleaver
+1001096	4	Partisan's Cleaver
+1002032	4	Partisan's Cleaver
+1002155	4	Partisan's Cleaver
+1002325	4	Partisan's Cleaver
+1002361	4	Partisan's Cleaver
+1002374	4	Partisan's Cleaver
+1002543	4	Partisan's Cleaver
+1002733	4	Partisan's Cleaver
+1002734	4	Partisan's Cleaver
+1002753	4	Partisan's Cleaver
+1021504	4	Partisan's Cleaver
+1025620	4	Partisan's Cleaver
+33893	4	Partisan's Dirk
+33888	4	Partisan's Handaxe
+33910	4	Partisan's Left Claw
+1001167	4	Partisan's Left Claw
+33889	4	Partisan's Left Hand Blade
+33886	4	Partisan's Longsword
+1022240	4	Partisan's Longsword
+1025170	4	Partisan's Longsword
+1025171	4	Partisan's Longsword
+1025340	4	Partisan's Longsword
+1026869	4	Partisan's Longsword
+1026870	4	Partisan's Longsword
+1027284	4	Partisan's Longsword
+1027285	4	Partisan's Longsword
+1028494	4	Partisan's Longsword
+1029881	4	Partisan's Longsword
+1029882	4	Partisan's Longsword
+33887	4	Partisan's Punisher
+33913	4	Partisan's Quickblade
+1001656	4	Partisan's Quickblade
+1014527	4	Partisan's Quickblade
+33914	4	Partisan's Razor
+33906	4	Partisan's Shield Wall
+1001327	4	Partisan's Shield Wall
+1002111	4	Partisan's Shield Wall
+1002485	4	Partisan's Shield Wall
+1033264	4	Partisan's Shield Wall
+33892	4	Partisan's Swiftblade
 51843	2	Pennyworth Cane
+33073	4	Philosopher's Barrier
+33079	4	Philosopher's Stone Replica
+33912	4	Physician's Battle Mace
+1000913	4	Physician's Battle Mace
+1001230	4	Physician's Battle Mace
+1001905	4	Physician's Battle Mace
+1002558	4	Physician's Battle Mace
+1002612	4	Physician's Battle Mace
+1026952	4	Physician's Battle Mace
+33917	4	Physician's Tome of Mending
+33896	4	Physician's Tome of Restoration
+33891	4	Physician's Warhammer
+1002255	4	Physician's Warhammer
+1011821	4	Physician's Warhammer
+1011900	4	Physician's Warhammer
+1012544	4	Physician's Warhammer
+1016007	4	Physician's Warhammer
+1018322	4	Physician's Warhammer
+1020605	4	Physician's Warhammer
+1022431	4	Physician's Warhammer
+1022609	4	Physician's Warhammer
+1022895	4	Physician's Warhammer
+1030753	4	Physician's Warhammer
+1031880	4	Physician's Warhammer
+1678744209	4	Physician's Warhammer
+42321	2	Pilot's Knife
 41050	2	Pouch of Good Fortune
 55383	3	Prelate's Sigil
 84000	4	Pulseseeker
@@ -2990,6 +6343,7 @@ DmorphOcto_ItemExtra[17] = [[
 50031	1	Raytaf's Claw
 42124	3	Razor-sharp Skinning Knife
 81319	3	Razorblade Buckler
+1011997	4	Red Dragonscale Protector
 65030	3	Repaired Electro-Lantern
 58271	2	Repurposed Si:7 Dagger
 80643	3	Revantusk Defender's Bulwark
@@ -3006,8 +6360,11 @@ DmorphOcto_ItemExtra[17] = [[
 61439	3	Rod of Nargg
 84001	4	Rose of Sanguine Rage
 61063	3	Rotmaw's Tooth
+104891	3	Rotmaw's Tooth
+58155	2	Rotten Dwarven Shinbone
 91765	2	Rounded Petrified Bark
 60696	3	Rubyheart Mallet
+58080	3	Rufus' Trusty Tankard
 58182	3	Rusted Anchor
 41025	1	Rusted Pirate Dagger
 61329	3	Sack of Gruesome Eminence
@@ -3015,6 +6372,13 @@ DmorphOcto_ItemExtra[17] = [[
 55090	4	Scaleshield of Azure Flight
 61238	4	Scaleshield of Emerald Flight
 33155	4	Scaleshield of Obsidian Flight
+103001	4	Scaleshield of Obsidian Flight
+1000310	4	Scaleshield of Obsidian Flight
+1001646	4	Scaleshield of Obsidian Flight
+1002684	4	Scaleshield of Obsidian Flight
+1011681	4	Scaleshield of Obsidian Flight
+1018326	4	Scaleshield of Obsidian Flight
+1027005	4	Scaleshield of Obsidian Flight
 60131	2	Scepter of Aka'sha
 60571	3	Scepter of the Molten Flame
 60150	1	Scroll of Cow Portal
@@ -3022,48 +6386,92 @@ DmorphOcto_ItemExtra[17] = [[
 60896	3	Shadowforge Skinner
 55333	2	Shadowmoon Orb
 61046	3	Shadowreaper
+1014444	3	Shadowreaper
 61506	2	Shard of Wild Hexes
 65103	4	Shell of the Great Sleeper
+33871	2	Shield of Alah'thalas
+41964	2	Shield of Baggoth
+1013940	2	Shield of Baggoth
+1025879	2	Shield of Baggoth
+1025886	2	Shield of Baggoth
 51796	4	Shield of Consuming Darkness
 58046	3	Shield of Galoraz
 60393	3	Shield of Mathela
 81317	2	Shining Electro-lantern
+58017	2	Shiv of Nobility
+58048	2	Shovel of Loneliness
 61268	4	Sigil of the Brood
+100731	4	Sigil of the Brood
+103234	4	Sigil of the Brood
+104159	4	Sigil of the Brood
+106043	4	Sigil of the Brood
+1000733	4	Sigil of the Brood
+1002040	4	Sigil of the Brood
+1002397	4	Sigil of the Brood
+55067	3	Simone's Dainty Boquet of Begonias
+93223	1	Simple Bronze Katana
+90053	1	Simple Katana
 60387	3	Sivaxis Tundra Shard
 60417	3	Skull of Tham
 61452	3	Skycleaver
+102444	3	Skycleaver
+1024646	3	Skycleaver
 83219	3	Slayer's Edge
 50616	3	Smashing Mallet
 58213	4	Smoldaris’ Fractured Eye
+138810	4	Smoldaris’ Fractured Eye
 70047	2	Smoldering Brand
 61670	3	Smuggled Greymane Protector
 41051	2	Snitch Shank
 157	2	Snowchilled Crest
 60726	3	Spellguard's Shield
+33863	2	Spiritwater Orb
 61737	3	Stablemaster's Nightlight
 61755	4	Stagwood Grasp
 61509	2	Stoneshell Shield
+42377	2	Stonetotem's Cleaver
 61042	3	Stormfist
+1002660	3	Stormfist
+1002689	3	Stormfist
+1024460	3	Stormfist
+58286	3	Stormreaver Fang
 60925	3	Stormstout Surprise Stein
 50315	1	Stormwind Guard's Shield
 33894	4	Strategist's Mageblade
+1029936	4	Strategist's Mageblade
+33915	4	Strategist's Spellblade
+1001215	4	Strategist's Spellblade
+1001378	4	Strategist's Spellblade
+1001708	4	Strategist's Spellblade
+1002039	4	Strategist's Spellblade
+1002071	4	Strategist's Spellblade
+1011965	4	Strategist's Spellblade
+33916	4	Strategist's Tome of Destruction
+1001093	4	Strategist's Tome of Destruction
 33895	4	Strategist's Tome of Power
+1029937	4	Strategist's Tome of Power
 50378	1	Stromgarde Guard's Shield
 42104	2	Sturdy Blade
 80501	2	Sturdy Broadsword
 42103	2	Sturdy Knife
 58242	4	Sulfuron Aegis
+1033396	4	Sulfuron Aegis
+33867	2	Sunsworn Glaive
 7009	1	Survivalist's Skinning Knife
+41669	1	Sweet Winter Cane
 50094	1	Sword of a Thousand Truths
 81311	2	Technician's Servoshield
 80500	2	Tempered Argus Mace
 50528	3	Tempered Defender
 83564	4	Tempest's Rage
 102127	4	Tempest's Rage
+1000270	4	Tempest's Rage
 80844	2	Tempestria's Frozen Heart
 27	1	Thalassian Dagger
 60307	2	The 'Slip' Dagger
 60613	3	The Backup
+55075	4	The Frigid Whisper
+58001	2	The Goldtusk
 61475	2	The Light of Elaroth
 60601	2	The Murloc Clubber
 60844	2	The People's Defender
@@ -3071,47 +6479,83 @@ DmorphOcto_ItemExtra[17] = [[
 42121	2	Thorium Edged Machete
 50619	3	Thrashing Cutlass
 50374	1	Thunder Bluff Guard's Totem
+41465	2	Thunderbrew Specialty Mug
 55347	4	Thunderfall, Stormhammer of the Chief Thane
 50417	3	Time-shifting Wheel
 61009	4	Time-Shifting Wheel
 104016	4	Time-Shifting Wheel
+104438	4	Time-Shifting Wheel
 104548	4	Time-Shifting Wheel
+109513	4	Time-Shifting Wheel
+136469	4	Time-Shifting Wheel
+1001898	4	Time-Shifting Wheel
+1002072	4	Time-Shifting Wheel
+1013512	4	Time-Shifting Wheel
+1014889	4	Time-Shifting Wheel
+1022432	4	Time-Shifting Wheel
+1023541	4	Time-Shifting Wheel
+1025260	4	Time-Shifting Wheel
+1032491	4	Time-Shifting Wheel
+1033768	4	Time-Shifting Wheel
 60801	2	Tome of Dark Powers
 80778	3	Tome of Feral Rage
 83480	4	Tome of Infalliable Truth
 61055	3	Tome of Riftmancy
 83453	3	Tome of Shivering Secrets
+100925	3	Tome of Shivering Secrets
 83261	3	Tome of the First Scripture
+1027657	3	Tome of the Lost
+33024	3	Tooth of Ahgk'tos
+41910	3	Tor Nagaz
 80671	2	Toxic Ripper
 92015	1	Traditional Spring Fan
+41971	2	Trashtalon
 50049	1	Treasure Seeking Torch
 42117	1	Tree Hatchet
 60657	2	Troll Hunter's Axe
 61278	3	Vampiric Kris
+1031611	2	Vanguard Shield
 40003	3	Vault's Defender
+1026587	3	Vault's Defender
 61373	2	Venom Infused Blade
 83446	3	Venom's Touch
+58266	2	Vial of Darkspear Mojo
+1001255	4	Vis'kag the Bloodletter
+1018710	4	Vis'kag the Bloodletter
+1027377	4	Vis'kag the Bloodletter
+1025341	4	Warblade of the Hakkari
+1028962	4	Warblade of the Hakkari
 51861	2	Waters of Vision
 60950	3	Wattapo's Bulwark
+33198	2	Whispershell Tooth
 61589	3	Widow's Kiss
 55041	4	Wildhammer Stormcaller
 80854	2	Wind Kissed Crystal
 61566	3	Windchanneler
 81095	0	Worn Thalassian Shield
 60543	3	Wrench of Creation
+55471	3	Wystan's Steel Fist
+1031044	3	Wystan's Steel Fist
 50030	1	Zaman's Claw
 ]]
 DmorphOcto_ItemExtra[18] = [[
 60309	2	'Jadewood' Longbow
 80745	3	Abomination Crossbow
+1024435	4	Ashjre'thul, Crossbow of Smiting
+58016	2	Ashwood Bow
 83517	1	Balanced Light Crossbow
 55474	3	Balanced Razor Shivs
 61562	3	Bandit's Throwing Axe
 61683	0	Battered Arbalest
 61248	4	Beasthunter's Blunderbuss
+1008676	4	Beasthunter's Blunderbuss
+33971	2	Berserker's Tomahawk
 51820	1	Bhartec's Lost Wand
 83215	3	Blackflame Wand
+33025	2	Blackwind Striker
+1018702	4	Blastershot Launcher
 61286	3	Bloodfang Effigy
+1021970	3	Bloodfang Effigy
 60440	3	Bloodscalp Longbow
 41190	2	Bow of Alah'Thalas
 51768	2	Bow of Quel'Danil
@@ -3135,24 +6579,38 @@ DmorphOcto_ItemExtra[18] = [[
 58193	3	Demon Hair Bow
 70013	3	Diathorus' Claw
 81290	3	Diathorus' Claw
+33141	3	Draenethyst Longbow
+1025091	4	Dragonbreath Hand Cannon
 33156	4	Dragonhunter Javelin
 41725	3	Dragonmaw Battle Bow
 50630	3	Drudge Enforcer's Bow
 33352	2	Elder Wand
+55072	4	Fahrad's Silent Nails
 61629	2	Farmer's Musket
 80223	3	Farstrider Lodge Protector's Bow
 80825	3	Flamestring Bow
 61011	4	Flintlocke's Hand Cannon
+1001316	4	Flintlocke's Hand Cannon
+1014628	4	Flintlocke's Hand Cannon
 55510	4	Fragments of Aldrach
 51780	4	Ghoulslayer Shotgun
 60624	3	Goldplated Royal Crossbow
 58047	3	Grasp of Ancestors
+1001917	4	Gurubashi Dwarf Destroyer
 51828	1	Hawkwind Rifle
+33036	3	Headsplitter Blunderbuss
 55511	4	Hellflame
 60339	2	High Elven Rotten Bow
+33076	4	Ichorus
+1002438	4	Ichorus
 61383	3	Intricate Gnomish Blunderbuss
+55028	4	Kavdan's Patient Watch
+33034	3	Kodospine Crossbow
+58277	2	Lady Winter's Touch
 58253	3	Lector's Baton
+1024620	3	Lector's Baton
 61020	4	Lodestone
+1021095	4	Lodestone
 60338	2	Lordaeron Rusty Crossbow
 60882	3	Magram Windstriker
 80106	1	Miscalibrated Rifle
@@ -3160,22 +6618,48 @@ DmorphOcto_ItemExtra[18] = [[
 80829	3	Moonbeam
 61525	4	Nature's Call
 58137	3	Netherbranch
+58083	3	Nippsy's Precision Rifle
 42099	2	Oakwood Bow
 51794	2	Otherworldly Rifle
 58239	4	Overheated Skyrazors
+33899	4	Partisan's Bullseye
+1019940	4	Partisan's Bullseye
+1021239	4	Partisan's Bullseye
+33919	4	Partisan's Crossbow
+33897	4	Partisan's Hand Cannon
+33920	4	Partisan's Recurve
+1001873	4	Partisan's Recurve
+1001995	4	Partisan's Recurve
+33898	4	Partisan's Repeater
+33918	4	Partisan's Street Sweeper
+1022483	4	Partisan's Street Sweeper
 55096	4	Phase-shifting Crossbow
 80127	2	Polished Boomstick
+1016003	4	Polished Ironwood Crossbow
 58205	4	Primal Flameslinger
+1002782	4	Primal Flameslinger
 80545	3	Quel'dorei Cleric's Wand
 80544	3	Quel'dorei Magister's Spellflinger
 80546	3	Quel'dorei Ranger's Longbow
 80820	2	Quilflinger
+58009	2	Quistis' Wand
+42260	2	Ragetotem Rifle
 55346	4	Rain of Spiders
 80645	3	Revantusk Mender's Wand
 80644	3	Revantusk Mystic's Mojobender
 80646	3	Revantusk Shadow Hunter's Longbow
+102319	4	Rhok'delar, Longbow of the Ancient Keepers
+117063	4	Rhok'delar, Longbow of the Ancient Keepers
+1001824	4	Rhok'delar, Longbow of the Ancient Keepers
+1011699	4	Rhok'delar, Longbow of the Ancient Keepers
+1014574	4	Rhok'delar, Longbow of the Ancient Keepers
+1032322	4	Rhok'delar, Longbow of the Ancient Keepers
+1033067	4	Rhok'delar, Longbow of the Ancient Keepers
+103730	3	Ritssyn's Wand of Bad Mojo
+1011009	3	Ritssyn's Wand of Bad Mojo
 50529	3	Rod of Charring
 55134	4	Rod of Permafrost
+58026	2	Rod of Stromgarde
 51735	4	Scourgelord's Fang
 51746	3	Shadowblaster
 60782	4	Shieldbreaker Arbalest
@@ -3185,19 +6669,29 @@ DmorphOcto_ItemExtra[18] = [[
 55379	3	Slag Slugger
 42114	2	Sleek Pinewood Bow
 33200	2	Spine of a Shipwrecked Pirate
+42365	2	Star of Maras'ethil
+1002201	4	Striker's Mark
+1019044	4	Striker's Mark
+1032914	4	Striker's Mark
 51844	2	Stunning Crossbow
 80603	2	Sturdy Short Bow
 60545	3	Techrifle X-TREME 5200
+1031311	4	The Purifier
 60821	3	Theramore Arbalest
 58089	3	Thornlash Branch
 61569	3	Time Frozen Bow
 102596	3	Time Frozen Bow
+139907	3	Time Frozen Bow
+1024580	4	Touch of Chaos
+58281	2	Trusty Goblin Shiv
 80772	3	Twisted Draenei Rib
+33078	4	Vials of Volatile Acid
 60506	3	Vigilance
 80799	3	Wand of Divine Justice
 61019	3	Wand of the Eclipse
 42119	2	Warped Recurve Bow
 41023	1	Water-logged Musket
+58284	2	Waterlogged Blunderbuss
 51816	1	Webwood Branch
 80503	2	Well-balanced Short Bow
 83452	3	Windbreaker
@@ -3206,28 +6700,56 @@ DmorphOcto_ItemExtra[18] = [[
 61307	3	Worgen Hunter Musket
 70049	1	Worn Crossbow
 80207	1	Worn Wooden Bow
+55068	3	Zan's Leperification Blaster
 ]]
 DmorphOcto_ItemExtra[19] = [[
 50091	1	Black Mageweave Tabard
 81086	1	Competition Tabard
+81289	1	Dalaran Tabard
+80305	1	Darnassus Tabard
 81089	1	Durotar Labor Union Tabard
+33133	1	Earthen Ring Tabard
+1002769	1	Frostwolf Battle Tabard
 80306	1	Gnomeregan Tabard
 50044	1	Gold Mageweave Tabard
 61368	2	Greymane Tabard
+102380	1	Guild Tabard
+107500	1	Guild Tabard
+114566	1	Guild Tabard
+126252	1	Guild Tabard
+130666	1	Guild Tabard
+134835	1	Guild Tabard
+1000566	1	Guild Tabard
+1002439	1	Guild Tabard
+1002570	1	Guild Tabard
+1002824	1	Guild Tabard
+1020098	1	Guild Tabard
+1021353	1	Guild Tabard
+1025058	1	Guild Tabard
+1030811	1	Guild Tabard
 50376	1	Hillsbrad Tabard
 81204	1	Illidari Tabard
+80303	1	Ironforge Tabard
 81201	1	Mag'har Tabardd
 81202	1	Moro'gai Tabard
+80307	1	Orgrimmar Tabard
 50089	1	Pilfered Dalaran Tabard
 61369	1	Ravenshire Tabard
+1022642	1	Ravenshire Tabard
+1027453	1	Ravenshire Tabard
 50038	1	Red Mageweave Tabard
 81098	1	Revantusk Tabard
 80310	1	Sin'dorei Tabard
+112306	1	Stone Guard's Herald
+80320	1	Stormwind Tabard
 50086	1	Stromgarde Tabard
 81084	1	Tabard of Arcane
 81082	1	Tabard of Brilliance
 81205	1	Tabard of Discovery
+1002640	1	Tabard of Frost
+1033093	1	Tabard of Frost
 81081	1	Tabard of Fury
+50093	1	Tabard of Hearthglen
 50087	1	Tabard of Kul Tiras
 81085	1	Tabard of Nature
 81087	1	Tabard of Summer Flames
@@ -3235,713 +6757,67 @@ DmorphOcto_ItemExtra[19] = [[
 50092	1	Tabard of the Crimson Legion
 80187	1	Tabard of the Immortal Guardian
 81088	1	Tabard of the Midsummer Solstice
+100672	1	Tabard of the Scarlet Crusade
 80314	1	Tabard of the Scourge
 81083	1	Tabard of Void
+50088	1	Theramore Tabard
 80300	1	Time Warden's Tabard
 80309	1	Undercity Tabard
 81203	1	Violet Eye Tabard
+50090	1	White Tabard of Stormwind
 ]]
 -- Their kinds, from the item cache, like Data/ItemTypes.lua: kind<TAB>itemID,itemID,...
 DmorphOcto_ItemTypeExtra = [[
-200	37,2080,2845,2849,3489,4923,6738,7941,7942,11920,12621,12773,12774,12779,12798,15230,17016,17704,19852,42091,42115,42117,55080,60124,61046,61372,61452,104017
-201	184,3488,3855,3856,5318,6975,7958,11607,11931,12282,12769,12775,12784,18324,19169,51892
-202	107,2504,3036,3778,6739,13021,13022,17069,18323,18713,20038,42092,42099,42114,42119,61569,80825,102596
-203	2098,3040,4362,4369,4372,4379,4383,6798,10508,10510,11629,13136,13137,13138,15995,16004,16007,17072,18282,51862,61011
-204	28,36,868,2075,2194,2256,2844,2848,3491,3492,4924,5541,7945,7946,7954,11684,12781,12792,12794,13024,13048,14487,17105,19170,19890,21398,21410,22384,22713,55276,58214,60952,84600,102089,103900
-205	3851,3852,4570,6214,7956,10568,11608,12772,12776,12796,17073,17193,18803,33881,51834,55504,60010,60099,61044,61185,102587,104271,104482
-206	7959,12802,13057,19167,42097,42100,42109,42122,50429,51790,55116
-207	25,110,869,1265,2847,2850,3849,3850,4017,6802,7943,7944,7961,8223,9718,12777,12797,12940,16886,16890,17015,17075,17103,17705,18310,18582,18583,18584,19168,19864,19865,21395,21650,22383,22736,33157,42090,42104,42108,42120,42121,60536,61006,61453,65008,100302,100477,102127,102133,104287,104531,104551
-208	2877,3487,3853,3854,7955,7957,7960,9385,12764,12782,12790,12992,13041,13042,13049,13051,13053,13817,15252,18822,60293,60294,61247,104562
-210	10,26,35,3446,4024,4566,5340,6631,7713,9514,9683,15444,16889,17113,18082,18534,18608,18609,18715,18842,20654,33148,33883,33904,41315,41345,42089,42098,42102,42116,51764,55060,55148,55165,55175,55241,55242,55271,55272,55326,55327,55328,55365,55366,56052,56071,61031,80860,81092,84603,101464,103115,104352
-213	11863,12795,55120,55133,61042,65010,65011,65012,65013,80834,102889
-214	6219
-215	27,205,2092,2236,2912,3490,3848,4446,4454,5112,5540,5756,6448,7166,7298,7714,7947,12259,12260,12709,12783,14555,15242,15443,17780,18392,18805,18816,19166,21416,22688,33894,42094,42103,42124,55115,58271,61001,61589,65004,80649,102906
-216	2947,3108,3111,3135,13173,15326,33156,55474,58239
-218	12651,51844,55096,60782,70049
-219	5213,5245,5252,7514,11287,11288,11289,11290,13064,13396,13938,15282,17077,18301,18338,18761,20082,22408,33200,33352,51820,55134,58205,58253,60427,61019,61020,61286,61615,80829,84602
-220	7010,19022,42096,42105,42110,42123
-400	38,40,42,43,45,46,47,49,50,51,53,54,55,58,59,89,90,92,93,109,121,122,127,129,136,137,140,141,146,148,152,154,964,2105,2410,2575,2576,2577,2579,2587,2714,3420,3428,4330,4332,4333,4334,4335,4336,4344,5107,5976,6096,6125,6134,6182,6384,6385,6786,6795,6796,6833,7009,10034,10052,10053,10054,10055,10056,15197,15199,15925,15931,15935,17067,17723,19031,19142,19505,19891,21154,21542,22253,22999,23192,23705,23709,23710,33895,41309,41313,41343,42093,50038,50044,50086,50087,50091,50092,50376,51240,55243,55244,55269,55279,55333,55334,55335,55336,55361,55362,56036,56051,56055,58049,58213,61268,61368,61645,65030,69100,69101,69102,69103,69104,69107,69108,69110,80300,80306,80309,80310,80314,81081,81082,81083,81084,81085,81089,81203,81204,102124,102126,102410,102824,103774,104489
-401	8,39,44,48,52,56,57,64,79,80,91,105,120,139,147,158,162,163,193,194,195,196,200,201,202,203,204,213,241,1395,1396,1505,1733,1764,2032,2308,2310,2316,2568,2569,2570,2572,2578,2580,2582,2583,2584,2585,2622,2721,2911,2960,2970,2971,2972,2984,3065,3260,3270,3291,3324,3373,3442,3453,3719,3833,3834,4043,4114,4197,4307,4308,4309,4310,4311,4312,4313,4314,4315,4316,4317,4318,4319,4320,4321,4322,4323,4324,4325,4326,4327,4328,4329,4331,4343,4368,4373,4385,4393,4683,4711,4726,4782,4786,4915,4916,4920,5257,5314,5343,5542,5766,5770,5965,6126,6129,6140,6238,6239,6240,6241,6242,6263,6264,6407,6449,6466,6477,6538,6593,6628,6787,6910,7026,7027,7046,7047,7048,7049,7050,7051,7052,7053,7054,7055,7056,7057,7058,7059,7060,7061,7062,7063,7064,7065,7189,7276,7283,7377,7419,7533,8195,8215,8216,8285,9407,9744,9754,9768,9812,9823,9884,9898,9929,9998,9999,10001,10002,10003,10004,10007,10008,10009,10010,10011,10018,10019,10020,10021,10023,10024,10025,10026,10027,10028,10029,10030,10031,10032,10033,10035,10036,10038,10039,10040,10041,10042,10044,10045,10046,10047,10048,10071,10159,10177,10210,10231,10499,10500,10501,10502,10503,10504,10506,10518,10543,10545,10550,10554,10588,10638,10724,10726,10807,11624,11626,12299,12546,12965,12967,12998,13013,13101,13102,13103,13105,13122,13340,13346,13397,13856,13857,13858,13860,13863,13864,13865,13866,13867,13868,13869,13870,13871,13958,14042,14043,14044,14045,14097,14100,14101,14103,14104,14106,14107,14108,14110,14111,14112,14128,14130,14132,14134,14136,14137,14138,14139,14140,14141,14142,14143,14144,14146,14152,14153,14154,14161,14169,14232,14300,14302,14314,14326,14366,14372,14375,14397,14454,14538,14593,14631,15138,15309,15449,15452,15468,15519,15526,15537,15789,15802,15999,16008,16437,16440,16441,16442,16443,16444,16486,16683,16685,16690,16693,16696,16697,16703,16795,16796,16797,16798,16799,16800,16801,16802,16803,16804,16805,16806,16807,16808,16809,16810,16811,16812,16816,16817,16819,16913,16914,16916,16917,16918,16921,16922,16979,16980,16990,17050,17078,17102,17578,17579,17580,17581,17583,17584,17602,17603,17604,17605,17607,17608,18102,18263,18327,18405,18407,18408,18409,18413,18461,18486,18509,18510,18511,18681,18697,18727,18735,18809,18811,19047,19050,19056,19059,19121,19135,19136,19145,19156,19165,19526,19682,19683,19684,19845,19848,19849,19857,19870,19888,19929,19999,20033,20034,20068,20537,20538,20539,20655,20674,20691,21318,21400,21412,21418,22063,22070,22071,22072,22073,22074,22075,22076,22077,22079,22267,22269,22652,22654,22655,22658,22660,22667,22711,22756,22757,22758,22860,22870,22883,22886,23263,23264,33000,33001,33002,33003,33004,33005,33006,33007,33136,33458,33459,33460,33461,33462,33463,33698,33699,33700,33701,33702,33703,33734,33735,33736,33737,33738,33739,33806,33807,33808,33809,33810,33811,33824,33825,33826,33827,33828,33829,35014,41091,41092,41310,41314,41318,41917,42075,42095,42106,42113,42118,42265,42268,42360,47078,47079,47080,47082,47083,47084,47085,47198,47199,47200,47201,47202,47203,47204,47205,47206,47276,47277,47278,47279,47280,47281,47282,47283,47284,47290,50029,50300,50301,50302,50303,50304,50305,50306,50308,50309,50310,50311,50312,50313,50314,50316,50317,50318,50319,50320,50321,50322,50330,50331,50332,50333,50334,50335,50336,50337,50338,50339,50340,50341,50343,50344,50345,50346,50347,50348,50349,50350,50351,50352,50353,50354,50355,50356,50357,50358,50359,50360,50361,50362,50363,50364,50365,50366,50367,50430,51048,51050,51256,51885,55036,55052,55056,55081,55084,55085,55095,55105,55106,55107,55118,55130,55144,55145,55157,55161,55178,55180,55266,55267,55273,55274,55285,55329,55330,55331,55332,55337,55338,55339,55367,55368,55371,56044,56045,56046,56050,56060,56061,56064,56068,56069,56070,56089,56092,56096,58071,58131,58134,58178,58186,58201,58208,58237,58258,58259,58267,60214,60409,60425,60430,60500,60617,60876,60907,60909,60929,61002,61010,61033,61076,61186,61187,61249,61252,61256,61261,61281,61282,61284,61285,61288,61297,61298,61360,61361,61362,61363,61701,65003,65028,65035,68070,69117,69118,69119,69120,69121,69122,69123,69124,69125,69127,69130,69131,69132,69146,69147,69148,69149,69150,69151,69152,80512,80513,80720,81308,83280,83281,83282,83283,83284,83285,83286,83287,83288,83289,83290,83291,83292,83293,83294,83295,83296,83297,83451,83465,84601,100159,100279,100649,100743,100753,100755,100844,100846,100949,101188,101466,101490,101943,101990,101991,102132,102195,102315,102352,102364,102384,102445,102686,102822,102894,102985,103055,103057,103075,103143,103245,103246,103313,103376,103475,103734,103739,103740,103799,103910,103911,103912,104003,104059,104113,104136,104137,104138,104151,104164,104180,104274,104493,104511,104512,104523,104536,104537,104606
-402	60,61,85,108,116,153,197,209,210,236,237,238,239,867,1423,1506,1843,2300,2302,2303,2307,2309,2311,2312,2314,2315,2317,2962,2985,2987,3011,3020,3058,3207,3272,3288,3435,3583,3741,4055,4061,4107,4237,4239,4242,4243,4244,4246,4247,4248,4249,4250,4251,4252,4253,4254,4255,4256,4257,4258,4259,4260,4262,4264,4455,4456,4690,4700,4709,4788,4830,4831,4914,5275,5299,5311,5316,5327,5341,5355,5404,5739,5780,5781,5782,5783,5957,5958,5961,5962,5963,5964,5966,6135,6397,6399,6408,6410,6467,6468,6558,6668,6709,7277,7280,7281,7282,7284,7285,7348,7349,7352,7358,7359,7373,7374,7375,7378,7386,7387,7390,7391,7408,7415,7751,7755,8174,8175,8176,8192,8193,8197,8200,8201,8202,8210,8211,8212,8213,8214,8262,8295,8345,8346,8348,8349,9375,9473,9780,9808,9857,9862,10073,10107,10186,10187,10399,10400,10401,10402,10403,10412,10413,10721,10783,11665,11675,11735,11821,12927,12966,13110,13112,13116,13118,13210,13404,13957,14569,14572,14594,14636,14637,14638,14640,14641,14677,14686,15017,15053,15054,15055,15056,15057,15058,15059,15060,15061,15062,15063,15064,15065,15066,15067,15068,15069,15070,15071,15072,15073,15074,15075,15083,15084,15085,15086,15087,15088,15090,15091,15092,15093,15094,15095,15096,15134,15139,15300,15329,15365,15390,15426,15450,15453,15469,15471,16446,16448,16449,16450,16451,16452,16453,16454,16455,16456,16457,16459,16498,16499,16505,16506,16507,16508,16708,16710,16713,16714,16716,16820,16821,16825,16826,16827,16828,16829,16830,16831,16832,16833,16834,16835,16836,16905,16906,16907,16908,16909,16910,16911,16977,16982,16983,16987,17005,17721,17728,18238,18325,18504,18506,18716,18948,19044,19049,19052,19058,19149,19162,19163,19685,19686,19687,19688,19689,19892,19998,20186,20575,21278,21359,21360,21361,21362,21364,22003,22004,22006,22008,22204,22241,22271,22476,22477,22478,22479,22480,22481,22482,22483,22488,22489,22490,22491,22492,22493,22494,22495,22661,22662,22663,22759,22760,22761,26322,33366,33367,33368,33752,33753,33754,33755,33756,33757,33843,33850,33852,35012,35013,41724,42101,42111,42204,47338,47339,47340,47342,47343,47344,47345,50427,51284,51897,55033,55043,55050,55079,55089,55092,55098,55104,55109,55119,55125,55126,55472,58099,58111,58112,58113,58114,58115,58144,58164,58212,60346,60379,60436,60524,60555,60556,60557,60558,60568,60786,60872,60910,61005,61060,61188,61260,61331,61356,61357,61358,61359,61449,61505,61583,61647,65009,65021,65022,65023,65024,65025,65026,65027,65037,65038,70004,70014,80713,81007,81061,81062,81063,81064,81065,81066,81265,81294,82951,83211,83400,83401,83402,83403,83404,83405,83407,83409,83447,83463,100677,100843,100879,100991,100992,101390,101707,102100,102223,102224,102225,102226,102363,102385,102427,102727,102892,102893,103300,103509,104264,104308,104351,104355,104360,104418,104437,104439
-403	134,150,285,286,287,1981,2149,2151,2245,2851,2852,2853,2854,2857,2864,2865,2866,2867,2868,2869,2870,3469,3471,3472,3473,3474,3480,3481,3482,3483,3484,3485,3733,3835,3836,3837,3840,3841,3842,3843,3844,3845,3846,3847,4534,4917,4922,4935,4946,6040,6350,6412,6578,6666,6730,6731,6733,7913,7914,7915,7916,7917,7920,7924,7925,7929,7931,7932,7963,8130,8185,8187,8189,8191,8198,8203,8204,8205,8206,8207,8208,8209,8347,8367,9366,9902,10234,10272,10407,10421,10423,10542,11606,11731,11765,12415,12416,12417,12418,12419,12420,12624,12632,12636,12641,12964,13127,13128,13131,13132,13133,13211,13963,14614,14616,14746,15045,15046,15047,15048,15049,15050,15051,15052,15076,15077,15078,15079,15080,15081,15082,15523,15533,15655,15694,16462,16463,16465,16466,16467,16468,16532,16578,16580,16666,16667,16669,16671,16672,16674,16676,16677,16679,16680,16681,16839,16840,16841,16846,16847,16848,16849,16850,16851,16935,16936,16937,16938,16939,16940,16941,16942,16978,16984,16986,16988,16989,17754,18393,18508,18721,18812,18829,19043,19048,19144,19157,19690,19691,19692,19830,19832,19833,19904,20134,20150,20295,20296,20380,20476,20477,20478,20479,20480,20481,20668,21320,21684,21705,21890,22011,22095,22191,22194,22195,22207,22232,22464,22466,22467,22664,22665,22666,22715,23279,23292,23306,23307,33476,33477,33478,33479,33480,33481,33496,33497,33498,33499,33515,33516,33517,33716,33717,33718,33719,33720,33721,33722,33723,33725,33727,35010,35011,41916,42074,46600,47120,47121,47122,47123,47124,47125,47126,47127,47128,47129,47130,47131,47132,47133,47134,47135,47136,55054,55083,55086,55102,55117,55122,58170,60007,60008,60009,60275,60573,60574,60575,60576,60577,60578,60579,60580,60581,60792,60975,61013,61017,61024,61041,61050,61053,61266,61275,61279,61620,65000,65001,65002,65006,65015,65019,65036,65039,80714,81264,81330,83260,84604,100953,101446,101447,101449,101450,101451,101675,101676,101950,102128,102172,102578,102590,102591,102592,102593,102595,102969,103130,103375,104262,104385,104386,104422,104535,104554
-404	7918,7919,7921,7922,7926,7927,7928,7930,7933,7934,7935,7936,7937,7938,7939,9291,10088,11604,11605,11632,11678,11745,12405,12406,12408,12409,12410,12414,12422,12424,12425,12426,12427,12428,12429,12610,12611,12612,12613,12614,12618,12619,12620,12625,12628,12631,12633,12639,12640,12936,13066,13142,14620,14621,14622,14623,14624,16471,16472,16473,16474,16475,16476,16477,16478,16479,16480,16483,16484,16509,16510,16513,16514,16515,16516,16735,16736,16861,16864,16865,16868,16959,16961,16963,16965,16966,17013,17014,17711,19051,19057,19148,19164,19693,19694,19695,20039,20549,20550,20551,21329,21330,21331,21332,21333,21387,21388,21389,21390,21391,22196,22197,22385,22669,22670,22671,22762,22763,22764,23286,23287,23300,23301,23314,23315,33210,33404,33405,33406,33407,33408,33409,33584,33585,33586,33587,33588,33589,33680,33681,33682,33683,33684,33685,35009,47240,47241,47242,47244,47245,47246,47247,47248,47249,47250,47252,47253,47254,47255,55034,55058,55088,55099,55108,55113,55506,58092,60287,60288,60289,60290,60291,60292,60429,60908,60928,61364,61365,61366,61367,61648,61649,65007,65014,83410,83411,83412,83413,83414,83415,101468,101793,102130,102131,102134,102180,102314,102536,102537,102540,102666,102837,102947,103037,103038,103079,104062,104265,104266,104272,104273,104301,104305,104366,104421,104423,104425,104472,104483,104484,104485,104486,104487,104488,104490,104491,104504,104505,104508,104522,104560,104563
-406	143,157,2362,3990,7465,15892,18168,19862,22198,33135,33155,51264,55121,58242,61028,101037,102556,102970,103184,104016,104288,104548
+200	37,768,778,790,811,826,853,863,871,885,927,934,1011,1292,1383,1416,1454,1459,1481,1516,1602,1816,1819,1827,1904,1905,1909,1910,1927,1994,2029,2044,2047,2054,2066,2073,2080,2134,2183,2260,2265,2281,2482,2490,2498,2522,2530,2807,2815,2827,2845,2849,2878,3071,3154,3293,3443,3489,3755,3785,4019,4126,4445,4561,4568,4824,4825,4826,4923,4949,4950,4965,5196,5255,5286,5344,5426,5459,5598,5599,6194,6692,6738,6966,6978,6979,7115,7326,7761,7786,7941,7942,9378,9465,9478,9485,9608,9684,10611,10612,10623,10744,10772,10805,10837,11702,11762,11763,11920,12290,12348,12482,12502,12527,12621,12629,12773,12774,12779,12798,12990,13014,13015,13104,13286,13408,13625,13818,13952,14534,14874,14875,14876,14877,14880,14881,14882,14893,15230,15231,15232,15233,15234,15235,15236,15237,15238,15239,15240,15853,15862,17002,17016,17046,17068,17462,17704,18293,18347,18498,18596,18737,18827,18828,19014,19015,19103,19362,19363,19762,19852,19921,20417,20675,20723,21129,21242,21392,21401,21465,22816,23582,33028,33888,33909,41559,41571,42091,42115,42117,42377,50621,50622,51832,55080,58015,58194,60124,60442,60565,60657,60719,60939,61046,61372,61452,80739,80819,81260,102444,104017,1001096,1002032,1002155,1002156,1002325,1002361,1002374,1002543,1002733,1002734,1002753,1002793,1013223,1014444,1017663,1021325,1021504,1024646,1025620,1025741,1026183,1030316,1030319
+201	184,756,870,872,926,1196,1220,1263,1318,1386,1417,1455,1461,1512,1521,1639,1640,1680,1812,1824,1828,1893,1959,2015,2025,2175,2203,2227,2291,2299,2479,2483,2491,2499,2523,2531,2823,2907,3189,3191,3195,3199,3201,3210,3325,3488,3586,3779,3855,3856,4020,4562,5194,5287,5288,5289,5318,5423,5626,5749,5777,6094,6206,6687,6830,6905,6975,7612,7717,7753,7958,9383,9425,9459,9481,9486,9521,9626,9679,9685,10570,10652,11317,11342,11607,11816,11907,11931,12000,12249,12250,12282,12285,12294,12461,12754,12769,12775,12784,12951,12975,13003,13016,13017,13018,13285,13706,13819,13983,14475,14643,14870,15268,15269,15270,15271,15272,15273,15424,17104,17383,17463,17730,18002,18324,18419,18538,18759,18830,18831,19169,19353,19354,19900,19962,20238,20280,21134,21192,21286,21580,21856,22199,22815,23171,33047,33082,33094,33882,33903,40065,41048,41295,41845,42367,50623,51753,51779,51892,55127,58035,58128,58130,58163,58292,60552,60616,60701,60885,70011,83209,104150,115683,1000933,1000958,1000995,1001060,1002151,1002162,1002186,1002747,1002798,1006406,1010442,1031156,1033687,1678738234
+202	107,2504,2505,2506,2507,2550,2773,2777,2780,2782,2785,2824,2825,2903,3021,3026,3027,3028,3036,3037,3039,3078,3493,3742,3778,4025,4087,4110,4474,4576,4763,4931,5258,5259,5260,5261,5262,5346,5596,5748,5817,6469,6696,6739,8179,8180,8183,9400,9426,10567,10624,11303,11304,11305,11306,11307,11308,11628,12447,12449,12653,13019,13020,13021,13022,13023,13147,13175,13824,14105,14118,14394,15284,15285,15286,15287,15288,15289,15291,15294,15295,15296,16622,16996,17069,17686,17753,18323,18482,18680,18713,18729,18833,18835,19114,19350,19558,19559,19560,19561,19562,19563,19564,19565,19993,20038,20299,20313,20368,20437,20438,20488,20646,20663,21478,21550,21616,22318,22811,33025,33141,33899,33920,41190,41725,42092,42099,42114,42119,50630,51768,55346,58016,58193,60309,60339,60440,60882,60953,61569,80546,80603,80820,80825,83225,102319,102596,117063,139907,1001824,1001873,1001995,1002201,1011699,1014574,1019044,1019940,1021239,1032322,1032914,1033067
+203	2098,2099,2100,2508,2509,2510,2511,2552,2774,2778,2781,2783,2786,2904,3023,3024,3025,3040,3041,3042,3079,3430,3567,3780,4026,4086,4089,4111,4127,4362,4369,4372,4379,4383,4577,5309,6798,7729,8181,8182,8188,9412,9422,9456,9487,10508,10510,11021,11629,12446,12448,12523,13136,13137,13138,13139,13146,13248,13380,13474,13825,13923,13924,14642,15205,15322,15323,15324,15325,15460,15691,15995,16004,16007,16992,17042,17072,17687,17717,18282,18460,18755,18855,18860,19368,19853,20245,20285,20722,21272,21554,21564,21800,22656,22810,23557,33036,33897,33918,41023,42260,51746,51759,51780,51794,51828,51862,55068,55379,58083,58284,60165,60545,61011,61068,61248,61383,61472,61629,80795,83257,1001316,1001917,1008676,1014628,1018702,1022483,1025091,1031311
+204	28,36,766,781,789,810,827,852,865,868,920,925,936,1009,1117,1158,1207,1214,1296,1382,1389,1394,1415,1440,1457,1480,1483,1510,1608,1721,1815,1823,1825,1901,1902,1903,1906,1911,1913,1926,1938,1958,2028,2048,2055,2056,2064,2075,2079,2130,2182,2194,2196,2197,2202,2243,2256,2259,2267,2485,2492,2500,2524,2532,2558,2695,2809,2810,2813,2816,2821,2844,2848,2884,3044,3223,3262,3269,3294,3329,3350,3361,3414,3491,3492,3570,3774,3787,4021,4090,4122,4303,4439,4511,4563,4569,4924,4948,4971,4978,4993,5197,5256,5291,5324,5495,5541,5580,5587,5757,6196,6323,6334,6360,6472,6618,6651,6804,6946,6968,6982,6983,7117,7328,7687,7721,7736,7752,7945,7946,7954,8194,8708,9359,9386,9419,9427,9457,9488,9639,9651,9659,9686,10544,10571,10591,10804,10838,11120,11264,11369,11383,11411,11684,11805,11906,11923,11964,12183,12781,12786,12787,12788,12792,12794,12883,12934,13006,13024,13025,13026,13027,13028,13048,13183,13204,13220,13312,13349,13401,13820,13894,14487,14533,14575,15222,15223,15224,15225,15226,15227,15228,15229,15445,15863,16769,16792,17003,17039,17040,17041,17055,17105,17112,17733,17943,18044,18048,18321,18376,18671,18683,18865,18866,19104,19170,19292,19293,19335,19360,19404,19808,19890,19908,19916,19961,20580,20648,20666,20738,21268,21398,21407,21410,21466,21715,21837,21839,22213,22315,22322,22341,22380,22384,22713,22724,22808,22942,22988,23056,23221,23454,23464,23583,33188,33349,33866,33887,33891,33908,33912,36019,41134,41669,41717,41723,41793,41818,41910,50062,50187,50616,51719,51810,55041,55128,55276,55347,58048,58080,58127,58155,58182,58214,58216,58249,58269,60152,60317,60416,60486,60543,60544,60601,60696,60757,60773,60800,60902,60952,61295,61308,80500,80700,84600,102089,102381,103900,1000913,1000951,1001230,1001549,1001905,1002255,1002298,1002558,1002612,1011821,1011900,1012544,1016007,1018322,1020605,1022431,1022609,1022895,1023540,1024634,1025161,1026952,1030722,1030753,1031880,1032001,1033767,1678740104,1678744209
+205	911,924,1195,1197,1218,1264,1414,1458,1514,1523,1679,1722,1814,1820,1826,1976,1990,1991,2026,2058,2254,2361,2480,2486,2493,2501,2525,2533,2557,2915,3103,3190,3193,3194,3198,3203,3208,3326,3334,3440,3571,3782,3851,3852,4022,4128,4548,4564,4570,4777,4778,4964,4983,5187,5292,5293,5300,5301,5322,5345,5491,5579,5595,5761,5815,6093,6205,6214,6327,6953,6976,7230,7706,7723,7730,7956,9391,9413,9423,9449,9604,9678,10568,10626,10685,10756,11265,11608,11803,11921,12528,12772,12776,12796,12901,12950,12969,12983,13045,13046,13047,13167,13393,13821,13925,14082,14084,14527,14531,14532,14586,14818,14820,14822,14823,14824,15259,15260,15261,15262,15263,15264,15265,15266,15267,15418,15464,17073,17182,17193,17766,17942,18062,18420,18481,18531,18717,18803,18867,18868,19323,19357,19358,19623,19918,19988,20696,21188,21555,21703,21806,22208,22333,22346,22348,22798,22809,23455,23465,33045,33140,33189,33193,33880,33881,33901,33902,41026,41076,41135,50186,51834,55021,55100,55504,58007,58019,58270,60010,60099,60560,60629,60686,61044,61074,61087,61185,61277,81199,83221,83440,102587,103778,104015,104271,104482,137963,1000172,1000223,1000300,1001061,1001683,1001736,1002323,1002804,1024414
+206	1406,1485,1522,1726,2023,3346,3367,3432,3433,5200,5597,5745,5746,5747,6679,6680,7758,7959,9416,9475,9480,10799,11809,11838,11864,12063,12243,12338,12403,12583,12802,12989,13054,13055,13056,13057,13058,13059,13060,13148,13631,13632,14535,14879,15810,15811,15910,17074,17223,18502,18725,18869,18871,19106,19167,19874,19946,19963,20083,20412,20660,21635,22314,23039,33031,33039,33150,33191,33360,33876,33884,33905,33974,40080,41562,42097,42100,42109,42122,50429,50624,51790,55026,55116,55381,55495,58037,58058,58263,60138,60413,60475,60498,60656,60787,60818,60951,61610,61621,80705,80813,83562,1001196,1001245,1001931,1002520,1009271,1009369,1010341,1014705,1020306,1022437,1025094,1026019,1027607,1030619
+207	25,110,727,753,754,809,851,864,869,886,923,935,945,948,997,1008,1161,1219,1265,1384,1413,1469,1482,1493,1511,1727,1728,1817,1821,1829,1895,1896,1897,1899,1900,1925,1937,1951,2011,2018,2027,2035,2046,2057,2065,2074,2078,2131,2147,2178,2179,2180,2244,2258,2263,2268,2282,2481,2488,2496,2520,2528,2540,2541,2847,2850,3186,3267,3278,3295,3319,3364,3400,3455,3462,3572,3740,3783,3849,3850,3935,4017,4116,4560,4765,4766,4932,4977,4987,5191,5192,5305,5321,5502,5586,5744,6504,6622,6633,6802,6829,6967,6984,6985,7118,7329,7943,7944,7961,8190,8196,8223,8224,8225,8226,9379,9380,9392,9401,9424,9446,9511,9718,10613,10614,10615,10696,10797,10803,10823,10825,10847,10878,10898,11019,11025,11042,11086,11121,11784,11817,11902,12061,12142,12297,12304,12535,12584,12593,12777,12797,12890,12892,12939,12940,12944,12974,12976,12993,13032,13033,13034,13035,13036,13165,13182,13222,13246,13361,13504,13627,13707,13718,13719,13816,13953,14085,14145,14391,14524,14576,14871,15210,15211,15212,15213,15214,15215,15216,15217,15218,15219,15220,15221,15335,15705,15782,15800,15801,15806,15814,16345,16886,16890,16891,17015,17054,17075,17103,17123,17382,17705,17719,18167,18310,18348,18396,18463,18484,18582,18583,18584,18610,18832,18957,18983,18985,19019,19040,19110,19168,19351,19352,19550,19551,19552,19553,19554,19555,19556,19557,19864,19865,19866,19867,19901,19964,19968,20430,20440,20577,20698,21395,21413,21520,21521,21573,21622,21650,22332,22378,22383,22736,22738,22806,22807,23014,23054,23132,23456,23467,23577,23743,33139,33157,33184,33867,33886,33892,33907,33913,41024,41111,41155,41581,42090,42104,42108,42120,42121,50030,50031,50342,50433,50619,51041,51046,51754,51793,55030,55129,55384,58018,58036,58150,58198,58225,58262,58282,60169,60200,60384,60536,60734,60752,60764,60796,60845,61006,61333,61453,61552,65008,80601,80731,80733,81018,83219,83564,90051,90053,93223,100302,100477,101375,102127,102133,102141,104287,104290,104531,104551,111548,112130,117092,139788,1000085,1000270,1000307,1000370,1000458,1000521,1001255,1001606,1001656,1001657,1001808,1002067,1002326,1002362,1002375,1002452,1002453,1002832,1011680,1012159,1012532,1013939,1014526,1014527,1015039,1015072,1015195,1016070,1017689,1018710,1020906,1021292,1021400,1022240,1025170,1025171,1025306,1025340,1025341,1025376,1025984,1026186,1026352,1026572,1026835,1026869,1026870,1027150,1027284,1027285,1027377,1027378,1027454,1027658,1028342,1028385,1028494,1028961,1028962,1029769,1029809,1029881,1029882,1030503,1030533,1031237,1031746
+208	647,913,922,1194,1198,1387,1412,1460,1513,1566,1604,1625,1811,1818,1830,1975,1982,1983,1986,2000,2014,2024,2084,2128,2181,2204,2205,2489,2497,2521,2529,2754,2801,2822,2877,3188,3192,3196,3197,3206,3209,3366,3417,3487,3781,3822,3853,3854,4018,4567,4817,4818,4939,4991,5182,5614,5615,5779,5813,6186,6224,6641,6741,6909,6977,7689,7955,7957,7960,8177,8178,8199,9372,9385,9418,9490,9602,10573,10628,10758,11087,11321,11322,11323,11591,11786,11854,12331,12463,12469,12592,12755,12764,12782,12790,12882,12889,12902,12949,12992,13041,13042,13043,13044,13049,13051,13052,13053,13150,13160,13163,13262,13316,13348,13505,13623,13708,13817,13982,14541,14878,15248,15249,15250,15251,15252,15253,15254,15255,15256,15257,15258,16039,17076,18410,18520,18542,18822,18876,18877,19334,19364,19854,19981,20504,20669,21492,21553,21679,21794,22596,22691,22709,22813,23328,23556,33093,33879,33900,41184,41564,42247,50243,50620,51040,51752,51766,51849,55277,58069,58094,58188,58232,60293,60294,60392,60808,60947,61049,61247,80537,103346,104562,1000512,1001779,1002335,1002659,1007017,1007500,1016206,1019775,1021393,1022904,1026068,1030840,1031612,1031644,1032827,1032847,1032988,1033313
+210	10,26,35,767,791,812,854,866,873,880,890,928,937,943,944,1010,1155,1159,1300,1317,1388,1391,1405,1411,1473,1484,1515,1539,1607,1613,1664,1720,1813,1822,1831,1907,1908,1928,1933,1998,2013,2030,2042,2067,2072,2077,2132,2176,2177,2226,2257,2271,2280,2487,2495,2503,2527,2535,2549,2559,2950,3185,3227,3277,3327,3335,3415,3446,3452,3661,3738,3784,3902,4024,4134,4437,4566,4575,4938,4961,5201,5276,5277,5303,5304,5306,5340,5393,5581,5613,5776,5778,6215,6318,6322,6505,6631,6689,7094,7710,7713,7757,7826,9408,9452,9477,9482,9513,9514,9517,9527,9603,9683,10627,10698,10826,10844,11343,11365,11424,11542,11588,11750,11857,11932,12182,12251,12252,12322,12328,12329,12421,12532,12591,12937,12943,12959,13000,13050,13061,13069,13078,13161,13249,13336,13337,13338,13339,13372,13622,13698,13705,13709,13720,13721,13722,13723,13750,13751,13753,13823,13937,14083,14092,14392,14618,14706,14707,14836,14837,14845,14873,15105,15106,15109,15274,15275,15276,15278,15397,15444,15854,16889,16894,17004,17113,17743,18082,18122,18123,18311,18353,18534,18608,18609,18644,18715,18842,18873,18874,19101,19102,19214,19355,19356,19566,19567,19568,19569,19570,19571,19572,19573,19884,19909,19944,20069,20220,20258,20349,20362,20425,20434,20487,20522,20536,20556,20581,20654,20718,20719,20724,21128,21273,21275,21452,21795,22335,22391,22394,22406,22458,22589,22630,22631,22632,22799,22800,22801,23124,33038,33075,33148,33152,33203,33883,33904,41029,41044,41110,41315,41345,41558,41667,41668,41790,42089,42098,42102,42116,42259,50527,50531,50626,50627,50631,51764,51833,55037,55060,55064,55148,55165,55175,55238,55239,55240,55241,55242,55271,55272,55326,55327,55328,55348,55365,55366,56052,56071,58014,58044,58054,58117,58126,58183,58199,60112,60198,60333,60347,60383,60418,60495,60522,60546,60905,61030,61031,61447,61454,61729,80502,80541,80604,80709,80860,81092,83231,84603,101464,103115,104352,104458,127814,1000567,1000596,1000626,1001180,1001266,1001301,1001449,1001480,1001487,1001560,1001666,1002252,1002294,1002435,1002462,1002626,1008693,1011959,1012322,1012436,1013476,1017745,1021009,1021862,1024697,1025461,1027205,1027969,1029000,1031940,1033591
+213	2942,3494,5600,7683,11314,11505,11506,11603,11743,11744,11863,12795,13198,13399,15903,15904,15905,15906,15907,15909,17738,18202,18203,18462,18843,18844,18847,18848,19365,19896,19910,20003,20005,21673,22210,22211,22317,22404,23242,33130,33889,33890,33910,33911,41040,42378,51797,55120,55133,55471,55494,58129,58161,58207,58268,58279,60003,60410,61042,65010,65011,65012,65013,80740,80834,102889,1001163,1001167,1002660,1002689,1021540,1024460,1024490,1031044
+214	2198,2199,2200,2201,2703,2704,2705,2706,2707,2708,2709,2710,2715,2716,2717,2718,2808,2901,3351,3362,3368,3696,3699,4616,4704,4994,5532,5956,6174,6219,6225,6227,6228,6229,6232,6233,6234,6235,6236,6237,7005,7009,7170,9700,9701,9702,10515,12742,12744,12746,12747,12748,12750,12751,12801,12850,12852,12854,12856,12858,12864,12866,12868,13607,13608,13612,13861,19053,19485,19486,19487,19488,20468,21121,21123,21796,33079,36700,41464,50094,50374,58217,67004
+215	27,205,776,816,820,899,1287,1465,1917,1935,1936,2020,2088,2089,2092,2137,2138,2139,2140,2163,2164,2169,2184,2195,2207,2208,2209,2218,2224,2225,2235,2236,2266,2484,2494,2502,2526,2534,2567,2632,2664,2711,2763,2764,2765,2766,2787,2819,2908,2912,2941,3184,3187,3222,3225,3268,3296,3336,3413,3445,3490,3581,3786,3848,4023,4088,4091,4302,4446,4449,4454,4565,4571,4840,4925,4947,4974,5040,5093,5112,5267,5278,5279,5280,5281,5282,5283,5284,5285,5392,5516,5540,5605,5616,5627,5742,5752,5756,6220,6331,6333,6448,6660,6681,6691,6831,6904,6969,6980,6981,7116,7166,7298,7327,7682,7714,7947,8006,9384,9453,9467,9520,9680,10049,10547,10616,10617,10618,10619,10625,10697,10703,10750,10761,10828,11635,11856,11922,12062,12247,12248,12259,12260,12298,12332,12531,12582,12590,12686,12709,12783,12791,12991,13218,13360,13368,13822,13964,13984,14024,14151,14555,15241,15242,15243,15244,15245,15246,15247,15396,15443,15706,15783,17070,17071,17142,17282,17283,17710,17752,17780,18372,18392,18491,18758,18805,18816,18838,18840,18878,19099,19100,19166,19324,19346,19347,19542,19543,19544,19545,19546,19547,19548,19549,19859,19903,19924,19965,19980,19987,20035,20070,20214,20303,20317,20441,20443,20578,20647,20657,20720,21122,21126,21244,21404,21416,21498,21522,21523,21551,21802,22215,22266,22377,22379,22688,22802,22803,22804,23044,23168,23369,23451,23466,24071,24222,24418,33024,33138,33198,33893,33894,33914,33915,33972,41025,41051,41109,41831,41971,42094,42103,42124,42321,42368,50614,50615,50618,51767,51818,51842,55075,55115,55376,58001,58017,58039,58081,58116,58135,58169,58172,58257,58271,58286,60307,60422,60527,60613,60743,60806,60820,60828,60864,60884,60896,61001,61022,61163,61330,61371,61467,61537,61571,61589,61633,65004,80649,80727,80821,80861,83214,102906,104891,128599,129389,142550,142814,1000757,1001215,1001378,1001708,1001823,1001851,1001852,1001932,1002039,1002071,1002261,1002262,1008025,1011965,1014664,1014983,1014984,1016542,1019837,1021018,1021021,1024652,1025729,1025730,1028260,1029749,1029936,1031275,1034127,1034128
+216	2946,2947,3107,3108,3111,3131,3135,3137,3463,4959,5379,5856,5870,6088,6886,13173,15326,15327,20086,20814,21135,33078,33156,33971,55072,55474,55510,58239,58281
+217	12986,51812
+218	2551,6315,12651,13037,13038,13039,13040,15807,15808,15809,18388,18738,18836,18837,19107,19361,20599,21459,22347,22812,33034,33898,33919,51844,55028,55096,60338,60506,60624,60782,60821,70049,80745,83517,1016003,1024435
+219	4547,5069,5071,5092,5198,5207,5208,5209,5210,5211,5212,5213,5214,5215,5216,5235,5236,5238,5239,5240,5241,5242,5243,5244,5245,5246,5247,5248,5249,5250,5252,5253,5326,5347,5356,5604,5818,6230,6231,6677,6729,6797,6806,7001,7513,7514,7607,7708,8071,8184,8186,9381,9483,9489,9654,10572,10704,10766,10836,11263,11287,11288,11289,11290,11748,11860,12296,12468,12605,12941,12984,13004,13062,13063,13064,13065,13290,13291,13292,13293,13396,13534,13938,15204,15279,15280,15281,15282,15283,15465,15692,16582,16789,16993,16997,17077,17745,18301,18338,18483,18761,19108,19118,19130,19367,19435,19861,19927,19967,19983,20082,20350,20363,20672,21603,21801,22254,22408,22820,22821,23009,23177,33076,33200,33352,41117,42365,50529,50629,51735,51816,51820,55134,55511,58009,58026,58047,58089,58137,58205,58253,58277,60427,60805,61019,61020,61286,61615,80544,80799,80829,81290,83215,84602,103730,1002438,1002782,1011009,1021095,1021970,1024580,1024620
+220	6256,6365,6366,6367,7010,12225,19022,19970,42096,42105,42110,42123
+400	38,40,42,43,45,46,47,49,50,51,53,54,55,58,59,89,90,92,93,109,121,122,127,129,136,137,140,141,146,148,152,154,859,964,1131,1172,1254,1992,2081,2105,2410,2562,2565,2575,2576,2577,2579,2587,2714,2879,2943,2944,3342,3360,3419,3420,3421,3422,3423,3424,3426,3427,3428,3451,3694,3695,3697,3698,3756,3757,4125,4330,4332,4333,4334,4335,4336,4344,4696,4750,4760,4762,4836,4837,4838,4984,5028,5107,5183,5323,5522,5611,5976,6096,6097,6117,6120,6122,6125,6127,6130,6134,6136,6138,6182,6341,6384,6385,6774,6786,6795,6796,6803,6833,6837,6898,6899,7297,7344,7507,7508,7515,7554,7555,7556,7557,7558,7559,7608,7609,7610,7611,7685,7725,7749,7809,8624,8625,8626,9393,9627,9644,9769,9800,9882,9914,9944,10034,10052,10053,10054,10055,10056,10708,10709,10770,10796,11262,11364,11522,11625,11840,11855,11859,11870,11904,11928,11935,12442,12443,12471,12743,12745,12749,12851,12853,12855,12857,12859,12860,12861,12862,12863,12865,12867,12869,12870,13029,13030,13031,13219,13221,13261,13315,13341,13353,13371,13385,13406,13407,13524,13602,13603,13604,13605,13606,13609,13610,13611,13699,13700,13701,13854,13855,13859,13862,13895,13896,13897,13898,13899,13900,14617,15107,15108,15196,15197,15198,15199,15206,15805,15857,15866,15912,15918,15925,15926,15927,15928,15929,15930,15931,15932,15933,15934,15935,15936,15937,15938,15939,15940,15941,15942,15944,15945,15946,15947,15962,15963,15964,15965,15966,15967,15968,15969,15970,15971,15972,15973,15974,15975,15976,15977,15978,15979,15980,15981,15982,15983,15984,15985,15986,15987,15988,15989,16036,16037,16059,16060,16768,16887,17067,17723,17737,18316,18425,18523,18536,18602,18672,18695,18762,19028,19031,19032,19115,19142,19160,19295,19308,19309,19310,19311,19312,19315,19366,19505,19506,19891,19917,19922,19989,20131,20132,20391,20392,20561,20562,20563,20564,20565,20566,20567,20568,20569,20570,20571,20572,20573,20574,20582,20583,20584,20585,20586,20587,20588,20589,20590,20591,20592,20593,20594,20595,20596,20597,20598,20694,20895,20897,20898,20900,20901,21040,21154,21157,21185,21471,21524,21525,21538,21539,21541,21542,21543,21544,21597,21666,22206,22253,22276,22277,22278,22279,22280,22281,22282,22319,22329,22744,22937,22994,22999,23029,23048,23049,23156,23192,23452,23453,23468,23469,23705,23709,23710,24143,24146,33041,33133,33142,33355,33863,33895,33896,33916,33917,41042,41050,41266,41267,41268,41269,41270,41271,41272,41273,41274,41275,41276,41277,41278,41279,41280,41281,41282,41283,41284,41285,41286,41287,41288,41289,41290,41291,41292,41293,41309,41313,41343,41465,41570,41847,42093,42363,42364,50038,50044,50049,50086,50087,50088,50089,50090,50091,50092,50093,50376,50625,50744,51240,51332,51435,51743,51778,51843,51857,51861,51890,51894,51898,51899,51901,51904,55038,55067,55243,55244,55269,55270,55279,55333,55334,55335,55336,55350,55361,55362,55383,56036,56051,56055,58012,58027,58049,58082,58138,58145,58160,58196,58213,58266,60131,60387,60417,60431,60539,60571,60783,60801,60803,60847,60925,61025,61268,61329,61368,61369,61645,65030,69100,69101,69102,69103,69104,69107,69108,69109,69110,69112,80187,80300,80303,80305,80306,80307,80309,80310,80314,80320,80724,81081,81082,81083,81084,81085,81089,81203,81204,81289,98731,100672,100731,100925,102124,102126,102380,102410,102440,102824,103227,103234,103774,104159,104489,106043,107500,112306,114566,126252,130666,132032,134366,134835,138810,1000179,1000335,1000566,1000733,1001093,1001112,1001232,1001386,1001594,1002040,1002351,1002397,1002439,1002561,1002570,1002640,1002769,1002824,1005962,1017999,1018333,1020098,1021353,1022642,1025058,1025302,1026695,1027113,1027453,1027657,1028925,1029005,1029657,1029937,1030085,1030811,1031043,1033093,1033174
+401	8,39,44,48,52,56,57,64,79,80,91,105,120,139,147,158,162,163,193,194,195,196,200,201,202,203,204,213,241,710,711,719,792,793,794,795,837,838,839,840,860,892,940,983,1171,1183,1190,1216,1270,1297,1299,1304,1351,1355,1372,1374,1376,1377,1378,1380,1395,1396,1421,1427,1429,1430,1431,1433,1479,1486,1495,1497,1498,1499,1501,1505,1560,1561,1659,1716,1733,1741,1749,1757,1764,1766,1767,1768,1769,1770,1772,1774,1775,1776,1777,1778,1780,1782,1783,1784,1785,1786,1790,1798,1806,1832,1929,1930,1974,1997,2032,2034,2059,2110,2114,2117,2119,2120,2121,2156,2158,2159,2160,2165,2168,2190,2231,2232,2234,2238,2240,2241,2277,2283,2284,2292,2308,2310,2316,2326,2364,2366,2367,2369,2429,2431,2432,2434,2435,2437,2438,2440,2566,2568,2569,2570,2571,2572,2578,2580,2582,2583,2584,2585,2586,2612,2613,2614,2615,2616,2617,2618,2620,2621,2622,2623,2624,2644,2652,2721,2800,2805,2902,2905,2911,2913,2953,2954,2955,2957,2958,2959,2960,2969,2970,2971,2972,2981,2982,2983,2984,3008,3018,3019,3065,3066,3067,3069,3070,3072,3073,3074,3075,3076,3153,3161,3216,3217,3224,3229,3242,3260,3261,3263,3270,3274,3275,3289,3290,3291,3292,3307,3308,3309,3310,3320,3322,3323,3324,3328,3331,3344,3345,3363,3365,3370,3373,3374,3375,3376,3377,3378,3379,3380,3381,3442,3449,3453,3454,3457,3461,3475,3511,3555,3556,3558,3560,3561,3563,3565,3569,3582,3587,3588,3589,3590,3591,3592,3593,3594,3595,3596,3597,3598,3599,3600,3602,3603,3606,3607,3641,3642,3643,3644,3645,3647,3719,3732,3748,3749,3752,3759,3764,3792,3793,3794,3795,3796,3797,3798,3799,3803,3811,3833,3834,3889,3892,3936,3937,3938,3939,3940,3941,3942,3943,3944,3945,3946,3947,3948,3949,3950,3951,3952,3953,3954,3955,3956,3957,3958,3959,3964,3972,3980,3985,3995,4003,4011,4035,4036,4037,4038,4039,4040,4041,4042,4043,4044,4045,4046,4047,4113,4114,4117,4120,4121,4133,4137,4139,4140,4197,4261,4307,4308,4309,4310,4311,4312,4313,4314,4315,4316,4317,4318,4319,4320,4321,4322,4323,4324,4325,4326,4327,4328,4329,4331,4343,4368,4373,4385,4393,4434,4436,4447,4462,4463,4476,4504,4505,4545,4643,4658,4660,4661,4662,4663,4665,4668,4671,4672,4674,4677,4680,4683,4684,4686,4687,4689,4692,4695,4698,4699,4701,4706,4708,4710,4711,4713,4714,4715,4716,4718,4719,4720,4722,4723,4726,4729,4732,4734,4735,4736,4744,4746,4767,4768,4771,4772,4781,4782,4785,4786,4790,4792,4793,4797,4798,4799,4827,4828,4829,4854,4915,4916,4919,4920,4933,4936,4944,4958,4963,4979,4989,4990,5016,5109,5110,5111,5181,5193,5195,5202,5257,5274,5310,5314,5315,5337,5343,5387,5405,5420,5444,5458,5542,5590,5591,5606,5608,5610,5618,5624,5751,5766,5767,5770,5812,5820,5965,5967,5969,5970,5971,6060,6062,6076,6095,6098,6116,6118,6119,6121,6123,6124,6126,6129,6131,6137,6139,6140,6144,6148,6173,6179,6185,6191,6202,6226,6238,6239,6240,6241,6242,6243,6263,6264,6266,6267,6282,6314,6324,6340,6378,6381,6392,6393,6394,6395,6405,6406,6407,6415,6416,6417,6418,6424,6427,6428,6429,6432,6449,6461,6465,6466,6477,6478,6482,6503,6508,6511,6512,6513,6514,6515,6520,6527,6528,6531,6536,6537,6538,6539,6540,6541,6542,6543,6549,6555,6561,6562,6563,6564,6565,6566,6567,6568,6569,6570,6575,6585,6593,6604,6608,6609,6610,6611,6612,6613,6614,6615,6616,6617,6628,6629,6632,6659,6664,6667,6682,6685,6697,6713,6726,6737,6744,6745,6751,6780,6787,6789,6791,6801,6832,6834,6835,6836,6900,6901,6903,6908,6910,6998,7004,7026,7027,7046,7047,7048,7049,7050,7051,7052,7053,7054,7055,7056,7057,7058,7059,7060,7061,7062,7063,7064,7065,7095,7106,7110,7111,7112,7113,7189,7276,7283,7332,7334,7350,7351,7353,7354,7355,7356,7357,7366,7367,7368,7369,7370,7377,7411,7419,7429,7430,7431,7432,7433,7434,7435,7436,7437,7438,7446,7460,7468,7469,7470,7471,7472,7473,7474,7475,7476,7483,7492,7509,7510,7511,7512,7517,7518,7519,7520,7521,7522,7523,7524,7525,7526,7533,7544,7684,7691,7709,7711,7712,7720,7728,7738,7739,7750,7996,7997,8106,8107,8108,8109,8110,8111,8112,8113,8114,8115,8120,8127,8195,8215,8216,8245,8246,8247,8248,8249,8250,8251,8252,8253,8254,8259,8266,8283,8284,8285,8286,8287,8288,8289,8290,8291,8292,8297,8304,8746,8749,8754,9390,9395,9397,9407,9415,9429,9431,9433,9434,9448,9454,9470,9484,9491,9492,9496,9508,9512,9515,9516,9519,9536,9598,9600,9605,9609,9623,9634,9635,9636,9645,9648,9649,9653,9658,9660,9665,9699,9703,9742,9743,9744,9745,9746,9747,9748,9749,9754,9761,9766,9767,9768,9770,9771,9772,9773,9774,9779,9786,9791,9792,9793,9794,9795,9796,9797,9798,9799,9805,9812,9819,9820,9821,9822,9823,9824,9825,9826,9831,9838,9844,9845,9846,9847,9848,9849,9850,9851,9852,9853,9860,9867,9874,9875,9876,9877,9878,9879,9880,9881,9883,9884,9890,9898,9905,9906,9907,9908,9909,9910,9911,9912,9913,9915,9919,9929,9936,9937,9938,9939,9940,9941,9942,9943,9945,9946,9951,9959,9998,9999,10001,10002,10003,10004,10007,10008,10009,10010,10011,10018,10019,10020,10021,10023,10024,10025,10026,10027,10028,10029,10030,10031,10032,10033,10035,10036,10038,10039,10040,10041,10042,10043,10044,10045,10046,10047,10048,10057,10058,10059,10060,10061,10062,10063,10064,10065,10066,10071,10079,10095,10096,10097,10098,10099,10100,10101,10102,10103,10104,10108,10120,10135,10136,10137,10138,10139,10140,10141,10142,10143,10144,10148,10159,10172,10173,10174,10175,10176,10177,10178,10179,10180,10181,10185,10194,10210,10211,10212,10213,10214,10215,10216,10217,10218,10219,10224,10231,10246,10247,10248,10249,10250,10251,10252,10253,10254,10255,10258,10267,10287,10288,10289,10359,10404,10461,10462,10499,10500,10501,10502,10503,10504,10506,10518,10543,10545,10549,10550,10553,10554,10574,10578,10581,10588,10629,10630,10637,10638,10654,10655,10657,10700,10705,10724,10726,10742,10747,10751,10762,10771,10776,10782,10787,10802,10806,10807,10808,10820,10821,10843,10919,11123,11187,11189,11190,11191,11192,11310,11311,11469,11475,11508,11623,11624,11626,11634,11662,11677,11766,11768,11782,11807,11808,11812,11822,11839,11841,11847,11848,11850,11858,11865,11873,11875,11884,11888,11908,11911,11917,11924,11929,11930,11936,11962,12050,12064,12066,12083,12107,12109,12110,12113,12185,12253,12254,12255,12256,12295,12299,12462,12465,12466,12542,12546,12551,12552,12554,12556,12589,12604,12608,12609,12626,12752,12904,12905,12965,12967,12968,12977,12979,12987,12998,13005,13007,13008,13013,13080,13099,13100,13101,13102,13103,13105,13106,13107,13108,13109,13121,13122,13144,13170,13181,13185,13203,13206,13216,13253,13282,13314,13340,13346,13369,13374,13376,13386,13388,13389,13390,13391,13397,13403,13409,13525,13530,13535,13856,13857,13858,13860,13863,13864,13865,13866,13867,13868,13869,13870,13871,13956,13958,13986,14025,14042,14043,14044,14045,14086,14087,14088,14089,14090,14091,14093,14094,14095,14096,14097,14098,14099,14100,14101,14102,14103,14104,14106,14107,14108,14109,14110,14111,14112,14113,14114,14115,14116,14117,14119,14120,14121,14122,14123,14124,14125,14126,14127,14128,14129,14130,14131,14132,14133,14134,14136,14137,14138,14139,14140,14141,14142,14143,14144,14146,14148,14149,14150,14152,14153,14154,14157,14158,14159,14160,14161,14162,14163,14164,14165,14166,14167,14168,14169,14170,14171,14172,14173,14174,14175,14176,14177,14178,14179,14180,14181,14182,14183,14184,14185,14186,14187,14188,14189,14190,14191,14192,14193,14194,14195,14196,14197,14198,14199,14200,14201,14202,14203,14204,14205,14206,14207,14208,14209,14210,14211,14212,14213,14214,14215,14216,14217,14218,14219,14220,14221,14222,14223,14224,14225,14226,14228,14229,14230,14231,14232,14233,14234,14235,14236,14237,14238,14239,14240,14241,14242,14243,14244,14245,14246,14247,14248,14249,14250,14251,14252,14253,14254,14255,14257,14258,14259,14260,14261,14262,14263,14264,14265,14266,14267,14268,14269,14270,14271,14272,14273,14274,14275,14276,14277,14278,14279,14280,14281,14282,14283,14284,14285,14286,14287,14288,14289,14290,14291,14292,14293,14294,14295,14296,14297,14298,14299,14300,14301,14302,14303,14304,14305,14306,14307,14308,14309,14310,14311,14312,14313,14314,14315,14316,14317,14318,14319,14320,14321,14322,14323,14324,14325,14326,14327,14328,14329,14330,14331,14332,14333,14334,14335,14336,14337,14340,14364,14365,14366,14367,14368,14369,14370,14371,14372,14373,14374,14375,14376,14377,14378,14379,14380,14382,14383,14384,14385,14386,14387,14388,14389,14390,14397,14398,14399,14400,14401,14402,14403,14404,14405,14406,14407,14408,14409,14410,14411,14412,14413,14414,14415,14416,14417,14418,14419,14420,14421,14422,14423,14424,14425,14426,14427,14428,14429,14430,14431,14432,14433,14434,14435,14436,14437,14438,14439,14440,14441,14442,14443,14444,14445,14446,14447,14448,14449,14450,14451,14452,14453,14454,14455,14456,14457,14458,14459,14460,14461,14462,14463,14464,14465,14538,14543,14563,14571,14577,14582,14593,14602,14626,14629,14631,14632,14633,14656,14665,14673,14683,14724,14745,14752,14763,14771,14781,14791,14801,14813,15007,15015,15104,15114,15119,15124,15135,15138,15147,15153,15165,15173,15183,15190,15299,15309,15333,15340,15354,15364,15371,15382,15392,15398,15401,15421,15427,15437,15449,15452,15455,15457,15461,15468,15475,15483,15490,15501,15508,15519,15526,15537,15547,15559,15568,15579,15585,15594,15603,15611,15624,15632,15643,15652,15661,15671,15681,15697,15703,15707,15784,15789,15791,15794,15802,15804,15812,15815,15824,15858,15864,15999,16008,16034,16315,16336,16337,16341,16342,16367,16369,16370,16391,16413,16414,16415,16416,16437,16438,16439,16440,16441,16442,16443,16444,16485,16486,16487,16488,16489,16490,16491,16492,16533,16534,16535,16536,16537,16538,16539,16540,16604,16605,16606,16607,16658,16661,16682,16683,16684,16685,16686,16687,16688,16689,16690,16691,16692,16693,16694,16695,16696,16697,16698,16699,16700,16701,16702,16703,16704,16705,16738,16740,16791,16795,16796,16797,16798,16799,16800,16801,16802,16803,16804,16805,16806,16807,16808,16809,16810,16811,16812,16813,16814,16815,16816,16817,16818,16819,16912,16913,16914,16915,16916,16917,16918,16919,16920,16921,16922,16923,16924,16925,16926,16927,16928,16929,16930,16931,16932,16933,16934,16975,16979,16980,16981,16985,16990,17043,17047,17050,17061,17078,17102,17107,17523,17562,17563,17564,17565,17566,17567,17568,17569,17570,17571,17572,17573,17574,17575,17576,17577,17578,17579,17580,17581,17582,17583,17584,17585,17586,17587,17588,17589,17590,17591,17592,17593,17594,17595,17596,17597,17598,17599,17600,17601,17602,17603,17604,17605,17606,17607,17608,17609,17610,17611,17612,17613,17614,17615,17616,17617,17618,17619,17620,17621,17622,17623,17624,17625,17695,17715,17732,17739,17741,17748,17750,17755,17775,18083,18102,18204,18208,18263,18295,18306,18307,18327,18328,18337,18339,18341,18346,18350,18369,18382,18385,18386,18387,18389,18405,18407,18408,18409,18413,18427,18437,18440,18441,18450,18456,18457,18461,18475,18486,18495,18496,18497,18507,18509,18510,18511,18526,18532,18541,18545,18677,18681,18689,18693,18697,18709,18720,18727,18730,18734,18735,18740,18743,18745,18757,18808,18809,18811,18872,19047,19050,19056,19059,19083,19084,19085,19086,19090,19094,19105,19116,19121,19123,19129,19131,19132,19133,19135,19136,19145,19156,19165,19369,19370,19374,19375,19378,19385,19386,19388,19391,19398,19399,19400,19407,19430,19436,19437,19438,19507,19526,19527,19528,19529,19530,19531,19532,19533,19595,19596,19597,19682,19683,19684,19841,19842,19843,19845,19846,19848,19849,19857,19870,19886,19888,19895,19897,19899,19907,19929,19969,19972,19982,19999,20032,20033,20034,20047,20054,20061,20068,20073,20094,20095,20096,20097,20098,20099,20159,20160,20161,20162,20163,20164,20165,20166,20176,20217,20218,20219,20241,20283,20302,20316,20338,20339,20340,20341,20342,20343,20344,20347,20348,20351,20352,20353,20354,20355,20356,20357,20360,20361,20406,20407,20408,20427,20428,20530,20537,20538,20539,20579,20618,20625,20626,20631,20635,20641,20642,20652,20655,20664,20674,20686,20690,20691,20693,20697,20705,20706,20707,20716,20717,20891,20893,20896,20899,21183,21186,21187,21311,21318,21334,21335,21336,21337,21338,21343,21344,21345,21346,21347,21348,21349,21350,21351,21352,21394,21397,21400,21403,21406,21409,21412,21415,21418,21456,21461,21462,21464,21468,21470,21472,21489,21496,21499,21500,21517,21527,21582,21583,21585,21600,21604,21611,21615,21619,21621,21627,21648,21663,21671,21676,21686,21694,21696,21697,21701,21710,21810,21838,21888,22062,22063,22064,22065,22066,22067,22068,22069,22070,22071,22072,22073,22074,22075,22076,22077,22078,22079,22080,22081,22082,22083,22084,22085,22225,22230,22231,22234,22245,22247,22256,22267,22269,22301,22302,22303,22304,22305,22306,22311,22313,22330,22337,22342,22405,22412,22496,22497,22498,22499,22500,22501,22502,22503,22504,22505,22506,22507,22508,22509,22510,22511,22512,22513,22514,22515,22516,22517,22518,22519,22652,22654,22655,22658,22660,22667,22700,22711,22712,22716,22720,22730,22731,22742,22745,22747,22752,22756,22757,22758,22855,22859,22860,22865,22869,22870,22881,22882,22883,22884,22885,22886,22938,22960,22968,22983,23017,23021,23030,23032,23035,23045,23050,23069,23070,23084,23085,23091,23126,23127,23128,23129,23173,23178,23220,23255,23256,23261,23262,23263,23264,23282,23283,23288,23289,23290,23291,23296,23297,23302,23303,23304,23305,23310,23311,23316,23317,23318,23319,23323,23324,24145,29950,29951,29952,29953,29954,29955,29956,29957,29958,29959,29960,33000,33001,33002,33003,33004,33005,33006,33007,33008,33009,33010,33011,33012,33013,33014,33015,33021,33026,33029,33035,33037,33042,33077,33095,33096,33124,33127,33129,33136,33178,33179,33196,33209,33348,33357,33364,33422,33423,33424,33425,33426,33427,33428,33429,33430,33431,33432,33433,33434,33435,33436,33437,33438,33439,33458,33459,33460,33461,33462,33463,33464,33465,33466,33467,33468,33469,33470,33471,33472,33473,33474,33475,33620,33621,33622,33623,33624,33625,33626,33627,33628,33629,33630,33631,33632,33633,33634,33635,33636,33637,33638,33639,33640,33641,33642,33643,33644,33645,33646,33647,33648,33649,33650,33651,33652,33653,33654,33655,33698,33699,33700,33701,33702,33703,33704,33705,33706,33707,33708,33709,33710,33711,33712,33713,33714,33715,33734,33735,33736,33737,33738,33739,33740,33741,33742,33743,33744,33745,33746,33747,33748,33749,33750,33751,33806,33807,33808,33809,33810,33811,33812,33813,33814,33815,33816,33817,33818,33819,33820,33821,33822,33823,33824,33825,33826,33827,33828,33829,33830,33831,33832,33833,33834,33835,33836,33837,33838,33839,33840,33841,33864,33865,33868,33873,35008,35014,36004,36014,36017,41013,41017,41018,41020,41035,41041,41056,41063,41070,41074,41077,41078,41079,41080,41081,41082,41083,41084,41085,41086,41087,41088,41089,41090,41091,41092,41093,41094,41095,41096,41097,41098,41099,41100,41101,41102,41103,41105,41112,41125,41150,41151,41156,41158,41183,41186,41191,41193,41194,41204,41205,41206,41207,41210,41211,41212,41213,41214,41215,41216,41217,41218,41219,41220,41221,41222,41223,41224,41225,41226,41227,41228,41229,41230,41231,41232,41233,41234,41235,41236,41237,41238,41239,41240,41241,41242,41243,41244,41245,41246,41247,41248,41249,41250,41251,41252,41253,41254,41255,41256,41257,41258,41259,41260,41261,41262,41263,41264,41265,41310,41314,41318,41491,41492,41493,41494,41495,41505,41506,41507,41508,41514,41515,41516,41517,41518,41519,41520,41521,41522,41523,41524,41525,41526,41527,41528,41529,41530,41531,41532,41533,41534,41535,41536,41537,41538,41539,41540,41565,41569,41575,41578,41579,41634,41635,41636,41637,41638,41639,41642,41643,41644,41645,41646,41647,41648,41661,41662,41663,41664,41665,41666,41714,41718,41722,41786,41794,41827,41832,41838,41843,41851,41855,41899,41911,41917,41953,41956,41967,41998,41999,42026,42057,42058,42059,42060,42061,42062,42063,42064,42065,42075,42095,42106,42113,42118,42248,42265,42268,42322,42324,42325,42358,42360,42374,47078,47079,47080,47081,47082,47083,47084,47085,47086,47087,47088,47089,47090,47091,47092,47093,47198,47199,47200,47201,47202,47203,47204,47205,47206,47207,47208,47209,47210,47211,47212,47213,47276,47277,47278,47279,47280,47281,47282,47283,47284,47285,47286,47287,47288,47289,47290,47291,49990,49991,50028,50029,50032,50033,50034,50035,50036,50037,50039,50040,50041,50042,50045,50047,50059,50060,50061,50095,50096,50097,50098,50099,50100,50102,50103,50190,50236,50300,50301,50302,50303,50304,50305,50306,50308,50309,50310,50311,50312,50313,50314,50316,50317,50318,50319,50320,50321,50322,50323,50324,50325,50326,50327,50328,50329,50330,50331,50332,50333,50334,50335,50336,50337,50338,50339,50340,50341,50343,50344,50345,50346,50347,50348,50349,50350,50351,50352,50353,50354,50355,50356,50357,50358,50359,50360,50361,50362,50363,50364,50365,50366,50367,50368,50369,50370,50371,50372,50373,50377,50391,50392,50393,50394,50395,50396,50397,50398,50409,50410,50411,50412,50413,50414,50415,50430,50431,50480,50481,50500,50501,50502,50503,50504,50505,50506,50507,50508,50512,50514,50515,50516,50517,50518,50519,51008,51013,51014,51015,51016,51017,51018,51019,51025,51030,51031,51032,51033,51034,51035,51036,51037,51047,51048,51050,51051,51052,51061,51062,51219,51224,51256,51300,51400,51401,51403,51730,51731,51732,51733,51734,51736,51740,51742,51748,51757,51762,51777,51781,51784,51789,51792,51795,51819,51829,51848,51850,51875,51880,51885,55024,55032,55036,55040,55052,55056,55081,55084,55085,55095,55105,55106,55107,55118,55130,55144,55145,55157,55161,55177,55178,55180,55183,55184,55185,55186,55187,55188,55189,55190,55191,55266,55267,55273,55274,55284,55285,55329,55330,55331,55332,55337,55338,55339,55342,55343,55344,55345,55352,55354,55355,55367,55368,55371,55377,55378,55382,55475,55476,55478,56044,56045,56046,56050,56060,56061,56064,56068,56069,56070,56089,56092,56096,58004,58006,58008,58013,58024,58028,58029,58033,58042,58043,58053,58056,58061,58066,58067,58071,58077,58104,58107,58120,58122,58131,58134,58136,58140,58142,58147,58152,58156,58159,58176,58177,58178,58186,58190,58201,58204,58208,58218,58224,58226,58229,58237,58258,58259,58265,58267,58274,58297,58299,60116,60161,60181,60182,60199,60210,60214,60216,60223,60237,60278,60286,60369,60380,60385,60386,60406,60408,60409,60411,60419,60424,60425,60430,60452,60487,60488,60489,60490,60493,60500,60528,60540,60542,60548,60549,60590,60614,60617,60620,60626,60631,60646,60647,60648,60649,60650,60667,60675,60679,60685,60718,60724,60728,60742,60762,60771,60772,60788,60794,60802,60804,60827,60843,60863,60873,60876,60881,60889,60899,60907,60909,60921,60929,60938,60973,60982,60988,61002,61010,61018,61027,61033,61040,61056,61061,61076,61086,61186,61187,61245,61249,61250,61252,61254,61256,61259,61261,61281,61282,61283,61284,61285,61288,61297,61298,61309,61311,61316,61319,61323,61326,61334,61360,61361,61362,61363,61396,61440,61486,61490,61492,61493,61514,61568,61593,61598,61622,61634,61678,61701,61709,61725,61753,61757,61762,65003,65028,65035,68070,69117,69118,69119,69120,69121,69122,69123,69124,69125,69127,69130,69131,69132,69146,69147,69148,69149,69150,69151,69152,70005,70008,70036,70048,70070,70224,70239,70240,80221,80463,80505,80506,80512,80513,80515,80516,80527,80702,80708,80712,80720,80726,80742,80743,80759,80796,80801,80841,81006,81015,81017,81110,81122,81261,81308,81342,82950,83208,83218,83222,83227,83277,83280,83281,83282,83283,83284,83285,83286,83287,83288,83289,83290,83291,83292,83293,83294,83295,83296,83297,83421,83423,83425,83428,83448,83451,83456,83465,83530,83540,83611,83613,84037,84601,90052,91761,100130,100159,100279,100625,100649,100713,100715,100743,100753,100755,100844,100846,100899,100934,100936,100949,101188,101208,101257,101315,101434,101466,101490,101568,101603,101943,101946,101989,101990,101991,102030,102132,102135,102195,102315,102333,102352,102364,102384,102445,102459,102494,102686,102763,102765,102781,102800,102801,102803,102804,102813,102815,102816,102822,102855,102856,102883,102887,102894,102923,102930,102985,103042,103052,103055,103057,103075,103129,103143,103245,103246,103313,103376,103475,103477,103588,103665,103666,103667,103701,103734,103739,103740,103745,103746,103775,103777,103799,103870,103910,103911,103912,103968,103983,104003,104008,104059,104113,104136,104137,104138,104140,104151,104164,104180,104185,104186,104192,104274,104277,104339,104370,104371,104493,104496,104497,104511,104512,104523,104536,104537,104606,104608,104609,105148,106044,106896,107501,108698,111418,111603,112588,117013,117866,118579,119922,120027,120861,122112,122113,123131,123147,123571,125822,126249,126254,126599,130367,131041,131828,131938,132520,132541,132808,133227,133228,133230,133261,133304,135123,135584,136773,136779,138163,138552,139022,139106,139931,139944,141236,142041,142042,142043,142044,142048,142269,142827,1000043,1000052,1000053,1000079,1000087,1000135,1000140,1000141,1000142,1000158,1000160,1000161,1000186,1000188,1000189,1000228,1000239,1000260,1000299,1000378,1000380,1000381,1000420,1000510,1000514,1000515,1000516,1000551,1000552,1000562,1000565,1000569,1000570,1000584,1000597,1000614,1000712,1000723,1000767,1000774,1000805,1000806,1000884,1000892,1000893,1000896,1000902,1000904,1000906,1000915,1000967,1000968,1000969,1000975,1001036,1001078,1001079,1001089,1001099,1001102,1001105,1001133,1001139,1001141,1001142,1001143,1001161,1001211,1001212,1001213,1001214,1001251,1001260,1001261,1001262,1001273,1001291,1001292,1001294,1001295,1001297,1001310,1001313,1001319,1001322,1001372,1001405,1001406,1001407,1001408,1001421,1001422,1001462,1001482,1001486,1001488,1001538,1001544,1001561,1001564,1001565,1001566,1001595,1001639,1001651,1001671,1001682,1001686,1001706,1001739,1001758,1001869,1001870,1001887,1001895,1001896,1001897,1001918,1001921,1001948,1001949,1001950,1001951,1001952,1001956,1001959,1001966,1001967,1001968,1001969,1001970,1001980,1001990,1001991,1002012,1002018,1002019,1002030,1002042,1002043,1002065,1002073,1002074,1002078,1002132,1002150,1002160,1002193,1002194,1002202,1002203,1002205,1002206,1002216,1002263,1002264,1002265,1002266,1002267,1002273,1002275,1002284,1002295,1002313,1002314,1002320,1002321,1002332,1002340,1002341,1002345,1002346,1002370,1002383,1002385,1002386,1002387,1002389,1002390,1002392,1002393,1002394,1002395,1002396,1002415,1002416,1002417,1002422,1002430,1002431,1002432,1002433,1002434,1002436,1002437,1002443,1002474,1002475,1002476,1002477,1002478,1002489,1002490,1002491,1002521,1002524,1002526,1002537,1002546,1002551,1002581,1002589,1002636,1002641,1002649,1002651,1002668,1002680,1002693,1002699,1002700,1002706,1002723,1002724,1002727,1002731,1002735,1002748,1002749,1002750,1002770,1002771,1002775,1002776,1002777,1002778,1002781,1002801,1002809,1002816,1002825,1002852,1003265,1004348,1004349,1004510,1005317,1005318,1005319,1005856,1005921,1006254,1006378,1006379,1006380,1007713,1008031,1008412,1008531,1009618,1010026,1010028,1010029,1010030,1010344,1011028,1011062,1011304,1011685,1011910,1011952,1011953,1011954,1011955,1011957,1011973,1012350,1012488,1012792,1013463,1013465,1013466,1013566,1013866,1014003,1014004,1014005,1014007,1014008,1014096,1014099,1014335,1014409,1014535,1014650,1014902,1014948,1015476,1015477,1015528,1016118,1016745,1016838,1016839,1016841,1017081,1017232,1017234,1017244,1017245,1017411,1017627,1017628,1017651,1018004,1018324,1018362,1018736,1018738,1018769,1018776,1019108,1019214,1019497,1019499,1019648,1019759,1019825,1019922,1020164,1020265,1020266,1020370,1020371,1020406,1020595,1020606,1020782,1020783,1020850,1020926,1021065,1021066,1021067,1021468,1021470,1021517,1022161,1022216,1022641,1022660,1022661,1022724,1022800,1022886,1022887,1022917,1022924,1022973,1023087,1023131,1023274,1023286,1023703,1023722,1023857,1024257,1024258,1024260,1024270,1024471,1024473,1024514,1024623,1024642,1024718,1024975,1025042,1025142,1025197,1025295,1025296,1025298,1025301,1025303,1025451,1025563,1025765,1025847,1025849,1025850,1026030,1026093,1026141,1026142,1026143,1026185,1026271,1026347,1026349,1026351,1026354,1026355,1026559,1026560,1026562,1026563,1026564,1026565,1026636,1026717,1026718,1026785,1026856,1026889,1026917,1027117,1027118,1027119,1027149,1027455,1027537,1027614,1027720,1027740,1027742,1027745,1027781,1027865,1027898,1027968,1028171,1028203,1028204,1028209,1028437,1028438,1028439,1028440,1028652,1028675,1028676,1028682,1028761,1028808,1028809,1028811,1028919,1028920,1028921,1028922,1028923,1028924,1029080,1029087,1029088,1029090,1029299,1029300,1029303,1029605,1029770,1029810,1029811,1029934,1029935,1029939,1030043,1030044,1030045,1030046,1030047,1030048,1030142,1030479,1030559,1030560,1030561,1030562,1030568,1030579,1030584,1030623,1030707,1030972,1031037,1031132,1031166,1031167,1031176,1031178,1031224,1031225,1031226,1031227,1031228,1031238,1031298,1031590,1031807,1031815,1031816,1031817,1031818,1031819,1031820,1031821,1031825,1031931,1031936,1031937,1031938,1031939,1031941,1031942,1031943,1031944,1031963,1032445,1032464,1033014,1033057,1033068,1033069,1033070,1033071,1033072,1033073,1033207,1033208,1033230,1033241,1033242,1033518,1033534,1033535,1033536,1033592,1033593,1033594,1033596,1033608,1033765,1034476,1678741865,1678743068,1678743070,1678744573,1678746797,1678750409,1678750411,1678751539
+402	60,61,68,85,108,116,153,197,209,210,236,237,238,239,714,720,763,796,797,798,799,821,843,844,845,846,867,888,897,1121,1173,1211,1213,1215,1280,1302,1306,1310,1314,1359,1364,1366,1367,1368,1369,1370,1418,1419,1420,1422,1423,1425,1436,1489,1502,1503,1504,1506,1507,1509,1718,1787,1788,1789,1791,1792,1793,1794,1795,1796,1797,1799,1800,1801,1802,1803,1804,1805,1807,1808,1809,1810,1835,1836,1839,1840,1843,1844,1849,1850,1934,1944,1945,1965,1978,2017,2033,2036,2041,2069,2087,2108,2112,2122,2123,2124,2125,2126,2127,2141,2142,2143,2144,2145,2146,2167,2173,2186,2189,2233,2237,2264,2276,2278,2300,2302,2303,2307,2309,2311,2312,2314,2315,2317,2327,2370,2371,2372,2373,2374,2375,2463,2464,2465,2467,2468,2469,2470,2471,2472,2473,2474,2475,2564,2817,2818,2899,2949,2961,2962,2963,2964,2973,2974,2975,2976,2985,2986,2987,2988,3000,3011,3020,3022,3055,3056,3057,3058,3152,3158,3200,3202,3204,3205,3207,3230,3272,3284,3285,3286,3287,3288,3311,3312,3313,3314,3315,3321,3392,3429,3431,3435,3439,3444,3528,3533,3535,3537,3538,3541,3542,3545,3546,3547,3562,3566,3578,3583,3585,3741,3747,3750,3753,3754,3800,3801,3802,3804,3805,3806,3807,3890,3893,3961,3962,3963,3965,3966,3967,3968,3969,3970,3971,3973,3974,3975,3976,3977,3978,3979,3981,3982,3984,4048,4049,4050,4051,4052,4054,4055,4057,4058,4059,4060,4061,4062,4063,4107,4108,4109,4119,4124,4131,4190,4194,4195,4196,4237,4239,4242,4243,4244,4246,4247,4248,4249,4250,4251,4252,4253,4254,4255,4256,4257,4258,4259,4260,4262,4264,4455,4456,4509,4543,4666,4675,4690,4693,4700,4709,4721,4724,4731,4737,4738,4788,4789,4794,4795,4796,4810,4830,4831,4832,4861,4906,4907,4908,4909,4914,4921,4928,4929,4940,4942,4951,4954,4962,4968,4970,4973,4976,4980,4982,5108,5199,5254,5275,5299,5311,5316,5317,5319,5327,5341,5355,5394,5398,5404,5419,5422,5609,5612,5617,5629,5630,5739,5753,5780,5781,5782,5783,5814,5821,5936,5939,5957,5958,5961,5962,5963,5964,5966,5968,5975,6058,6059,6070,6085,6092,6135,6147,6171,6197,6198,6201,6204,6268,6269,6319,6335,6379,6382,6396,6397,6398,6399,6408,6409,6410,6419,6420,6421,6422,6430,6431,6433,6467,6468,6473,6480,6517,6518,6519,6521,6523,6524,6525,6526,6552,6553,6554,6556,6557,6558,6581,6582,6583,6584,6586,6587,6588,6600,6601,6602,6603,6605,6607,6668,6670,6688,6690,6709,6719,6720,6727,6732,6740,6752,6784,6788,6794,6902,6911,7000,7187,7277,7280,7281,7282,7284,7285,7335,7348,7349,7352,7358,7359,7373,7374,7375,7378,7386,7387,7390,7391,7406,7407,7408,7409,7410,7412,7413,7414,7415,7439,7440,7441,7443,7444,7445,7447,7448,7477,7478,7479,7480,7481,7482,7484,7485,7527,7528,7529,7530,7531,7532,7534,7535,7690,7727,7751,7754,7755,7756,7760,7948,7949,7950,7951,7952,7953,8116,8117,8118,8119,8121,8122,8123,8124,8174,8175,8176,8192,8193,8197,8200,8201,8202,8210,8211,8212,8213,8214,8255,8256,8257,8258,8260,8261,8262,8263,8293,8294,8295,8296,8298,8299,8300,8301,8345,8346,8348,8349,8747,8750,8753,9375,9382,9389,9398,9402,9406,9414,9420,9428,9450,9455,9473,9474,9479,9509,9518,9534,9601,9624,9630,9631,9632,9633,9647,9652,9657,9682,9687,9698,9704,9705,9750,9751,9752,9755,9756,9757,9775,9776,9777,9780,9781,9782,9801,9802,9803,9806,9807,9808,9809,9827,9828,9829,9832,9833,9834,9835,9854,9855,9856,9857,9859,9861,9862,9863,9885,9886,9887,9889,9891,9892,9893,9894,9916,9917,9920,9921,9922,9923,9924,9925,9947,9948,9949,9950,9952,9953,9954,9955,10067,10068,10069,10070,10072,10073,10074,10075,10105,10106,10107,10109,10110,10111,10112,10113,10145,10146,10147,10149,10150,10151,10152,10153,10182,10183,10184,10186,10187,10188,10189,10190,10220,10221,10222,10223,10225,10226,10227,10228,10256,10257,10259,10260,10261,10262,10263,10264,10399,10400,10401,10402,10403,10405,10406,10410,10411,10412,10413,10582,10583,10636,10653,10702,10721,10741,10745,10748,10760,10765,10774,10777,10781,10783,10785,10800,10801,10827,10842,11193,11502,11665,11675,11685,11686,11735,11747,11764,11821,11823,11851,11853,11866,11871,11874,11876,11909,11916,11925,11963,12041,12082,12104,12114,12464,12470,12522,12547,12553,12587,12603,12606,12756,12757,12793,12927,12960,12963,12966,12988,12999,13009,13011,13110,13111,13112,13113,13114,13115,13116,13117,13118,13119,13120,13169,13184,13208,13210,13252,13257,13258,13358,13378,13395,13398,13404,13526,13531,13537,13944,13954,13957,13961,13962,14502,14503,14539,14545,14550,14553,14559,14560,14561,14562,14564,14565,14566,14567,14568,14569,14570,14572,14573,14574,14578,14579,14580,14581,14583,14584,14585,14587,14588,14589,14590,14591,14592,14594,14595,14596,14598,14599,14600,14601,14603,14604,14605,14606,14636,14637,14638,14640,14641,14652,14653,14654,14655,14657,14658,14659,14660,14661,14662,14663,14664,14666,14667,14668,14669,14670,14671,14672,14674,14675,14676,14677,14678,14680,14681,14682,14684,14685,14686,14687,14688,15003,15004,15005,15008,15009,15010,15011,15012,15013,15016,15017,15018,15019,15053,15054,15055,15056,15057,15058,15059,15060,15061,15062,15063,15064,15065,15066,15067,15068,15069,15070,15071,15072,15073,15074,15075,15083,15084,15085,15086,15087,15088,15090,15091,15092,15093,15094,15095,15096,15110,15111,15112,15115,15116,15117,15118,15120,15121,15122,15125,15126,15127,15128,15129,15130,15131,15132,15134,15136,15137,15139,15140,15142,15143,15144,15146,15148,15149,15150,15151,15152,15154,15155,15156,15157,15158,15159,15160,15161,15162,15163,15164,15166,15167,15168,15169,15170,15171,15172,15174,15175,15176,15177,15178,15179,15180,15181,15182,15184,15185,15186,15187,15188,15189,15191,15192,15193,15194,15195,15202,15297,15300,15301,15302,15303,15304,15305,15306,15308,15310,15311,15312,15313,15329,15330,15331,15334,15336,15337,15338,15339,15341,15343,15344,15345,15346,15347,15348,15349,15350,15351,15353,15355,15356,15357,15358,15359,15360,15361,15362,15363,15365,15366,15368,15369,15370,15372,15373,15374,15375,15376,15377,15378,15379,15380,15381,15383,15384,15385,15386,15387,15388,15389,15390,15391,15393,15394,15395,15399,15403,15405,15425,15426,15428,15429,15430,15431,15432,15433,15434,15435,15436,15438,15439,15440,15441,15442,15450,15453,15456,15458,15462,15469,15471,15587,15693,15708,15786,15792,15822,15825,15861,16392,16393,16394,16395,16396,16397,16398,16399,16417,16418,16419,16420,16421,16422,16423,16424,16445,16446,16447,16448,16449,16450,16451,16452,16453,16454,16455,16456,16457,16458,16459,16460,16493,16494,16495,16496,16497,16498,16499,16500,16501,16502,16503,16504,16505,16506,16507,16508,16549,16550,16551,16552,16553,16554,16555,16556,16557,16558,16559,16560,16561,16562,16563,16564,16608,16659,16706,16707,16708,16709,16710,16711,16712,16713,16714,16715,16716,16717,16718,16719,16720,16721,16739,16741,16820,16821,16822,16823,16824,16825,16826,16827,16828,16829,16830,16831,16832,16833,16834,16835,16836,16873,16897,16898,16899,16900,16901,16902,16903,16904,16905,16906,16907,16908,16909,16910,16911,16977,16982,16983,16987,16994,16995,17005,17721,17728,17740,17742,17749,17751,17776,17778,17922,18043,18238,18298,18308,18309,18322,18325,18344,18368,18373,18374,18375,18377,18390,18391,18411,18424,18434,18435,18436,18451,18452,18453,18454,18455,18476,18477,18478,18490,18504,18505,18506,18525,18528,18544,18611,18682,18698,18699,18700,18710,18716,18726,18736,18744,18810,18823,18875,18948,19039,19041,19042,19044,19049,19052,19058,19089,19093,19113,19119,19127,19134,19139,19146,19149,19162,19163,19381,19389,19390,19396,19405,19439,19508,19587,19589,19590,19685,19686,19687,19688,19689,19834,19835,19836,19838,19839,19840,19869,19877,19889,19892,19906,19928,19945,19984,19986,19998,20045,20046,20052,20053,20059,20060,20090,20093,20100,20101,20102,20103,20104,20105,20112,20113,20114,20115,20116,20117,20120,20123,20152,20157,20167,20168,20169,20170,20171,20172,20173,20174,20175,20186,20187,20188,20189,20190,20191,20192,20193,20194,20197,20201,20216,20255,20259,20261,20297,20298,20300,20301,20304,20306,20308,20309,20311,20312,20314,20315,20318,20320,20322,20323,20524,20575,20615,20623,20627,20628,20633,20634,20643,20658,20661,20665,20667,20681,20689,20703,20704,20714,20715,21178,21278,21317,21319,21353,21354,21355,21356,21357,21359,21360,21361,21362,21364,21455,21458,21467,21469,21474,21484,21491,21493,21494,21501,21532,21586,21594,21602,21605,21609,21613,21614,21617,21645,21665,21669,21672,21675,21680,21682,21689,21693,21698,21708,22002,22003,22004,22005,22006,22007,22008,22009,22106,22107,22108,22109,22110,22111,22112,22113,22204,22241,22271,22272,22273,22274,22275,22325,22407,22409,22472,22476,22477,22478,22479,22480,22481,22482,22483,22488,22489,22490,22491,22492,22493,22494,22495,22661,22662,22663,22668,22689,22701,22718,22740,22741,22749,22750,22759,22760,22761,22852,22856,22863,22864,22877,22878,22879,22880,22941,23020,23071,23073,23081,23089,23093,23226,23253,23254,23257,23258,23280,23281,23284,23285,23294,23295,23298,23299,23308,23309,23312,23313,26322,33032,33033,33074,33128,33185,33187,33190,33201,33206,33347,33358,33363,33366,33367,33368,33530,33531,33532,33533,33534,33535,33536,33537,33538,33539,33540,33541,33542,33543,33544,33545,33546,33547,33548,33549,33550,33551,33552,33553,33554,33555,33556,33557,33558,33559,33560,33561,33562,33563,33564,33565,33566,33567,33568,33569,33570,33571,33572,33573,33574,33575,33576,33577,33578,33579,33580,33581,33582,33583,33656,33657,33658,33659,33660,33661,33662,33663,33664,33665,33666,33667,33668,33669,33670,33671,33672,33673,33752,33753,33754,33755,33756,33757,33758,33759,33760,33761,33762,33763,33764,33765,33766,33767,33768,33769,33770,33771,33772,33773,33774,33775,33776,33777,33778,33779,33780,33781,33782,33783,33784,33785,33786,33787,33788,33789,33790,33791,33792,33793,33794,33795,33796,33797,33798,33799,33800,33801,33802,33803,33804,33805,33842,33843,33844,33845,33846,33847,33848,33849,33850,33851,33852,33853,33854,33855,33856,33857,33858,33859,33861,33870,33877,35012,35013,36018,41016,41019,41046,41055,41104,41106,41108,41114,41116,41127,41149,41152,41153,41157,41159,41187,41189,41297,41563,41573,41713,41720,41724,41785,41789,41817,41826,41840,41844,41846,41854,41898,41912,41946,41958,41968,42101,42111,42204,42249,42251,42254,42270,42275,42276,42277,42369,42371,42375,47330,47331,47332,47333,47334,47335,47336,47337,47338,47339,47340,47341,47342,47343,47344,47345,47346,47347,47348,47349,47350,47351,47352,47353,47354,47355,47356,47357,47358,47359,47360,47361,50024,50025,50193,50427,50432,50800,51023,51284,51737,51738,51744,51745,51763,51776,51783,51787,51788,51791,51817,51824,51876,51882,51887,51897,55018,55033,55043,55050,55061,55070,55079,55089,55092,55098,55104,55109,55119,55125,55126,55357,55374,55380,55389,55472,55502,55512,55513,58000,58003,58020,58031,58051,58063,58072,58074,58076,58099,58105,58106,58108,58110,58111,58112,58113,58114,58115,58118,58123,58125,58132,58133,58141,58144,58164,58167,58173,58187,58192,58200,58212,58230,58248,58251,58264,58273,58288,58294,60153,60183,60211,60215,60228,60229,60233,60258,60268,60272,60283,60308,60318,60346,60371,60379,60390,60394,60414,60421,60423,60436,60439,60453,60480,60492,60502,60504,60524,60541,60550,60553,60554,60555,60556,60557,60558,60568,60572,60582,60596,60609,60612,60632,60666,60684,60692,60699,60717,60729,60755,60786,60795,60797,60807,60837,60872,60879,60887,60900,60910,60920,60933,60970,60972,61005,61021,61023,61045,61048,61057,61060,61088,61156,61188,61260,61265,61267,61271,61300,61321,61327,61331,61336,61356,61357,61358,61359,61389,61398,61449,61499,61501,61505,61583,61604,61647,61756,65009,65021,65022,65023,65024,65025,65026,65027,65037,65038,70004,70014,80517,80672,80701,80703,80707,80711,80713,80715,80722,80730,80735,80736,80738,80741,80789,80837,80847,81007,81014,81061,81062,81063,81064,81065,81066,81211,81212,81213,81215,81216,81265,81267,81294,81306,82951,83211,83213,83223,83226,83232,83242,83244,83265,83400,83401,83402,83403,83404,83405,83406,83407,83408,83409,83429,83430,83431,83432,83433,83434,83435,83436,83442,83447,83463,83494,83531,83593,83594,83595,83600,100546,100640,100677,100843,100879,100957,100991,100992,101218,101390,101707,101835,101836,101837,101953,102061,102100,102223,102224,102225,102226,102363,102385,102427,102622,102727,102814,102858,102892,102893,102921,102922,103004,103041,103043,103299,103300,103509,103524,103541,104035,104082,104084,104099,104217,104264,104308,104338,104351,104355,104358,104360,104418,104437,104439,104652,107546,112234,112305,117922,119079,120023,122724,126739,126740,131611,133255,133257,133258,133786,134190,138830,141104,141233,141698,141736,142149,142820,142823,1000030,1000032,1000163,1000177,1000187,1000210,1000330,1000383,1000450,1000492,1000530,1000557,1000561,1000582,1000610,1000865,1000866,1000867,1000891,1000920,1000964,1000965,1000979,1001098,1001100,1001126,1001181,1001182,1001183,1001184,1001186,1001191,1001248,1001293,1001305,1001320,1001325,1001326,1001343,1001344,1001401,1001435,1001470,1001471,1001472,1001475,1001481,1001483,1001484,1001485,1001578,1001579,1001580,1001610,1001613,1001633,1001658,1001679,1001685,1001752,1001753,1001754,1001763,1001764,1001796,1001797,1001799,1001822,1001855,1001874,1001912,1001913,1001914,1001915,1001916,1001933,1002011,1002041,1002044,1002045,1002046,1002047,1002048,1002049,1002052,1002068,1002106,1002119,1002131,1002153,1002167,1002189,1002197,1002199,1002200,1002207,1002208,1002232,1002243,1002259,1002260,1002280,1002324,1002327,1002328,1002329,1002330,1002331,1002339,1002344,1002371,1002372,1002466,1002467,1002469,1002503,1002504,1002505,1002506,1002513,1002514,1002535,1002552,1002553,1002554,1002557,1002559,1002560,1002562,1002567,1002571,1002585,1002599,1002624,1002637,1002639,1002726,1002730,1002783,1002784,1002787,1002803,1002815,1002817,1002836,1002837,1002838,1003081,1004158,1004370,1004371,1004372,1004573,1004796,1004921,1005160,1006168,1006171,1009057,1009083,1010118,1010336,1010337,1010338,1010339,1010340,1010342,1010343,1010958,1011138,1011300,1011862,1012021,1012288,1013451,1013456,1013604,1013973,1014192,1014194,1014199,1014200,1014738,1014945,1015342,1015511,1015526,1015534,1016371,1016372,1016536,1016832,1016882,1016883,1016884,1016885,1017015,1017424,1017429,1018182,1019229,1019230,1019429,1019464,1020001,1020041,1020237,1020281,1020283,1020289,1020293,1020294,1020608,1020912,1021012,1021013,1021014,1021015,1021016,1021017,1021019,1021020,1021142,1021146,1021267,1021268,1021269,1021279,1021340,1021368,1021392,1021673,1021676,1021776,1021825,1021826,1022638,1022645,1022885,1023025,1023039,1023391,1023408,1023487,1023759,1023760,1023841,1024093,1024099,1024100,1024101,1024102,1024103,1024104,1024197,1024198,1024263,1024596,1024670,1024674,1024821,1024834,1024969,1024971,1025216,1025368,1025460,1026311,1026312,1026397,1026425,1026463,1026854,1026908,1026964,1027206,1027207,1027405,1027406,1027407,1027408,1027409,1027412,1027743,1027744,1027899,1028117,1028250,1028251,1028252,1028253,1028254,1028255,1028257,1028258,1028396,1028540,1028541,1028542,1028543,1028544,1028545,1028647,1028659,1028954,1029111,1029129,1029130,1029131,1029132,1029288,1029291,1029576,1029663,1030311,1030312,1030313,1030314,1030315,1030317,1030318,1030399,1030426,1030553,1030554,1030580,1030615,1030617,1030618,1030621,1030622,1031019,1031093,1031480,1031481,1031482,1031483,1031484,1031486,1031488,1031492,1031613,1031930,1032041,1032194,1032867,1032869,1032910,1032911,1032912,1032913,1033193,1033394,1033478,1033482,1033483,1744932767,1744932768
+403	4,134,150,285,286,287,718,832,847,848,849,850,914,1154,1182,1273,1275,1282,1303,1360,1445,1446,1448,1488,1624,1677,1678,1715,1717,1730,1731,1732,1734,1735,1737,1738,1739,1740,1742,1743,1744,1745,1746,1747,1748,1750,1751,1752,1753,1754,1755,1756,1758,1759,1760,1761,1845,1846,1852,1853,1943,1955,1981,1988,2016,2037,2109,2148,2149,2150,2151,2152,2153,2166,2172,2230,2245,2273,2274,2379,2380,2381,2383,2384,2385,2386,2387,2388,2389,2390,2391,2392,2393,2394,2395,2396,2397,2398,2399,2400,2401,2402,2403,2417,2418,2419,2420,2421,2422,2423,2424,2425,2426,2427,2428,2545,2546,2547,2635,2642,2643,2645,2646,2648,2649,2650,2651,2653,2654,2656,2690,2691,2694,2851,2852,2853,2854,2857,2864,2865,2866,2867,2868,2869,2870,2898,2906,2910,2965,2966,2967,2968,2977,2978,2979,2980,2989,2990,2991,2992,3045,3047,3048,3049,3053,3151,3166,3211,3212,3213,3214,3228,3231,3247,3273,3279,3280,3281,3282,3283,3302,3303,3304,3305,3306,3330,3332,3341,3416,3437,3447,3458,3469,3471,3472,3473,3474,3480,3481,3482,3483,3484,3485,3522,3526,3527,3529,3536,3559,3733,3751,3758,3765,3808,3809,3810,3812,3813,3814,3815,3835,3836,3837,3840,3841,3842,3843,3844,3845,3846,3847,3891,3894,3983,3992,3993,3994,3996,3997,3998,3999,4000,4001,4002,4004,4005,4006,4007,4008,4009,4010,4012,4013,4014,4015,4071,4072,4073,4074,4075,4076,4077,4078,4079,4080,4082,4083,4084,4118,4123,4132,4136,4138,4438,4443,4448,4464,4465,4478,4508,4534,4653,4659,4669,4676,4678,4681,4694,4697,4705,4707,4712,4717,4725,4727,4728,4733,4741,4745,4800,4816,4833,4835,4910,4913,4917,4922,4935,4946,4969,4972,5312,5320,5328,5399,5425,5589,5592,5750,5755,5819,5822,5941,5943,5944,6040,6061,6063,6084,6087,6177,6180,6188,6189,6195,6200,6336,6337,6350,6386,6387,6388,6389,6402,6403,6404,6411,6412,6413,6423,6425,6426,6459,6460,6481,6502,6506,6507,6509,6510,6545,6546,6547,6548,6550,6551,6573,6574,6576,6577,6578,6579,6580,6590,6591,6592,6594,6595,6596,6597,6627,6642,6665,6666,6671,6675,6686,6721,6722,6730,6731,6733,6742,6747,6773,6792,6793,6906,6907,6971,6972,6973,6974,7003,7107,7129,7130,7132,7133,7229,7336,7416,7417,7418,7420,7421,7422,7423,7424,7454,7455,7456,7457,7458,7459,7461,7462,7486,7487,7488,7489,7490,7491,7493,7494,7538,7539,7540,7541,7542,7543,7545,7546,7606,7688,7718,7719,7724,7759,7913,7914,7915,7916,7917,7920,7924,7925,7929,7931,7932,7963,8125,8126,8128,8129,8130,8131,8132,8133,8185,8187,8189,8191,8198,8203,8204,8205,8206,8207,8208,8209,8264,8265,8267,8268,8269,8270,8271,8272,8302,8303,8305,8306,8307,8308,8309,8310,8347,8367,8748,8751,8752,9366,9388,9396,9405,9409,9411,9430,9435,9445,9469,9510,9535,9599,9625,9638,9650,9663,9666,9758,9759,9760,9762,9763,9765,9783,9784,9785,9787,9788,9789,9810,9811,9813,9814,9815,9817,9818,9836,9837,9839,9840,9841,9842,9864,9865,9866,9868,9869,9870,9871,9872,9895,9896,9897,9900,9901,9902,9903,9904,9926,9927,9928,9930,9931,9932,9933,9934,9956,9957,9960,9961,9962,9963,9964,9965,10076,10077,10080,10081,10082,10083,10084,10085,10118,10119,10121,10122,10123,10124,10125,10126,10154,10155,10156,10157,10160,10161,10162,10163,10191,10192,10193,10196,10197,10198,10199,10200,10229,10230,10232,10233,10234,10235,10236,10237,10265,10266,10268,10269,10270,10272,10273,10274,10328,10329,10330,10331,10332,10333,10358,10407,10408,10409,10421,10423,10542,10584,10631,10632,10635,10656,10658,10701,10706,10743,10764,10768,10784,10786,10833,10846,11124,11194,11229,11606,11627,11679,11722,11726,11728,11729,11730,11731,11749,11765,11783,11814,11820,11842,11849,11852,11861,11867,11882,11913,11918,11926,12018,12049,12051,12105,12108,12112,12257,12258,12415,12416,12417,12418,12419,12420,12549,12588,12615,12616,12617,12624,12632,12634,12636,12641,12903,12945,12953,12964,12978,12982,12994,13010,13012,13090,13123,13124,13125,13126,13127,13128,13129,13130,13131,13132,13133,13134,13135,13179,13199,13211,13244,13255,13260,13284,13344,13359,13383,13387,13402,13528,13532,13538,13950,13963,13967,13969,14147,14522,14536,14548,14551,14611,14612,14614,14615,14616,14722,14723,14725,14726,14727,14728,14730,14742,14743,14744,14746,14747,14748,14749,14750,14751,14753,14754,14755,14756,14757,14758,14759,14760,14761,14762,14764,14765,14766,14767,14768,14769,14770,14772,14773,14774,14775,14776,14778,14779,14782,14783,14784,14785,14786,14787,14788,14789,14792,14793,14794,14795,14796,14797,14798,14799,14802,14803,14804,14805,14806,14807,14808,14809,14810,14811,14814,14815,14816,14817,15045,15046,15047,15048,15049,15050,15051,15052,15076,15077,15078,15079,15080,15081,15082,15141,15203,15400,15402,15404,15406,15451,15459,15463,15470,15472,15473,15474,15476,15477,15479,15480,15481,15482,15484,15485,15487,15488,15489,15491,15492,15493,15495,15496,15497,15498,15499,15500,15502,15503,15505,15506,15507,15509,15510,15511,15513,15514,15515,15516,15517,15518,15520,15521,15523,15524,15525,15527,15528,15529,15531,15532,15533,15534,15535,15536,15538,15539,15540,15541,15542,15544,15545,15546,15548,15549,15550,15551,15553,15554,15555,15556,15557,15558,15560,15561,15562,15565,15566,15567,15570,15571,15572,15573,15574,15575,15576,15577,15578,15580,15581,15582,15583,15588,15589,15590,15591,15593,15595,15596,15597,15598,15599,15600,15601,15602,15605,15606,15607,15608,15609,15610,15612,15613,15614,15615,15616,15617,15619,15620,15622,15623,15625,15626,15627,15628,15629,15630,15631,15634,15635,15636,15637,15638,15639,15640,15641,15642,15644,15645,15646,15647,15649,15650,15651,15653,15654,15655,15656,15658,15659,15660,15662,15663,15664,15665,15666,15668,15669,15670,15672,15673,15674,15676,15677,15678,15679,15680,15682,15683,15684,15685,15686,15694,15698,15787,15796,15813,15823,15827,15859,16400,16401,16402,16403,16425,16426,16427,16428,16461,16462,16463,16464,16465,16466,16467,16468,16517,16518,16519,16520,16521,16522,16523,16524,16525,16526,16527,16528,16529,16530,16531,16532,16565,16566,16567,16568,16569,16570,16571,16572,16573,16574,16575,16576,16577,16578,16579,16580,16664,16666,16667,16668,16669,16670,16671,16672,16673,16674,16675,16676,16677,16678,16679,16680,16681,16793,16794,16837,16838,16839,16840,16841,16842,16843,16844,16845,16846,16847,16848,16849,16850,16851,16852,16935,16936,16937,16938,16939,16940,16941,16942,16943,16944,16945,16946,16947,16948,16949,16950,16978,16984,16986,16988,16989,17006,17007,17714,17736,17754,17767,17769,17777,18047,18104,18296,18304,18318,18319,18320,18349,18367,18378,18379,18393,18394,18421,18432,18448,18449,18458,18479,18494,18508,18524,18527,18530,18546,18612,18676,18686,18694,18711,18721,18742,18807,18812,18817,18829,18870,19043,19048,19088,19092,19111,19125,19128,19143,19144,19157,19373,19380,19393,19401,19433,19509,19582,19583,19584,19690,19691,19692,19828,19829,19830,19831,19832,19833,19875,19887,19904,19919,20043,20044,20050,20051,20055,20056,20088,20089,20091,20092,20108,20111,20118,20119,20121,20122,20126,20129,20134,20150,20151,20153,20154,20155,20156,20158,20178,20182,20195,20196,20198,20199,20200,20202,20203,20207,20210,20215,20257,20260,20262,20295,20296,20369,20380,20476,20477,20478,20479,20480,20481,20617,20621,20629,20638,20656,20659,20668,20670,20680,20684,20701,20702,20712,20713,21312,21320,21365,21366,21367,21368,21370,21372,21373,21374,21375,21376,21454,21463,21476,21480,21482,21487,21497,21502,21530,21584,21588,21599,21607,21612,21624,21626,21651,21668,21684,21699,21705,21804,21890,22010,22011,22013,22015,22016,22017,22060,22061,22095,22096,22097,22098,22099,22100,22101,22102,22191,22194,22195,22207,22212,22232,22240,22242,22343,22410,22436,22437,22438,22439,22440,22441,22442,22443,22464,22465,22466,22467,22468,22469,22470,22471,22664,22665,22666,22673,22676,22690,22702,22715,22748,22843,22857,22862,22867,22874,22875,22876,22887,22967,23033,23082,23088,23092,23170,23251,23252,23259,23260,23278,23279,23292,23293,23306,23307,23663,23664,23665,33022,33030,33040,33043,33126,33131,33137,33180,33181,33194,33199,33353,33362,33440,33441,33442,33443,33444,33445,33446,33447,33448,33449,33450,33451,33452,33453,33454,33455,33456,33457,33476,33477,33478,33479,33480,33481,33482,33483,33484,33485,33486,33487,33488,33489,33490,33491,33492,33493,33494,33495,33496,33497,33498,33499,33500,33501,33502,33503,33504,33505,33506,33507,33508,33509,33510,33511,33512,33513,33514,33515,33516,33517,33518,33519,33520,33521,33522,33523,33524,33525,33526,33527,33528,33529,33716,33717,33718,33719,33720,33721,33722,33723,33724,33725,33726,33727,33728,33729,33730,33731,33732,33733,33874,33973,35010,35011,41014,41021,41045,41049,41054,41075,41107,41113,41115,41126,41148,41154,41182,41188,41192,41567,41568,41574,41709,41715,41719,41726,41727,41787,41816,41828,41833,41842,41916,41947,41952,41955,41959,41966,42074,42255,42264,42269,42323,42340,42372,42376,46600,47120,47121,47122,47123,47124,47125,47126,47127,47128,47129,47130,47131,47132,47133,47134,47135,47136,47137,47138,47139,47140,47141,47142,47143,47144,47145,47146,47147,47148,47149,47150,47151,50191,50420,50421,50422,50423,50424,50425,51741,51749,51765,51785,51786,51825,51827,51851,51877,51881,51886,51888,55019,55025,55039,55054,55062,55083,55086,55102,55117,55122,55179,55278,55280,55281,55369,55386,55499,58002,58021,58030,58032,58040,58045,58057,58065,58070,58075,58103,58119,58124,58148,58157,58166,58170,58184,58189,58197,58203,58219,58243,58252,58272,58280,58287,58293,58295,58296,60007,60008,60009,60118,60180,60213,60220,60275,60277,60284,60350,60351,60352,60353,60354,60355,60356,60357,60388,60407,60428,60481,60503,60529,60563,60566,60573,60574,60575,60576,60577,60578,60579,60580,60581,60591,60608,60615,60636,60659,60678,60691,60694,60727,60746,60747,60748,60749,60750,60751,60765,60774,60784,60792,60865,60880,60888,60901,60927,60931,60934,60946,60975,61013,61017,61024,61041,61050,61053,61054,61266,61272,61273,61274,61275,61279,61304,61306,61320,61325,61355,61384,61399,61481,61487,61497,61580,61609,61620,61727,61758,65000,65001,65002,65006,65015,65019,65036,65039,70006,80522,80523,80524,80622,80624,80704,80706,80710,80714,80717,80721,80802,80803,81005,81019,81217,81264,81330,81402,82952,83216,83228,83260,83455,83565,83586,84604,100468,100522,100523,100727,100873,100953,101001,101003,101069,101162,101408,101446,101447,101449,101450,101451,101476,101487,101488,101571,101640,101675,101676,101833,101834,101950,102128,102172,102201,102202,102204,102205,102206,102207,102208,102457,102458,102461,102464,102465,102466,102467,102468,102519,102520,102523,102578,102590,102591,102592,102593,102595,102682,102724,102758,102841,102876,102885,102969,102971,103023,103024,103025,103026,103027,103117,103130,103375,103453,103784,103865,103933,103990,103991,104000,104001,104002,104004,104006,104087,104114,104260,104262,104385,104386,104398,104422,104535,104546,104554,104643,106770,115407,117047,117095,117662,117663,117664,123877,125458,125536,126782,126862,126864,127735,129629,129630,129631,129642,131012,131013,131014,131016,131017,131023,131194,131843,132053,134081,135202,137523,137548,138115,138721,139964,139966,139967,139968,140761,141230,142306,142307,142308,142311,142323,1000171,1000227,1000247,1000249,1000262,1000269,1000275,1000321,1000322,1000323,1000343,1000425,1000496,1000498,1000501,1000518,1000644,1000645,1000715,1000716,1000718,1000719,1000758,1000759,1000760,1000768,1000794,1000845,1000858,1000926,1000938,1000950,1000980,1000989,1001068,1001103,1001104,1001138,1001146,1001166,1001208,1001225,1001307,1001339,1001347,1001426,1001428,1001436,1001437,1001438,1001439,1001440,1001507,1001511,1001512,1001513,1001515,1001541,1001542,1001543,1001547,1001548,1001571,1001596,1001597,1001641,1001642,1001673,1001675,1001676,1001677,1001678,1001681,1001694,1001732,1001737,1001809,1001835,1001836,1001846,1001865,1001899,1001906,1001907,1001954,1001971,1001992,1002069,1002091,1002093,1002094,1002095,1002114,1002115,1002158,1002173,1002174,1002175,1002176,1002177,1002178,1002229,1002250,1002258,1002268,1002272,1002296,1002317,1002333,1002334,1002343,1002352,1002353,1002418,1002419,1002420,1002421,1002424,1002428,1002442,1002445,1002446,1002447,1002450,1002451,1002456,1002457,1002458,1002486,1002487,1002502,1002507,1002508,1002509,1002525,1002533,1002534,1002538,1002539,1002540,1002541,1002542,1002566,1002577,1002578,1002579,1002580,1002583,1002592,1002593,1002594,1002595,1002597,1002611,1002620,1002621,1002622,1002623,1002625,1002652,1002653,1002655,1002657,1002678,1002679,1002681,1002683,1002692,1002721,1002722,1002728,1002729,1002732,1002767,1002768,1002806,1002807,1002808,1002810,1003407,1003408,1004159,1004161,1004162,1005694,1005874,1006259,1006403,1006404,1006405,1006450,1006451,1008759,1008789,1009266,1009874,1010589,1010591,1010592,1010595,1010872,1011061,1011065,1011687,1011688,1011899,1011915,1012123,1012176,1012354,1012394,1012599,1012777,1012906,1014300,1014704,1014706,1015179,1015183,1015533,1015861,1016879,1017122,1017402,1017680,1018319,1018590,1019317,1019323,1019866,1020167,1020387,1020660,1021085,1021103,1021516,1021569,1021784,1021786,1021787,1022273,1022379,1022390,1022392,1022393,1022397,1022454,1022552,1022608,1022640,1022695,1022696,1022935,1022936,1022974,1023287,1023393,1023395,1023648,1023650,1023672,1023736,1023737,1023738,1023739,1023740,1023749,1023753,1023758,1023856,1023917,1024066,1024074,1024083,1024255,1024350,1024351,1024352,1024643,1024645,1024681,1024682,1024690,1024704,1024973,1024974,1025057,1025427,1025752,1025753,1025796,1025985,1025986,1026177,1026178,1026179,1026180,1026195,1026196,1026257,1026262,1026277,1026278,1026366,1026462,1026634,1026635,1026769,1026779,1026780,1026781,1026782,1026970,1026995,1026996,1027002,1027146,1027283,1027330,1027348,1027547,1027761,1028206,1028207,1028379,1028395,1028609,1029289,1029415,1029458,1029459,1029460,1029542,1029762,1029795,1029797,1029798,1029884,1029888,1029889,1029892,1029893,1029945,1029960,1030073,1030323,1030324,1030328,1030424,1030425,1030620,1030624,1030642,1030720,1030809,1030810,1031195,1031738,1031969,1031973,1032286,1032623,1032624,1032868,1032979,1032984,1033011,1033013,1033035,1033259,1033260,1033261,1033262,1033263,1033308,1033309,1033393,1033395,1033398,1034197,1034392,1034651,1034652,1678723027,1678728561,1678728563,1678728577,1678728579,1678739772,1678744208,1678747179
+404	3243,3244,3245,3246,7918,7919,7921,7922,7926,7927,7928,7930,7933,7934,7935,7936,7937,7938,7939,8080,8081,8082,8083,8084,8085,8086,8088,8089,8090,8091,8092,8093,8094,8137,8138,8139,8140,8141,8142,8143,8144,8156,8157,8158,8159,8160,8161,8162,8163,8273,8274,8276,8277,8278,8279,8280,8281,8311,8312,8314,8315,8316,8317,8318,8319,8755,9285,9286,9287,9288,9289,9290,9291,9292,9387,9394,9410,9432,9476,9531,9637,9640,9646,9656,9662,9664,9966,9967,9968,9969,9970,9971,9972,9973,10086,10087,10088,10089,10090,10091,10092,10094,10127,10128,10129,10130,10131,10132,10133,10134,10164,10165,10166,10167,10168,10169,10170,10171,10201,10202,10203,10205,10206,10207,10208,10209,10238,10239,10240,10241,10242,10243,10244,10245,10275,10276,10277,10278,10279,10280,10281,10282,10368,10369,10370,10371,10372,10373,10374,10375,10376,10377,10378,10379,10380,10381,10382,10383,10384,10385,10386,10387,10388,10389,10390,10391,10633,10707,10740,10746,10749,10763,10775,10788,10798,10845,11195,11604,11605,11632,11633,11678,11703,11745,11746,11767,11787,11802,11872,11889,11910,11919,11927,12021,12106,12111,12115,12405,12406,12408,12409,12410,12414,12422,12424,12425,12426,12427,12428,12429,12550,12555,12557,12610,12611,12612,12613,12614,12618,12619,12620,12625,12628,12631,12633,12637,12639,12640,12895,12935,12936,12952,12970,13066,13067,13068,13070,13071,13072,13073,13074,13075,13076,13077,13142,13145,13162,13166,13168,13259,13381,13384,13394,13400,13405,13498,13502,13527,13533,13539,13951,13955,13959,14525,14537,14549,14552,14554,14620,14621,14622,14623,14624,14821,14826,14827,14828,14829,14830,14831,14832,14833,14834,14835,14838,14839,14840,14841,14843,14844,14846,14847,14848,14849,14850,14851,14853,14854,14855,14856,14857,14858,14859,14860,14861,14862,14863,14864,14865,14866,14867,14868,14869,14895,14896,14897,14898,14899,14900,14901,14903,14904,14905,14906,14907,14908,14909,14910,14911,14913,14914,14915,14917,14918,14919,14920,14921,14922,14923,14924,14925,14926,14927,14928,14929,14931,14932,14933,14934,14935,14936,14937,14938,14939,14940,14941,14942,14943,14944,14945,14946,14948,14949,14950,14951,14952,14953,14955,14956,14957,14958,14959,14960,14961,14962,14963,14965,14966,14967,14968,14969,14970,14971,14972,14974,14975,14976,14977,14978,14979,14980,14981,14983,15413,15709,15795,15797,15860,16026,16027,16028,16029,16030,16031,16033,16035,16038,16404,16405,16406,16407,16409,16410,16411,16412,16429,16430,16431,16432,16433,16434,16435,16436,16469,16470,16471,16472,16473,16474,16475,16476,16477,16478,16479,16480,16481,16482,16483,16484,16509,16510,16511,16512,16513,16514,16515,16516,16541,16542,16543,16544,16545,16546,16547,16548,16722,16723,16724,16725,16726,16727,16728,16729,16730,16731,16732,16733,16734,16735,16736,16737,16853,16854,16855,16856,16857,16858,16859,16860,16861,16862,16863,16864,16865,16866,16867,16868,16951,16952,16953,16954,16955,16956,16957,16958,16959,16960,16961,16962,16963,16964,16965,16966,17013,17014,17688,17711,17734,17746,17770,17779,18305,18312,18313,18326,18351,18366,18380,18383,18384,18429,18430,18445,18447,18459,18480,18493,18503,18521,18529,18533,18547,18690,18692,18702,18712,18718,18722,18739,18741,18754,18806,18824,18861,19037,19051,19057,19087,19091,19112,19117,19124,19126,19137,19148,19164,19372,19387,19392,19394,19402,19578,19580,19581,19693,19694,19695,19822,19823,19824,19825,19826,19827,19855,19878,19894,19913,20039,20041,20042,20048,20049,20057,20058,20106,20107,20109,20110,20124,20125,20127,20128,20177,20179,20180,20181,20183,20184,20185,20204,20205,20206,20208,20209,20211,20212,20213,20239,20240,20242,20246,20247,20249,20251,20252,20263,20264,20265,20266,20281,20282,20284,20286,20287,20289,20291,20292,20517,20521,20549,20550,20551,20616,20619,20630,20637,20639,20640,20650,20653,20662,20671,20673,20683,20687,20699,20700,20710,20711,21184,21316,21322,21329,21330,21331,21332,21333,21387,21388,21389,21390,21391,21453,21457,21460,21475,21479,21481,21486,21490,21495,21503,21581,21587,21598,21606,21618,21623,21639,21652,21667,21674,21683,21688,21691,21692,21704,21706,21803,21805,21814,21889,21994,21995,21996,21997,21998,21999,22000,22001,22086,22087,22088,22089,22090,22091,22092,22093,22196,22197,22205,22223,22270,22328,22385,22411,22416,22417,22418,22419,22420,22421,22422,22423,22424,22425,22426,22427,22428,22429,22430,22431,22651,22669,22670,22671,22672,22699,22714,22753,22762,22763,22764,22858,22868,22872,22873,22936,22940,23000,23019,23034,23068,23072,23078,23087,23090,23219,23243,23244,23272,23273,23274,23275,23276,23277,23286,23287,23300,23301,23314,23315,23666,23667,23668,33080,33125,33208,33210,33354,33361,33404,33405,33406,33407,33408,33409,33410,33411,33412,33413,33414,33415,33416,33417,33418,33419,33420,33421,33584,33585,33586,33587,33588,33589,33590,33591,33592,33593,33594,33595,33596,33597,33598,33599,33600,33601,33602,33603,33604,33605,33606,33607,33608,33609,33610,33611,33612,33613,33614,33615,33616,33617,33618,33619,33680,33681,33682,33683,33684,33685,33686,33687,33688,33689,33690,33691,33692,33693,33694,33695,33696,33697,33872,35009,35999,41296,41997,42252,42339,42370,42373,42384,47000,47001,47002,47003,47004,47005,47006,47007,47008,47009,47010,47011,47012,47013,47014,47015,47016,47017,47018,47019,47020,47021,47022,47023,47024,47025,47026,47027,47028,47029,47030,47031,47240,47241,47242,47243,47244,47245,47246,47247,47248,47249,47250,47251,47252,47253,47254,47255,50188,50418,50428,51761,51769,51770,51771,51772,51773,51774,51775,55029,55034,55058,55088,55099,55108,55113,55181,55182,55282,55283,55351,55356,55480,55500,55506,58092,58210,58215,58220,58223,58228,58255,60117,60209,60221,60224,60269,60274,60285,60287,60288,60289,60290,60291,60292,60316,60358,60359,60360,60361,60362,60363,60364,60365,60395,60405,60426,60429,60432,60433,60434,60435,60437,60438,60451,60562,60567,60610,60625,60673,60700,60730,60736,60791,60799,60883,60904,60908,60928,60974,61003,61007,61036,61037,61038,61047,61058,61062,61244,61246,61253,61257,61287,61290,61291,61313,61324,61348,61364,61365,61366,61367,61376,61377,61378,61379,61513,61570,61591,61602,61648,61649,65007,65014,80509,81123,81131,81262,83410,83411,83412,83413,83414,83415,83417,83601,83602,83603,83604,83606,83607,83608,101065,101468,101477,101793,102122,102125,102130,102131,102134,102179,102180,102314,102536,102537,102540,102666,102837,102947,103037,103038,103079,103136,103138,103145,103149,103348,103456,103702,103992,104062,104070,104096,104098,104100,104143,104144,104265,104266,104272,104273,104275,104278,104301,104305,104366,104421,104423,104425,104472,104483,104484,104485,104486,104487,104488,104490,104491,104504,104505,104506,104508,104522,104545,104560,104563,106980,110277,112923,116323,117090,117863,121989,121990,123062,123145,123146,123407,125797,128092,128247,129082,131739,131740,131741,131742,131743,131745,131746,132035,134185,134188,134208,134534,135576,135583,136421,136879,139211,140072,140073,141103,141552,142001,142688,142765,1000005,1000045,1000046,1000047,1000048,1000049,1000050,1000084,1000303,1000412,1000442,1000511,1000550,1000649,1000786,1000807,1000873,1000874,1000927,1000928,1000929,1000930,1000931,1000934,1000935,1000940,1000941,1000978,1000987,1000988,1000990,1000991,1000993,1000994,1001030,1001131,1001198,1001329,1001356,1001357,1001358,1001359,1001360,1001385,1001473,1001517,1001531,1001540,1001662,1001663,1001693,1001777,1001778,1001818,1001909,1001911,1001979,1001988,1001993,1001994,1001999,1002000,1002001,1002076,1002077,1002108,1002109,1002214,1002215,1002253,1002291,1002292,1002315,1002316,1002322,1002336,1002342,1002354,1002355,1002356,1002399,1002411,1002412,1002413,1002423,1002425,1002426,1002427,1002463,1002464,1002470,1002471,1002512,1002588,1002601,1002602,1002605,1002608,1002609,1002610,1002618,1002658,1002661,1002669,1002736,1002811,1002823,1002831,1003483,1003484,1003720,1004633,1004634,1004636,1004640,1004641,1004776,1005077,1005234,1005235,1005236,1005237,1005238,1005239,1005241,1005448,1005497,1005873,1005875,1005876,1005877,1005878,1006464,1006969,1007013,1007014,1007015,1007016,1007614,1007746,1007937,1008128,1008233,1009551,1009585,1009982,1010122,1010135,1010137,1010606,1011149,1011241,1011242,1011243,1011244,1012583,1013289,1013569,1013570,1013571,1013572,1013967,1014236,1014242,1014724,1015442,1015450,1015452,1015453,1015454,1016117,1016257,1016740,1016923,1016929,1017013,1017016,1017831,1018316,1018317,1018318,1018320,1018321,1018323,1018665,1018666,1018667,1018773,1019183,1019456,1019457,1019607,1019778,1019879,1021139,1021310,1021840,1022639,1022643,1022843,1022844,1023148,1023188,1023285,1023289,1023290,1023312,1023344,1023353,1023639,1023641,1023989,1024624,1024724,1025053,1025054,1025055,1025056,1025065,1025066,1025217,1025218,1025219,1025449,1025548,1025660,1025764,1025806,1025807,1025808,1025883,1026018,1026396,1026659,1026822,1026829,1026993,1027039,1027045,1027084,1027121,1027246,1027450,1027451,1027452,1027651,1027653,1027708,1027721,1027722,1027867,1027868,1028162,1028163,1028164,1028166,1028167,1028213,1028214,1028215,1028216,1028289,1028290,1028291,1028292,1028360,1028361,1028380,1028381,1028382,1028383,1028384,1028386,1028421,1028605,1028606,1029290,1029439,1029440,1029448,1029449,1029450,1029451,1029452,1029453,1029796,1029849,1029850,1029875,1030009,1030010,1030027,1030478,1030581,1030582,1030583,1030752,1031261,1031454,1031489,1031490,1031491,1031542,1031544,1031626,1031736,1031737,1031934,1031999,1032000,1032284,1032285,1032287,1032288,1032289,1032290,1032293,1032457,1032463,1032794,1032795,1032796,1032797,1032798,1032828,1032982,1032983,1032985,1032986,1032987,1032989,1032990,1033135,1033190,1033310,1033311,1033312,1033314,1033315,1033490,1033670,1033766,1034089,1034092,1034099,1677849692,1677858479,1677861672,1677861673,1677864365,1678723073,1678723074,1678725083,1678725084,1678728435,1678731735,1678732206,1678734889,1678741151,1678741207
+406	143,157,876,1166,1167,1168,1169,1193,1200,1201,1202,1203,1204,1276,1438,1547,1557,1957,1961,1979,1984,1985,2021,2040,2051,2052,2053,2129,2133,2210,2211,2212,2213,2214,2215,2216,2217,2219,2220,2221,2222,2249,2362,2376,2377,2441,2442,2443,2444,2445,2446,2448,2451,2900,2916,3160,3276,3450,3648,3649,3650,3651,3652,3653,3654,3655,3656,3743,3761,3763,3816,3817,3986,3987,3988,3989,3990,3991,4064,4065,4066,4067,4068,4069,4070,4115,4129,4263,4290,4444,4477,4507,4652,4820,4821,4822,4911,4937,4967,4975,5094,5302,5325,5357,5395,5443,5593,5940,6078,6176,6187,6203,6223,6254,6320,6380,6383,6400,6434,6447,6559,6560,6571,6572,6598,6599,6630,6676,6694,6725,6746,6828,6970,7002,7108,7109,7120,7188,7330,7331,7463,7465,7495,7496,7536,7537,7726,7747,7748,7787,8134,8135,8275,8282,8313,8320,9403,9404,9444,9458,9522,9607,9643,9661,9706,9753,9764,9778,9790,9804,9816,9830,9843,9858,9873,9899,9918,9935,9958,9974,10078,10093,10158,10195,10204,10271,10362,10363,10364,10365,10366,10367,10686,10767,10835,11041,11199,11200,11201,11585,11586,11587,11589,11631,11785,11915,12452,12453,12454,12456,12602,12893,12931,12932,12933,12980,12981,12995,12997,13079,13081,13082,13083,13205,13243,13245,13254,13318,13319,13375,13529,13628,13629,13630,13814,13922,14002,14393,14528,14607,14608,14729,14777,14780,14790,14800,14812,14825,14842,14852,14902,14912,14916,14930,14947,14954,14964,14973,14982,15006,15014,15113,15123,15133,15145,15207,15298,15307,15332,15342,15352,15367,15466,15478,15486,15494,15504,15512,15522,15530,15543,15552,15563,15569,15584,15592,15604,15618,15621,15633,15648,15657,15667,15675,15687,15695,15865,15887,15890,15891,15892,15893,15894,15895,15943,15990,15991,16660,16788,16998,17066,17106,17183,17184,17185,17186,17187,17188,17189,17190,17192,17482,17508,17718,18166,18168,18303,18342,18352,18485,18499,18535,18673,18696,18756,18825,18826,19321,19348,19349,19763,19862,19915,20502,20688,21269,21485,21549,21572,21610,22198,22336,22818,22819,23043,23075,23139,23238,23356,25818,33046,33073,33135,33155,33197,33871,33885,33906,40003,41034,41043,41047,41136,41670,41721,41839,41964,42361,50307,50315,50378,50379,50417,50528,50628,51042,51264,51796,55023,55090,55121,55349,55498,55514,58034,58046,58102,58143,58158,58233,58242,58276,60234,60393,60523,60611,60726,60819,60844,60950,61009,61028,61276,61314,61386,80746,101005,101037,102129,102556,102970,103001,103184,103886,104016,104054,104182,104288,104438,104548,109513,112393,123498,125461,128241,133166,136429,136469,1000310,1000483,1001249,1001327,1001636,1001646,1001898,1002072,1002111,1002297,1002461,1002473,1002485,1002613,1002665,1002684,1002690,1011681,1011901,1011997,1012873,1013512,1013940,1014889,1017018,1018326,1019338,1020630,1021790,1022432,1023291,1023343,1023541,1025133,1025260,1025879,1025886,1026587,1026664,1026809,1027005,1027456,1027613,1028387,1028448,1029454,1031611,1031741,1032008,1032491,1033264,1033396,1033487,1033768,1678734473
 ]]
 -- Item IDs whose slot isn't known here (Atlas-CFM loot tables, item set pieces): the addon asks the
 -- game about them. One per line: itemID<TAB>name (may be empty).
 DmorphOcto_ItemPending = [[
-103	
-124	Plans: Enchanted Thorium Belt Buckle
-132	Plans: Obsidian Belt Buckle
-135	Recipe: Honeycomb Delight
-2189	Serpent Scale Mantle
-2190	Snakeswarm Robe
-23100	Idol of Fluidity
-23800	Violet Feral Raptor
-25000	Bindings of Might
-25001	Girdle of Might
-25002	Handguards of Might
-25003	Greaves of Might
-25004	Shoulderblades of Might
-25005	Legguards of Might
-25006	Chestpiece of Might
-25007	Faceguard of Might
-25008	Bindings of Wrath
-25009	Girdle of Wrath
-25010	Handguards of Wrath
-25011	Greaves of Wrath
-25012	Shoulderblades of Wrath
-25013	Legguards of Wrath
-25014	Chestpiece of Wrath
-25015	Greathelm of Wrath
-25016	Lawbringer Bindings
-25017	Lawbringer Girlde
-25018	Lawbringer Gloves
-25019	Lawbringer Boots
-25020	Lawbringer Spaulders
-25021	Lawbringer Legplates
-25022	Lawbringer Chestguard
-25023	Lawbringer Helm
-25024	Righteous Bindings
-25025	Righteous Girlde
-25026	Righteous Handguards
-25027	Righteous Boots
-25028	Righteous Shoulderplates
-25029	Righteous Legplates
-25030	Righteous Chestguard
-25031	Righteous Helm
-25032	Judgement Bindings
-25033	Judgement Belt
-25034	Judgement Gauntlets
-25035	Judgement Sabatons
-25036	Judgement Spaulders
-25037	Judgement Legplates
-25038	Judgement Breastplate
-25039	Judgement Crown 1*
-25040	Earthfury Bracers
-25041	Earthfury Belt
-25042	Earthfury Gauntlets
-25043	Earthfury Boots
-25044	Earthfury Epaulets
-25045	Earthfury Legguards
-25046	Earthfury Vestments
-25047	Earthfury Helmet
-25048	Cataclysm Bracers
-25049	Cataclysm Belt
-25050	Cataclysm Gauntlets
-25051	Cataclysm Boots
-25052	Cataclysm Epaulets
-25053	Cataclysm Legguards
-25054	Cataclysm Vestments
-25055	Cataclysm Helmet
-25056	Bracers of Ten Storms
-25057	Belt of Ten Storms
-25058	Gauntlets of Ten Storms
-25059	Greaves of Ten Storms
-25060	Epaulets of Ten Storms
-25061	Kilt of Ten Storms
-25062	Breastplate of Ten Storms
-25063	Helmet of Ten Stones
-25064	Stonefury Armguards
-25065	Stonefury Belt
-25066	Stonefury Gauntlets
-25067	Stonefury Greaves
-25068	Stonefury Shoulderplates
-25069	Stonefury Kilt 1*
-25070	Stonefury Chestguard
-25071	Stonefury Helmet
-25072	Giantstalker's Bracers
-25073	Giantstalker's Belt
-25074	Giantstalker's Gloves
-25075	Giantstalker's Boots
-25076	Giantstalker's Epaulets
-25077	Giantstalker's Leggings
-25078	Giantstalker's Breastplate
-25079	Giantstalker's Helmet
-25080	Dragonstalker's Bracers
-25081	Dragonstalker's Belt
-25082	Dragonstalker's Gauntlets
-25083	Dragonstalker's Greaves
-25084	Dragonstalker's Spaulders
-25085	Dragonstalker's Legguards
-25086	Dragonstalker's Chestpiece
-25087	Dragonstalker's Helm
-25088	Cenarion Bracers
-25089	Cenarion Belt
-25090	Cenarion Handgaurds
-25091	Cenarion Boots
-25092	Cenarion Spaulders
-25093	Cenarion Leggings
-25094	Cenarion Vestments
-25095	Cenarion Horns
-25096	Talonclaw Bracers
-25097	Talonclaw Belt
-25098	Talonclaw Gloves
-25099	Talonclaw Sabatons
-25100	Talonclaw Spaulders
-25101	Talonclaw Leggings
-25102	Talonclaw Vestments
-25103	Talonclaw Helm 1*
-25104	Ursoc Armguards
-25105	Ursoc Belt
-25106	Ursoc Gauntlets
-25107	Ursoc Greaves
-25108	Ursoc Shoulderguards
-25109	Ursoc Legguards 1*
-25110	Ursoc Raiments
-25111	Ursoc Helm
-25112	Stormrage Bracers
-25113	Stormrage Belt
-25114	Stormrage Handguards
-25115	Stormrage Boots
-25116	Stormrage Pauldrons
-25117	Stormrage Legguards
-25118	Stormrage Chestguard
-25119	Stormrage Cover
-25120	Nightslayer Bracelets
-25121	Nightslayer Belt
-25122	Nightslayer Gloves
-25123	Nightslayer Boots
-25124	Nightslayer Shoulder Pads
-25125	Nightslayer Pants
-25126	Nightslayer Chestpiece
-25127	Nightslayer Cover
-25128	Bloodfang Bracers
-25129	Bloodfang Belt
-25130	Bloodfang Gloves
-25131	Bloodfang Boots
-25132	Bloodfang Spaulders
-25133	Bloodfang Pants
-25134	Bloodfang Chestpiece
-25135	Bloodfang Hood
-25136	Arcanist Bindings
-25137	Arcanist Belt
-25138	Arcanist Gloves
-25139	Arcanist Slippers
-25140	Arcanist Mantle
-25141	Arcanist Leggings
-25142	Arcanist Robes
-25143	Arcanist Crown
-25144	Netherwind Bindings
-25145	Netherwind Belt
-25146	Netherwind Gloves
-25147	Netherwind Boots
-25148	Netherwind Mantle
-25149	Netherwind Pants
-25150	Netherwind Robes
-25151	Netherwind Crown
-25152	Felheart Bracers
-25153	Felheart Belt
-25154	Felheart Gloves
-25155	Felheart Slippers
-25156	Felheart Shoulder Pads
-25157	Felheart Pants
-25158	Felheart Robes
-25159	Felheart Horns
-25160	Nemesis Bracers
-25161	Nemesis Belt
-25162	Nemesis Gloves
-25163	Nemesis Boots
-25164	Nemesis Spaulders
-25165	Nemesis Leggings
-25166	Nemesis Robes
-25167	Nemesis Skullcap
-25168	Vambraces of Prophecy
-25169	Girdle of Prophecy
-25170	Gloves of Prophecy
-25171	Boots of Prophecy
-25172	Mantle of Prophecy
-25173	Pants of Prophecy
-25174	Robes of Prophecy
-25175	Circlet of Prophecy
-25176	Bindings of Transcendence
-25177	Belt of Transcendence
-25178	Handguards of Transcendence
-25179	Boots of Transcendence
-25180	Pauldrons of Transcendence
-25181	Leggings of Transcendence
-25182	Robes of Transcendence
-25183	Halo of Transcendence
-26000	Liquid Ruby Focusing Lens
-26001	Totemic Shield
-26002	Gahz'rilla Tooth
-26003	Rough Skin Cloak
-26004	Hammer of Creation
-26005	Still Eye of the Watcher
-26008	Abomination Skin Pants
-26009	Tartek's Broket Tooth
-26010	E.G.H.E.A.D. Mk IV Assault Helmet
-26011	Reserve Power Core
-26012	Grubbis Pelt
-26013	King's Heart
-26014	Archaedas Stone Heart
-26015	Broken Speartip
-26016	Nomad's Hood
-26017	World Breaker
-26018	Grizzly Fur Pelerine
-26019	Shroud of the Supreme
-26021	Formula: Enchant Gloves - Arcane Power ???
-26022	Spiked Carapace Fragment
-26023	Sharp Bone of the Sand Reaver
-26024	Smite's Jaw Breaking Tool
-26025	Old Foundry Boots
-26026	Flame Wreath
-26027	Ladybird of Luck
-26029	Amulet of the Undertaker
-26030	Sadist's Cloak
-26031	Lucky Irontree Leaf
-26032	Elusive Ring
-26033	Horror Ring
-26034	Barrage Ring
-26035	Smolderthorn Scalper
-26036	Bone Golem Ribcage
-26037	Mask of the Predator
-26038	Elusive Drape
-26039	Bite of the Spider
-26040	Blackrock Warhelm
-26041	Wild Shoulderguards
-26042	Chitinous Husk Coif
-26043	Dragon Wing Tabard
-26044	Burning Amulet
-26045	Talisman of Bloodlust
-26046	Tristam Boots
-26047	Hangman's Noose
-26048	Wings of Malevolence
-26049	Horde Grips
-26050	Ramstein's Splintered Rib
-26051	Petrified Stone Cloak
-26052	Crown of the Brood Mother
-26053	Blood of the Brood Mother
-26054	
-26057	Flamewaker Hauberk
-26058	Mask of Whispered Secrets
-26059	Ashes of Destruction
-26060	Everhot Choker
-26061	Signet of Unlimited Power
-26062	Narain's Scrying Goggles
-26063	Surtr's Belt
-26064	Scabrite Axe
-26065	Dark Iron Nugget
-26066	Obsidian Shard
-26067	Gordok Execution Ring
-26068	Mantle of the Enforcer
-26069	Formula: Enchant 2H Weapon - Savagery
-26070	Ironbark Tea Leaf
-26071	Silvermoon Circle
-26072	Formula: Enchant 2H Weapon - Spellblasting
-26073	Greater Arcanum of Accuracy
-26074	Greater Arcanum of Concentration
-26075	Greater Arcanum of Avoidance
-26076	Shen'dralar Badge of Annihilation
-26077	Shen'dralar Badge of Assasination
-26078	Shen'dralar Badge of Restoration
-26079	Shroud of Spellbinder
-26080	Savvy Hood
-26081	Rusty Kaldorei Pauldrons
-26082	Amazing Halo
-26083	Scroll of Protection IV
-26084	Scroll of Spirit IV
-26085	Scroll of Stamina IV
-26086	Scroll of Intellect IV
-26087	Scroll of Agility IV
-26088	Scroll of Strength IV
-26089	Scroll of Mana Channeling
-26090	Scroll of Divinity
-26091	Scroll of Haste
-26092	Scroll of Animate Dead
-26093	Scroll of Unlimited Power
-26094	Shen'dralar Badge of Deterrence
-26095	Herald of Holy Words
-26096	Bulwark of the Stoic One
-26097	Exorcism Ring
-26098	Signet of the Great Purge
-26099	
-26101	
-26102	
-26103	
-26104	
-26105	Claw of Molten Fury
-26106	Fist of Molten Fury
-26108	Amir Andilar, Glaive of the Brood Guard
-26127	Soul Shard Pendant
-26128	Hederine Whipping Belt
-26129	Helm of the Fallen Hero
-26130	Hederine Shackles
-26131	Gyves of Perdition
-26132	Sayaad Wings
-26133	Ring of Suffering
-26134	Demonic Claw
-26137	Firebird Battle Tabard
-26138	Rattlesnake Battle Tabard
-26139	Rough Tactical Cloak
-26140	Soft Tactical Poncho
-26141	Rough Tactical Cloak
-26142	Soft Tactical Poncho
-26143	Battle Healer's Token
-26144	Infantry Good Luck Token
-26145	Battle Healer's Token
-26146	Infantry Good Luck Token
-26147	Battle Healer's Hammer
-26148	Battle Mage's Golden Wand
-26149	Naturalist Staff
-26150	Firebird's Kiss
-26151	Battle Healer's Totem
-26152	Battle Mage's Rod
-26153	Stick of the Shapeshifter
-26154	Rattlesnake Storm Bolter
-26155	Sawblade
-26156	The Bite
-26157	Hand of Pacifist
-26158	Hand of Pacifist
-26159	Mark of the Veteran
-26160	Mark of the Veteran
-26162	Mark of the Veteran
-26163	Mark of the Veteran
-26164	Mark of the Veteran
-26165	Mark of the Veteran
-26166	Mark of the Veteran
-26167	Mark of the Veteran
-26168	Mark of the Veteran
-26170	Mark of the Veteran
-26171	Mark of the Veteran
-26172	Mark of the Veteran
-26173	Mark of the Veteran
-26174	Mark of the Veteran
-26175	Mark of the Veteran
-26176	Mark of the Veteran
-26191	Primordial Hakkari Bijou
-26192	Relic Cleaver
-26193	Bloodseeker Shoulders
-26194	Golden Ceremonial Bloodletter
-26195	Golden Ceremonial Bloodletter
-26196	Old Calico Hood
-26197	Ancient Golden Crown
-26198	Staff of the Swampwalker
-26199	Glove of Cure
-26200	Friendly Hand
-26201	Jinxed Bone Splinter
-26202	Helm of Sacrifice
-26203	Mark of Thirst
-26206	Ancient Bone Dagger
-26207	Azus' Arrow Launcher
-26208	Berserker's Blood Samples
-26212	Sawtooth Talisman
-26213	Hypergear
-26214	Technician's X-Ray Spectacles
-26215	Gobunix Equilibrium Core
-26216	Oilrag Cape
-26217	Lashlayer's Signet
-26218	Chronomirage
-26221	Guide: Elementium Smelting
-26222	Elementium Echo Modulator
-26223	Reactive Auto-Recaster
-26224	Personal Harm Prevention Field Emitter
-26227	Auto-Aim Goggles SMark 2
-26228	Combat Parser Interface V150r
-26229	Orb of Chaotic Elements
-26230	Ebony Flame Boots
-26238	Idol of Health
-26240	Idol of Wilderness
-26241	Ring of Master
-26243	Stave of Errant Vision
-26245	
-26246	
-26247	
-26248	
-26249	
-26250	
-26251	
-26252	
-26253	
-26254	
-26255	
-26256	
-26257	
-26258	
-26259	
-26260	
-26261	
-26262	
-26263	
-26264	
-26265	
-26266	
-26267	
-26268	
-26269	
-26270	
-26271	
-26272	
-26273	
-26274	
-26275	
-26276	
-26277	
-26278	
-26279	
-26280	
-26281	
-30005	Swamp Riding Crocolisk
-30017	Onyxian Drake
-33008	Crown of Transcendence
-33009	Epaulets of Transcendence
-33010	Vestments of Transcendence
-33011	Wristbands of Transcendence
-33012	Handwraps of Transcendence
-33013	Cord of Transcendence
-33014	Leggings of Transcendence
-33015	Slippers of Transcendence
-33016	Coronet of the Oracle
-33017	Shoulderpads of the Oracle
-33018	Raiments of the Oracle
-33019	Pants of the Oracle
-33020	Sandals of the Oracle
-33021	Sacred Windhorn Gloves
-33022	Windserpent Hauberk
-33023	Coilscale Ring
-33024	Tooth of Ahgk'tos
-33025	Blackwind Striker
-33026	Sacred Windhorn Shoulders
-33028	Hatchet of the Long Hunt
-33029	Sacred Windhorn Footwraps
-33030	Knuckles of Vortalus
-33031	Thunderstrike Pike
-33032	Galvanized Wrists
-33033	Footwraps of Perfect Form
-33034	Kodospine Crossbow
-33035	Sacred Windhorn Pants
-33036	
-33037	Sacred Windhorn Robe
-33038	Bonespeaker Cane
-33039	Fleshrender
-33040	Reedwoven Epaulets
-33041	Deathtotem Relic
-33042	Sacred Windhorn Headdress
-33043	Blackwind Facemask
-33044	Elder Crone's Sigil Ring
-33045	The Blackwind Pillar
-33046	Canyon's Barricade
-33047	Ar'pora, the Chieftain's Judgement
-33048	Heart of Windhorn
-33073	Philosopher's Barrier
-33074	Taut Dragonhide Boots
-33075	Staff of Cleansing Vapors
-33076	Ichorus
-33077	Apron of Fuming Protection
-33078	Vials of Volatile Acid
-33079	Philosopher's Stone Replica
-33080	Wingbone Vambraces
-33081	Flask of Petrified Gold
-33082	Bloodcaller's Decapitator
-33083	Elementium Sharpening Stone 1.18.1
-33084	Pristine Chromatic Scale
-33085	Over-Tinkered Lens
-33086	Libram of Hallowed Ground
-33087	Libram of Ardour
-33088	Libram of the Exorciser
-33090	Totem of Distant Tremors
-33091	Totem of Ancient Rites
-33092	Totem of the Stonewall
-33093	
-33094	
-33095	
-33096	
-33097	Idol of Acidity
-33098	Idol of Equilibrium
-33123	Loop of Shattered Earth
-33124	Warden's Bracers
-33125	Clasp of Molten Rage
-33126	Cyclone Hauberk
-33127	Wraps of the Spirit Guide
-33128	Wolfsong's Cowl
-33129	Drape of the Far Seer
-33130	Crackling Earthfury Claw
-33131	Ragefury Stompers
-33132	Totem of Calm Cascades
-33133	Earthen Ring Tabard
-33134	Plans: Bulwark of Unshaken Earth
-33137	Narak'la Padded Breastplate
-33138	Draenethyst Kris
-33139	Draenethyst Blade
-33140	Draenethyst Juggernaut
-33141	Draenethyst Longbow
-33142	Draenethyst Scepter
-33143	Draenethyst Necklace
-33144	Formula: Rift Tear
-33145	Schematic: Facetted Crystal Scope
-33150	Yoxtez, Black Breath of the Dragonflight
-33151	Onyxian Brood Egg
-33152	Prestor's Rod of Command
-33153	Ignited Obsidian Scale
-33154	Ring of Burning Talons
-33162	Crown of Faith
-33163	Epaulets of Faith
-33164	Vestments of Faith
-33165	Wristbands of Faith
-33166	Handwraps of Faith
-33167	Cord of Faith
-33168	Trousers of Faith
-33169	Slippers of Faith
-33170	Signet of Faith
-33171	Crown of Pestilence
-33172	Epaulets of Pestilence
-33173	Vestments of Pestilence
-33174	Trousers of Pestilence
-33175	Slippers of Pestilence
-33176	Choker of Pestilence
-33177	Leggings of the Rift Traveler
-33178	Narak'la Padded Leggings
-33179	Kodo Skull Crown
-33180	Chains of the Secluded Canyon
-33181	Ancestral Greaves
-33182	Deathtotem's Mark
-33183	Horned Trophy Cord
-33184	Windward Protector
-33185	Sash of the Wind Serpents
-33199	Bluetide Gauntles
-33201	Ancient Beast Sash
-33202	Loop of the Mythical Beast
-33203	Spire of Unwoven Mysteries
-33204	Dreadful Grimoire
-33205	Skull of Larnaea
-33206	Tricolored Scalepants
-33207	Nail of the Azure Whelpling
-33208	Memory of Leywinds
-33209	Cloak of the Veteran
-33211	
-33212	
-33213	
-33214	
-33215	
-33216	
-33217	
-33218	
-33219	
-33220	
-33221	
-33222	
-33223	
-33224	
-33225	
-33226	
-33227	
-33228	
-33229	
-33230	
-33231	
-33232	
-33233	
-33234	
-33235	Libram of Radiant Dawn
-33236	Skirmisher's Cache
-33237	Timbermaw Defenders
-33238	Karrsh's Memento
-33239	Weaponmaster's Gauntlets
-33240	Furbolg Medicine Handwraps
-33241	Pendant of Relentless Assault
-33242	Claw of Reckless Abandon
-33243	Relentless Tracker's Wristguards
-33244	Kodiak's Collar
-33245	Tealeaf Waistwrap
-33246	Twig of Untamed Magics
-33247	Denrender, Hatchet of the Subterranean Hunter
-33248	Fetish of the Endless Bond
-33249	Asphyxiating Root
-33250	Spore-laden Girdle
-33251	Drape of Contagion
-33252	Hazardous Environment Stompers
-33253	Heart of Decay
-33254	Shield of Wailing Souls
-33255	Leggings of Pulsating Pustules
-33256	Corrosion
-33257	Stonebound Wristguards
-33258	Visor of the Mending Cracks
-33259	Ormanos' Hollow Finger
-33260	Sliver of Corrupted Draenethyst
-33261	Crown of Draenic Corruption
-33262	Wall of Earthen Attunement
-33263	Promised Salvation
-33264	Furbolg Medicine Footwraps
-33265	Drape of Bestial Ferocity
-33266	Archdruid's Protection
-33267	Mantle of the Den Watcher
-33268	Beacon of the Emerald Dream
-33269	Signet of Screaming Nightmares
-33270	Slumberweave Cloak
-33271	Pendant of the Bountiful
-33272	Earth Warder's Grasp
-33273	Sash of the Pathfinder
-33274	Moonblessed Spaulders
-33275	Signet of Howling Nightmares
-33276	Unity of the Timbermaw
-33277	Will of the Chieftain
-33278	Maw of Gluttony
-33279	Pauldrons of Sinister Intent
-33280	Treads of the Blighted Messenger
-33281	Foulthorn Ring
-33282	Fluctuating Rod
-33283	Fang of the First Called
-33284	Claw of the Befouler
-33285	Recurve of the Last Stand
-33286	Crystal Encrusted Girdle
-33287	Hydrascale Seal
-33288	Cloak of the Unfortunate
-33289	Digested Slayer's Pauldrons
-33290	Igniter's Scorchcloth
-33291	Pysan's New Greatsword
-33292	Elberetha's Scepter of Agitation
-33293	Trifang Shredders
-33294	Droplet of Nordrassil
-33295	Breastcage of Ironbark
-33296	Shard of Dreams
-33297	Dreamwind Threads
-33298	Cuffs of the Enlightened
-33299	Maw of Spewing Malignity
-33300	Cenarius' Teachings
-33301	Spaulders of Unresolved Regrets
-33302	Forlorn Hope
-33303	Gloves of Sudden Betrayal
-33304	Ironweave Chaincloak
-33305	Vor'ethil, the Broken Shadow
-33306	Cloak of Unwavering Will
-33307	Choker of Endless Insomnia
-33308	Whispering Fragment of Aln
-33309	Var'adel, Twig of the Dreamfountain
-33310	Mantle of the Usurper
-33311	Bindings of Relentless Wrathtail
-33312	The Herald of Nightmares
-33313	Vestments of Purgatorial Flames
-33314	Eyes of the Sightless
-33315	Girdle of Withered Spirits
-33316	Kilt of Futile Sacrifices
-33317	Royal Highborne Guardbelt
-33324	
-33325	
-33326	
-33327	
-33328	
-33329	
-33330	
-33331	
-33332	
-33333	Furbolg Medicine Wristwraps
-33334	Timbermaw Protectors
-33335	Ritualistic Headdress guile of the
-33336	Ritualistic Mantle burden of the
-33337	Ritualistic Tunic embrace of the
-33338	Ritualistic Gloves grasp of the
-33339	Ritualistic Leggings vigor of the
-33340	Ritualistic Boots path of the
-33341	Pendant of Relentless Assault
-33342	Sash of the Pathfinder
-33343	Earth Warder's Visage
-33344	Moonblessed Bracers
-33345	Treads of the Pathfinder
-33346	Boots of the Untamed
-33361	
-33362	
-33363	
-33364	
+33016	
+33017	
+33018	
+33019	
+33020	
+33162	
+33163	
+33164	
+33165	
+33166	
+33167	
+33168	
+33169	
+33170	
+33171	
+33172	
+33173	
+33174	
+33175	
+33176	
+33269	
+33275	
 33380	
 33381	
 33382	
@@ -3966,742 +6842,38 @@ DmorphOcto_ItemPending = [[
 33401	
 33402	
 33403	
-33410	Partisan's Plate Helm
-33411	Partisan's Plate Shoulderguards
-33412	Partisan's Plate Armor
-33413	Partisan's Plate Gauntlets
-33414	Partisan's Plate Leggings
-33415	Partisan's Plate Boots
-33416	Veteran's Plate Helm
-33417	Veteran's Plate Shoulderguards
-33418	Veteran's Plate Armor
-33419	Veteran's Plate Gauntlets
-33420	Veteran's Plate Leggings
-33421	Veteran's Plate Boots
-33422	Tactician's Coronet
-33423	Tactician's Silk Spaulders
-33424	Tactician's Silk Vestments
-33425	Tactician's Silk Gloves
-33426	Tactician's Silk Leggings
-33427	Tactician's Silk Footwraps
-33428	Strategist's Coronet
-33429	Strategist's Silk Spaulders
-33430	Strategist's Silk Vestments
-33431	Strategist's Silk Gloves
-33432	Strategist's Silk Leggings
-33433	Strategist's Silk Footwraps
-33434	Executor's Coronet
-33435	Executor's Silk Spaulders
-33436	Executor's Silk Vestments
-33437	Executor's Silk Gloves
-33438	Executor's Silk Leggings
-33439	Executor's Silk Footwraps
-33440	Combatant's Chain Helm
-33441	Combatant's Chain Spaulders
-33442	Combatant's Chain Breastplate
-33443	Combatant's Chain Grips
-33444	Combatant's Chain Legguards
-33445	Combatant's Chain Boots
-33446	Partisan's Chain Helm
-33447	Partisan's Chain Spaulders
-33448	Partisan's Chain Breastplate
-33449	Partisan's Chain Grips
-33450	Partisan's Chain Legguards
-33451	Partisan's Chain Boots
-33452	Veteran's Chain Helm
-33453	Veteran's Chain Spaulders
-33454	Veteran's Chain Breastplate
-33455	Veteran's Chain Grips
-33456	Veteran's Chain Legguards
-33457	Veteran's Chain Boots
-33464	Strategist's Coronal
-33465	Strategist's Dreadweave Shoulders
-33466	Strategist's Dreadweave Robe
-33467	Strategist's Dreadweave Gloves
-33468	Strategist's Dreadweave Leggings
-33469	Strategist's Dreadweave Boots
-33470	Executor's Coronal
-33471	Executor's Dreadweave Shoulders
-33472	Executor's Dreadweave Robe
-33473	Executor's Dreadweave Gloves
-33474	Executor's Dreadweave Leggings
-33475	Executor's Dreadweave Boots
-33482	Partisan's Mail Helm
-33483	Partisan's Mail Shoulders
-33484	Partisan's Mail Armor
-33485	Partisan's Mail Gauntlets
-33486	Partisan's Mail Leggings
-33487	Partisan's Mail Boots
-33488	Veteran's Mail Helm
-33489	Veteran's Mail Shoulders
-33490	Veteran's Mail Armor
-33491	Veteran's Mail Gauntlets
-33492	Veteran's Mail Leggings
-33493	Veteran's Mail Sabatons
-33494	Tactician's Mail Helm
-33495	Tactician's Mail Spaulders
-33500	Strategist's Mail Helm
-33501	Strategist's Mail Shoulders
-33502	Strategist's Mail Armor
-33503	Strategist's Mail Gauntlets
-33504	Strategist's Mail Leggings
-33505	Strategist's Mail Boots
-33506	Executor's Mail Helm
-33507	Executor's Mail Shoulders
-33508	Executor's Mail Armor
-33509	Executor's Mail Gauntlets
-33510	Executor's Mail Leggings
-33511	Executor's Mail Sabatons
-33512	Corpsman's Mail Helm
-33513	Corpsman's Mail Spaulders
-33514	Corpsman's Mail Armor
-33518	Physician's Mail Helm
-33519	Physician's Mail Spaulders
-33520	Physician's Mail Armor
-33521	Physician's Mail Gauntlets
-33522	Physician's Mail Leggings
-33523	Physician's Mail Boots
-33524	Field Medic's Mail Helmet
-33525	Field Medic's Mail Shoulders
-33526	Field Medic's Mail Armor
-33527	Field Medic's Mail Gauntlets
-33528	Field Medic's Mail Leggings
-33529	Field Medic's Mail Boots
-33530	Combatant's Dragonhide Helmet
-33531	Combatant's Dragonhide Epaulets
-33532	Combatant's Dragonhide Hauberk
-33533	Combatant's Dragonhide Gloves
-33534	Combatant's Dragonhide Leggings
-33535	Combatant's Dragonhide Boots
-33536	Partisan's Dragonhide Helmet
-33537	Partisan's Dragonhide Epaulets
-33538	Partisan's Dragonhide Hauberk
-33539	Partisan's Dragonhide Gloves
-33540	Partisan's Dragonhide Leggings
-33541	Partisan's Dragonhide Boots
-33542	Veteran's Dragonhide Helmet
-33543	Veteran's Dragonhide Epaulets
-33544	Veteran's Dragonhide Hauberk
-33545	Veteran's Dragonhide Gloves
-33546	Veteran's Dragonhide Leggings
-33547	Veteran's Dragonhide Boots
-33548	Tactician's Dragonhide Helmet
-33549	Tactician's Dragonhide Epaulets
-33550	Tactician's Dragonhide Hauberk
-33551	Tactician's Dragonhide Gloves
-33552	Tactician's Dragonhide Leggings
-33553	Tactician's Dragonhide Boots
-33554	Strategist's Dragonhide Helmet
-33555	Strategist's Dragonhide Epaulets
-33556	Strategist's Dragonhide Hauberk
-33557	Strategist's Dragonhide Gloves
-33558	Strategist's Dragonhide Leggings
-33559	Strategist's Dragonhide Boots
-33560	Executor's Dragonhide Helmet
-33561	Executor's Dragonhide Epaulets
-33562	Executor's Dragonhide Hauberk
-33563	Executor's Dragonhide Gloves
-33564	Executor's Dragonhide Leggings
-33565	Executor's Dragonhide Boots
-33566	Corpsman's Dragonhide Helmet
-33567	Corpsman's Dragonhide Epaulets
-33568	Corpsman's Dragonhide Hauberk
-33569	Corpsman's Dragonhide Gloves
-33570	Corpsman's Dragonhide Leggings
-33571	Corpsman's Dragonhide Boots
-33572	Physician's Dragonhide Helmet
-33573	Physician's Dragonhide Epaulets
-33574	Physician's Dragonhide Hauberk
-33575	Physician's Dragonhide Gloves
-33576	Physician's Dragonhide Leggings
-33577	Physician's Dragonhide Boots
-33578	Field Medic's Dragonhide Helmet
-33579	Field Medic's Dragonhide Epaulets
-33580	Field Medic's Dragonhide Hauberk
-33581	Field Medic's Dragonhide Gloves
-33582	Field Medic's Dragonhide Leggings
-33583	Field Medic's Dragonhide Boots
-33590	Partisan's Lamellar Faceguard
-33591	Partisan's Lamellar Shoulders
-33592	Partisan's Lamellar Chestplate
-33593	Partisan's Lamellar Gauntlets
-33594	Partisan's Lamellar Legplates
-33595	Partisan's Lamellar Sabatons
-33596	Veteran's Lamellar Faceguard
-33597	Veteran's Lamellar Shoulders
-33598	Veteran's Lamellar Chestplate
-33599	Veteran's Lamellar Gauntlets
-33600	Veteran's Lamellar Legplates
-33601	Veteran's Lamellar Sabatons
-33602	Corpsman's Lamellar Faceguard
-33603	Corpsman's Lamellar Pauldrons
-33604	Corpsman's Lamellar Chestplate
-33605	Corpsman's Lamellar Gloves
-33606	Corpsman's Lamellar Legplates
-33607	Corpsman's Lamellar Sabatons
-33608	Physician's Lamellar Faceguard
-33609	Physician's Lamellar Pauldrons
-33610	Physician's Lamellar Chestplate
-33611	Physician's Lamellar Gloves
-33612	Physician's Lamellar Legplates
-33613	Physician's Lamellar Boots
-33614	Field Medic's Lamellar Faceguard
-33615	Field Medic's Lamellar Shoulders
-33616	Field Medic's Lamellar Chestplate
-33617	Field Medic's Lamellar Gloves
-33618	Field Medic's Lamellar Legplates
-33619	Field Medic's Lamellar Sabatons
-33620	Tactician's Headdress
-33621	Tactician's Satin Mantle
-33622	Tactician's Satin Vestments
-33623	Tactician's Satin Gloves
-33624	Tactician's Satin Pants
-33625	Tactician's Satin Sandals
-33626	Strategist's Headdress
-33627	Strategist's Satin Mantle
-33628	Strategist's Satin Vestments
-33629	Strategist's Satin Gloves
-33630	Strategist's Satin Pants
-33631	Strategist's Satin Sandals
-33632	Executor's Headdress
-33633	Executor's Satin Mantle
-33634	Executor's Satin Vestments
-33635	Executor's Satin Gloves
-33636	Executor's Satin Pants
-33637	Executor's Satin Sandals
-33638	Corpsman's Headdress
-33639	Corpsman's Satin Mantle
-33640	Corpsman's Satin Vestments
-33641	Corpsman's Satin Gloves
-33642	Corpsman's Satin Pants
-33643	Corpsman's Satin Sandals
-33644	Physician's Headdress
-33645	Physician's Satin Mantle
-33646	Physician's Satin Vestments
-33647	Physician's Satin Gloves
-33648	Physician's Satin Pants
-33649	Physician's Satin Sandals
-33650	Field Medic's Headdress
-33651	Field Medic's Satin Mantle
-33652	Field Medic's Satin Vestments
-33653	Field Medic's Satin Gloves
-33654	Field Medic's Satin Pants
-33655	Field Medic's Satin Sandals
-33656	Combatant's Leather Mask
-33657	Combatant's Leather Epaulets
-33658	Combatant's Leather Chestpiece
-33659	Combatant's Leather Handgrips
-33660	Combatant's Leather Leggings
-33661	Combatant's Leather Footguards
-33662	Partisan's Leather Mask
-33663	Partisan's Leather Epaulets
-33664	Partisan's Leather Chestpiece
-33665	Partisan's Leather Handgrips
-33666	Partisan's Leather Leggings
-33667	Partisan's Leather Footguards
-33668	Veteran's Leather Mask
-33669	Veteran's Leather Epaulets
-33670	Veteran's Leather Chestpiece
-33671	Veteran's Leather Handgrips
-33672	Veteran's Leather Leggings
-33673	Veteran's Leather Footguards
 33674	
 33675	
 33676	
 33677	
 33678	
 33679	
-33686	Partisan's Plate Helm
-33687	Partisan's Plate Shoulderguards
-33688	Partisan's Plate Armor
-33689	Partisan's Plate Gauntlets
-33690	Partisan's Plate Leggings
-33691	Partisan's Plate Boots
-33692	Veteran's Plate Helm
-33693	Veteran's Plate Shoulderguards
-33694	Veteran's Plate Armor
-33695	Veteran's Plate Gauntlets
-33696	Veteran's Plate Leggings
-33697	Veteran's Plate Boots
-33704	Strategist's Coronet
-33705	Strategist's Silk Spaulders
-33706	Strategist's Silk Vestments
-33707	Strategist's Silk Gloves
-33708	Strategist's Silk Leggings
-33709	Strategist's Silk Footwraps
-33710	Executor's Coronet
-33711	Executor's Silk Spaulders
-33712	Executor's Silk Vestments
-33713	Executor's Silk Gloves
-33714	Executor's Silk Leggings
-33715	Executor's Silk Footwraps
-33724	Partisan's Chain Breastplate
-33726	Partisan's Chain Legguards
-33728	Veteran's Chain Helm
-33729	Veteran's Chain Spaulders
-33730	Veteran's Chain Breastplate
-33731	Veteran's Chain Grips
-33732	Veteran's Chain Legguards
-33733	Veteran's Chain Boots
-33740	Strategist's Coronal
-33741	Strategist's Dreadweave Shoulders
-33742	Strategist's Dreadweave Robe
-33743	Strategist's Dreadweave Gloves
-33744	Strategist's Dreadweave Leggings
-33745	Strategist's Dreadweave Boots
-33746	Executor's Coronal
-33747	Executor's Dreadweave Shoulders
-33748	Executor's Dreadweave Robe
-33749	Executor's Dreadweave Gloves
-33750	Executor's Dreadweave Leggings
-33751	Executor's Dreadweave Boots
-33758	Partisan's Dragonhide Helmet
-33759	Partisan's Dragonhide Epaulets
-33760	Partisan's Dragonhide Hauberk
-33761	Partisan's Dragonhide Gloves
-33762	Partisan's Dragonhide Leggings
-33763	Partisan's Dragonhide Boots
-33764	Veteran's Dragonhide Helmet
-33765	Veteran's Dragonhide Epaulets
-33766	Veteran's Dragonhide Hauberk
-33767	Veteran's Dragonhide Gloves
-33768	Veteran's Dragonhide Leggings
-33769	Veteran's Dragonhide Boots
-33770	Tactician's Dragonhide Helmet
-33771	Tactician's Dragonhide Epaulets
-33772	Tactician's Dragonhide Hauberk
-33773	Tactician's Dragonhide Gloves
-33774	Tactician's Dragonhide Leggings
-33775	Tactician's Dragonhide Boots
-33776	Strategist's Dragonhide Helmet
-33777	Strategist's Dragonhide Epaulets
-33778	Strategist's Dragonhide Hauberk
-33779	Strategist's Dragonhide Gloves
-33780	Strategist's Dragonhide Leggings
-33781	Strategist's Dragonhide Boots
-33782	Executor's Dragonhide Helmet
-33783	Executor's Dragonhide Epaulets
-33784	Executor's Dragonhide Hauberk
-33785	Executor's Dragonhide Gloves
-33786	Executor's Dragonhide Leggings
-33787	Executor's Dragonhide Boots
-33788	Corpsman's Dragonhide Helmet
-33789	Corpsman's Dragonhide Epaulets
-33790	Corpsman's Dragonhide Hauberk
-33791	Corpsman's Dragonhide Gloves
-33792	Corpsman's Dragonhide Leggings
-33793	Corpsman's Dragonhide Boots
-33794	Physician's Dragonhide Helmet
-33795	Physician's Dragonhide Epaulets
-33796	Physician's Dragonhide Hauberk
-33797	Physician's Dragonhide Gloves
-33798	Physician's Dragonhide Leggings
-33799	Physician's Dragonhide Boots
-33800	Field Medic's Dragonhide Helmet
-33801	Field Medic's Dragonhide Epaulets
-33802	Field Medic's Dragonhide Hauberk
-33803	Field Medic's Dragonhide Gloves
-33804	Field Medic's Dragonhide Leggings
-33805	Field Medic's Dragonhide Boots
-33812	Strategist's Headdress
-33813	Strategist's Satin Mantle
-33814	Strategist's Satin Vestments
-33815	Strategist's Satin Gloves
-33816	Strategist's Satin Pants
-33817	Strategist's Satin Sandals
-33818	Executor's Headdress
-33819	Executor's Satin Mantle
-33820	Executor's Satin Vestments
-33821	Executor's Satin Gloves
-33822	Executor's Satin Pants
-33823	Executor's Satin Sandals
-33830	Physician's Headdress
-33831	Physician's Satin Mantle
-33832	Physician's Satin Vestments
-33833	Physician's Satin Gloves
-33834	Physician's Satin Pants
-33835	Physician's Satin Sandals
-33836	Field Medic's Headdress
-33837	Field Medic's Satin Mantle
-33838	Field Medic's Satin Vestments
-33839	Field Medic's Satin Gloves
-33840	Field Medic's Satin Pants
-33841	Field Medic's Satin Sandals
-33842	Combatant's Leather Mask
-33844	Combatant's Leather Chestpiece
-33845	Combatant's Leather Handgrips
-33846	Combatant's Leather Leggings
-33847	Combatant's Leather Footguards
-33848	Partisan's Leather Mask
-33849	Partisan's Leather Epaulets
-33851	Partisan's Leather Handgrips
-33853	Partisan's Leather Footguards
-33854	Veteran's Leather Mask
-33855	Veteran's Leather Epaulets
-33856	Veteran's Leather Chestpiece
-33857	Veteran's Leather Handgrips
-33858	Veteran's Leather Leggings
-33859	Veteran's Leather Footguards
-33879	Partisan's Claymore
-33880	Partisan's Battle Hammer
-33882	Partisan's Sunderer
-33884	Partisan's Glaive
-33885	Partisan's Aegis
-33886	Partisan's Longsword
-33887	Partisan's Punisher
-33888	Partisan's Handaxe
-33889	Partisan's Left Hand Blade
-33890	Partisan's Right Hand Blade
-33891	Physician's Warhammer
-33892	Partisan's Swiftblade
-33893	Partisan's Dirk
-33896	Physician's Tome of Restoration
-33897	Partisan's Hand Cannon
-33898	Partisan's Repeater
-33899	Partisan's Bullseye
-33900	Partisan's Greatsword
-33901	Partisan's Pulverizer
-33902	Strategist's Destroyer
-33903	Partisan's Battle Axe
-33905	Partisan's Pig Sticker
-33906	Partisan's Shield Wall
-33907	Partisan's Blade
-33908	Partisan's Bludgeon
-33909	Partisan's Cleaver
-33910	Partisan's Left Claw
-33911	Partisan's Right Claw
-33912	Physician's Battle Mace
-33913	Partisan's Quickblade
-33914	Partisan's Razor
-33915	Strategist's Spellblade
-33916	Strategist's Tome of Destruction
-33917	Physician's Tome of Mending
-33918	Partisan's Street Sweeper
-33919	Partisan's Crossbow
-33920	Partisan's Recurve
-34000	Azsharite Powder (inv_azsharite_coin) need ItemId for Azsharite Encrusted Coin(34975 spellid)
-34001	Azsharite Bomb
-34002	Azsharite Land Mine
-34003	Crater Survival Kit
-34004	Auto-sniping Rifle
-34005	Azsharite Heart
-34006	Azsharite Boots of Travel
-34010	Ultra-Safe Torpor Pills
-34011	Advanced Adrenaline Injector
-34012	Major Thick Blood Potion
-34013	Major Vampiric Potion
-34014	Major Elixir of Life
-34015	Timberweb Blowgun
-34016	Tablet of the Dark Blessing
-34020	Best Shirt Ever
-34021	Langrage Scraps
-34023	Executioner's Greataxe
-34024	Azsharite Storm Bolt
-34025	Brotherhood's Great Protector
-34026	Bloody Hook
-34027	Sharpest Dimension Slicer
-34040	Sentry Totem
-34041	Serpent Totem
-34042	Mana Detonation Totem
-34043	Totem of Lightness
-34044	Totem of Power
-34045	Healing Totem
-34046	Stasis Totem
-34048	Once Lost Ring of the Deadly Chaos
-34330	Melted Breastplate
-34331	Melted Legplates
-34332	Melted Helmet
-34333	Melted Pauldrons
-34334	Melted Bindings
-34336	Molten Grips
-34338	Charred Tunic
-34339	Charred Legguards
-34340	Charred Headpiece
-34341	Charred Spaulders
-34342	Charred Bindings
-34344	Fiery Claws
-34346	Burnt Robe
-34347	Burnt Leggings
-34348	Burnt Hood
-34349	Burnt Shoulderpads
-34350	Burnt Bindings
-34352	Hot Claws
-34400	
-34401	Old Shabby Parchment Page
-36550	Spotted Qiraji Battle Tank
-36551	Black Drake
-36666	Plagued Riding Spider
-37006	Skitterweb Hatchling
-37010	Razzashi Hatchling
-37011	Araxxna's Hatchling
-37071	Toothy
-37072	Palatinate Pebble
-40083	Schematic: Jewelry Scope
-40084	Schematic: Precision Jewelers Kit
-41295	Lost Excavation Pickaxe
-41296	Damp Pauldrons
-41297	Corrosive Sabatons
-41298	Overloaded Heating Coil
-41356	Marbled Stone Slab
-41357	Tarnished Citrine Choker
-41379	Dark Iron Prospecting Lens
-41386	Rune of Ferh
-41388	Jade Scale of the Dreamer
-41392	Comically Large Candle
-41406	Core of Arc'Tiras
-41410	Zandara's Head
-41411	Journal of Basil Frye
-41415	The Scepter of Medivh
-41416	Crumpled Paper
-41420	Shadowfang Blood
-41421	Darkpelt Blood
-41429	Voss' Sizzling Brew
-41454	Throwing Axes of the Amani
-41455	Blackrock Powder
-41457	Bow of Oaks
-41458	Time-Worn Spear
-41459	Mournblade
-41460	Fingerbreaker
-41463	Pouch of Surgical Daggers
-41465	
-41477	Upper Half of the Thunderbrew Golden Lager Plans
-41478	Lower Half of the Thunderbrew Golden Lager Plans
-41563	Flamelash Boots
-41570	Idol of Nethalakk
-41571	Snickerclaw
-41573	Mosshide Trousers
-41685	Flame of Farrak (for 8 boss vulnerable)
-41700	Lunar Token
-41704	
-41711	Letter from Korlag Doomsong
-41713	
-41714	
-41715	
-41721	Bulwark of the Old Horde
-41723	Cudgel of Binding
-41798	
-41825	Stone Golem Runestone from Crumbling Stone Golem
-41826	
-41827	
-41828	
-41830	
-41842	
-41843	
-41844	
-41854	
-41855	
-41875	Fragment of Dathronag
-41876	Lower Reserve Key
-41895	Shard of the Demon Soul
-41939	Broken Bloodstone Pendant
-41941	Balorian Treasure
-41981	Letter from Korlag Doomsong
-41982	
-41985	Crest of Valor
-41986	
-41987	Crest of Heroism
-41990	
-42014	Blackroot Brew
-42016	Timbermaw Sap
-42165	Wail of Ysera 1.18.1
-42166	Lord Blackwald II's Riding Whistle 1.18.1
-42167	Crypt Lord's Beckoning
-42169	Bursting Mana Shard
-42170	Pendant of the Sentinel
-42171	Withermaw Totem
-42177	Pendant of Dreams
-42183	
-42184	
-42186	
-42187	Formula: Enchant Cloak - Agility
-42188	Formula: Enchant Cloak - Greater Shadow Resistance
-42189	Formula: Enchant 2H Weapon - Nature Damage
-42190	Formula: Enchant 2H Weapon - Shadow Damage
-42192	
-42193	
-42194	
-42195	
-42196	
-42224	Geode shards
-42234	
-42235	
-42236	Jam’wahli’s Tusks
-42241	Purging Flame 1.18.1
-42275	Canyonhide Gloves
-42276	Cloudrender Pants
-42277	Hawkfeather Crown
-42284	Formula: Timberheart Dreamcatcher
-42285	Recipe: Mixologist Stone
-42287	Plans: Ceremonial Furbolg Pendant
-42288	Plans: Denwatcher
-42289	Pattern: Deeproot Sash
-42290	Pattern: Witherhide Gloves
-42291	Pattern: Timberclaw Bracers
-42292	Plans: Crystalized Topaz Gemstone
-42295	Mass of Writhing Tentacles
-42297	Nightmare-touched Dragon Heart
-42298	Splinter of Aln
-42300	Flawless Leopard Pelt
-42306	Corrupted Hide of Ursol
-42307	Runed Elementium Key
-42311	Transmutation Alloy
-42379	
-46603	Dirk of the Beast
-47010	Lawbringer Chestplate
-47012	Lawbringer Gauntlets
-47025	Judgement Pauldrons
-47027	Judgement Bindings
 47043	
-47056	Redemption Girdle
-47100	Frostfire Epaulets
-47107	Frostfire Signet
-47171	Earthshatter Helmet
-47173	Earthshatter Raiments
-47179	Loop of the Earthshatterer
+47056	
+47100	
+47107	
+47171	
+47173	
+47179	
 47235	
-47256	Conqueror's Crown
-47257	Conqueror's Pauldrons
-47258	Conqueror's Chestplate
-47259	Conqueror's Leggings
-47260	Conqueror's Sabatons
-47356	Stormrage Raiments
-47372	Dreamwalker Circlet
-47378	Dreamwalker Trousers
-47413	Recipe: Concoction of the Arcane Giant
-47415	Recipe: Concoction of the Dreamwater
-49991	
-49992	Sea Turtle Shell
-50022	Chromatic Topaz
-51064	
-55004	Shattered Burning Blade Medallion
-55044	Formula: Enchant Boots - Major Intellect
-55045	Recipe: Elixir of Greater Frost Power
-55047	Recipe: Elixir of Greater Arcane Power
-55049	Pattern: Essence Infused Leather Gloves
-55051	Pattern: Astronomer Raiments
-55053	Pattern: Prismatic Scale Barbute
-55055	Pattern: Spellwoven Nobility Drape
-55057	Plans: Rune-Inscribed Plate Leggings
-55059	Plans: Grandstaff of the Shen'dralar Elder
-55091	Loop of Infused Renewal
-55103	Royal Seal of Greymane
-55251	
-55381	Phytolance
-55388	Slain Sentry's Ring
-55469	
-55471	Wystan's Steel Fist
-55473	Pendant of Scarlet Rage
-55475	Cuffs of Evocation
-55505	
-55580	Codex of Searing Shot V
-55582	Desecrated Loop
-55583	Desecrated Signet
-56026	Plans: Sapphire Luminescence
-56097	Top Half of Advanced Jewelcrafting XI: Hard as Diamonds
-56098	Bottom Half of Advanced Jewelcrafting XI: Hard as Diamonds
-56099	
-56100	Bottom Half of Advanced Goldsmithing I
-56101	Bottom Half of Advanced Goldsmithing I
-56102	Top Half of Advanced Goldsmithing II
-56103	Bottom Half of Advanced Goldsmithing II
-56104	Bottom Half of Advanced Gemology I
-56105	Top Half of Advanced Gemology I
-56106	Top Half of Advanced Gemology II
-56107	Bottom Half of Advanced Gemology II
-56108	
-56109	
-56110	
-56111	
-58010	Psalm of Righteous Fire
-58011	Friar's Signet
-58058	Harpoon of Ahab
-58059	Razertooth Fetish
-58061	Sharkskin Sash
-58143	Kelpie's Legacy
-58159	Hood of Lifebinding
-58160	Firebound Skull
-58172	Thornspine
-58174	Totem of the Rotten Roots
-58177	Stormreaver Robe
-58219	Magmascale Shackles
-58220	Golem Stompers
-58221	Flameseeker Necklace
-58222	Ring of the Brotherhood
-58223	Molten Tempered Gloves
-58224	Cloak of Flowing Fire
-58225	Blade of Purity
-58226	Cowl of Resolve
-58227	Band of Vitality
-58228	Leggings of the Redeemer
-58229	Hierophant Gloves
-58230	Plaguewalker Boots
-58231	Penchant of Humility
-58232	Demonbane
-58233	Bulwark of Holy Resolve
-58234	
-58235	
-58236	
-58251	Wristbands of Excellency
-58252	Coalescing Sabatons
-58254	Miniature Astrolabium
-58255	Crystal Pauldrons
-58256	Band of Eldretharr
-58257	Noble's Letter Opener
-58261	
-58262	
-58268	
-58269	
-58270	
-58275	Handbook of Noxious Assault IV
-58277	
-58278	
-58279	
-58280	
-58296	Boots of the Slime Path
-58304	
-58312	Glyph of the Tainted Wild God
-58400	Schematic: Voltage-Neutralizing Nature Reflector
-70101	Plans: Ruby Ring of Ruin
-70102	Plans: Encrusted Gemstone Ring
-70113	Plans: Gleaming Silver Necklace
-70119	Plans: Circlet of Dampening
-70134	
-70160	
-70163	Plans: Arcane Emerald Gemstone
-70164	Plans: Tempered Azerothian Gemstone
-70166	
-70167	Plans: Enchanted Emerald Gemstone
-70169	Plans: Beautiful Diamond Gemstone
-70171	Plans: Crown of Molten Ascension
-70173	Plans: Blackwing Signet of Command
-70175	
-70177	
-70178	Plans: Dark Iron Signet Ring
-70211	
-70216	
-70223	
-70224	
-70226	Ancient Warfare Text
-70227	
-70228	
-70229	
-70230	
-70231	
-70232	
-70233	
-70234	
-70235	
-70236	
-70238	
-70239	
-70240	
-70242	Plans: Kodoheart Necklace
-70243	Plans: Grimtotem Bracers
-70244	Plans: Ceremonial Belt Buckle
-81041	Everlasting Liver
-83123	
-83167	Pattern: Vital Devilsaur Hide
-91797	
-98731	Gladiator's Tunic
-1000000	
+47372	
+47378	
+83585	
+83587	
+83588	
+83589	
+83590	
+83591	
+83592	
+83596	
+83597	
+83598	
+83599	
+83605	
+83609	
+83610	
+83612	
+83614	
+83615	
+83616	
 ]]
