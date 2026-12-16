@@ -279,6 +279,8 @@ below and Read history.md at that line (offset) instead of guessing. Line number
   spinning bottle missile + impact kit 990960: Retail glass shatter chest, dark-beer splash, puddle at the feet, drips on the head,
   SoundEntries 65301 = 10 Retail bottle breaks). Rows live in the core pack: rerun rum.sh on the newest core before each upload.
 - The throw only happens with a REAL thrown weapon equipped (the look is a morph). Impact effects' lifetime in 1.12 is unproven.
+- Impact: a LANDING missile plays only the spell's own visual's impact (0x61E240 -> 0x6EC1E0). DmorphHelper v41 MissileVisual swaps in
+  SpellVisual 990960 when the missile file is staceysrum_missile (MISSILE_IMPACTS table). The wand move below was undone (rum8).
 - Throwing works over a WAND (user, a priest, 16 Dec). A shot uses the SPELL's visual and fills only its empty fields from the weapon's (0x60D450):
   wand Shoot (visual 677) had its own impact kit 694, so rum.sh moves 694 onto the 7 wand looks' visuals and clears it on 677.
   Crashes #132 007120D3 were the bottle model never loading: IDI needs BOTH hand fields, and propmake views need bone max 0.
