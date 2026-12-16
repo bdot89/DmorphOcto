@@ -18,6 +18,8 @@ M.SPECIALS = {
 	{ id = 990954, name = "Borat", note = "Very nice! Great success.", colour = { 0.55, 0.85, 0.4 } },
 	{ id = 990955, name = "Trump", note = "Blue suit, red tie, the hair.", colour = { 0.85, 0.2, 0.2 } },
 	{ id = 990956, name = "Leonardo", note = "Leads with the blue mask. Shell on his back, scabbards too.", colour = { 0.25, 0.55, 1 } },
+	{ id = 990957, name = "John Cena", note = "You can't see me. Chain and medal swing when he moves.", colour = { 0.35, 0.75, 0.35 } },
+	{ id = 990958, name = "50 Cent", note = "Black cap, vest, desert camo. Get rich or die tryin'.", colour = { 0.85, 0.7, 0.3 } },
 }
 M.SPECIAL_PACK = "patch-Z-octo-core.mpq" -- the DMorph core pack (Octo Installer, DMorph packs tab)
 
