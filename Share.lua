@@ -552,8 +552,18 @@ local function ByHelper(token)
 	return okA and not friend and true or false
 end
 
+local function HasHelper()
+	return type(DmorphHelper_SetUnitDisplay) == "function" and type(DmorphHelper_SetUnitItem) == "function"
+end
+
+-- (4.5.3, user: "ALL ARMOUR SHOULD SHARE NO MATTER WHAT EVERY SINGLE TIME") Once VanillaHelpers has refused a
+-- player for any reason, that player's model and gear stay on DmorphHelper (done.vhRefused).
+local function UseHelper(token, done)
+	return ByHelper(token) or (done and done.vhRefused and HasHelper()) or false
+end
+
 local function SetBody(token, display, done)
-	if ByHelper(token) then
+	if UseHelper(token, done) then
 		done.viaHelper = true
 		return Call(DmorphHelper_SetUnitDisplay, token, display or 0)
 	end
@@ -564,16 +574,30 @@ local function SetBody(token, display, done)
 		end
 		done.viaHelper, done.helperItems = nil, nil
 	end
-	return Call(SetUnitDisplayID, token, display)
+	if Call(SetUnitDisplayID, token, display) then
+		return true
+	end
+	if not HasHelper() then
+		return false
+	end
+	done.vhRefused, done.viaHelper = true, true
+	return Call(DmorphHelper_SetUnitDisplay, token, display or 0)
 end
 
 local function SetGear(token, slot, item, done)
-	if done.viaHelper then
-		done.helperItems = done.helperItems or {}
-		done.helperItems[slot] = item and true or nil
-		return Call(DmorphHelper_SetUnitItem, token, slot, item or 0)
+	if not done.viaHelper then
+		if Call(SetUnitVisibleItemID, token, slot, item) then
+			return true
+		end
+		if not HasHelper() then
+			return false
+		end
+		-- refused: this player's gear goes through the helper from now on (the body follows on the next pass)
+		done.vhRefused, done.viaHelper = true, true
 	end
-	return Call(SetUnitVisibleItemID, token, slot, item)
+	done.helperItems = done.helperItems or {}
+	done.helperItems[slot] = item and true or nil
+	return Call(DmorphHelper_SetUnitItem, token, slot, item or 0)
 end
 
 -- A player's weapon glows, through DmorphHelper (the enchant field of each
@@ -1015,7 +1039,7 @@ local function ApplyTo(name, token)
 	end
 	local ok, shown = pcall(UnitDisplayInfo, token)
 	-- A duel starting or ending: everything again, the other way.
-	local flip = done and (done.viaHelper and true or false) ~= ByHelper(token)
+	local flip = done and (done.viaHelper and true or false) ~= UseHelper(token, done)
 	local force = not done or done.away or flip or (ok and want.display and shown ~= want.display and not done.viaHelper)
 	if not force and done.version == want.version and not done.weaponWait then
 		done.scan = scanID

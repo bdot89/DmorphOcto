@@ -4952,6 +4952,20 @@ end)()
 	hearAddon("Pal", "L 0 0 - -", "PARTY")
 	Mock.Tick(0.5)
 
+	-- 4.5.3 (user + Rag, cross-faction group: "ALL ARMOUR SHOULD SHARE NO MATTER WHAT EVERY SINGLE TIME"):
+	-- the other faction is neither attackable nor friendly, VanillaHelpers refuses, the helper puts it all on.
+	Mock.units.party1.friendly, Mock.units.party1.enemy = false, nil
+	hearAddon("Pal", "L 1GLA 0 eCPOg3J", "PARTY")
+	for _ = 1, 3 do Mock.Tick(1.1) end
+	check(game.unitDisplay[pal] == 68158, "the other faction's model goes on through DmorphHelper")
+	check(game.unitItems[pal] and game.unitItems[pal][5] and game.unitItems[pal][7],
+		"the other faction's armour goes on through DmorphHelper too")
+	for _ = 1, 5 do Mock.Tick(1.1) end
+	check(game.unitDisplay[pal] == 68158 and game.unitItems[pal][5], "and it stays on (no flip back each scan)")
+	Mock.units.party1.friendly = true
+	hearAddon("Pal", "L 0 0 - -", "PARTY")
+	Mock.Tick(0.5)
+
 	-- No hover: DmorphHelper v38 lists the players in view, and DMorph asks them itself
 	Mock.superWoW = true
 	Mock.units.faraway = { name = "Stranger", guid = "0x0000000000000D77", friendly = true, display = 52 }
