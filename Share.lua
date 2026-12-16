@@ -1210,7 +1210,7 @@ local function Visit(token, inView)
 		return
 	end
 	local peer = peers[name]
-	if not peer and Seeing() and UnitCanAssist("player", token) then
+	if not peer and Seeing() and UnitIsPlayer(token) then
 		peer = Remembered(name)
 	end
 	-- Looks go on whatever the distance; messages only go to players in range.
@@ -1228,7 +1228,7 @@ local function Visit(token, inView)
 			end
 		end
 	elseif near and (inView or token == "target" or token == "mouseover" or GroupToken(token))
-		and Seeing() and UnitCanAssist("player", token) and not KnownWithout(name)
+		and Seeing() and UnitIsPlayer(token) and not KnownWithout(name)
 		and (not asked[name] or clock - asked[name] > ASK_AGAIN) then
 		Ask(name)
 	end

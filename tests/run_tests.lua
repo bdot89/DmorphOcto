@@ -3426,7 +3426,7 @@ do
 	Mock.Click(DmorphOctoSetupPopCopy)
 	DmorphHelper_GetQuietItems = nil
 	local report = DmorphOctoSetupPopReport:GetText() or ""
-	check(DmorphOctoSetupPopReport:IsShown() and DmorphOctoSetupPopReport.focus and contains(report, "DMorph 4.5.3")
+	check(DmorphOctoSetupPopReport:IsShown() and DmorphOctoSetupPopReport.focus and contains(report, "DMorph 4.5.4")
 		and contains(report, "race byte repaired") and contains(report, "VanillaHelpers"),
 		"Copy pop report shows the versions and the latest pops, selected to copy")
 	Mock.Click(DmorphOctoSetupPopWatch)
@@ -4975,6 +4975,15 @@ end)()
 	quiet()
 	for _ = 1, 15 do Mock.Tick(1) end
 	check(channelSays("Q Stranger"), "a player in view is asked without a target or mouseover")
+	-- 4.5.4 (user: "WE DONT NEED TO BE IN A GROUP ANYONE WITH THE ADDON WILL SHARE"): the other faction too
+	Mock.units.otherside = { name = "Gnomie", guid = "0x0000000000000D78", friendly = false, display = 1563 }
+	function DmorphHelper_GetPlayers()
+		return "0x0000000000000D78"
+	end
+	quiet()
+	for _ = 1, 15 do Mock.Tick(1) end
+	check(channelSays("Q Gnomie"), "a player of the other faction in view is asked too, no group needed")
+	Mock.units.otherside = nil
 	DmorphHelper_GetPlayers = nil
 	Mock.units.faraway, Mock.units.party1, Mock.party = nil, nil, 0
 	DmorphHelper_SetScale, DmorphHelper_SetRace, DmorphHelper_SetGender = ownSetScale, ownSetRace, ownSetGender
