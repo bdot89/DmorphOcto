@@ -2146,6 +2146,17 @@ local function PortedTemplate(p)
 	if cached and TemplateFits(p, cached) then
 		return cached
 	end
+	-- What you wear in that slot is always known (16 Dec 2026: a priest wielding Stacey's Rum over a wand,
+	-- the thrown template 2947 never seen: "The game hasn't loaded an item to copy").
+	local ownSlot = p.slot or (PORTED_SLOTS[p.kind] and PORTED_SLOTS[p.kind][1])
+	if ownSlot then
+		local link = GetInventoryItemLink("player", ownSlot)
+		local _, _, own = strfind(link or "", "item:(%d+)")
+		own = tonumber(own)
+		if own and not PortedItems()[own] and TemplateFits(p, own) then
+			return own
+		end
+	end
 	if p.slot then
 		for id in pairs(M.GetItemCatalog(p.slot).byID) do
 			if not PortedItems()[id] and TemplateFits(p, id) then

@@ -14,13 +14,14 @@ local C, ui = L.C, L.ui
 M.SPECIALS = {
 	{ id = 990951, name = "The Punisher", note = "Skull vest, long coat, no mercy.", colour = { 0.75, 0.8, 0.9 } },
 	{ id = 990952, name = "Rosalynx", note = "The Pink Riot. Bounces when she moves.", colour = { 1, 0.45, 0.8 } },
+	{ id = 990953, name = "Doctor Doom", note = "Latveria's master. His cape flies when he runs.", colour = { 0.35, 0.75, 0.4 } },
 	{ item = 990960, slot = 18, icon = "Interface\\Icons\\INV_Drink_04", name = "Stacey's Rum",
 		note = "Throw it: smashes on the target and soaks them in rum. Needs a real thrown weapon equipped.", colour = { 0.85, 0.55, 0.2 } },
 }
 -- Our own weapons (wowport Rum.cs: ItemDisplayInfo 990960 with its own throw visual, in the core pack). DmorphOcto.lua's
 -- PortedItems() takes them in, so they wear, share and show like ported items. Template 2947 = Small Throwing Knife (thrown).
 M.SPECIAL_ITEMS = {
-	[990960] = { display = 990960, kind = 216, template = 2947, name = "Stacey's Rum", slot = 18, quality = 4 },
+	[990960] = { display = 990960, kind = 216, template = 2947, name = "Stacey's Rum", quality = 4 }, -- no slot: weapons go by kind (216 = thrown -> ranged)
 }
 M.SPECIAL_PACK = "patch-Z-octo-core.mpq" -- the DMorph core pack (Octo Installer, DMorph packs tab)
 
