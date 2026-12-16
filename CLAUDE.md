@@ -230,3 +230,12 @@ below and Read history.md at that line (offset) instead of guessing. Line number
 - Share.lua "C <guid> <display b36> <items|->" (0 = back), sent from timers.targets; up to 8 active ones resent with each
   full look (late joiners). Sharing menu "Share + see target morphs" (DmorphOctoAccount.shareTargetsOff) turns both ways off.
   A "C" about your own GUID is ignored.
+
+## Hero dances (DmorphHelper v40, 16 Dec 2026, untested in game)
+
+- User: "/dance1". `Dances.lua`: /dance1-/dance4 play animation IDs 153-156 (Custom0-3, never used on players) on you through
+  `DmorphHelper_PlayAnim(unit, id)` = the game's one-shot emote player 0x5FE2F0 (thiscall unit, animID; reached from the
+  SMSG_EMOTE handler 0x5E66B0 -> 0x5FCD20; prologue checked). Only your screen, no chat. Replayed each clip length
+  (D.LIST len) until you move, cast, fight or /dance0. Models without the ID fall back to Stand.
+- The hero models (wowport heroanim, patch-Z-octo-zhero) carry the clips: Uprock on /dance (69) AND 153 for all three heroes.
+- Not shared with other DMorph users yet (would need a Share.lua message).

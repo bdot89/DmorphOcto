@@ -40,3 +40,4 @@ TargetMorph.lua
 SkinData.lua
 UI.lua
 TricksUI.lua
+Dances.lua

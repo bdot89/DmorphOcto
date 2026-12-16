@@ -78,7 +78,7 @@
 #define GAME_FASTCALL __attribute__((fastcall))
 #define GAME_THISCALL __attribute__((thiscall))
 
-#define HELPER_VERSION 39
+#define HELPER_VERSION 40
 static int GAME_FASTCALL Script_SetGlowShader(void *L); // shader glows, near the skin hooks
 static int GAME_FASTCALL Script_GlowShaders(void *L);
 
@@ -1274,6 +1274,26 @@ static int GAME_FASTCALL Script_GetScale(void *L) {
     return 1;
 }
 
+// v40 (16 Dec 2026, user: "/dance1"): play one animation on a player, on this screen only. The game's own
+// SMSG_EMOTE handler 0x5E66B0 -> 0x5FCD20 (Emotes.dbc row -> AnimationData ID) ends in 0x5FE2F0, thiscall
+// (unit, animation ID): the one-shot emote player. Hero models carry dance clips in animation slots no player
+// uses (Custom0-3 = 153-156); a model without that ID falls back through its playable lookup (to Stand).
+#define FUN_CGUNIT_C_PLAY_EMOTE_ANIM 0x5FE2F0
+typedef void(GAME_THISCALL *PlayEmoteAnim_t)(void *unit, uint32_t anim);
+#define PLAY_ANIM_USAGE "Usage: DmorphHelper_PlayAnim(unit or guid, animationID)"
+static int GAME_FASTCALL Script_PlayAnim(void *L) {
+    static const uint8_t stock[] = {0x55, 0x8B, 0xEC, 0x81, 0xEC, 0x64, 0x01, 0x00, 0x00};
+    void *unit = PlayerArg(L, 1, PLAY_ANIM_USAGE);
+    uint32_t anim = NumberArg(L, 2, 0, 505, PLAY_ANIM_USAGE);
+    if (memcmp((const void *)FUN_CGUNIT_C_PLAY_EMOTE_ANIM, stock, sizeof stock) != 0) {
+        LuaPushNumber(L, 0);
+        return 1;
+    }
+    ((PlayEmoteAnim_t)FUN_CGUNIT_C_PLAY_EMOTE_ANIM)(unit, anim);
+    LuaPushNumber(L, 1);
+    return 1;
+}
+
 static int GAME_FASTCALL Script_SetScale(void *L) {
     void *unit = PlayerArg(L, 1, SET_SCALE_USAGE);
     if (!LuaIsNumber(L, 2)) {
@@ -2465,6 +2485,7 @@ static void GAME_FASTCALL LoadScriptFunctions_h(void) {
     RegisterFunction("DmorphHelper_SetLook", (uintptr_t)&Script_SetLook);
     RegisterFunction("DmorphHelper_GetScale", (uintptr_t)&Script_GetScale);
     RegisterFunction("DmorphHelper_SetScale", (uintptr_t)&Script_SetScale);
+    RegisterFunction("DmorphHelper_PlayAnim", (uintptr_t)&Script_PlayAnim);
     RegisterFunction("DmorphHelper_GetRace", (uintptr_t)&Script_GetRace);
     RegisterFunction("DmorphHelper_SetRace", (uintptr_t)&Script_SetRace);
     RegisterFunction("DmorphHelper_GetNativeDisplay", (uintptr_t)&Script_GetNativeDisplay);
