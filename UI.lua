@@ -528,6 +528,10 @@ local function BuildMenu()
 		row.check:SetPoint("LEFT", row, "LEFT", 0, 0)
 		row.label = Font(row:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall"), 11)
 		row.label:SetPoint("LEFT", row, "LEFT", 18, 0)
+		-- A fixed width + left alignment: sized by the client alone, some clients clipped the last letters
+		-- ("Ches", "Hea"; Discord report 16 Dec) and centred what was left.
+		row.label:SetPoint("RIGHT", row, "RIGHT", -2, 0)
+		row.label:SetJustifyH("LEFT")
 		row:SetScript("OnClick", function()
 			ui.menu:Hide()
 			ui.menu.pick(this.option)
