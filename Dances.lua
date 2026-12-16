@@ -9,19 +9,20 @@ DmorphOcto_Dances = D
 
 -- anim = animation ID in the hero models, len = clip length in seconds (from heroanim's output)
 D.LIST = {
+	-- (16 Dec, user: "make the dances short and looped ... 15 sec max") every clip is now the best-looping stretch of its
+	-- take, at most 15 s, its end blended into its start (wowport hero/anim/loopcut.py -> hero/anim/cut). Same clips on the
+	-- Punisher and the Rastaman. /flex (anim 82) is the Rokoko Triceps_pop cut to 8.0 s the same way.
 	{ anim = 153, len = 2.1, name = "Breakdance Uprock" },
-	-- (16 Dec) Punisher: Rokoko "Matcho_walk" 0.7-20.0 s, 580 frames x 33.3 ms, ends where it starts (wowport hero/punisher/anim/flex.sh; replaced Chest Pop)
 	{ anim = 154, len = 19.3, name = "Macho Walk" },
-	-- (16 Dec) Punisher, Rokoko takes (wowport hero/punisher/anim/flex.sh). /dance5-10 use IDs that only ships,
-	-- corpses or despawning creatures play (157-159, 162-164), never a player model.
-	{ anim = 155, len = 30.0, name = "Popping Solo" },
-	{ anim = 156, len = 42.3, name = "Cooking" },
+	-- /dance5-10 use IDs that only ships, corpses or despawning creatures play (157-159, 162-164), never a player model.
+	{ anim = 155, len = 12.133, name = "Popping Solo" },
+	{ anim = 156, len = 9.467, name = "Cooking (Whisking)" },
 	{ anim = 158, len = 14.3, name = "Rope Mime" },
 	{ anim = 157, len = 8.2, name = "Arm Wave" },
 	{ anim = 159, len = 11.0, name = "Wheelchair Stuntin'" },
 	{ anim = 162, len = 10.0, name = "Rock Paper Scissors" },
-	{ anim = 163, len = 70.7, name = "The Egg Walk" },
-	{ anim = 164, len = 33.5, name = "Party Vibe" },
+	{ anim = 163, len = 12.533, name = "The Egg Walk" },
+	{ anim = 164, len = 10.667, name = "Party Vibe" },
 }
 
 local function Say(text)
