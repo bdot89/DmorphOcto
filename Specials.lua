@@ -15,6 +15,7 @@ M.SPECIALS = {
 	{ id = 990951, name = "The Punisher", note = "Skull vest, long coat, no mercy.", colour = { 0.75, 0.8, 0.9 } },
 	{ id = 990952, name = "Rosalynx", note = "The Pink Riot. Bounces when she moves.", colour = { 1, 0.45, 0.8 } },
 	{ id = 990953, name = "Rastaman", note = "One love. His dreadlocks swing when he moves.", colour = { 0.95, 0.8, 0.2 } },
+	{ id = 990954, name = "Borat", note = "Very nice! Great success.", colour = { 0.55, 0.85, 0.4 } },
 	{ id = 990955, name = "Trump", note = "Blue suit, red tie, the hair.", colour = { 0.85, 0.2, 0.2 } },
 }
 M.SPECIAL_PACK = "patch-Z-octo-core.mpq" -- the DMorph core pack (Octo Installer, DMorph packs tab)
