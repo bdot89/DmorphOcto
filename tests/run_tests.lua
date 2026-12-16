@@ -2802,8 +2802,8 @@ end)()
 	DmorphOcto.Shop.catalog = nil
 	Mock.Click(DmorphOctoExtraCat20)
 	Mock.Tick(0.3)
-	check(row:IsVisible() and strfind(row.text.text, "skin colour", 1, true) and row.info.text == "Server + shop skins",
-		"before the shop answers, Shop lists the server's skin colours")
+	check(row:IsVisible() and strfind(row.text.text, "Skin colour", 1, true) and (row.info.text == "Skin" or row.info.text == "Shop skin"),
+		"before the shop answers, Shop lists the skin colours of the race you show")
 	Mock.serverItems[83700] = { "Shop Spaulders", 4, "INVTYPE_SHOULDER" }
 	Mock.Fire("CHAT_MSG_ADDON", "TW_SHOP", "Categories:5=0=Mounts=mounts;8=0=Fashion=fashion;2=0=Skins=skins", "GUILD", "")
 	Mock.Fire("CHAT_MSG_ADDON", "TW_SHOP", "Entries:8=start", "GUILD", "")
@@ -2830,7 +2830,20 @@ end)()
 			skins = skins + 1
 		end
 	end
-	check(skins == 3, "server skins list only the colours the game's tables have (dwarf 10-12 here, not 13)")
+	check(skins == table.getn(DmorphOcto.Shop.SkinsFor(DmorphOcto.GetBodyRace())),
+		"4.4.3: the list has every skin of the race you show, and no other race's")
+	local dwarf, shopSkins = DmorphOcto.Shop.SkinsFor(3, 0), 0
+	for i = 1, table.getn(dwarf) do
+		if dwarf[i].shop then
+			shopSkins = shopSkins + 1
+		end
+	end
+	check(table.getn(dwarf) == 13 and shopSkins == 3, "a dwarf's 13 skins, the shop's marked (10-12 here, not 13)")
+	local bodyRace = DmorphOcto.GetBodyRace()
+	DmorphOcto.SetSkin(2)
+	Mock.Tick(0.5)
+	local _, _, _, lookNow = DmorphOcto.GetLookState()
+	check(DmorphOcto.GetBodyRace() == bodyRace and lookNow and lookNow[1] == 2, "a skin goes on without changing your race")
 	DmorphOcto_CharOptions["3:0"] = savedDwarf
 	DmorphOcto.Shop.catalog = nil
 	Mock.Tick(0.5)
@@ -3408,7 +3421,7 @@ do
 	Mock.Click(DmorphOctoSetupPopCopy)
 	DmorphHelper_GetQuietItems = nil
 	local report = DmorphOctoSetupPopReport:GetText() or ""
-	check(DmorphOctoSetupPopReport:IsShown() and DmorphOctoSetupPopReport.focus and contains(report, "DMorph 4.4.2")
+	check(DmorphOctoSetupPopReport:IsShown() and DmorphOctoSetupPopReport.focus and contains(report, "DMorph 4.4.3")
 		and contains(report, "race byte repaired") and contains(report, "VanillaHelpers"),
 		"Copy pop report shows the versions and the latest pops, selected to copy")
 	Mock.Click(DmorphOctoSetupPopWatch)

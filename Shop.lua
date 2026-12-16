@@ -140,8 +140,30 @@ end
 
 -- The list: shop entries (by category, then name), then the server skins per race.
 -- catalog.rows[i] = { kind = "item"|"mount"|"creature"|"skin"|"serverskin", name, info, id, ... }
+-- Every skin colour of the race and gender you show, for the list and the Skin slot (4.4.3, user 16 Dec:
+-- "all the skins should just add it to your character then you can mog over them", "they aint all there"):
+-- { { skin = colour, name = "Skin colour N", shop = true for the server's shop colours }, ... }.
+function S.SkinsFor(race, gender)
+	local out = {}
+	local o = M.GetLookOptions and M.GetLookOptions(race, gender)
+	if not o then
+		return out
+	end
+	local shop = {}
+	for _, v in ipairs(S.SERVER_SKINS[race .. ":" .. gender] or {}) do
+		shop[v] = true
+	end
+	for k = 1, table.getn(o.skin) do
+		local v = o.skin[k]
+		table.insert(out, { skin = v, name = "Skin colour " .. (v + 1), shop = shop[v] })
+	end
+	return out
+end
+
 function S.GetCatalog()
-	if S.catalog then
+	local race, gender = M.GetBodyRace()
+	local body = (race or 0) .. ":" .. (gender or 0)
+	if S.catalog and S.catalog.body == body then
 		return S.catalog
 	end
 	local rows, n = {}, 0
@@ -177,28 +199,15 @@ function S.GetCatalog()
 		end
 		return a.name < b.name
 	end)
-	-- Server skins, race by race, only colours this game's tables have.
-	for race = 1, 9 do
-		for gender = 0, 1 do
-			local list = S.SERVER_SKINS[race .. ":" .. gender]
-			local o = M.GetLookOptions and M.GetLookOptions(race, gender)
-			if list and o then
-				local has = {}
-				for k = 1, table.getn(o.skin) do
-					has[o.skin[k]] = true
-				end
-				for k = 1, table.getn(list) do
-					if has[list[k]] then
-						n = n + 1
-						rows[n] = { kind = "serverskin", race = race, gender = gender, skin = list[k],
-							name = M.DescribeBody(race, gender) .. ": skin colour " .. (list[k] + 1),
-							info = "Server + shop skins" }
-					end
-				end
-			end
-		end
+	-- Every skin of the race you show (yours, or the one you're morphed into): it goes on you, race unchanged.
+	local skins = S.SkinsFor(race, gender)
+	for k = 1, table.getn(skins) do
+		n = n + 1
+		rows[n] = { kind = "serverskin", race = race, gender = gender, skin = skins[k].skin,
+			name = M.DescribeBody(race, gender) .. ": " .. skins[k].name .. (skins[k].shop and " (shop)" or ""),
+			info = skins[k].shop and "Shop skin" or "Skin" }
 	end
-	S.catalog = { rows = rows, count = n, entries = n }
+	S.catalog = { rows = rows, count = n, entries = n, body = body }
 	return S.catalog
 end
 
@@ -255,20 +264,26 @@ function M.WearShopRow(i)
 	elseif row.kind == "creature" then
 		return M.SetDisplay(row.model)
 	elseif row.kind == "serverskin" then
-		local race, gender = M.GetBodyRace()
-		if race ~= row.race or gender ~= row.gender then
-			local ok, err = M.SetRace(row.race, row.gender)
-			if not ok then
-				return false, err
-			end
-		end
-		local _, _, _, look = M.GetLookState()
-		local values = { row.skin, 0, 0, 0, 0 }
-		if look then
-			values = { row.skin, look[2], look[3], look[4], look[5] }
-		end
-		return M.SetOwnLook(values)
+		return M.SetSkin(row.skin)
 	end
 	return true, row.name .. " is a shop skin the server unlocks in its barbershop. Its colours are in this list as "
-		.. "\"Server + shop skins\" (scroll to the end), for every race that has them."
+		.. "\"Skin colour\" rows (scroll to the end) for the race you show."
+end
+
+-- Your skin colour, whatever race you show (race, face and hair stay; a face that needs another skin
+-- moves to its closest).
+function M.SetSkin(skin)
+	local race, gender = M.GetBodyRace()
+	do
+		local _, _, _, look = M.GetLookState()
+		local values = { skin, 0, 0, 0, 0 }
+		if look then
+			values = { skin, look[2], look[3], look[4], look[5] }
+		end
+		local ok, err = M.SetOwnLook(values)
+		if ok then
+			return true, M.DescribeBody(race, gender) .. ": skin colour " .. (skin + 1) .. " on."
+		end
+		return ok, err
+	end
 end

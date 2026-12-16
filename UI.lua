@@ -739,6 +739,11 @@ function P.ViewCamera(displayID)
 	return full and 1 or 0
 end
 P.PLAYER_SIZE = 2.2 -- about a player's height in model units
+-- Ported race -> { male, female } standing height (the full-body camera's aim height in its model, measured
+-- 16 Dec 2026; stock races' frames are about 2.2 times theirs).
+P.RACE_HEIGHT = { [11] = { 1.28, 1.16 }, [12] = { 1.33, 1.32 }, [13] = { 1.27, 1.16 }, [14] = { 1.21, 1.09 },
+	[15] = { 1.67, 1.33 }, [16] = { 1.02, 0.94 }, [17] = { 1.28, 1.16 }, [18] = { 1.39, 1.16 }, [19] = { 1.23, 1.20 },
+	[20] = { 0.86, 0.78 }, [21] = { 0.71, 0.71 }, [22] = { 1.07, 1.00 }, [23] = { 0.59, 0.57 } }
 local function FrameView(view)
 	local zoom = math.pow(P.ZOOM_FACTOR, view.zoom or 0)
 	if view.fresh then
@@ -756,6 +761,14 @@ local function FrameView(view)
 	-- pan move it as the dressing room does.
 	if view.player then
 		local _, _, _, _, _, _, _, height, width = M.GetModelFrame(view.loaded)
+		-- (4.4.3) A ported race has no frame of its own and showed at full size: Highmountain Tauren filled the
+		-- whole preview (Khijazi, 16 Dec). Each is sized by its measured height.
+		local aim = not height and M.DisplayRaceOf and P.RACE_HEIGHT[M.DisplayRaceOf(view.loaded) or 0]
+		if aim then
+			local _, female = M.DisplayRaceOf(view.loaded)
+			height = aim[(female or 0) + 1] * 2.2
+			width = height * 0.6
+		end
 		local fit = 1
 		if height then
 			fit = P.PLAYER_SIZE / math.max(height, width * 0.75)
@@ -1143,6 +1156,11 @@ local function UpdateSlots()
 		else
 			button:UnlockHighlight()
 		end
+	end
+	-- The Skin slot: the colour number you show.
+	if ui.skinSlot then
+		local _, _, _, look = M.GetLookState()
+		ui.skinSlot.number:SetText(look and look[1] and tostring(look[1] + 1) or "")
 	end
 end
 
@@ -6195,6 +6213,48 @@ local function BuildStage()
 	end
 	AddSlots(LEFT_SLOTS, 8)
 	AddSlots(RIGHT_SLOTS, ART_W - 44)
+	-- (4.4.3, user 16 Dec: "add a skin slot in the creator page where u can choose a skin") under the
+	-- right-hand slots: every skin colour of the race you show, shop ones marked; only the skin changes.
+	do
+		local skin = CreateFrame("Button", "DmorphOctoSlotSkin", stage)
+		skin:SetFrameLevel(base + 6)
+		skin:SetWidth(36)
+		skin:SetHeight(36)
+		skin:SetPoint("TOPLEFT", stage, "TOPLEFT", ART_W - 44, -10 - table.getn(RIGHT_SLOTS) * 46)
+		Flat(skin, C.field, C.line)
+		skin.icon = skin:CreateTexture(nil, "BORDER")
+		skin.icon:SetPoint("TOPLEFT", skin, "TOPLEFT", 2, -2)
+		skin.icon:SetPoint("BOTTOMRIGHT", skin, "BOTTOMRIGHT", -2, 2)
+		skin.icon:SetTexCoord(0.07, 0.93, 0.07, 0.93)
+		skin.icon:SetTexture("Interface\\Icons\\Ability_Rogue_Disguise")
+		skin.number = skin:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
+		skin.number:SetPoint("BOTTOMRIGHT", skin, "BOTTOMRIGHT", -3, 3)
+		Hover(skin, 0.3)
+		skin:SetScript("OnClick", function()
+			local race, gender, _, look = M.GetLookState()
+			local skins = M.Shop.SkinsFor(race, gender)
+			local options = { { text = M.DescribeBody(race, gender) .. " skins", header = true } }
+			for k = 1, table.getn(skins) do
+				table.insert(options, { text = skins[k].name .. (skins[k].shop and " |cffffd100shop|r" or ""),
+					skin = skins[k].skin, checked = look and look[1] == skins[k].skin })
+			end
+			if table.getn(options) == 1 then
+				SetStatus(false, "This race has no skin list here.")
+				return
+			end
+			OpenMenu(this, options, function(option)
+				if option.skin then
+					Morph(M.SetSkin, option.skin)
+				end
+			end)
+		end)
+		skin:SetScript("OnEnter", function()
+			Tooltip(this, "Skin", "Click: pick a skin colour for the race you show, shop skins included.",
+				"Only your skin changes: race, face and hair stay. Gear goes on over it.")
+		end)
+		skin:SetScript("OnLeave", HideTooltip)
+		ui.skinSlot = skin
+	end
 	P.BuildWeaponRow(stage, AddSlots)
 	P.BuildRaceStrip()
 
