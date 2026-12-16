@@ -11,7 +11,7 @@
 -- The client runs Lua 5.0: no #, no %, no string.match, no select(), and
 -- table.getn() counts element by element, so long lists keep their own count.
 
-local VERSION = "4.4.0"
+local VERSION = "4.4.1"
 local PREFIX = "|cff33ff99DMorph|r: "
 -- VANILLAHELPERS_VERSION is major * 10000 + minor * 100 + patch; morphing
 -- came in v1.1.0. Older versions load and set it, but can't morph.
@@ -713,13 +713,27 @@ function M.GetItemCatalog(slot)
 		local both, count = Merge(base, n, extra, m)
 		local all, total = Merge(both, count, learned, k)
 		-- Ported weapons and armour that fit the slot, with their Retail quality.
+		-- (4.4.1) The pack lists some legendaries as epic (Warglaives of Azzinoth, Thunderfury), so the
+		-- Legendary filter hid them (user, 16 Dec: "my game doesn't have them either"): a ported item takes
+		-- the quality of a game item with the same name, and a few Retail-only legendaries are named here.
+		local nameQuality = { shadowmourne = 5, ["dragonwrath, tarecgosa's rest"] = 5,
+			["golad, twilight of aspects"] = 5, ["tiriosh, nightmare of ages"] = 5 }
+		for i = 1, total do
+			local q = all[i][4]
+			if q and q > (nameQuality[all[i][3]] or 0) then
+				nameQuality[all[i][3]] = q
+			end
+		end
 		local ported, p = {}, 0
 		for id, item in pairs(PortedItems()) do
 			local slots = item.slot and { item.slot } or PORTED_SLOTS[item.kind] or {}
 			for i = 1, table.getn(slots) do
 				if slots[i] == slot then
+					local lower = strlower(item.name)
+					local _, _, plain = strfind(lower, "^(.-) %(look %d+%)$")
+					local q = nameQuality[plain or lower]
 					p = p + 1
-					ported[p] = { id, item.name, strlower(item.name), item.quality, M.KIND_PORTED }
+					ported[p] = { id, item.name, lower, (q and q > item.quality) and q or item.quality, M.KIND_PORTED }
 				end
 			end
 		end

@@ -3408,7 +3408,7 @@ do
 	Mock.Click(DmorphOctoSetupPopCopy)
 	DmorphHelper_GetQuietItems = nil
 	local report = DmorphOctoSetupPopReport:GetText() or ""
-	check(DmorphOctoSetupPopReport:IsShown() and DmorphOctoSetupPopReport.focus and contains(report, "DMorph 4.4.0")
+	check(DmorphOctoSetupPopReport:IsShown() and DmorphOctoSetupPopReport.focus and contains(report, "DMorph 4.4.1")
 		and contains(report, "race byte repaired") and contains(report, "VanillaHelpers"),
 		"Copy pop report shows the versions and the latest pops, selected to copy")
 	Mock.Click(DmorphOctoSetupPopWatch)
@@ -3428,7 +3428,7 @@ removeHelper()
 ------------------------------------------------------------------------------
 -- Ported models (Data/Ported.lua, made by the porting tool on one PC).
 Mock.portedData = "60001\tPandaren Yeti Mount (Brown)\tmount\n60011\tTest Ported Thing\t\n"
-Mock.portedItems = "900001\t90001\t207\t647\tWarglaive of Azzinoth\t0\t5\n900002\t90002\t208\t647\tBig Ported Sword\n"
+Mock.portedItems = "900001\t90001\t207\t647\tWarglaive of Azzinoth\t0\t5\n900002\t90002\t208\t647\tBig Ported Sword\n900004\t90004\t207\t25\tWarglaive of Azzinoth (Left) (look 2)\t0\t4\n900005\t90005\t201\t756\tShadowmourne\t0\t4\n"
 	.. "900003\t90003\t406\t647\tPorted Shield\n"
 	.. "901001\t120001\t404\t2955\tPorted Plate Helm\t1\n901002\t120002\t404\t16966\tPorted Plate Chest\t5\n"
 	.. "901003\t120003\t401\t16966\tPorted Robe\t5\n901004\t120004\t401\t99999\tPorted Cloth Mantle\t3\n"
@@ -3474,6 +3474,8 @@ check(DmorphOcto.GetItemCatalog(17).byID[900001] and DmorphOcto.GetItemCatalog(1
 check(DmorphOcto.GetItemType(900001) == 207 and DmorphOcto.IsPortedItem(900001), "they know their kind")
 check(mh.quality[glaive] == 5 and mh.quality[mh.byID[900002]] == 4,
 	"a ported item has its Retail quality (slot 0 = by kind), epic without one")
+check(mh.quality[mh.byID[900004]] >= 5 and mh.quality[mh.byID[900005]] == 5,
+	"4.4.1: listed as epic, a ported legendary (same name as the game's, or a Retail one) counts as legendary")
 local legendary = DmorphOcto.FilterCatalog(mh, "", nil, 5)
 local hasGlaive, hasArtifact = false, false
 for i = 1, table.getn(legendary) do
