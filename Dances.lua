@@ -15,7 +15,7 @@ D.LIST = {
 	{ anim = 153, len = 2.1, name = "Breakdance Uprock" },
 	{ anim = 154, len = 19.3, name = "Macho Walk" },
 	-- /dance5-10 use IDs that only ships, corpses or despawning creatures play (157-159, 162-164), never a player model.
-	{ anim = 155, len = 16.933, name = "Popping Solo" },
+	{ anim = 155, len = 13.433, name = "Popping Solo 2" },
 	{ anim = 156, len = 13.367, name = "Cooking (Whisking)" },
 	{ anim = 158, len = 14.3, name = "Rope Mime" },
 	{ anim = 157, len = 8.2, name = "Arm Wave" },
