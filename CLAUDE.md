@@ -271,7 +271,9 @@ below and Read history.md at that line (offset) instead of guessing. Line number
 
 ## Stacey's Rum throwing bottle (16 Dec 2026, untested in game)
 - User: a rum bottle throwing weapon for a friend: held by the neck, thrown, smashes on impact with a smash sound, leaves liquid.
-- Specials.lua: weapon cards (`item` + `slot` instead of `id`; Wield / Put it away) and `M.SPECIAL_ITEMS` (virtual item 990960,
+- 16 Dec: now a plain ported item, "RagsRumBottle", legendary, in the Ranged list: one line in DMorph_Ported\Ported.lua
+  (990960 990960 216 2947 RagsRumBottle 0 5); NOT in Upsi's Specials (user). Keep that line in every Ported.lua rebuild.
+- (old) Specials.lua weapon cards (`item` + `slot` instead of `id`; Wield / Put it away) and `M.SPECIAL_ITEMS` (virtual item 990960,
   IDI 990960, template 2947 Small Throwing Knife); DmorphOcto.lua PortedItems() takes SPECIAL_ITEMS in like ported weapons.
 - Art + tables: wowport `hero/rum/rum.sh <core in> <core out>` (Rum.cs). IDI 990960 field 10 -> SpellVisual 990960 (stock thrown 98 +
   spinning bottle missile + impact kit 990960: Retail glass shatter chest, dark-beer splash, puddle at the feet, drips on the head,
