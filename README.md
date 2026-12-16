@@ -31,6 +31,7 @@ Only want the addon? [**Download DmorphOcto.zip**](https://github.com/bdot89/Dmo
 - 👀 **Everyone with DMorph sees it** (Sharing menu: **Share + see target morphs** turns it off).
 - 🖼️ Loadout and party trick buttons on your action bars show their icons again.
 - Needs **DmorphHelper v39** (the Octo Installer's DMorph packs tab) and SuperWoW. Only DMorph users see the change: to the server and everyone else, nothing changed.
+- 🧭 **4.4.4:** the Races page shows the game's races on one row and the new races on a second row, with **Male / Female** buttons that switch every icon (no more icons on top of each other).
 
 ## 🎰 New in 4.3: roulette for Everyone
 

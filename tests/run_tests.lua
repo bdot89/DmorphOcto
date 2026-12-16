@@ -958,6 +958,11 @@ Mock.Click(DmorphOctoTabHome)
 check(DmorphOctoBannerArt.texture == "Interface\\AddOns\\DmorphOcto\\media\\art\\banner_home_a" and not DmorphOctoBannerTitle:IsShown(),
 	"My look shows the mockup's banner as drawn (heading, swirl, winged logo)")
 Mock.Click(DmorphOctoTabRaces)
+-- 4.4.4: one gender's icons at a time; Male / Female switch them.
+press(DmorphOctoRacesGender0)
+check(DmorphOctoRace4Male:IsShown() and not DmorphOctoRace4Female:IsShown(), "Male shows only the male race icons")
+press(DmorphOctoRacesGender1)
+check(DmorphOctoRace4Female:IsShown() and not DmorphOctoRace4Male:IsShown(), "Female switches every icon to female")
 press(DmorphOctoRace4Female)
 check(vh.display == 56, "a portrait morphs into that race (Night Elf female)")
 check(DmorphOctoRace4Female.ring.shown and not DmorphOctoRace4Male.ring.shown, "the race you wear is ringed")
@@ -3421,7 +3426,7 @@ do
 	Mock.Click(DmorphOctoSetupPopCopy)
 	DmorphHelper_GetQuietItems = nil
 	local report = DmorphOctoSetupPopReport:GetText() or ""
-	check(DmorphOctoSetupPopReport:IsShown() and DmorphOctoSetupPopReport.focus and contains(report, "DMorph 4.4.3")
+	check(DmorphOctoSetupPopReport:IsShown() and DmorphOctoSetupPopReport.focus and contains(report, "DMorph 4.4.4")
 		and contains(report, "race byte repaired") and contains(report, "VanillaHelpers"),
 		"Copy pop report shows the versions and the latest pops, selected to copy")
 	Mock.Click(DmorphOctoSetupPopWatch)
@@ -4151,6 +4156,10 @@ end)()
 	check(DmorphOcto.RACES[11] and DmorphOcto.RACES[11].name == "Draenei" and DmorphOctoRace11Female ~= nil,
 		"with the race pack and helper v33 Draenei is race 11, with its buttons")
 	game.rebuilds = 0
+	press(DmorphOctoRacesGender1)
+	check(DmorphOctoRace11Female:IsShown() and DmorphOctoRace1Female:IsShown(), "Female shows both rows")
+	local p1, p11 = DmorphOctoRace1Female.points.TOPLEFT, DmorphOctoRace11Female.points.TOPLEFT
+	check(p1[3] == p11[3] and p11[4] < p1[4], "ported races start their own row under the game's races")
 	press(DmorphOctoRace11Female)
 	Mock.Tick(0.2)
 	check(vh.display == 68159 and game.race == 11 and game.gender == 1 and game.rebuilds > 0,
@@ -4159,11 +4168,13 @@ end)()
 	game.race = 1 -- something put the native race back
 	Mock.Tick(1.1)
 	check(game.race == 11, "the race byte is repaired to the ported race")
+	press(DmorphOctoRacesGender0)
 	press(DmorphOctoRace1Male)
 	Mock.Tick(0.2)
 	check(vh.display ~= 68159 and game.native == 1478, "back to another race: your own native display returns")
 	check(game.race == 1 and game.gender == 0, "and the ported race's bytes go: Human male bytes for a Human")
 	-- 15 Dec 2026 (user): own face blocky + hair striped after the ported races, /reload didn't help.
+	press(DmorphOctoRacesGender1)
 	press(DmorphOctoRace11Female)
 	Mock.Tick(0.2)
 	DmorphOcto.ResetModel()

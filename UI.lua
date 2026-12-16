@@ -2180,7 +2180,26 @@ local function RefreshRaces()
 	else
 		ui.nativeLabel:SetText("")
 	end
+	-- Icons follow the race morph's gender; the Male / Female buttons pick it otherwise (4.4.4).
+	if state.race and state.gender and not state.display then
+		ui.racesGender = state.gender
+	end
+	local shown = ui.racesGender or gender or 0
+	if ui.racesGenderButtons then
+		for g, b in pairs(ui.racesGenderButtons) do
+			if g == shown then
+				b:LockHighlight()
+			else
+				b:UnlockHighlight()
+			end
+		end
+	end
 	for _, button in pairs(ui.raceButtons) do
+		if button.gender == shown then
+			button:Show()
+		else
+			button:Hide()
+		end
 		if button.race == race and button.gender == gender and (index or not state.display) then
 			button.ring:Show()
 			button:LockHighlight()
@@ -2357,14 +2376,27 @@ end
 local function BuildRacesPage(page)
 	Label(page, "Races and looks", "GameFontNormal", 10, -10)
 	ui.nativeLabel = Label(page, "", "GameFontDisableSmall", 130, -12, "DmorphOctoNativeLabel")
+	-- 4.4.4 (Khijazi, 16 Dec: "far too scuffed ... overlapping. Suggest making it two rows"): the game's races on
+	-- the top row, ported races (11+) below, one gender at a time; Male / Female on the right switch every icon.
+	-- Both genders still have their own button (DmorphOctoRace<race>Male/Female), the other one hidden.
+	local ported = 0
 	for race = 1, table.getn(M.RACES) do
+		if M.RACES[race].ported then
+			ported = ported + 1
+		end
+	end
+	local perRow = math.max(table.getn(M.RACES) - ported, ported, 1)
+	local gap = math.min(42, math.floor((PAGE_W - 28 - 36 - 86) / math.max(perRow - 1, 1)))
+	local column = { [0] = 0, [1] = 0 }
+	for race = 1, table.getn(M.RACES) do
+		local row = M.RACES[race].ported and 1 or 0
+		local x = 14 + column[row] * gap
+		column[row] = column[row] + 1
 		for gender = 0, 1 do
 			local button = CreateFrame("Button", "DmorphOctoRace" .. race .. GenderName(gender), page)
 			button:SetWidth(36)
 			button:SetHeight(36)
-			-- Spread over the page's width.
-			local gap = math.floor((PAGE_W - 28 - 36) / (table.getn(M.RACES) - 1))
-			button:SetPoint("TOPLEFT", page, "TOPLEFT", 14 + (race - 1) * gap, -30 - gender * 40)
+			button:SetPoint("TOPLEFT", page, "TOPLEFT", x, -30 - row * 40)
 			RaceIcon(button, race, gender)
 			button:SetScript("OnClick", function()
 				local c = ui.creator
@@ -2381,6 +2413,25 @@ local function BuildRacesPage(page)
 			button:SetScript("OnLeave", HideTooltip)
 			table.insert(ui.raceButtons, button)
 		end
+	end
+	ui.racesGenderButtons = {}
+	for g = 0, 1 do
+		local b = Button(page, GenderName(g), 76, PAGE_W - 90, -36 - g * 28, function()
+			local gender = this.gender
+			ui.racesGender = gender
+			local state = M.GetState()
+			if state.race and state.gender ~= gender and not state.display then
+				ui.creator.race, ui.creator.gender, ui.creator.index = state.race, gender, nil
+				Morph(M.SetRace, state.race, gender)
+			end
+			RefreshRaces()
+		end, "DmorphOctoRacesGender" .. g)
+		b.gender = g
+		b:SetScript("OnEnter", function()
+			Tooltip(this, "Male or female", "Which the race icons show. Changes your race morph at once.")
+		end)
+		b:SetScript("OnLeave", HideTooltip)
+		ui.racesGenderButtons[g] = b
 	end
 	ui.creatorTitle = Label(page, "", "GameFontHighlight", 14, -114, "DmorphOctoCreatorTitle")
 	for f = 1, 6 do
