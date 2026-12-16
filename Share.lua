@@ -543,7 +543,13 @@ local function ByHelper(token)
 		return false
 	end
 	local ok, hostile = pcall(UnitCanAttack, "player", token)
-	return ok and hostile and true or false
+	if ok and hostile then
+		return true
+	end
+	-- (4.5.3) The other faction in a cross-faction group (user + Rag, 16 Dec: "we dont see each others looks"):
+	-- not attackable, but not friendly either, so VanillaHelpers refuses them too.
+	local okA, friend = pcall(UnitCanAssist, "player", token)
+	return okA and not friend and true or false
 end
 
 local function SetBody(token, display, done)
