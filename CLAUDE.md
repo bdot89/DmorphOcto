@@ -183,7 +183,10 @@ below and Read history.md at that line (offset) instead of guessing. Line number
   skins ("Mark of ..." barbershop unlocks, no client data maps them to a colour), 5 = mounts. Extras > Shop (button 20; buttons
   now 16 apart, 15 high): items -> M.SetItem(slot), mounts -> M.SetMount, other creatures -> M.SetDisplay, plus `M.Shop.SERVER_SKINS`
   (CharSections colours beyond stock 1.12, patch-4 5 Dec) -> M.SetRace + M.SetOwnLook. Recheck SERVER_SKINS after server patch-4 updates.
-- Skins checked 15 Dec: CharOptions.lua rebuilt from today's files is identical (every shop skin/face colour is in for races 1-10);
+- 16 Dec (4.5.5): the 15 Dec "every shop skin is in" was WRONG. The realm shop's skins are CharSections rows with flag 1 that start
+  their colours at 0 again; 1.12 (WoW.exe 0x4765AA) slots them at colour + the flag-0 rows of that race/sex/section/variation
+  (Human male shop skins = 10-17). build_options.ps1 does the same and writes `shopSkin`; Shop.SkinsFor marks them "(shop)".
+- Skins checked 15 Dec: CharOptions.lua rebuilt from today's files was identical (flag-0 rows only);
   ported races match their CharSections (Draenei female lists one colour, 17, the table lacks).
 - Item lists: `tools/build_items.ps1 -KeepHidden Data\HiddenItems.lua` (the new check hides Unseen Fashion + guild tabards, which
   must stay), then merged with the old ItemsExtra.lua (scratch merge: union per slot, sorted like the builder): 3,060 -> 6,427 items.
