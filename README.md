@@ -23,6 +23,14 @@ Only want the addon? [**Download DmorphOcto.zip**](https://github.com/bdot89/Dmo
 ![Install in one click](docs/art/11-installer.jpg)
 
 
+## ⭐ New in 4.5: Upsi's Specials + 8 languages
+
+- ⭐ **Upsi's Specials:** a new tab next to Models with our own hand-made models: **Spider-Man**, **The Punisher** and **Rosalynx**. Click one to become it, hit **Dance** for the breakdance, **Back to me** to undo.
+- 🗣️ They talk: voice lines on emotes, heard from the model's head.
+- 💃 **/dance1** plays the extra dance on them (move, cast or **/dance0** to stop). Needs **DmorphHelper v40**.
+- 👀 Other DMorph users see you as one too, if they have the Specials pack (`patch-Z-octo-zhero.mpq`).
+- 🌍 **Languages:** Deutsch, Français, Español, Русский, 한국어, 简体中文, 繁體中文 (Language button at the bottom, or `/dmorph lang`).
+
 ## 🎯 New in 4.4: morph your target
 
 - 🎯 **Morph my target:** target anyone (a player, a friendly NPC, an **enemy**, a **boss**) and pick what they become: **your own look**, a random model, a favourite, or type any name or display ID.

@@ -1,0 +1,1733 @@
+
+      Mythic
+"Auntie" Bernice Stonefield
+"Enemy Mage = Caged Sheep when Blink on cooldown" is on.
+"Enemy Mage = Caged Sheep when Ice Block on cooldown" is on.
+"Enemy Paladin = Priest T1 (Prophecy) when Divine Shield on cooldown" now wears Priest T1 (Prophecy).
+"Goober Paladin = Blue dildo when Divine Shield on cooldown".
+"Goober Paladin = Caged Sheep when Divine Shield on cooldown" is on.
+"Goober Paladin = Chicken when Divine Shield on cooldown" turns them into: Chicken.
+"Goober Paladin = Hot Pink dildo when Divine Shield on cooldown".
+"Mad" Jonah Sterling
+"My group = Black dildo".
+"My group = Hot Pink dildo".
+"My group = me": they all look like you now.
+"Plucky" Johnson
+"Plucky" Johnson's Human Form
+"Sea Wolf" MacKinley
+"Squealer" Thornmantle
+"Stinky" Ignatz
+"Swamp Eye" Jarl
+'Ale Saint' Grida
+'Charming' Rudair
+'Queen Azshara's Crown'
+'Slip'
++
+-
+...
+.weather rain heavy and .time 22:00 in chat.
+/dmorph check prints this in chat.
+0 arrows - what your wand, bow or gun fires
+0 glows
+0 items
+0 items, NPC weapons included
+0 models
+0 sets
+1
+1 arrow - what your wand, bow or gun fires
+1 favourite
+1 glow
+1 item
+1 look, 0 of 6 worn
+1 look, 1 of 6 worn
+1 model
+1 of 1
+1 of 10
+1 of 11
+1 of 1142  (0 pieces)
+1 of 15
+1 of 2
+1 of 3
+1 of 391  (0 pieces)
+1 of 4
+1 of 6
+1 of 7
+1 piece
+1 pieces
+1 set
+1,090 models
+1,091 models
+1,188 items
+1,189 items
+1,265 items
+1,267 items
+1. ?
+1. In combat
+1.12 items
+1.12 sets
+10 of 10
+10 of 11
+10 seconds of flashing weapon glows, then yours again.
+1000450
+1001470
+1001578
+1001822
+1002046
+1002207
+1002392
+1002466
+10030
+1004370
+10071
+1010958
+1019108
+1023841
+1026271
+1028647
+104652
+10500
+10798
+10889
+11 of 11
+111 of 391  (5 pieces)
+11121
+1141
+1149
+11808
+11984
+11987
+11992
+11993
+11994
+11995
+11996
+1220
+1254
+127
+127 items
+12752
+12869
+12889
+13 looks, 0 of 6 worn
+13340
+134 of 391  (5 pieces)
+135 of 391  (5 pieces)
+14 of 15
+14169
+14293
+14298
+14299
+14416
+14585
+15 arrows - what your wand, bow or gun fires
+15415
+15480
+15500
+16,409 models
+16,411 models
+16036
+16117
+16265
+165 of 391  (5 pieces)
+16592
+16795
+16846
+16849
+16852
+178
+180
+18047
+18079
+18135
+18282
+18322
+18323
+184 of 391  (5 pieces)
+18420
+18474
+186 of 391  (5 pieces)
+18709
+18797
+188 sets
+18889
+18927
+1917
+1925
+198 looks, 0 of 6 worn
+2
+2 colours +
+2 colours -
+2 favourites
+2 glows
+2 looks, 0 of 6 worn
+2 missiles - what your wand, bow or gun fires
+2 of 10
+2 of 11
+2 of 15
+2 of 2
+2 of 3
+2 of 4
+2 of 6
+2 of 7
+2 pieces
+2 pieces - you have it on
+2,728 items, NPC weapons included
+20 pieces
+20138
+20140
+20149
+20238
+20246
+20249
+20270
+20273
+20279
+20280
+20286
+20289
+20301
+20303
+20308
+20315
+20317
+20322
+20327
+20330
+20334
+20341
+20344
+20349
+20354
+20357
+20362
+204 looks, 0 of 6 worn
+20455
+20546
+20686
+20689
+207
+209 of 391  (6 pieces)
+21231
+21297
+21303
+21315
+21329
+21387
+22013
+22514
+229
+237
+2450
+2487
+2503
+2719
+2837
+2955
+3
+3 favourites
+3 of 11
+3 of 15
+3 of 3
+3 of 4
+3 of 6
+3 of 7
+3 pieces
+30 of 391  (3 pieces)
+305 of 391  (7 pieces)
+317 of 391  (7 pieces)
+3185
+3212
+329 items
+3329
+334 of 391  (8 pieces)
+33524
+33614
+355 sets
+357 sets
+36 of 391  (3 pieces)
+38
+38 of 391  (3 pieces)
+389 of 391  (9 pieces)
+39 of 391  (3 pieces)
+3D previews need ClassicAPI.
+4
+4 glows
+4 looks - shop items show after your next login
+4 of 11
+4 of 15
+4 of 4 (NPC)
+4 of 6
+4 pieces
+40 of 391  (3 pieces)
+41 of 391  (3 pieces)
+41314
+42 of 391  (3 pieces)
+422 items
+45 pieces
+4527
+455 items
+459
+4684
+4686
+47032
+47037
+47078
+5 of 10
+5 of 11
+5 of 15
+5 of 6
+5 of 7
+5 pieces
+51789
+5369
+55105
+58107
+59 of 391  (4 pieces)
+6 glows
+6 models
+6 of 10
+6 of 11
+6 of 6
+6 of 7
+6 pieces
+60001
+60198
+60489
+6079
+6097
+61260
+6194
+63 Green Frost Crown
+63 Green Frost Mantle
+63 Green Frost Staff
+63 Green Rogue Cap
+63 Green Rogue Dagger
+63 Green Rogue Spaulders
+63 Green Warrior Axe
+63 Green Warrior Helm
+63 Green Warrior Pauldrons
+6372
+65
+65 sets
+66 of 391  (4 pieces)
+6672
+6673
+67 of 391  (4 pieces)
+68 of 391  (4 pieces)
+6889
+69
+69 missiles - what your wand, bow or gun fires
+6971
+7 looks - click to put it on
+7 of 10
+7 of 11
+7 of 7
+7 pieces
+73
+7971
+7:XT
+8 of 10
+8 of 11
+8 of 15
+8 pieces
+8 pieces - click to wear them
+8 pieces - you have it on
+81271
+81304
+8292
+8329
+83428
+83565
+84005
+8686
+9 of 10
+9 of 11
+9 pieces
+90 Epic Frost Crown
+90 Epic Frost Mantle
+90 Epic Frost Staff
+90 Epic Rogue Cap
+90 Epic Rogue Dagger
+90 Epic Rogue Spaulders
+90 Epic Warrior Axe
+90 Epic Warrior Helm
+90 Epic Warrior Pauldrons
+90 Green Frost Crown
+90 Green Frost Mantle
+90 Green Frost Staff
+90 Green Rogue Cap
+90 Green Rogue Dagger
+90 Green Rogue Spaulders
+90 Green Warrior Axe
+90 Green Warrior Helm
+90 Green Warrior Pauldrons
+901004
+9290
+9695
+98 of 391  (4 pieces)
+9940
+9941
+<
+< > change your model's real skin, face and hair; NPC look wears a whole NPC.
+< > go to the next value an NPC has; other rows change only if they must.
+< and > step through every ID.
+>
+A creature from the world database.
+A new look for whatever you ride.
+A random Orc male look.
+A random armour set from every expansion you have.
+A random mount skin. Shows while you ride.
+A whole day and night in ten seconds.
+A1
+A2
+AJ Springberry
+Abjurer's Hood
+Abjurer's Mantle
+Aboriginal Loincloth
+Aboriginal Shoulder Pads
+Abyssal Cloth Amice
+Abyssal Leather Shoulders
+Acid Breath; Moss Hide; Leech Poison; Corrosive Poison
+Acidic Annihilation
+Acolyte Staff
+Acolyte's Staff
+Acolyte's Visage
+Acrobatic Staff
+Add
+Add target
+Added Albino Drake (6372) to your favourite mounts.
+Added Malux (12041) to your favourite models.
+Added Ragnaros (11121) to your favourite models.
+Added Thrall (4527) to your favourite models.
+Adept Short Staff
+Adjutant Scheer
+Admiral's Hat
+Adult Plainstrider
+Advisor Duskingdawn
+Advisor Sarophas
+Advisor Sorrelon
+Advisor Sunsworn
+Advisor Valwyn
+Aelira Dawnhand
+Aerie Gryphon
+Aerthand Skyshield
+Agatestone Crown
+Agathelos the Raging
+Aggem Thorncurse
+Ahnja Summerwind
+Aimed Shot
+Akama
+Aku'mai
+Alah'Thalas Citizen
+Alarus
+Albino Drake
+All
+All  198
+All  204
+All favourites
+All items
+All loadouts
+All looks ...
+All models
+All my mounts
+All sets
+Alliance
+Alpacamount (White)
+Alterac Ram
+Always
+Always on
+Alzzin the Wildshaper
+Amalgam of Rage
+Amani Dragonhawk
+Ambassador Flamelash
+Amber Skitterfly
+Amnennar the Coldbringer
+Amorous
+An older DmorphHelper (v3) is in the game folder; this DMorph comes with v39. Close the game, double-click "Install DmorphHelper.bat" in Interface\AddOns\DmorphOcto, then start the game from OctoLauncher.
+Anachronos
+Anachronos Dragon Form
+Anachronos the Ancient
+Ancestor's Wisdom
+Ancestral Woollies
+Ancient Equine Spirit
+Ancient Frostsaber
+Ancient Salamanther
+Ancient Stone Keeper
+Andorgos
+Anger'rel
+Animated Shredder
+Ant H (Gilneas Knight01)
+Antilos
+Antilus the Soarer
+Antlered Courser
+Any class
+Any item, in any slot.
+Any player
+Any player = Black dildo
+Any quality
+Any race, with your own face or an NPC's.
+Any type
+Apply
+Arachnidian Circlet
+Arathi Horse
+Arcane
+Arcane Bolt
+Arcane Cover
+Arcanist Circlet
+Arcanist Crown
+Arcanist's Regalia
+Arcanist's Vestments
+Argent Mount
+Armor of Might
+Armor of Wrath
+Armor of the Dreadnought
+Armour sets
+Arms of Thaurissan
+Arrows
+Arrows  15
+Ashcrombe's Teleport
+Attire of Faith
+Attire of Pestilence
+Attire of Prophecy
+Attire of Transcendence
+Attire of the Oracle
+Augerer's Attire
+Augur's Regalia
+Aura: Air Bubbles
+Aura: Anti-Magic Shield
+Aura: Arcane Prison
+Aura: Barkskin
+Aura: Bone Armor
+Aura: Bubble Barrier
+Aura: Bulwark of the Righteous
+Aura: Chi Cocoon (Monk)
+Aura: Deterrence
+Aura: Earth Shield
+Aura: Encage
+Aura: Fire Reflector
+Aura: Free Action
+Aura: Freeze
+Auras
+Auras  29
+Auras  30
+Avenger's Armor
+Avenger's Battlegear
+Avenger's Battleplate
+Avenger's Crown
+Avenger's Helm
+Avenger's Helmet
+Axe Flurry
+B1
+B2
+Back
+Back to what you wore before.
+Back: Test Cloak
+Badly Injured Soldier
+Bags
+Bags  1
+Bandit Pants
+Banner: Alliance Flag
+Banners
+Banners  7
+Banners  8
+Barbaric Loincloth
+Battle for Azeroth
+Battlegear of Heroism
+Battlegear of Might
+Battlegear of Undead Slaying
+Battlegear of Valor
+Battlegear of Wrath
+Battlegear of the Brotherhood
+Beastmaster's Cap
+Become any creature in the game.
+Become whatever you have targeted: an NPC, a boss, a critter.
+BfA
+Birthday suit
+Birthday suit: every armour slot shows nothing. Pick pieces to build up from here.
+Bishop's Reverence
+Black Arrow
+Black March Blessing; Master Strike
+Black War Kodo
+Black Wolf
+Black dildo
+Black dildo, Human size
+Blackstone Crown
+Blessing of Freedom  (while up)
+Blessing of Protection  (5 min)
+Blessing of Sacrifice  (30 s)
+Blindfold of the Scarlet Marksman
+Blink
+Blink  (15 s)
+Blink, on cooldown
+Blizzard
+Blood
+Bloodfang Hood
+Bloodspattered Loincloth
+Bloody Gladiator's Aegis
+Bloody Gladiator's Battlegear
+Bloody Gladiator's Circlet
+Blue dildo
+Blue dildo, Human size
+Blue dildo, Tauren size
+Body
+Body  13
+Body: Black glow
+Body: Blue glow, frozen still
+Body: Blue glow, see-through
+Body: Frozen still
+Body: Green glow
+Body: Grey glow
+Body: Grey glow, frozen still
+Body: Orange glow
+Body: Pink glow
+Body: Purple glow
+Body: Red glow
+Body: See-through
+Body: White glow
+Bone Shards; Bone Shield; Shadow's Embrace; Spectral Armor
+Boomerang
+Boss
+Bosses
+Boulderskin Breastplate
+Buff on me
+Build a look, then save it here.
+Burnt Leather Breeches
+C1
+C2
+Caged Sheep
+Calico Tunic
+Can't choose? It picks one of your saved loadouts.
+Cap of the Cow Savant
+Cap of the Scarlet Savant
+Captain's Leggings
+Carapace of Anub'shiah
+Carapace of Tuten'kash
+Cata
+Ceremonial Leather Loincloth
+Change back
+Chaos
+Character popping?
+Check again
+Chest
+Chest: [Breastplate of Wrath] (16966)
+Chicken
+Choose an icon
+Circle of Flame
+Circlet of Faith
+Circlet of Forlorn Spirits
+Cla
+Class
+Classic
+Classic glow
+Classic glow - also 1 other enchant
+ClassicAPI
+Clear skies
+Click "Elf Pirate" again, or press Load, to put it on.
+Click a look to put it on, click again to take it off.
+Click a set to wear it and open its colours. Hover to try on.
+Click to morph into it.
+Click to wear every piece.
+Click to wear it. Right-click to take it off the list.
+Click: on your main hand.
+Click: use it as the skin. Right-click: star it. Previous / Next: the one above or below.
+Cloaks
+Cloaks  0
+Close
+Cloth
+Cloth (115)
+Cloth (455)
+Cobalt Legguards
+Cold Snap  (10 min)
+Combustion  (3 min)
+Commander's Armor
+Common
+Cone of Cold  (10 s)
+Consecration  (8 s)
+Copy pop report
+Copycat
+Counterspell  (30 s)
+Creatures
+Cross-stitched Sandals
+Crusader
+Curse of Blood; Curse of Thule; Wail of Nightlash; Shadow Charge
+D1
+D2
+DF
+DMorph - Created by Upsilon-Keenhoof-Rag
+DMorph for OctoWoW
+DMorph frame test: display 10720 (Green Skeletal Warhorse)
+DMorph setup check
+DMorph users (2.23+) see it too.
+DMorph users see each other's morphs. /dmorph help: commands.
+DMorph weapon surface glows: off, 2 loaded, drawing ready, 9 passes drawn, 5 marks seen, 0 found on weapons, 0 passes skipped, 0 see-through parts left out. (/dmorph shaderglows on|off)
+Dawn
+Dazed; Head Crack; Concussive Shot; Mind Tremor
+Debuff on me
+Defile
+Defile; Stoneshield; Wither Strike; Piercing Shot
+Delete
+Deleted outfit "Elf Pirate".
+Dildo
+Dildo ...
+Dire Wolf (Skinbrown)
+Disco glows
+Display ID
+Display ID 10889 - for All my mounts
+Display ID 11121 - mount skin
+Display ID 11121 - you have it on
+Display ID 11201 - mount skin
+Display ID 1149 - for All my mounts
+Display ID 1149 - for Argent Mount
+Display ID 12041 - mount skin
+Display ID 1220 - for All my mounts
+Display ID 127
+Display ID 127 - click to morph
+Display ID 13340 - for All my mounts
+Display ID 14585 - for All my mounts
+Display ID 15001
+Display ID 18282 - for All my mounts
+Display ID 18322 - for All my mounts
+Display ID 18323 - for All my mounts
+Display ID 18474 - for All my mounts
+Display ID 18782 - mount skin
+Display ID 18788 - mount skin
+Display ID 18791 - mount skin
+Display ID 18793 - mount skin
+Display ID 18794 - mount skin
+Display ID 18796 - mount skin
+Display ID 18870 - mount skin
+Display ID 19115 - mount skin
+Display ID 1917 - for All my mounts
+Display ID 20323 - mount skin
+Display ID 20429 - mount skin
+Display ID 20463 - mount skin
+Display ID 2080
+Display ID 21231 - for All my mounts
+Display ID 21297 - for All my mounts
+Display ID 21303 - for All my mounts
+Display ID 21315 - for All my mounts
+Display ID 21329 - for All my mounts
+Display ID 229 - for All my mounts
+Display ID 237 - for All my mounts
+Display ID 2588 - mount skin
+Display ID 2888 - mount skin
+Display ID 3212 - for All my mounts
+Display ID 3329
+Display ID 3329 - click to morph
+Display ID 4047 - mount skin
+Display ID 4526
+Display ID 4527
+Display ID 4527 - 1 item
+Display ID 4527 - mount skin
+Display ID 4527 - you have it on
+Display ID 4528
+Display ID 5369
+Display ID 5369 - mount skin
+Display ID 5605 - mount skin
+Display ID 5606 - mount skin
+Display ID 5607 - mount skin
+Display ID 5608 - mount skin
+Display ID 5609 - mount skin
+Display ID 5610 - mount skin
+Display ID 5611 - mount skin
+Display ID 5612 - mount skin
+Display ID 6079 - for All my mounts
+Display ID 6372 - for All my mounts
+Display ID 9349 - mount skin
+Display ID 9695 - for All my mounts
+Divine Favor  (2 min)
+Divine Intervention  (1 h)
+Divine Protection  (5 min)
+Divine Shield
+Divine Shield  (5 min)
+Divine Shield, on cooldown
+DmorphHelper
+DmorphHelper.dll isn't loaded, so glows can't show: see /dmorph status.
+DmorphHelper.dll isn't loaded, so weapon glows, your size and real skin, face and hair changes are unavailable. Close the game, double-click "Install DmorphHelper.bat" in Interface\AddOns\DmorphOcto, then start the game from OctoLauncher.
+Down
+Draenei female
+Draenei female: your own face, skin and hair
+Draenei male
+Draenei male: your own face, skin and hair
+Drag to an action bar\nClick to change the icon
+Druid
+Druid T1 (Cenarion)
+Dusk
+Dwarf male
+E1
+E2
+Earth
+Earthen Bulwark; Withermaw Blessing; Earthen Shield; Stonewall
+Earthen Thrall
+Effect: FrostGlow
+Elements
+Elements  53
+Elf Pirate
+Encage Emberseer; Encaged Emberseer; Scan of Ostarius; Mortality Scan
+Enemies
+Enemy Mage
+Enemy Mage = Caged Sheep always
+Enemy Mage = Caged Sheep when ? on cooldown
+Enemy Mage = Caged Sheep when Blink on cooldown
+Enemy Mage = Caged Sheep when Ice Block on cooldown
+Enemy Paladin
+Enemy Paladin = Caged Sheep when Divine Shield on cooldown
+Enemy Paladin = Chicken when Divine Shield on cooldown
+Enemy Paladin = Priest T1 (Prophecy) when Divine Shield on cooldown
+Enemy player
+Enemy player = ? when ? on cooldown
+Enemy player = their own gear when ? on cooldown  (off)
+Enrage; Booze Berserk; Boar Charge; Rage of Thule
+Enthralled Atal'ai
+Enthralled Deeprun Rat
+Epic
+Every race and gender, round and round.
+Everyone
+Evocation  (8 min)
+Exorcism  (15 s)
+Extra Shot
+Extra wear taken off.
+Extras
+Face
+Face 1 of 7. No NPC has it with your other choices, so the hair colour and facial hair changed too.
+Face 2 of 7. No NPC has it with your other choices, so the hair colour and facial hair changed too.
+Face 6 of 7. No NPC has it with your other choices, so the skin colour, hair style, hair colour and facial hair changed too.
+Face 7 of 7. No NPC has it with your other choices, so the skin colour, hair style, hair colour and facial hair changed too.
+Face shuffle
+Facial hair
+Facial hair 1 of 11. No NPC has it with your other choices, so the face, hair style and hair colour changed too.
+Facial hair 10 of 11. No NPC has it with your other choices, so the hair style changed too.
+Facial hair 11 of 11. No NPC has it with your other choices, so the hair style and hair colour changed too.
+Facial hair 9 of 11. No NPC has it with your other choices, so the hair style and hair colour changed too.
+Fade; Lesser Invisibility; Invisibility; Phase Out
+Fashion
+Favourite
+Favourites
+Features
+Feet
+Feet: [Sabatons of Wrath] (16965)
+Female
+Field Medic's Lamellar Faceguard
+Field Medic's Mail Helm
+Field Plate Helmet
+Fiery Weapon
+Fire
+Fire Blast  (8 s)
+Fire Goggles
+Fire Hardened Coif
+Fire-Soaked Arrow
+Fireball
+Fireball (Fireball Missile High)
+First Mate Hat
+Fits my race
+Flamescorched Hood
+Follow gear
+Forbearance  (while up)
+Foreststrider
+Freezing Trap Effect; Freeze Solid; Ice Block; Ice Blast
+Friendly
+Friends
+Frog
+Frost
+Frost Nova  (25 s)
+Frost Shot
+Frostmane Hideskinner
+Frostmane Novice
+Frostmane Seer
+Frostmane Snowstrider
+Frostmane Troll
+Frostmane Troll Whelp
+Frosty
+Frosty = Black dildo
+Frosty added: this rule now only counts the players on its list.
+Fun
+Fun: on
+Gamemaster's Broom of Doom
+Ghost
+Glow
+Glow 28, shown with enchant 20.
+Glow 29
+Glow roulette
+Glows
+Goblin size
+Goober
+Goober Mage
+Goober Mage = Caged Sheep when Blink on cooldown
+Goober Paladin
+Goober Paladin = Blue dildo when Divine Shield on cooldown
+Goober Paladin = Blue dildo, Human size when Divine Shield on cooldown
+Goober Paladin = Blue dildo, Tauren size when Divine Shield on cooldown
+Goober Paladin = Caged Sheep when ? on cooldown
+Goober Paladin = Caged Sheep when Divine Shield on cooldown
+Goober Paladin = Chicken when Divine Shield on cooldown
+Goober Paladin = Hot Pink dildo when Divine Shield on cooldown
+Goober Paladin = Hot Pink dildo, Human size when Divine Shield on cooldown
+Goober added: this rule now only counts the players on its list.
+Goober taken off the rule.
+Greater Plainstrider
+Grid view
+Grik'nir the Cold
+Grow, shrink, grow, shrink... then back to your size.
+Gwyn Farrow
+Hair colour
+Hair colour 1 of 10. No NPC has it with your other choices, so the face and facial hair changed too.
+Hair colour 10 of 10. No NPC has it with your other choices, so the face and facial hair changed too.
+Hair colour 2 of 10. No NPC has it with your other choices, so the face and facial hair changed too.
+Hair colour 9 of 10. No NPC has it with your other choices, so the face, hair style and facial hair changed too.
+Hair style
+Hair style 2 of 3. The hair colour changed too: this one doesn't come with the old one.
+Hair style 2 of 6. No NPC has it with your other choices, so the hair colour and facial hair changed too.
+Hair style 3 of 6. No NPC has it with your other choices, so the hair colour and facial hair changed too.
+Hair style 4 of 6. No NPC has it with your other choices, so the face and facial hair changed too.
+Hair style 5 of 6. No NPC has it with your other choices, so the hair colour and facial hair changed too.
+Hallow's End Candy
+Halos
+Halos  0
+Hammer of Justice  (1 min)
+Hammer of Wrath  (6 s)
+Hand of Freedom; Call of Vaelastrasz; Arcanum of Rapidity; The Forming
+Hands
+Hands: [Gauntlets of Wrath] (16964)
+Hat: Pepe
+Hats
+Hats  0
+Hats  1
+Head
+Head reset.
+Head: [Field Plate Helmet] (9290).
+Head: [First Mate Hat] (2955).
+Head: [Flamescorched Hood] (61260).
+Head: [Helm of Wrath] (16963)
+Health under 35%
+Heavy rain
+Heavy sandstorm
+Held
+Held  0
+Held  1
+Held: Parasol
+Herald of Thrall
+High Elf male
+High Elf male: your own face, skin and hair
+Highland Razormaw
+Highland Thrasher
+Hold: as it is
+Holy
+Holy Shield  (10 s)
+Holy Shock  (30 s)
+Holy Strength, while up
+Holy Wrath  (1 min)
+Horde
+Horns
+Horns  0
+Horse
+Horse (Brown)
+Hot Pink dildo
+Hot Pink dildo, Human size
+Hover a model to see it here.
+Hover a piece to try it on.
+Hover a set to try it on.
+Hover an item to try it on.
+Hover an outfit to try it on.
+Hover one to see it here.
+Human Male NPC
+Human male has just one face.
+Human male: NPC look 1 of 1,304 (display 2080)
+Human male: Skin colour 1
+Human male: Skin colour 2
+Human male: Skin colour 3
+Human male: Skin colour 4
+Human male: your model, with a look you picked
+Human male: your own face, skin and hair
+Human size
+Hunter
+Hunter T1 (Giantstalker)
+I see their morphs
+Ice Barrier  (30 s)
+Ice Block
+Ice Block  (5 min)
+Ice Block, on cooldown
+Icebolt
+Ideas: Recklessness = a huge axe. Stealth = all black. Low health = ghost. Combat = battle gear.
+In combat
+Invisible
+Item 2955 - click to wear it
+Item 2955 - you have it on
+Item 61260 - you have it on
+Item 901001 - you have it on
+Item 901004 - click to wear it
+Item 901004 - you have it on
+Item 9290 - you have it on
+Item ID
+Items
+Items go in their slot, mounts on your mount, pets on you; skins on your race.
+Jaiymu
+Judgement  (10 s)
+Keep it on
+Kuz Kusstusk
+Lands on a random weapon glow, both hands.
+Later expansion
+Later only
+Lay on Hands  (1 h)
+Leather (294)
+Leather (89)
+Left-click: browse items for this slot
+Leg
+Legendary
+Legs
+Legs, item 3309 - you have it on
+Legs: [Barbaric Loincloth] (3309).
+Legs: [Legplates of Wrath] (16962)
+Length: 10 s
+Light rain
+Light sandstorm
+Light snow
+Lil' Ragnaros
+List view
+Load
+Loaded outfit "Elf Pirate".
+Loading from the server...
+Loadout roulette
+Loadouts
+Look
+Look: Black dildo, Human size
+Look: Blue dildo, Human size
+Look: Blue dildo, Tauren size
+Look: Caged Sheep
+Look: Chicken
+Look: Hot Pink dildo, Human size
+Look: Priest T1 (Prophecy)
+Look: me
+Looking up 140 OctoWoW items...
+Looking up 141 OctoWoW items...
+Mage
+Mage T1 (Arcanist)
+Mage spells
+Mai'ah
+Mail (240)
+Mail (70)
+Mail Combat Leggings
+Main hand
+Main hand: Crusader
+Main hand: Crusader.
+Main hand: Mongoose
+Main hand: Mongoose.
+Main hand: your own
+Main hand: your own (Fiery Weapon)
+Male
+Malux
+Mark of the Wildhammer Clan I
+Me
+Mid
+Midnight
+Miscellaneous (36)
+Missiles
+Missiles  69
+MoP
+Model 11121
+Model 11121 - click to wear it
+Model 11121 - you have it on
+Model 4527
+Model and items reset.
+Model, size and glow all at once. Good luck.
+Models
+Models ...
+Mongoose
+More ...
+Morph
+Morph my target
+Morph roulette
+Morph roulette  -  landed!
+Morph roulette! 10 seconds, random speed.
+Morphed into "Auntie" Bernice Stonefield (3329).
+Morphed into "Plucky" Johnson (5369).
+Morphed into Gwyn Farrow (4528).
+Morphed into Mai'ah (4526).
+Morphed into Malux (12041).
+Morphed into Ragnaros (11121).
+Morphed into Thrall (4527).
+Morphed into [First Mate Hat] (2955)
+Morphed into a creature. Pick a portrait to go back to a race.
+Mount
+Mount 4527
+Mount 4527 - you have it on
+Mount models
+Mount roulette
+Mount: Mercutio
+Mount: their own
+Mounts
+Mounts you've ridden
+Multi-Shot
+Murloc
+My buffs ...
+My current look
+My group
+My group = Black dildo
+My group = Black dildo, riding Mercutio
+My group = Hot Pink dildo
+My group = me
+My group = their own look
+My look
+My own glow
+My own look
+NOW
+NOW  |cffff9933TARGET|r
+NPC look
+Name
+Names
+Nature
+New
+New in OctoWoW
+New rule: pick a class, a spell and a look.
+New trigger: pick when, then the loadout.
+New: your whole group. Now pick what they turn into.
+Next
+Night Elf female
+Night Elf female: your own face, skin and hair
+Night Elf male
+Night Elf male, 1 item
+Night Elf male: your own face, skin and hair
+No favourite on
+No favourites yet. Right-click a model in the Models tab to star it.
+No glow
+No glow list yet. Close the game, run tools\update_from_game.ps1 from the DmorphOcto folder (it reads every glow from the game files), and start the game again.
+No names: every player who fits counts.
+No outfit picked
+No outfits yet. Build a look, type a name above and press Save.
+No rule
+No skin
+No spell (Always)
+No spell yet, on cooldown
+No triggers yet.\n\nPress New, pick "Buff on me",\nthen the buff and a loadout.
+None
+Noon
+Not morphed
+Not morphed - 1 item
+Not morphed - 1 item - mount skin
+Not morphed - 1 item - size 123%
+Not morphed - 1 item - size 500%
+Not morphed - 10 items
+Not morphed - 11 items
+Not morphed - 12 items
+Not morphed - 2 items
+Not morphed - size 101%
+Not morphed - size 120%
+Not morphed - size 150%
+Not morphed - size 200%
+Not morphed - size 50%
+Not riding. The skin goes on when you mount and comes off when you dismount.
+Not running
+Not working
+Nothing
+OK
+ON
+OctoWoW's new mounts
+Off hand
+Off hand: Frost
+Off hand: Frost.
+Off hand: no glow
+Off hand: no glow.
+Off hand: your own
+On cooldown
+On: each weapon keeps its look
+Only on your screen; it stays on in every zone.
+Optional, not running: target or mouse over other DMorph users to see their morphs.
+Optional, not running: the Models tab shows a list instead of 3D previews.
+Optional, not running: weapon glows and real skin, face and hair need it. Close the game, double-click "Install DmorphHelper.bat" in Interface\AddOns\DmorphOcto, then start the game from OctoLauncher.
+Or add names: then only they change.
+Orbs
+Orbs  1
+Orc male
+Orc male: your model, with a look you picked
+Orc male: your own face, skin and hair
+Other DMorph users now see your morph.
+Other models
+Others see my morph
+Outfit
+Outfit 39 of 391. No NPC has it with your other choices, so the hair colour and facial hair changed too.
+Outfit 40 of 391. No NPC has it with your other choices, so the skin colour, face, hair colour and facial hair changed too.
+Outfit 41 of 391. No NPC has it with your other choices, so the skin colour, face, hair style, hair colour and facial hair changed too.
+Outfit 42 of 391. No NPC has it with your other choices, so the skin colour, face, hair colour and facial hair changed too.
+Outfits are shared by all your characters.
+Outrunner's Legguards
+Own
+Own gear: hidden
+Own gear: shown
+Page 1/1  (0 models)
+Page 1/1  (2 models)
+Page 1/1  (6 models)
+Page 1/137  (1,090 models)
+Page 1/2,052  (16,409 models)
+Page 1/406  (3,243 models)
+Page 1/69  (549 models)
+Page 2/2,052  (16,409 models)
+Paladin
+Paladin T1 (Lawbringer)
+Paladin spells
+Pandaren Yeti Mount (Brown)
+Party tricks
+Peerless Leggings
+Petrify; Stoned; Petrification; Thadius Spawn
+Pick a loadout ...
+Pick a spell ...
+Pick an outfit, then drag\nits icon to an action bar
+Pick rain, snow or a sandstorm first; the slider sets how strong it is.
+Picked
+Picnic Feast; Love is in the Air
+Placeholder Interactive Doodad - jk
+Plate
+Plate (240)
+Plate (65)
+Pool: Any creature
+Poor
+Pop watch off.
+Pop watch on: every whole-character pop is named in chat as it happens. Setup > Copy pop report gives you the text to send.
+Pop watch: off
+Ported (later expansions)
+Ported Cloth Mantle
+Ported Plate Helm
+Ported Plate Set
+Ported Plate Set (Mythic)
+Ported mounts
+Portraits keep your own face, skin and hair, and your item morphs show.
+Presence of Mind  (3 min)
+Presets
+Press Ctrl+C to copy, then paste it into your message.
+Press New: then pick who, and what they turn into.
+Preview
+Previous
+Priest
+Priest T1
+Priest T1 (Prophecy)
+Put on
+PvP
+PvP morphs
+PvP morphs need DmorphHelper: close the game and double-click "Install DmorphHelper.bat" in the DmorphOcto folder.
+PvP morphs: on
+Quivers
+Quivers  0
+Race morph
+Race morph - 1 item
+Race morph - 1 item - mount skin
+Race morph - 10 items - mount skin
+Race morph - 11 items - mount skin
+Race morph - 2 items - mount skin
+Race morph - 3 items - mount skin
+Race morph - 4 items - mount skin
+Race morph - 5 items - mount skin
+Race morph - 6 items - mount skin
+Race morph - 7 items - mount skin
+Race morph - 8 items - mount skin
+Race morph - 9 items - mount skin
+Race morph - mount skin
+Race morph - size 120%
+Race roulette
+Race: Draenei female.
+Race: Draenei male.
+Race: High Elf male.
+Race: Human male.
+Race: Night Elf female.
+Race: Night Elf male.
+Race: Orc male.
+Race: Troll male.
+Races
+Races and looks
+Ragnaros
+Rain
+Rain, snow, sandstorm, all in 12 seconds.
+Ranged
+Raptor
+Rare
+Rare creatures
+Real time
+Remove skin
+Removed Albino Drake (6372) from your favourite mounts.
+Removed Ragnaros (11121) from your favourite models.
+Repentance  (1 min)
+Reset
+Reset Everything
+Reset Model
+Reset view
+Retail (ported pack)
+Revealing pieces, by how much body they cover.
+Riding Mercutio
+Right-click to add it to your favourites.
+Right-click to take it off your favourites.
+Right-click: back to your own gear
+Ripped Ogre Loincloth
+Rogue
+Rogue T1 (Nightslayer)
+Rule off
+Rule on
+Running v1.1.2: morphing works.
+Running v39 (this DMorph comes with v39): weapon glows, size, real skin, face and hair, and your own faction and languages during race morphs work. Riders stand on discs, boards and carpets.
+SHOW
+SL
+SPIN
+SPIN  |cff33ff99+ GROUP|r
+SPIN  |cffff9933TARGET|r
+Sandstorm
+Sap Might; Plague Mind; Immunity: Shadow; Cursed Blood
+Save as loadout
+Save current look
+Save this look
+Saved outfit "Elf Pirate".
+Search
+Searing Shot
+Sentinel Trousers
+Serpent Sting
+Server's weather
+Set roulette
+Sets
+Sets hide your own gear in the slots they have no piece for (from the next set you wear).
+Sets keep your own gear in the slots they have no piece for (from the next set you wear).
+Shadow
+Shadow  45
+Shadow: Shadowform
+Shadowhunter Trak'nal
+Shahram; Nefarian's Barrier; Consumption; Seed of Corruption
+Shaman
+Shaman T1 (Earthfury)
+Share + see target morphs
+Share my PvP + Fun rules
+Share my party tricks
+Sharing
+Sheathe: as it is
+Sheep
+Shirt
+Shooting Aimed Shot.
+Shop
+Shop  0
+Shop  10
+Shop  11
+Shop  14
+Shop  4
+Shop  7
+Shop Spaulders
+Shoulder
+Shoulder: [Pauldrons of Wrath] (16961)
+Shoulder: [Shop Spaulders] (83700).
+Showing on you - click to keep it
+Shows nothing - you have it on
+Shroud of Death; Ghost; Into the Rift; Ghost Dance
+Size in game
+Size: 101%.
+Size: 123%.
+Size: 150%.
+Size: 200%.
+Size: 500%.
+Skeleton
+Skin
+Skin colour
+Skin colour 2 of 15. No NPC has it with your other choices, so the facial hair changed too.
+Skin colour 2 of 2.
+Skin colour 2 of 4. The face changed too: this one doesn't come with the old one.
+Skin colour 3 of 15. No NPC has it with your other choices, so the facial hair changed too.
+Skin colour 3 of 4.
+Skin colour 4 of 15. No NPC has it with your other choices, so the facial hair changed too.
+Skin colour 4 of 4 (an NPC-only one).
+Skin colour 5 of 15. No NPC has it with your other choices, so the face, hair colour and facial hair changed too.
+Skin for
+Skin for Argent Mount (10671) removed.
+Skin for Argent Mount (10671): Aerie Gryphon (1149).
+Skin for all your mounts removed.
+Skin for all your mounts: Adult Plainstrider (1220). It shows when you mount.
+Skin for all your mounts: Aerie Gryphon (1149). It shows when you mount.
+Skin for all your mounts: Albino Drake (18282). It shows when you mount.
+Skin for all your mounts: Albino Drake (6372). It shows when you mount.
+Skin for all your mounts: Alpacamount (White) (21329). It shows when you mount.
+Skin for all your mounts: Alterac Ram (13340). It shows when you mount.
+Skin for all your mounts: Amalgam of Rage (21297). It shows when you mount.
+Skin for all your mounts: Amani Dragonhawk (18474). It shows when you mount.
+Skin for all your mounts: Amber Skitterfly (21315). It shows when you mount.
+Skin for all your mounts: Ancient Equine Spirit (14585). It shows when you mount.
+Skin for all your mounts: Ancient Frostsaber (6079). It shows when you mount.
+Skin for all your mounts: Ancient Frostsaber (9695). It shows when you mount.
+Skin for all your mounts: Ancient Salamanther (21303). It shows when you mount.
+Skin for all your mounts: Animated Shredder (18322). It shows when you mount.
+Skin for all your mounts: Animated Shredder (18323). It shows when you mount.
+Skin for all your mounts: Ant H (Gilneas Knight01) (21231). It shows when you mount.
+Skin for all your mounts: Antilos (3212). It shows when you mount.
+Skin for all your mounts: Antilus the Soarer (10889). It shows when you mount.
+Skin for all your mounts: Antlered Courser (1917). It shows when you mount.
+Skin for all your mounts: Arathi Horse (229). It shows when you mount.
+Skin for all your mounts: Arathi Horse (237). It shows when you mount.
+Skin for all your mounts: Swift Dawnsaber (14329). It shows when you mount.
+Skin for all your mounts: Thrall (4527). It shows when you mount.
+Skins
+Sky
+Slime Shot
+Slutmog
+Smith's Trousers
+Smitten
+Smother
+Snow
+Sort: A-Z
+Sort: ID
+Spell
+Spells
+Spells  198
+Spellstone; Ward of the Eye; Ward of Myzrael; Greater Spellstone
+Spins through creatures and lands on one. Pick the pool: any, bosses or rares.
+Spins your target (NPC, enemy, boss...) through the pool.
+Spins, shows and silly stuff. Only on your screen, unless you share your morph.
+Star more: right-click a model (Models tab) or a mount skin (Mounts tab).
+Stealth / Prowl
+Still being bug tested and tweaked. Extras mainly. Report broken textures to Upsilon
+Stop!
+Stopped.
+Storm
+Strength
+Strength 100%
+Strength 50%
+Strength 55%
+Strength 90%
+Strider Clutchmother
+Summer Collection of Unseen Fashion: Bracers
+Summer Collection of Unseen Fashion: Chest
+Summer Collection of Unseen Fashion: Leggings
+Summer Collection of Unseen Fashion: Waist
+Sunfire
+SuperWoW
+Surface off
+Surface on
+Swap gender
+Swift Shop Tiger
+TBC
+TWW
+Tabard
+Take all off
+Tall Strider
+Tamed Tallstrider
+Target roulette
+Tauren male
+Tauren size
+Tell /emote: off
+Test (10 s)
+Test (5 s)
+Tester
+The plainest Human male NPC. NPC look < > goes through the others; the rows above take you back to your model.
+The real time of day again.
+The realm's shop sends its list when you log in: /reload or relog once, then open Shop again.
+The server didn't send this.
+The server's weather again.
+Their own gear
+Their own look
+Then
+Thrall
+Tier 1 ...
+Tier 2 ...
+Tier 3 ...
+Time
+Time 0:00
+Time 10:00
+Time 22:30
+Time Lapse; Paralyzing Poison; Stilled; Freeze Anim
+Time of day
+Time of day: 0:00. Only you see it.
+Time of day: 22:30. Only you see it.
+Time-lapse
+Top of the list wins when two fire.
+Tor'gan
+Trails
+Trails  0
+Trigger deleted.
+Trigger off
+Trigger on
+Triggers
+Triggers: on
+Troll Male NPC
+Troll male
+Troll male: NPC look 1 of 454 (display 2588)
+Troll male: NPC look 113 of 454 (display 18793)
+Troll male: NPC look 126 of 454 (display 4047)
+Troll male: NPC look 150 of 454 (display 5611)
+Troll male: NPC look 151 of 454 (display 5612)
+Troll male: NPC look 183 of 454 (display 11201)
+Troll male: NPC look 207 of 454 (display 18788)
+Troll male: NPC look 209 of 454 (display 19115)
+Troll male: NPC look 232 of 454 (display 5608)
+Troll male: NPC look 341 of 454 (display 9349)
+Troll male: NPC look 361 of 454 (display 12041)
+Troll male: NPC look 38 of 454 (display 5610)
+Troll male: NPC look 383 of 454 (display 2888)
+Troll male: NPC look 452 of 454 (display 18796)
+Troll male: NPC look 46 of 454 (display 18782)
+Troll male: NPC look 49 of 454 (display 18791)
+Troll male: NPC look 50 of 454 (display 18794)
+Troll male: NPC look 51 of 454 (display 18870)
+Troll male: NPC look 52 of 454 (display 20323)
+Troll male: NPC look 53 of 454 (display 20463)
+Troll male: NPC look 77 of 454 (display 5605)
+Troll male: NPC look 78 of 454 (display 5606)
+Troll male: NPC look 79 of 454 (display 5607)
+Troll male: NPC look 8 of 454 (display 20429)
+Troll male: NPC look 80 of 454 (display 5609)
+Troll male: your own face, skin and hair
+Try on
+Turn into
+Turn other players, enemies too, into a look. Only on your screen.
+Turn other players, enemies too, into sets or models while a spell or aura lasts.
+Turn your group, friends or anyone into a look, give them mounts. Only on your screen.
+Turn your whole group, friends or anyone into you, a dildo or any model, and change their mounts.
+Twilight Aquamancer
+Twilight Bodyguard
+Type another spell ...
+Uncommon
+Undo
+Unseen
+Up
+Use my own gear
+VanillaHelpers
+VanillaHelpers isn't running, so morphing is unavailable. No client mods are running at all: start the game from OctoLauncher (not WoW.exe), with the 'vanillaHelpers' mod ticked. Close the game completely first.
+Vejrek
+Viper Sting
+Waist
+Waist: [Waistband of Wrath] (16960)
+Wardrobe
+Warlock
+Warlock T1 (Felheart)
+Warrior
+Warrior T1 (Might)
+Water
+Water Bubble; Water Channeling; Protective Bubble
+Weapon enchant effects.
+Weapon glows
+Weapons
+Weapons only
+Wearing
+Wearing Battlegear of Wrath (8 pieces, your own gear hidden in 3 slots).
+Wearing Ported Plate Set (Mythic) (1 piece, your own gear hidden in 10 slots).
+Wearing Shadow: Shadowform.
+Wearing: Shadow: Shadowform
+Weather and time
+Weather and time need DmorphHelper v9 or newer: close the game and double-click "Install DmorphHelper.bat" in the DmorphOcto folder.
+Weather and time of day, on your screen only.
+Weather party
+Weather shows outdoors only. Stormy skies come with rain or snow where the zone has them.
+Weather: Snow (100%). Only you see it, outdoors.
+Weather: Snow (50%). Only you see it, outdoors.
+Weather: the server's; the server's is Rain (30%).\nTime: the real time; the real time is 10:00.
+Weather: the server's; the server's is Rain (30%).\nTime: |cff33ff990:00|r (yours); the real time is 10:00.
+Weather: the server's; the server's is Rain (30%).\nTime: |cff33ff9922:30|r (yours); the real time is 10:00.
+Weather: |cff33ff99Rain (55%)|r (yours); the server's is Rain (30%).\nTime: the real time; the real time is 10:00.
+Weather: |cff33ff99Snow (100%)|r (yours); the server's is Rain (30%).\nTime: the real time; the real time is 10:00.
+Weather: |cff33ff99Snow (50%)|r (yours); the server's is Rain (30%).\nTime: the real time; the real time is 10:00.
+What you have on. Click anything to change it.
+When
+When a buff, proc or fight starts, your loadout changes. When it ends, it changes back.
+While up
+Whirling Barrage
+Who
+Who: Me
+Whole loadout
+Wings
+Wings  1
+Wings  2
+Wings, bags, trails and more, on top of your look.
+Wings: Guardian Spirit
+Wings: Magic Wings
+WoD
+Wobble
+World
+WotLK
+Wrist
+Wrist: [Bracelets of Wrath] (16959)
+Write the size as a number, 100 is normal.
+Wyvern Sting
+You are wearing
+You now see other DMorph users' morphs.
+You're riding |cffffffffArgent Mount|r, shown as |cffffd100Adult Plainstrider|r.
+You're riding |cffffffffArgent Mount|r, shown as |cffffd100Aerie Gryphon|r.
+You're riding |cffffffffArgent Mount|r, with no skin on it.
+Young Stranglethorn Raptor
+Your character: Human male
+Your look
+Your mount looks as usual.
+Your own
+Your own face can't be changed bit by bit, so this is the plainest Troll male NPC. Now use the < > rows.
+Your own face, skin and hair.
+Your own gear
+Your own glow
+Your own model
+Your own model now, with that NPC's face, skin and hair, so your gear shows. Skin colour 2 of 4.
+Your own race, new skin, face and hair every beat.
+Your own size again.
+Your saved looks, on all your characters.
+Your skin
+Your target becomes what you pick: your look, a favourite, any name.
+Your weapon's own shots again.
+Zandalar Headshrinker
+Zin'jashi
+[NOT USED] Blackwing Assassin
+[NOT USED] Blackwing Warlord
+[NOT USED] Death Talon Earthshaker
+[NOT USED] Death Talon Firetongue
+[NOT USED] Neltharion
+[NOT USED] Zuluhed the Whacked
+[Test] Custom spell cast
+arrow / shot
+me
+no glow
+no loadout yet
+off
+on
+on your main hand - see it on the left
+on your off hand - see it on the left
+spell missile
+v4.4.4
+your gear
+yours
+|cff33ff99DMorph|r:   0s ago: DMorph: race byte repaired
+|cff33ff99DMorph|r:   0s ago: VanillaHelpers (a morph went on or off) [VanillaHelpers.dll+2a1f]
+|cff33ff99DMorph|r: .demorph - reset your model (DMorph's F5); .demorph all - reset model and items (F10)
+|cff33ff99DMorph|r: .dmorph status - show what is morphed; .dmorph check - is everything DMorph needs running, and how to fix it. Keys: Key Bindings > DMorph.
+|cff33ff99DMorph|r: .gender - swap the gender of your race or race morph
+|cff33ff99DMorph|r: .glow <mainhand/offhand/ranged> <enchantID> - a weapon's enchant glow (0 none, own your own); needs DmorphHelper.dll
+|cff33ff99DMorph|r: .item <slot> <itemID or item link> - morph a visible item (itemID 0 resets the slot). Slots: 1 head, 3 shoulder, 4 shirt, 5 chest, 6 waist, 7 legs, 8 feet, 9 wrist, 10 hands, 15 back, 16 main hand, 17 off hand, 18 ranged, 19 tabard
+|cff33ff99DMorph|r: .morph <displayID> - morph into any model (.morph 0 resets)
+|cff33ff99DMorph|r: .mount <displayID> - morph your mount (.mount 0 resets)
+|cff33ff99DMorph|r: .outfit [name] - list or put on saved outfits; .outfit save <name>; .outfit delete <name>
+|cff33ff99DMorph|r: .race <1-10> - 1 Human, 2 Orc, 3 Dwarf, 4 Night Elf, 5 Undead, 6 Tauren, 7 Gnome, 8 Troll, 9 Goblin, 10 High Elf
+|cff33ff99DMorph|r: .scale <size> - your size, e.g. .scale 0.5 or .scale 2 (.scale 0 resets; needs DmorphHelper)
+|cff33ff99DMorph|r: .share on/off - whether other DMorph users see your morph; .share others on/off - whether you see theirs
+|cff33ff99DMorph|r: .target <model name or ID>|me|random|reset|all - morph your target: players, NPCs, enemies, bosses (DmorphHelper v39; others with DMorph see it)
+|cff33ff99DMorph|r: .time <hh:mm or dawn/noon/dusk/night> - the time of day on your screen (.time off: the real one; needs DmorphHelper)
+|cff33ff99DMorph|r: .trick <name> - a party trick (model, race, outfit, set, mount, face, glow, chaos, copy, disco, wobble, timelapse, weather); .trick stop; .trick undo
+|cff33ff99DMorph|r: .weather <clear/rain/snow/sandstorm> [light/heavy/5-100%] - the weather on your screen (.weather off: the server's; needs DmorphHelper)
+|cff33ff99DMorph|r: /dmorph follow on|off|forget - weapons follow your gear: each real weapon keeps its own morph and glow
+|cff33ff99DMorph|r: 2 back to their own look.
+|cff33ff99DMorph|r: Back to what you wore before.
+|cff33ff99DMorph|r: Chest reset.
+|cff33ff99DMorph|r: Chest: [Gamemaster's Broom of Doom] (10).
+|cff33ff99DMorph|r: Chest: [Martin Fury] (17).
+|cff33ff99DMorph|r: Chest: [White Swashbuckler's Shirt] (6795).
+|cff33ff99DMorph|r: Chest: item 11.
+|cff33ff99DMorph|r: Chest: item 12.
+|cff33ff99DMorph|r: Chest: item 13.
+|cff33ff99DMorph|r: Chest: item 14.
+|cff33ff99DMorph|r: Chest: item 15.
+|cff33ff99DMorph|r: Chest: item 16.
+|cff33ff99DMorph|r: Chest: item 18.
+|cff33ff99DMorph|r: ClassicAPI: |cffaaaaaanot running|r - Optional, not running: the Models tab shows a list instead of 3D previews.
+|cff33ff99DMorph|r: Deleted outfit "Rider".
+|cff33ff99DMorph|r: Deleted outfit "Troll Pirate".
+|cff33ff99DMorph|r: DmorphHelper v3 is loaded, an older one: this DMorph comes with v39. Close the game, double-click "Install DmorphHelper.bat" in Interface\AddOns\DmorphOcto, then start the game from OctoLauncher.
+|cff33ff99DMorph|r: DmorphHelper v39 is loaded: weapon glows, size and real skin, face and hair work.
+|cff33ff99DMorph|r: DmorphHelper.dll is not loaded: weapon glows and real skin, face and hair changes need it. Close the game, double-click "Install DmorphHelper.bat" in Interface\AddOns\DmorphOcto, then start the game from OctoLauncher.
+|cff33ff99DMorph|r: DmorphHelper.dll isn't loaded, so weapon glows, your size and real skin, face and hair changes are unavailable. Close the game, double-click "Install DmorphHelper.bat" in Interface\AddOns\DmorphOcto, then start the game from OctoLauncher.
+|cff33ff99DMorph|r: DmorphHelper: |cff33ff99OK|r - Running v39 (this DMorph comes with v39): weapon glows, size, real skin, face and hair, and your own faction and languages during race morphs work. Riders stand on discs, boards and carpets.
+|cff33ff99DMorph|r: DmorphHelper: |cffaaaaaanot running|r - Optional, not running: weapon glows and real skin, face and hair need it. Close the game, double-click "Install DmorphHelper.bat" in Interface\AddOns\DmorphOcto, then start the game from OctoLauncher.
+|cff33ff99DMorph|r: DmorphHelper: |cffff5555NOT WORKING|r - An older DmorphHelper (v3) is in the game folder; this DMorph comes with v39. Close the game, double-click "Install DmorphHelper.bat" in Interface\AddOns\DmorphOcto, then start the game from OctoLauncher.
+|cff33ff99DMorph|r: Draenei need the race pack and DmorphHelper v33. Races: 1 Human, 2 Orc, 3 Dwarf, 4 Night Elf, 5 Undead, 6 Tauren, 7 Gnome, 8 Troll, 9 Goblin, 10 High Elf
+|cff33ff99DMorph|r: Enchant IDs are whole numbers.
+|cff33ff99DMorph|r: Glow, off hand: no glow.
+|cff33ff99DMorph|r: Glow, ranged: Glow 29.
+|cff33ff99DMorph|r: Head reset.
+|cff33ff99DMorph|r: Head: [First Mate Hat] (2955).
+|cff33ff99DMorph|r: Head: the game keeps switching it back (it shows item 4321), so DMorph leaves it alone for a minute rather than reload your model nonstop.
+|cff33ff99DMorph|r: Item check off: DMorph no longer puts item morphs back that the game switched back (until /reload or /dmorph itemcheck on).
+|cff33ff99DMorph|r: Item check on.
+|cff33ff99DMorph|r: Item morphs the game switched back and DMorph put back this session: Head 8.
+|cff33ff99DMorph|r: Items: Head [First Mate Hat] (2955), Chest [White Swashbuckler's Shirt] (6795).
+|cff33ff99DMorph|r: Items: Head [First Mate Hat] (2955).
+|cff33ff99DMorph|r: Items: not morphed.
+|cff33ff99DMorph|r: Loaded outfit "Ghost".
+|cff33ff99DMorph|r: Loaded outfit "Rider".
+|cff33ff99DMorph|r: Loaded outfit "Troll Pirate".
+|cff33ff99DMorph|r: Main hand: Crusader.
+|cff33ff99DMorph|r: Main hand: [Warglaive of Azzinoth] (900001).
+|cff33ff99DMorph|r: Main hand: your own glow.
+|cff33ff99DMorph|r: Messages sent this session: 1 on the channel, 0 hidden to your group or guild.
+|cff33ff99DMorph|r: Model and items reset.
+|cff33ff99DMorph|r: Model reset.
+|cff33ff99DMorph|r: Model: Cow (1060).
+|cff33ff99DMorph|r: Model: Tauren female.
+|cff33ff99DMorph|r: Model: not morphed.
+|cff33ff99DMorph|r: Morphed into "Auntie" Bernice Stonefield (3329).
+|cff33ff99DMorph|r: Morphed into Cow (1060).
+|cff33ff99DMorph|r: Morphed into Pandaren Yeti Mount (Brown) (60001).
+|cff33ff99DMorph|r: Morphed into Thrall (4527).
+|cff33ff99DMorph|r: Neck, rings and trinkets don't show on your model. Slots: 1 head, 3 shoulder, 4 shirt, 5 chest, 6 waist, 7 legs, 8 feet, 9 wrist, 10 hands, 15 back, 16 main hand, 17 off hand, 18 ranged, 19 tabard
+|cff33ff99DMorph|r: No outfits saved yet. Save your current look with .outfit save <name>.
+|cff33ff99DMorph|r: No whole-character pops since the game started.
+|cff33ff99DMorph|r: Off hand reset.
+|cff33ff99DMorph|r: Off hand: [Ported Shield] (900003).
+|cff33ff99DMorph|r: Open the window (/dmorph) and click Setup, or type /dmorph check, to see what's running.
+|cff33ff99DMorph|r: Other DMorph users no longer see your morph.
+|cff33ff99DMorph|r: Others see your morph: off. You see theirs: off. DMorph users seen: 1 (1 morphed).
+|cff33ff99DMorph|r: Outfits: Troll Pirate.
+|cff33ff99DMorph|r: Pop watch off.
+|cff33ff99DMorph|r: Pop watch on: every whole-character pop is named in chat as it happens. Setup > Copy pop report gives you the text to send.
+|cff33ff99DMorph|r: Quiet item morphs (one slot redrawn, no whole-model pop): off. Hook not tried yet. /dmorph quiet on | off (until /reload)
+|cff33ff99DMorph|r: Quiet item morphs (one slot redrawn, no whole-model pop): on. Hook FAILED (MinHook 5, bytes 68 11 22 33 44 C3 90 90): items use the no-hook way, 3 slots redrawn; the pop log is off. /dmorph quiet on | off (until /reload)
+|cff33ff99DMorph|r: Quiet item morphs (one slot redrawn, no whole-model pop): on. Hook not tried yet. /dmorph quiet on | off (until /reload)
+|cff33ff99DMorph|r: Race roulette! 10 seconds, random speed.
+|cff33ff99DMorph|r: Race: Dwarf male.
+|cff33ff99DMorph|r: Race: Gnome male.
+|cff33ff99DMorph|r: Race: Goblin male.
+|cff33ff99DMorph|r: Race: Human female.
+|cff33ff99DMorph|r: Race: Human male.
+|cff33ff99DMorph|r: Race: Night Elf female.
+|cff33ff99DMorph|r: Race: Night Elf male.
+|cff33ff99DMorph|r: Race: Orc female.
+|cff33ff99DMorph|r: Race: Orc male.
+|cff33ff99DMorph|r: Race: Tauren female.
+|cff33ff99DMorph|r: Race: Tauren male.
+|cff33ff99DMorph|r: Race: Troll male.
+|cff33ff99DMorph|r: Ranged: Glow 29.
+|cff33ff99DMorph|r: Saved outfit "Ghost".
+|cff33ff99DMorph|r: Saved outfit "Rider".
+|cff33ff99DMorph|r: Saved outfit "Troll Pirate".
+|cff33ff99DMorph|r: Shoulder: [Ported Cloth Mantle] (901004).
+|cff33ff99DMorph|r: Size is a number from 0.1 to 10 (1 is normal).
+|cff33ff99DMorph|r: Size: 200%.
+|cff33ff99DMorph|r: Size: 300%.
+|cff33ff99DMorph|r: Size: 50%.
+|cff33ff99DMorph|r: Skin for all your mounts removed.
+|cff33ff99DMorph|r: Skin for all your mounts: Black War Wolf (14334). It shows when you mount.
+|cff33ff99DMorph|r: Skin for all your mounts: Thrall (4527). It shows when you mount.
+|cff33ff99DMorph|r: Stopped.
+|cff33ff99DMorph|r: SuperWoW GUIDs: not tried yet.
+|cff33ff99DMorph|r: SuperWoW: |cff33ff99OK|r - Running: other DMorph users' morphs show without targeting them.
+|cff33ff99DMorph|r: SuperWoW: |cffaaaaaanot running|r - Optional, not running: target or mouse over other DMorph users to see their morphs.
+|cff33ff99DMorph|r: The real time of day again.
+|cff33ff99DMorph|r: There is no outfit called "Nope".
+|cff33ff99DMorph|r: There's no weather to change outside the world.
+|cff33ff99DMorph|r: Time of day: 19:30.
+|cff33ff99DMorph|r: Time of day: 19:30. Only you see it.
+|cff33ff99DMorph|r: Time of day: 21:15. Only you see it.
+|cff33ff99DMorph|r: Usage: .item <slot> <itemID>  (itemID 0 resets the slot)
+|cff33ff99DMorph|r: Usage: .race <1-10>  (1 Human, 2 Orc, 3 Dwarf, 4 Night Elf, 5 Undead, 6 Tauren, 7 Gnome, 8 Troll, 9 Goblin, 10 High Elf)
+|cff33ff99DMorph|r: Usage: .share on/off, .share others on/off. Only friendly players can be morphed.
+|cff33ff99DMorph|r: Usage: .time <hh:mm or dawn/noon/dusk/night>, e.g. .time 22:30; .time off for the real time.
+|cff33ff99DMorph|r: Usage: .weather <clear/rain/snow/sandstorm> [light/heavy or 5-100%], e.g. .weather rain heavy; .weather off for the server's weather.
+|cff33ff99DMorph|r: VanillaHelpers isn't running, so morphing is unavailable. No client mods are running at all: start the game from OctoLauncher (not WoW.exe), with the 'vanillaHelpers' mod ticked. Close the game completely first.
+|cff33ff99DMorph|r: VanillaHelpers v1.1.2 is loaded.
+|cff33ff99DMorph|r: VanillaHelpers: |cff33ff99OK|r - Running v1.1.2: morphing works.
+|cff33ff99DMorph|r: VanillaHelpers: |cffff5555NOT WORKING|r - VanillaHelpers isn't running, so morphing is unavailable (your other client mods are, so only it is missing). Tick the 'vanillaHelpers' mod in OctoLauncher, close the game completely and press Play again.
+|cff33ff99DMorph|r: VanillaHelpers: |cffff5555NOT WORKING|r - VanillaHelpers v1.0.1 is running, but morphing needs v1.1.0 or newer. Update the 'vanillaHelpers' mod in OctoLauncher, close the game and start it again.
+|cff33ff99DMorph|r: Weather strength is 5% to 100%.
+|cff33ff99DMorph|r: Weather: Clear skies. Only you see it, outdoors.
+|cff33ff99DMorph|r: Weather: Rain (100%). Only you see it, outdoors.
+|cff33ff99DMorph|r: Weather: Rain (55%).
+|cff33ff99DMorph|r: Weather: Rain (55%). Only you see it, outdoors.
+|cff33ff99DMorph|r: Weather: Sandstorm (25%). Only you see it, outdoors.
+|cff33ff99DMorph|r: Weather: Snow (40%). Only you see it, outdoors.
+|cff33ff99DMorph|r: Whole-character pops, newest first (/dmorph pops watch names each as it happens):
+|cff33ff99DMorph|r: You no longer see other DMorph users' morphs (they come off as you see each player).
+|cff33ff99DMorph|r: Your character: Human male.
+|cff33ff99DMorph|r: v4.4.4 - /dmorph opens the morph window. Chat commands:
+|cff33ff99DMorph|r: |cffff5555Head: "Ported Plate Chest" is a Chest piece (from an outfit saved with an older ported pack?), so your own gear shows there.|r
+|cff33ff99DMorph|r: |cffff5555Ported items need DmorphHelper v11: close the game, double-click "Install DmorphHelper.bat" in Interface\AddOns\DmorphOcto, then start the game from OctoLauncher.|r
+|cff33ff99DMorph|r: |cffff5555The game hasn't loaded an item to copy for this ported cloth yet. Wait a few seconds and pick it again.|r
+|cff33ff99DMorph|r: |cffff5555The game hasn't loaded an item to copy for this ported shield yet. Wait a few seconds and pick it again.|r
+|cff33ff99DMorph|r: |cffff6060Pop|r 0s ago: VanillaHelpers (a morph went on or off) [VanillaHelpers.dll+2a1f] |cff999999(Setup > Copy pop report)|r
+|cff33ff99Morphing works.|r The optional parts below add extras.
+|cff33ff99Pop watch: on|r
+|cff33ff99Setup OK|r |cff999999No helper|r
+|cff33ff99Setup OK|r |cffccccccHelper v39|r
+|cff999999Pop watch: needs v26|r
+|cffff5555Morphing doesn't work yet.|r Follow the VanillaHelpers line, then press Check again.
+|cffff5555Ported items need DmorphHelper v11: close the game, double-click "Install DmorphHelper.bat" in Interface\AddOns\DmorphOcto, then start the game from OctoLauncher.|r
+|cffff5555Setup: fix me|r
+|cffffcc00Old helper v3: fix|r

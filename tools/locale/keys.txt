@@ -1,0 +1,1722 @@
+VanillaHelpers v%s is running, but morphing needs v1.1.0 or newer. Update the 'vanillaHelpers' mod in OctoLauncher, close the game and start it again.
+VanillaHelpers is running but its morph functions are missing: reinstall the 'vanillaHelpers' mod in OctoLauncher and restart the game.
+VanillaHelpers isn't running, so morphing is unavailable (your other client mods are, so only it is missing). Tick the 'vanillaHelpers' mod in OctoLauncher, close the game completely and press Play again.
+VanillaHelpers isn't running, so morphing is unavailable. No client mods are running at all: start the game from OctoLauncher (not WoW.exe), with the 'vanillaHelpers' mod ticked. Close the game completely first.
+%s female
+%s male
+display %s
+item %s
+%s, own face
+%s, extra wear
+%s, glows
+%s, mount
+%s, 1 item%s
+%s, %s items%s
+Slot %s
+%s: "%s" is a %s piece (from an outfit saved with an older ported pack?), so your own gear shows there.
+The game hasn't loaded an item to copy for this ported %s yet. Wait a few seconds and pick it again.
+%s: this weapon %s, so it's held as it is.
+%s (classic)
+Spell %s
+hu %s
+Extra wear needs DmorphHelper v17. %s
+Took off %s.
+You can wear %s looks at once; take one off first.
+Wearing %s.
+Choosing your shots needs DmorphHelper v18. %s
+Shooting %s.
+Shooting visual %s.
+Arrows need DmorphHelper. %s
+Running%s: morphing works.
+An older DmorphHelper (v%s) is in the game folder; this DMorph comes with v%s. %s
+%s HD skin: on (512x512).
+%s HD skin: asked for, but the game had set up its skin first (it stays 256x256).
+%s HD skin: asked for, but this WoW.exe isn't the one it knows.
+Running v%s (this DMorph comes with v%s): weapon glows, size, real skin, face and hair, and your own faction and languages during race morphs work.%s
+Optional, not running: weapon glows and real skin, face and hair need it. %s
+Glow %s
+%s ported
+enchant %s
+%s: the game keeps switching it back (it shows item %s), so DMorph leaves it alone for a minute rather than reload your model nonstop.
+%s showed item %s: put %s back.
+DMorph: %s
+VanillaHelpers (a morph went on or off) [%s]
+the game itself [%s]
+Pop watch on: every whole-character pop is named in chat as it happens. Setup > Copy pop report gives you the text to send.
+DMorph %s, helper v%s | %s | 
+%sPOP LOG NOT RUNNING (send this line anyway)
+|cffff6060Pop|r %s |cff999999(Setup > Copy pop report)|r
+Changing your size needs DmorphHelper v2 (this DMorph comes with it). %s
+Changing the time of day needs DmorphHelper v9 (this DMorph comes with it). %s
+Time of day: %s. Only you see it.
+Changing the weather needs DmorphHelper v8 (this DMorph comes with it). %s
+Weather: %s. Only you see it, outdoors.
+%s: your own glow.
+%s and %s
+%s has no such %s, so the closest one is on.
+%s has just one %s.
+%s %s of %s
+%s (an NPC-only one)
+%s The %s changed too: this one doesn't come with the old one.
+A random %s look.
+Look %s crashes the game (broken model), so DMorph won't wear it.
+Morphed into %s.
+Unknown race. Races: %s
+Race: %s.
+Neck, rings and trinkets don't show on your model. Slots: %s
+%s reset.
+%s: invisible.
+Holding a weapon another way needs DmorphHelper. %s
+%s: held %s once you morph a weapon there.
+%s: held %s.
+Choosing where a weapon is sheathed needs DmorphHelper v17. %s
+%s: sheathed %s once you morph a weapon there.
+%s: sheathed %s.
+Look %s crashes the game (broken model), so DMorph won't use it.
+Skin for %s removed.
+Skin for %s: %s.%s
+ %s more still being looked up: try again in a minute.
+None of %s's pieces are known yet.%s
+%s pieces
+%s, your own gear hidden in %s slots
+Wearing %s (%s).%s
+Removed %s from your %s.
+Added %s to your %s.
+Updated outfit "%s".
+Saved outfit "%s".
+There is no outfit called "%s".
+Loaded outfit "%s".
+Deleted outfit "%s".
+/dmorph outfit %s
+Drop "%s" on an action bar (macro "%s").
+Drop "%s" on an action bar. It's also a macro now ("%s").
+New icon for "%s". Drag the icon onto an action bar.
+v%s - /dmorph opens the morph window. Chat commands:
+.race <1-10> - %s
+.item <slot> <itemID or item link> - morph a visible item (itemID 0 resets the slot). Slots: %s
+VanillaHelpers v%s is loaded.
+Your character: %s.
+Model: %s.
+Items: %s.
+Glow, %s: %s.
+Own face, skin and hair picked for: %s.
+Mount skin: %s.
+Weather: %s.
+Time of day: %s.
+Item morphs the game switched back and DMorph put back this session: %s.
+Race byte left on the wrong race and put right this session: %s times.
+Skin for %s: %s.
+Language: %s. /dmorph lang auto, enUS, deDE, frFR, esES, ruRU, koKR, zhCN or zhTW.
+Draenei need the race pack and DmorphHelper v33. Races: %s
+Usage: .race <1-10>  (%s)
+Usage: .item <slot> <itemID>  (slots: %s)
+Usage: .weather <clear/rain/snow/sandstorm> [light/heavy or 5-100%%], e.g. .weather rain heavy; .weather off for the server's weather.
+Outfits: %s.
+Tricks: %s. Also .trick stop and .trick undo.
+Quiet item morphs (one slot redrawn, no whole-model pop): %s. %s /dmorph quiet on | off (until /reload)
+Usage: /dmorph follow on | off | forget (weapons follow your gear: %s)
+dmorph %s
+Weapons follow your gear: each weapon you equip keeps its own morph and glow, and one you never had on gets the last look of its kind (two-hander, one-hand + shield, two one-handers).
+DMorph weapon surface glows: %s, %s loaded, drawing %s, %s passes drawn, %s marks seen, %s found on weapons, %s passes skipped, %s see-through parts left out. (/dmorph shaderglows on|off)
+DMorph surface check: %s markers seen, %s not on a weapon, %s weapon parts drawn.
+|cff33ff99DMorph|r: 
+VanillaHelpers v
+ is running, but morphing needs v1.1.0 or newer. 
+Update the 'vanillaHelpers' mod in OctoLauncher, close the game and start it again.
+VanillaHelpers is running but its morph functions are missing: reinstall the 'vanillaHelpers' mod in OctoLauncher 
+and restart the game.
+VanillaHelpers isn't running, so morphing is unavailable (your other client mods are, so only it is missing). 
+Tick the 'vanillaHelpers' mod in OctoLauncher, close the game completely and press Play again.
+VanillaHelpers isn't running, so morphing is unavailable. No client mods are running at all: start the game 
+from OctoLauncher (not WoW.exe), with the 'vanillaHelpers' mod ticked. Close the game completely first.
+Human
+Alliance
+Orc
+Horde
+Dwarf
+Night Elf
+Undead
+Tauren
+Gnome
+Troll
+Goblin
+High Elf
+Head
+Shoulder
+Shirt
+Chest
+Waist
+Legs
+Feet
+Wrist
+Hands
+Back
+Main hand
+Off hand
+Ranged
+Tabard
+ female
+ male
+All models
+Creatures
+Bosses
+Rare creatures
+Mounts
+Other models
+New in OctoWoW
+Ported (later expansions)
+All items
+1.12 items
+All sets
+1.12 sets
+Fits my race
+Cloth
+Leather
+Mail
+Plate
+Shield
+Miscellaneous
+Libram
+Idol
+Totem
+Dagger
+Fist weapon
+One-handed axe
+One-handed mace
+One-handed sword
+Two-handed axe
+Two-handed mace
+Two-handed sword
+Polearm
+Staff
+Spear
+Bow
+Crossbow
+Gun
+Thrown
+Wand
+Miscellaneous weapon
+Fishing pole
+One-Handed Axes
+Two-Handed Axes
+One-Handed Maces
+Two-Handed Maces
+One-Handed Swords
+Two-Handed Swords
+Fist Weapons
+Fishing Pole
+Any quality
+Poor
+Common
+Uncommon
+Rare
+Epic
+Legendary
+dragonwrath, tarecgosa's rest
+golad, twilight of aspects
+tiriosh, nightmare of ages
+Skin colour
+Face
+Hair style
+Hair colour
+Facial hair
+Outfit
+unseen fashion
+display 
+nothing (your own gear hidden)
+item 
+your own model
+, own face
+, extra wear
+, glows
+, mount
+, 1 item
+ items
+left ported race
+ported race
+Frame
+quick race changes: one repaint
+gender byte repaired
+race byte repaired
+isn't in DMorph's weapon list
+waits for the game to load a weapon to copy (a second or two)
+waits for the game to load this weapon (a second or two)
+Slot 
+" is a 
+ piece (from an outfit saved with an older ported pack?), 
+so your own gear shows there.
+Ported items need DmorphHelper v11: close the game, double-click "Install DmorphHelper.bat" 
+The game hasn't loaded an item to copy for this ported 
+ yet. Wait a few seconds and pick it again.
+Weapon
+: this weapon 
+, so it's held as it is.
+then start the game from OctoLauncher.
+are unavailable. 
+Orb: Scythe of Elune (trinket)
+ (classic)
+Spell 
+hu 
+hu m
+That isn't a look DMorph knows.
+Extra wear needs DmorphHelper v17. 
+Took off 
+You can wear 
+ looks at once; take one off first.
+Wearing 
+Extra wear taken off.
+Projectile
+Retail
+Arrow
+Missile
+Choosing your shots needs DmorphHelper v18. 
+Your weapon's own shots again.
+Shooting 
+Shooting visual 
+Arrows need DmorphHelper. 
+Your own ammo again.
+Running
+: morphing works.
+An older DmorphHelper (v
+) is in the game folder; this DMorph 
+comes with v
+ Riders stand on discs, boards and carpets.
+ It couldn't change the riding pose (another mod changed that part of the game?).
+ HD skin: on (512x512).
+ HD skin: asked for, but the game had set up its skin first (it stays 256x256).
+ HD skin: asked for, but this WoW.exe isn't the one it knows.
+Running v
+ (this DMorph comes with v
+): weapon 
+glows, size, real skin, face and hair, and your own faction and languages during race morphs work.
+Optional, not running: weapon glows and real skin, face and hair need it. 
+Running: 3D previews of models work.
+Optional, not running: the Models tab shows a list instead of 3D previews.
+Running: other DMorph users' morphs show without targeting them.
+Optional, not running: target or mouse over other DMorph users to see their morphs.
+Glow 
+ ported
+no glow
+enchant 
+: the game keeps switching it back (it shows item 
+), so DMorph leaves it alone for a minute rather than reload your model nonstop.
+ showed item 
+: put 
+ back.
+DMorph: 
+VanillaHelpers (a morph went on or off) [
+the game itself [
+%ds ago: %s%s
+The pop log needs DmorphHelper v26: close the game and run Install DmorphHelper.bat.
+Pop watch on: every whole-character pop is named in chat as it happens. 
+Setup > Copy pop report gives you the text to send.
+Pop watch off.
+Hook on, %d rebuilds held back, %d slots redrawn.
+Hook FAILED (MinHook %s, bytes %s): items use the no-hook way, %d slots redrawn; the pop log is off.
+Hook not tried yet.
+DMorph 
+, helper v
+POP LOG NOT RUNNING (send this line anyway)
+no pops since the game started
+no pop log (needs helper v26)
+|cffff6060Pop|r 
+ |cff999999(Setup > Copy pop report)|r
+item morphs loaded after login
+Your gear changed: your model was rebuilt with your item morphs.
+Changing your size needs DmorphHelper v2 (this DMorph comes with it). 
+Size is a number from 0.1 to 10 (1 is normal).
+Size: %d%%.
+Your own size again.
+Clear skies
+Rain
+Snow
+Sandstorm
+Clear
+Light rain
+Heavy rain
+Light snow
+Blizzard
+Light sandstorm
+Heavy sandstorm
+Unknown weather
+Dawn
+Noon
+Dusk
+Night
+Midnight
+Changing the time of day needs DmorphHelper v9 (this DMorph comes with it). 
+The time is hours and minutes, e.g. 22:30.
+Time of day: 
+. Only you see it.
+The real time of day again.
+Changing the weather needs DmorphHelper v8 (this DMorph comes with it). 
+There's no weather to change outside the world.
+The server's weather again.
+Weather is 0 (clear), 1 (rain), 2 (snow) or 3 (sandstorm).
+Weather strength is 5% to 100%.
+Weather: 
+. Only you see it, outdoors.
+Glows show on weapons: main hand (16), off hand (17) or ranged (18).
+Enchant IDs are whole numbers.
+: your own glow.
+Features
+Couldn't detect your race, pick one first.
+There's no skin, face and hair list for 
+ and 
+ has no such 
+, so the closest one is on.
+Look set.
+Couldn't read your look from the game.
+ has just one 
+ of 
+ (an NPC-only one)
+ The 
+ changed too: this one doesn't come with the old one.
+A random 
+ look.
+Your own face, skin and hair.
+|cffff5555
+Model reset.
+Model and items reset.
+Display IDs are whole numbers.
+Look 
+ crashes the game (broken model), so DMorph won't wear it.
+Morphed into 
+Unknown race. Races: 
+Race: 
+Neck, rings and trinkets don't show on your model. Slots: 
+Item IDs are whole numbers.
+ reset.
+Only armour slots can be made invisible.
+: invisible.
+Hold: as it is
+Hold: one-hand
+Hold: two-hand
+Only the main hand and off hand can be held another way.
+Hold as: one, two or nothing (as the weapon is).
+Holding a weapon another way needs DmorphHelper. 
+one-hand (sheathed at your side)
+two-hand (on your back)
+as the weapon is
+: held 
+ once you morph a weapon there.
+Sheathe: as it is
+Sheathe: back
+Sheathe: side
+Only the main hand and off hand can be sheathed another way.
+Sheathe on: back, side or nothing (as the weapon is).
+Choosing where a weapon is sheathed needs DmorphHelper v17. 
+on your back
+at your side
+: sheathed 
+Birthday suit: every armour slot shows nothing. Pick pieces to build up from here.
+This VanillaHelpers can't morph mounts: update it to v1.1.0 or newer.
+ crashes the game (broken model), so DMorph won't use it.
+all your mounts
+Skin for 
+ removed.
+ It shows when you mount.
+Sets hide your own gear in the slots they have no piece for (from the next set you wear).
+Sets keep your own gear in the slots they have no piece for (from the next set you wear).
+Pick a set in the list first.
+set worn again
+ more still being looked up: try again in a minute.
+None of 
+'s pieces are known yet.
+ pieces
+1 piece
+, your own gear hidden in 
+ slots
+Pick a model first.
+favourite models
+favourite mounts
+Removed 
+ from your 
+Added 
+ to your 
+Type a name for the outfit first.
+Updated outfit "
+Saved outfit "
+There is no outfit called "
+Loaded outfit "
+Put on.
+Deleted outfit "
+/dmorph outfit 
+This game has no macros to put on an action bar.
+Your macro slots are full (18 + 18): delete a macro first (Esc > Macros).
+The game would not make the macro.
+Drop "
+" on an action bar (macro "
+" on an action bar. It's also a macro now ("
+Pick an outfit in the list first.
+New icon for "
+". Drag the icon onto an action bar.
+ - /dmorph opens the morph window. Chat commands:
+.morph <displayID> - morph into any model (.morph 0 resets)
+.race <1-10> - 
+.gender - swap the gender of your race or race morph
+.item <slot> <itemID or item link> - morph a visible item (itemID 0 resets the slot). Slots: 
+.demorph - reset your model (DMorph's F5); .demorph all - reset model and items (F10)
+.outfit [name] - list or put on saved outfits; .outfit save <name>; .outfit delete <name>
+.trick <name> - a party trick (model, race, outfit, set, mount, face, glow, chaos, copy, disco, wobble, timelapse, weather); .trick stop; .trick undo
+.target <model name or ID>|me|random|reset|all - morph your target: players, NPCs, enemies, bosses (DmorphHelper v39; others with DMorph see it)
+.mount <displayID> - morph your mount (.mount 0 resets)
+.scale <size> - your size, e.g. .scale 0.5 or .scale 2 (.scale 0 resets; needs DmorphHelper)
+.weather <clear/rain/snow/sandstorm> [light/heavy/5-100%] - the weather on your screen (.weather off: the server's; needs DmorphHelper)
+.time <hh:mm or dawn/noon/dusk/night> - the time of day on your screen (.time off: the real one; needs DmorphHelper)
+.glow <mainhand/offhand/ranged> <enchantID> - a weapon's enchant glow (0 none, own your own); needs DmorphHelper.dll
+/dmorph follow on|off|forget - weapons follow your gear: each real weapon keeps its own morph and glow
+.share on/off - whether other DMorph users see your morph; .share others on/off - whether you see theirs
+.dmorph status - show what is morphed; .dmorph check - is everything DMorph needs running, and how to fix it. Keys: Key Bindings > DMorph.
+ is loaded.
+ is loaded, an older one: this DMorph comes with v
+ is loaded: weapon glows, size and real skin, face and hair work.
+Your character: 
+Model: 
+Model: not morphed.
+Items: not morphed.
+Items: 
+Glow, 
+Own face, skin and hair picked for: 
+Mount skin: 
+Item check: off (/dmorph itemcheck on).
+Item morphs the game switched back and DMorph put back this session: 
+Race byte left on the wrong race and put right this session: 
+ times.
+Language: 
+. /dmorph lang auto, enUS, deDE, frFR, esES, ruRU, koKR, zhCN or zhTW.
+Usage: .morph <displayID>  (.morph 0 resets)
+Draenei need the race pack and DmorphHelper v33. Races: 
+Usage: .race <1-10>  (
+Usage: .item <slot> <itemID>  (slots: 
+Usage: .item <slot> <itemID>  (itemID 0 resets the slot)
+Usage: .mount <displayID>  (.mount 0 resets)
+Usage: .glow <mainhand/offhand/ranged> <enchantID>  (0 for no glow, own for your own)
+Usage: .scale <size>, e.g. .scale 0.5 (half), .scale 2 or .scale 200% (double); .scale 0 resets.
+Usage: .time <hh:mm or dawn/noon/dusk/night>, e.g. .time 22:30; .time off for the real time.
+Usage: .weather <clear/rain/snow/sandstorm> [light/heavy or 5-100%], e.g. .weather rain heavy; 
+.weather off for the server's weather.
+No outfits saved yet. Save your current look with .outfit save <name>.
+Outfits: 
+Tricks: 
+. Also .trick stop and .trick undo.
+.target <model name or display ID> - morphs your target (players, NPCs, enemies, bosses). Also: me, random, reset, all.
+|cff33ff99
+|cffaaaaaa
+NOT WORKING
+not running
+Item check off: DMorph no longer puts item morphs back that the game switched back (until /reload or /dmorph itemcheck on).
+Item check on.
+Item check on, and every item morph it puts back is named in chat.
+Usage: /dmorph itemcheck on | off | log
+No whole-character pops since the game started.
+Whole-character pops, newest first (/dmorph pops watch names each as it happens):
+Quiet item morphs (one slot redrawn, no whole-model pop): 
+ - needs DmorphHelper v25
+ /dmorph quiet on | off (until /reload)
+Usage: /dmorph follow on | off | forget (weapons follow your gear: 
+Orcish
+/dmorph
+dmorph 
+DMorph
+Open or close the DMorph window
+Reset model (DMorph F5)
+Reset model and items (DMorph F10)
+demorph all
+Open the window (/dmorph) and click Setup, or type /dmorph check, to see what's running.
+two-hander
+one-hand + shield
+two one-handers
+one-hand
+Weapons follow your gear: each weapon you equip keeps its own morph and glow, 
+and one you never had on gets the last look of its kind (two-hander, one-hand + shield, two one-handers).
+Weapons follow your gear: off. Your weapon morphs stay as they are when you swap.
+Forgot every weapon's look.
+race morph camera height
+DMorph: weapon surface glows need DmorphHelper v37 or newer.
+DMorph weapon surface glows: 
+ loaded, drawing 
+NOT hooked
+ passes drawn, 
+ marks seen, 
+ found on weapons, 
+ passes skipped, 
+ see-through parts left out. (/dmorph shaderglows on|off)
+DMorph surface check: 
+ markers seen, 
+ not on a weapon, 
+ weapon parts drawn.
+Display ID %s
+%s - 1 item
+%s - %s items
+%s - mount skin
+%s - size %s%%
+Morphed into %s
+Page %s/%s  (%s)
+%s didn't load.
+Display ID %s - you have it on
+Display ID %s - click to morph
+Display %s
+%s - you have it on
+Mount %s
+Model %s
+%s - click to wear it
+Your character: %s
+%s: NPC look %s of %s (display %s)
+%s: your own face, skin and hair
+%s: your model, with a look you picked
+%s of %s
+%s (NPC)
+The game has no %s NPC looks.
+Your own model now, with that NPC's face, skin and hair, so your gear shows. %s
+The plainest %s NPC. NPC look < > goes through the others; the rows above take you back to your model.
+Your own face can't be changed bit by bit, so this is the plainest %s NPC. Now use the < > rows.
+Every %s NPC has the same %s.
+%s %s of %s.
+%s No NPC has it with your other choices, so the %s changed too.
+Then the < > rows go through the game's %s NPC looks.
+You're riding |cffffffff%s|r, shown as |cffffd100%s|r.
+You're riding |cffffffff%s|r, with no skin on it.
+Display ID %s - for %s
+Display ID %s - click to use it
+%s - also %s other enchant%s
+your own (%s)
+Effect: %s
+Glow %s, shown with enchant %s.
+Click: on your %s.
+on your %s - see it on the left
+Shows only the %s glows.
+%s, NPC weapons included
+%s shows nothing
+Item %s
+Item %s - click to wear it
+%s, item %s
+%s - what your wand, bow or gun fires
+%s, %s of %s worn
+Wearing: %s
+Item %s: still being looked up
+%s colours %s
+Click "%s" again, or press Load, to put it on.
+Page %s of %s
+Choose an icon for "%s"
+DMorph can't morph anything: VanillaHelpers isn't running.\n\n%s
+Your DmorphHelper is out of date: v%s is running, this DMorph needs v%s.\n\nClose the game, double-click "Install DmorphHelper.bat" in Interface\AddOns\DmorphOcto, then start the game from OctoLauncher.
+Weather: |cff33ff99%s|r (yours)
+%s; the server's is %s
+Time: |cff33ff99%s|r (yours)
+%s; the real time is %s
+Strength %s%%
+Time %s
+Weather and time need DmorphHelper v9 or newer: close the game and double-click "Install DmorphHelper.bat" in the DmorphOcto folder.
+%s-%s of %s
+mount %s
+Riding %s
+%s min
++%s more
+Look: %s
+%s spells
+Added %s preset rule(s).
+%s size
+Mount: %s
+My mount skin: %s
+No mount models called "%s".
+Looking up %s...
+%s skins
+|cffffcc00Old helper v%s: fix|r
+|cff33ff99Setup OK|r |cffccccccHelper v%s|r
+DMorph users seen: %s (%s morphed).
+DMorph frame test: display %s (%s)
+Scourge
+A creature from the world database.
+No creature has this look, so it's named after its model file.
+New in OctoWoW: a creature from Turtle WoW's database.
+New in OctoWoW, named after its model file.
+Ported from a later expansion: needs the DMorph packs (Octo Installer), others without them see your own look.
+My look
+Home
+Sets
+Items
+Slutmog
+Extras
+Extrawear
+Glows
+Models
+Races
+Favourites
+Loadouts
+Wardrobe
+Triggers
+World
+Weather
+Fun
+Party tricks
+Tricks
+All favourites
+Button
+Row
+Sort: ID
+Sort: A-Z
+Sort order
+Click to list by name (A-Z) or by ID.
+Model
+Unlisted model
+Display ID 
+Race morph
+Your character
+Not morphed
+ - 1 item
+ - mount skin
+ - size 
+Showing your own gear.
+Left-click: browse items for this slot
+Right-click: back to your own gear
+Page 
+Grid view
+List view
+Boss
+Rare creature
+Mount
+Click to morph into it.
+Right-click to take it off your favourites.
+Right-click to add it to your favourites.
+Loading from the server...
+The server didn't send this.
+ piece
+ didn't load.
+3D previews need ClassicAPI.
+Box
+Heading
+Reset
+Reset view
+The whole model again, turning.
+Zoom in
+Or: mouse wheel over the model. Drag turns it, right-drag moves it.
+Zoom out
+Title
+Info
+Status
+Previous
+Prev
+Puts on the one above yours in the list.
+Next
+Puts on the one below yours in the list.
+ - you have it on
+Your own model
+Hover a model to see it here.
+ - click to morph
+No models in the list: clear the search or pick another filter.
+Search
+Which models to list
+Creatures, bosses, rare creatures, mounts, models no creature uses,
+or only the ones OctoWoW added.
+Preview
+Display ID
+Type a display ID first.
+Morph
+< and > step through every ID.
+Display 
+Mount 
+Model 
+No favourite on
+Hover one to see it here.
+No favourites in the list.
+Click a row to wear it
+ - click to wear it
+No favourites yet. Right-click a model in the Models tab to star it.
+Click to wear it. Right-click to take it off the list.
+Star more: right-click a model (Models tab) or a mount skin (Mounts tab).
+_Female
+_Male
+Female
+Male
+: NPC look 
+ (display 
+Morphed into a creature. Pick a portrait to go back to a race.
+: your own face, skin and hair
+: your model, with a look you picked
+ (NPC)
+your gear
+NPC look
+< > change your model's real skin, face and hair; NPC look wears a whole NPC.
+< > go to the next value an NPC has; other rows change only if they must.
+The game has no 
+ NPC looks.
+Your own model now, with that NPC's face, skin and hair, so your gear shows. 
+The plainest 
+ NPC. NPC look < > goes through the others; the rows above take you back to your model.
+Your own face can't be changed bit by bit, so this is the plainest 
+ NPC. Now use the < > rows.
+Every 
+ NPC has the same 
+ No NPC has it with your other choices, so the 
+ changed too.
+Races and looks
+Then the < > rows go through the game's 
+Then the < > rows change its skin colour, face and hair.
+Click: this race with your own face, skin and hair.
+Male or female
+Which the race icons show. Changes your race morph at once.
+Random look
+Any skin colour, face and hair this race can have, on your model.
+Any NPC face, skin, hair and outfit of this race.
+My own look
+Swap gender
+Favourite
+Pick an NPC look first: your own look is always one portrait away.
+Favourite this look
+Adds the NPC look you wear to the Favourites tab.
+Portraits keep your own face, skin and hair, and your item morphs show.
+Mount models
+OctoWoW's new mounts
+Ported mounts
+All my mounts
+You're riding |cffffffff
+|r, shown as |cffffd100
+|r, with no skin on it.
+Not riding. The skin goes on when you mount and comes off when you dismount.
+ - for 
+No skin
+Your mount looks as usual.
+Mounts you've ridden
+Skin for
+Which mount gets the skin
+All your mounts, or one you've ridden on this character.
+Ride a mount once and it appears in this menu.
+Remove skin
+ - click to use it
+Your skin
+Click: use it as the skin. Right-click: star it. Previous / Next: the one above or below.
+All
+Fire
+Frost
+Shadow
+sha 
+Holy
+Nature
+Spell_Nature_Regeneration
+Storm
+Spell_Nature_Lightning
+Arcane
+Earth
+Water
+Blood
+Glow
+Later expansion - fits your weapon type
+Later expansion
+Classic glow
+ - also 
+ other enchant
+your own
+your own (
+Showing on you - click to keep it
+Effect: 
+From a later expansion: needs the ported pack to show.
+, shown with enchant 
+Click: on your 
+on your 
+ - see it on the left
+Your own glow
+No glows in the list.
+Surface on
+Surface off
+Weapon glows
+Later only
+Shows only the glows from later expansions (TBC to today),
+not the classic ones. Click again to show all.
+Weapon surface
+The later glows' shimmer on the weapon itself (DmorphHelper).
+Click to turn it on or off. The effect models stay either way.
+Type part of a glow's name, an element (fire, frost...)
+or "ported" for the later ones.
+Pick the glow for this hand's weapon.
+Shows every glow.
+Shows only the 
+ glows.
+Click All to see every glow again.
+No glow
+My own glow
+DMorph users (2.23+) see it too.
+Any type
+, NPC weapons included
+Invisible
+ shows nothing
+Item 
+Shows nothing
+Your own gear
+Hover an item to try it on.
+No items in the list: clear the search or pick other filters.
+Slot
+Click to pick another slot.
+Hold as
+Click: as the weapon is, one-hand (sheathed at your side) or two-hand (on your back).
+The sheathe follows it unless Sheathe picks one. Needs DmorphHelper; DMorph users (2.28+) see it too.
+Sheathe on
+Click: as the weapon is, on your back or at your side.
+DMorph users (2.28+) with DmorphHelper v17 see it too.
+Type
+Cloth, leather, mail or plate; or the kind of weapon.
+Only the types this slot has are listed, with how many of each.
+Which items
+All, 1.12's own, or the ones Turtle WoW and OctoWoW added.
+Try on
+Item ID
+Apply
+Use my own gear
+Shows nothing in this slot: no piece and none of your own gear.
+Use my own gear brings yours back.
+Unseen
+none yet: OctoWoW's Unseen Fashion items show once the server has sent them
+, item 
+Your look
+Hover a piece to try it on.
+No pieces in the list: clear the search or pick another slot.
+Birthday suit
+Revealing pieces, by how much body they cover.
+Wings
+Wings: 
+Bags
+Bag: 
+Quivers
+Quiver: 
+Banners
+Banner: 
+Cloaks
+Cloak: 
+Shadow: 
+Trails
+Trail: 
+Auras
+Aura: 
+Elements
+Element: 
+Horns
+Horns: 
+Orbs
+Orb: 
+Halos
+Halo: 
+Hats
+Hat: 
+Held
+Held: 
+Body
+Body: 
+Spells
+Arrows
+Missiles
+Shop
+Retail arrow (ported pack)
+arrow / shot
+spell missile
+ - click to put it on
+ - shop items show after your next login
+Items go in their slot, mounts on your mount, pets on you; skins on your race.
+The realm's shop sends its list when you log in: /reload or relog once, then open Shop again.
+ - what your wand, bow or gun fires
+ worn
+Wearing: 
+Click a look to put it on, click again to take it off.
+Retail (ported pack)
+Take all off
+You are wearing
+Weapons
+Follow gear
+Weapons follow your gear
+Each real weapon keeps its own morph and glow (a fishing pole shows itself).
+New ones get the last look of their kind: two-hander, one-hand + shield, two one-handers.
+Click: on / off. Right-click: forget every weapon's look.
+Wearing
+Build a look, then save it here.
+Save this look
+All loadouts
+Your own
+On: each weapon keeps its look
+Off
+Nothing
+Own gear: hidden
+Own gear: shown
+Hover a set to try it on.
+: still being looked up
+Click to wear every piece.
+ - click to wear them
+No sets in the list: clear the search or pick other filters.
+Cloth, leather, mail or plate: what most of the set's armour is made of.
+ colours 
+Your own gear under sets
+Hidden: the slots a set has no piece for show nothing,
+so your real gear doesn't show through the set.
+Shown: those slots keep your own gear.
+Click to switch. It applies from the next set you wear.
+Click a set to wear it and open its colours. Hover to try on.
+No outfit picked
+Hover an outfit to try it on.
+No outfits yet: build a look, type a name and press Save.
+Outfits are shared by all your characters.
+Name
+Save current look
+Click "
+" again, or press Load, to put it on.
+ - click twice to put it on
+No outfits yet. Build a look, type a name above and press Save.
+Load
+Delete
+Drag to an action bar\nClick to change the icon
+Pick an outfit, then drag\nits icon to an action bar
+Drag onto an action bar to put this outfit on with one click.
+Click: choose another icon.
+Outfit button
+Pick an outfit in the list, then drag this onto an action bar.
+Choose an icon
+Close
+Choose an icon for "
+Delete the outfit "%s"?
+DMorph can't morph anything: VanillaHelpers isn't running.\n\n
+keeping your own faction during race morphs don't work.\n\nClose the game, double-click 
+Your DmorphHelper is out of date: v
+ is running, this DMorph needs v
+.\n\nClose the game, double-click "Install DmorphHelper.bat" in Interface\AddOns\DmorphOcto, 
+Don't remind me
+Weather: the server's
+Weather: |cff33ff99
+|r (yours)
+; the server's is 
+Time: the real time
+Time: |cff33ff99
+; the real time is 
+Slider
+Weather and time
+Only on your screen; it stays on in every zone.
+Sky
+Strength
+Strength 
+Pick rain, snow or a sandstorm first; the slider sets how strong it is.
+How strong the rain, snow or sandstorm you picked is.
+Its sound changes with it: light below 40%, heavy from 70%.
+Time of day
+Time
+Time 
+Drag to light the world as at that time: day, dusk, night.
+Your clock and everyone else keep the real time.
+Weather and time need DmorphHelper v9 or newer: close the game and 
+double-click "Install DmorphHelper.bat" in the DmorphOcto folder.
+Weather shows outdoors only. Stormy skies come with rain or snow where the zone has them.
+Server's weather
+Real time
+.weather rain heavy and .time 22:00 in chat.
+Cards
+Card
+Look
+Change the look
+Click to pick another look for this rule.
+Always
+while up
+after the cast
+on cooldown
+No spell yet
+mount 
+Riding 
+Always on
+Their own look
+Their own gear
+ min
+PvP morphs: on
+PvP morphs: off
+No rule yet: press New.
+their own gear
+  (off)
+Any class
+Pick a spell ...
+No spell (Always)
+ more
+No names: every player who fits counts.
+Dildo
+Look: 
+All looks ...
+Rule on
+Rule off
+No rule
+ spells
+Pick a class to see its spells
+Type another spell ...
+My current look
+My outfits ...
+PvP morphs
+Turn other players, enemies too, into a look. Only on your screen.
+New
+New rule: pick a class, a spell and a look.
+Pick a rule first.
+Presets
+ preset rule(s).
+The presets are already in your list.
+Class
+Spell
+When
+On cooldown
+While up
+Names
+Add
+Add target
+Target another player first.
+Click to take them off
+The rule then counts the rest of its list.
+Turn into
+More ...
+ size
+All looks
+Tier sets, small models, the dildo, your outfits or your current look.
+Test (10 s)
+No rules yet: press New.
+My group
+Friendly
+Everyone
+Fun: on
+Fun: off
+Press New: then pick who, and what they turn into.
+Or add names: then only they change.
+Mount: 
+Mount: their own
+Their own mount
+My mount skin: 
+Search all mounts ...
+No mount models called "
+Turn your group, friends or anyone into a look, give them mounts. Only on your screen.
+New: your whole group. Now pick what they turn into.
+Pick one first.
+Who
+Me
+Their mount
+Friendly players only: the game lets DMorph change mounts of players you can help.
+Nothing yet: press New.
+Looking up 
+OctoWoW item
+Zoom
+Or: mouse wheel over your character to zoom, right-drag to move it, drag to turn it.
+Zoom out.
+Zoom in, to see the details.
+Back to the whole character.
+Every armour slot shows nothing: build a look up from bare skin.
+Weapons stay. Use my own gear (Items tab) or Reset everything brings your gear back.
+Write the size as a number, 100 is normal.
+Size in game, in percent
+Write a number from 10 to 1000 and press Enter. 100 is your own size.
+Size in game
+Drag to make your character smaller or bigger in the world, not only here.
+Right-click or Reset: your own size. Needs DmorphHelper (Setup shows it).
+Normal size
+Your character back to its own size, 100%.
+ skins
+ |cffffd100shop|r
+This race has no skin list here.
+Skin
+Click: pick a skin colour for the race you show, shop skins included.
+Only your skin changes: race, face and hair stay. Gear goes on over it.
+Reset Model
+Reset Everything
+Window size
+Drag to make the window bigger or smaller.
+What your ranged weapon fires.
+The glow on this weapon.
+Click to pick one, right-click for your own.
+Classic
+Click to morph into this race.
+Which the race icons pick. Changes your race morph at once.
+None
+Own
+Picked
+Cla
+The Burning Crusade
+Wrath of the Lich King
+Cataclysm
+Cata
+Mists of Pandaria
+Warlords of Draenor
+Legion
+Leg
+Battle for Azeroth
+Shadowlands
+Dragonflight
+The War Within
+Mid
+Armour sets
+DMorph - Created by Upsilon-Keenhoof-Rag
+All expansions
+What you have on. Click anything to change it.
+Whole armour sets, one click to wear.
+Wings, bags, trails and more, on top of your look.
+Weapon enchant effects.
+Any race, with your own face or an NPC's.
+Any item, in any slot.
+Become any creature in the game.
+A new look for whatever you ride.
+Your saved looks, on all your characters.
+Weather and time of day, on your screen only.
+Turn other players, enemies too, into sets or models while a spell or aura lasts.
+Turn your whole group, friends or anyone into you, a dildo or any model, and change their mounts.
+Others see my morph
+I see their morphs
+Share my party tricks
+Share my PvP + Fun rules
+Share + see target morphs
+Not working
+Not running
+|cffff5555Setup: fix me|r
+|cffffcc00Old helper v
+: fix|r
+|cff33ff99Setup OK|r |cffccccccHelper v
+|cff33ff99Setup OK|r |cff999999No helper|r
+|cff33ff99Morphing works.|r The optional parts below add extras.
+|cffff5555Morphing doesn't work yet.|r Follow the VanillaHelpers line, then press Check again.
+DMorph setup check
+Character popping?
+Pop watch
+Names every whole-character pop in chat as it happens, with what caused it.
+Stays on until you turn it off.
+Then use Copy pop report and send the text.
+Copy pop report
+Press Ctrl+C to copy, then paste it into your message.
+Check again
+/dmorph check prints this in chat.
+|cff999999Pop watch: needs v26|r
+|cff33ff99Pop watch: on|r
+Pop watch: off
+DMorph for OctoWoW
+Still being bug tested and tweaked. Extras mainly. Report broken textures to Upsilon
+ running, v
+ comes with this DMorph.
+Setup check
+Whether VanillaHelpers and the optional client mods are running,
+and how to fix what isn't.
+DMorph users see each other's morphs. /dmorph help: commands.
+Sharing
+Sharing with DMorph users
+Who sees whose morph. Only friendly players can be morphed.
+DMorph users seen: 
+ morphed).
+Language
+DMorph's language: the game's, or pick one.
+Type /reload after changing it.
+DMorph frame test: 3D previews need ClassicAPI.
+DMorph frame test: display 
+DMorph |cff33ff99(OctoWoW)|r
+Click to open the morph window.
+Drag to move this button.
+/dmorph trick %s
+Who: %s
+Length: %s s
+Pool: %s
+%s seconds
+Spins run for %s, at a random speed.
+Loadout: %s
+|cff33ff99Firing now:|r %s -> %s
+|cffff5555The loadout "%s" is gone: pick another.|r
+When %s is on you.
+  |cff33ff99+ GROUP|r
+  |cffff9933TARGET|r
+/dmorph trick 
+Needs DmorphHelper.
+Click to start. Drag onto an action bar for a button.
+  -  done
+  -  landed!
+Pick a trick below
+Spin the wheel!
+Who: 
+Length: 
+Pool: 
+Tell /emote: on
+Tell /emote: off
+Spins, shows and silly stuff. Only on your screen, unless you share your morph.
+Stop!
+Undo
+Trick stop
+/dmorph trick stop
+Trick undo
+/dmorph trick undo
+Save as loadout
+Pool: Any creature
+Morph roulette and Chaos
+Which creatures they pick from.
+Tell everyone
+When a spin lands, an /emote says where:
+"spins the DMorph morph roulette... and lands on Ragnaros!"
+Spins change you.
+Spins change your party or raid (every member something different). Not you.
+Spins change you and your party or raid.
+Spins change you and every player in view, no group needed (each something different).
+Who: Me
+Who spins
+Others: Morph, Set and Mount roulette and Chaos (tiles marked + GROUP).
+Everyone = every player in view, no group needed (DmorphHelper v38).
+Needs DmorphHelper and SuperWoW. Only on your screen. Undo gives everyone their own look back.
+Length: 10 s
+1 minute
+ seconds
+Spins run for 
+, at a random speed.
+Spin length
+How long a roulette spins before it lands.
+The speed is random every beat: totally random!
+Triggers: on
+Triggers: off
+My debuffs ...
+My buffs ...
+Loadout: 
+Pick a loadout ...
+Trigger on
+Trigger off
+|cff33ff99Firing now:|r 
+|cffff5555The loadout "
+" is gone: pick another.|r
+You have no debuffs right now: type the name instead.
+You have no buffs right now: cast it (or wait for the proc), then press this again. Or type the name.
+When 
+ is on you.
+No loadouts yet: save one on the Loadouts tab first.
+When a buff, proc or fight starts, your loadout changes. When it ends, it changes back.
+|cff888888
+No triggers yet.\n\nPress New, pick "Buff on me",\nthen the buff and a loadout.
+New trigger: pick when, then the loadout.
+Up
+Down
+Top of the list wins when two fire.
+Pick from what's on you
+Cast the buff (or wait for the proc), then pick it here.
+No typing, no spelling mistakes.
+Put on
+Weapons only
+Only the loadout's main hand, off hand and ranged (and their glows).
+The rest of your look stays.
+Then
+Change back
+Keep it on
+Test (5 s)
+Ideas: Recklessness = a huge axe. Stealth = all black. Low health = ghost. Combat = battle gear.
+Size %s
+Roulette: %s
+Roulette: %s = %s
+spins the DMorph %s on everyone around!
+spins the DMorph %s on the whole group!
+spins the DMorph %s... and lands on %s!
+There's no trick called %s.
+%s only works on you. Group spins: Morph, Set and Mount roulette, Chaos.
+%s is still spinning.
+ (%s Just you this time.)
+%s! %s seconds, random speed.%s
+Any creature
+Rares
+This trick needs DmorphHelper: close the game and run "Install DmorphHelper.bat".
+Morph roulette
+Spins through creatures and lands on one. Pick the pool: any, bosses or rares.
+Race roulette
+Every race and gender, round and round.
+Loadout roulette
+Can't choose? It picks one of your saved loadouts.
+Save at least two loadouts first (Loadouts tab).
+Set roulette
+A random armour set from every expansion you have.
+Mount roulette
+A random mount skin. Shows while you ride.
+Face shuffle
+Your own race, new skin, face and hair every beat.
+A new face
+Glow roulette
+Lands on a random weapon glow, both hands.
+Chaos
+Model, size and glow all at once. Good luck.
+Copycat
+Become whatever you have targeted: an NPC, a boss, a critter.
+Target something first.
+Couldn't read your target's model.
+your target
+Morph my target
+Your target becomes what you pick: your look, a favourite, any name.
+Target roulette
+Spins your target (NPC, enemy, boss...) through the pool.
+That's you: use Morph roulette (or target someone else).
+Target
+Your target
+Disco glows
+10 seconds of flashing weapon glows, then yours again.
+Wobble
+Grow, shrink, grow, shrink... then back to your size.
+Size 
+Time-lapse
+A whole day and night in ten seconds.
+Weather party
+Rain, snow, sandstorm, all in 12 seconds.
+Me + group
+Everyone needs DmorphHelper v38 or newer (run the Octo Installer).
+Nobody else is in view.
+You're not in a party or raid.
+Roulette: 
+spins the DMorph 
+ on everyone around!
+ on the whole group!
+... and lands on 
+There's no trick called 
+ only works on you. Group spins: Morph, Set and Mount roulette, Chaos.
+ is still spinning.
+only you
+ Just you this time.)
+Nothing to do.
+ seconds, random speed.
+Stopped.
+Nothing is running.
+Your group has their own looks back.
+Nothing to undo.
+Back to what you wore before.
+Spin something first.
+Buff on me
+Debuff on me
+In combat
+Health under 35%
+Stealth / Prowl
+Whole loadout
+Pick a trigger first.
+Trigger deleted.
+ (debuff)
+weapons of 
+no loadout yet
+Pick a loadout for this trigger first.
+Testing for 5 seconds...
+PvP morphs need DmorphHelper v%s (v%s is running): close the game and double-click "Install DmorphHelper.bat" in the DmorphOcto folder.
+PvP morphs need DmorphHelper: close the game and double-click "Install DmorphHelper.bat" in the DmorphOcto folder.
+%s dildo, %s size
+%s isn't in the pack.
+DMorph doesn't know how big model %s is, so it can't be used on players.
+%s is too big for PvP looks (its size is its click box).
+"%s" turns them into: %s.
+"%s" now wears %s.
+"%s" turns them into %s.
+%s piece%s
+Showing "%s" on %s for 10 seconds.
+"%s" now wears your current look (%s pieces).
+"%s": they all look like you now.
+Friendly players in this rule ride %s (enemies can't get mount skins).
+model %s
+%s player
+while %s is up
+after %s
+when %s on cooldown
+, riding %s
+"%s" is on.
+%s is already on this rule.
+%s added: this rule now only counts the players on its list.
+%s taken off the rule.
+From their cast until the spell is ready again.
+While active
+While the buff or debuff is on them.
+All the time, whenever DMorph sees them.
+After a cast
+For a number of seconds after they cast it.
+Enemies
+Friends
+Bubbled pally = priest
+Divine Shield
+Priest T1 + Benediction
+PvP morphs need DmorphHelper v
+ is running): close 
+the game and double-click "Install DmorphHelper.bat" in the DmorphOcto folder.
+PvP morphs need DmorphHelper: close the game and double-click "Install DmorphHelper.bat" 
+in the DmorphOcto folder.
+PvP morphs need SuperWoW: it tells DMorph who cast what (OctoLauncher's SuperWoW mod).
+Tier 1
+Priest T1 (Prophecy)
+Paladin T1 (Lawbringer)
+Warrior T1 (Might)
+Rogue T1 (Nightslayer)
+Mage T1 (Arcanist)
+Warlock T1 (Felheart)
+Hunter T1 (Giantstalker)
+Druid T1 (Cenarion)
+Shaman T1 (Earthfury)
+Tier 2
+Priest T2 (Transcendence)
+Paladin T2 (Judgement)
+Warrior T2 (Wrath)
+Rogue T2 (Bloodfang)
+Mage T2 (Netherwind)
+Warlock T2 (Nemesis)
+Hunter T2 (Dragonstalker)
+Druid T2 (Stormrage)
+Shaman T2 (Ten Storms)
+Tier 3
+Priest T3 (Faith)
+Paladin T3 (Redemption)
+Warrior T3 (Dreadnaught)
+Rogue T3 (Bonescythe)
+Mage T3 (Frostfire)
+Warlock T3 (Plagueheart)
+Hunter T3 (Cryptstalker)
+Druid T3 (Dreamwalker)
+Shaman T3 (Earthshatterer)
+Chicken
+Sheep
+Frog
+Squirrel
+Rabbit
+Rat
+Cow
+Cockroach
+Murloc
+Kobold
+Leper Gnome
+Skeleton
+Imp
+Wisp
+Panda Cub
+Mini Diablo
+Zergling
+Mr. Bigglesworth
+Hogger
+Hot Pink
+Bubblegum
+Red
+Orange
+Gold
+Lime
+Green
+Teal
+Sky Blue
+Blue
+Purple
+Violet
+White
+Black
+Silver
+Mint
+ dildo, 
+Priest T1
+No such look.
+ isn't in the pack.
+DMorph doesn't know how big model 
+ is, so it can't be used on players.
+ is too big for PvP looks (its size is its click box).
+" turns them into: 
+This set isn't in your game's item sets.
+" now wears 
+No model: the rule shows gear only.
+" turns them into 
+any class
+Target another player first (enemies work too).
+Showing "
+" on 
+ for 10 seconds.
+New rule
+Your look has no item morphs: dress yourself up first (Items or Sets), then press this.
+my look
+" now wears your current look (
+ pieces).
+": they all look like you now.
+Their own mounts again.
+Friendly players in this rule ride 
+ (enemies can't get mount skins).
+Lay on Hands
+Blessing of Protection
+Divine Protection
+Hammer of Justice
+Blessing of Freedom
+Blessing of Sacrifice
+Divine Favor
+Repentance
+Holy Shock
+Judgement
+Hammer of Wrath
+Exorcism
+Consecration
+Holy Shield
+Holy Wrath
+Divine Intervention
+Forbearance
+Mind Blast
+Psychic Scream
+Power Word: Shield
+Fear Ward
+Inner Focus
+Power Infusion
+Silence
+Desperate Prayer
+Shadowform
+Pummel
+Shield Bash
+Mortal Strike
+Overpower
+Charge
+Shield Wall
+Recklessness
+Retaliation
+Intercept
+Intimidating Shout
+Death Wish
+Berserker Rage
+Sweeping Strikes
+Gouge
+Kidney Shot
+Vanish
+Evasion
+Blind
+Sprint
+Kick
+Preparation
+Adrenaline Rush
+Cold Blood
+Fire Blast
+Cone of Cold
+Ice Barrier
+Ice Block
+Blink
+Counterspell
+Cold Snap
+Frost Nova
+Evocation
+Combustion
+Presence of Mind
+Conflagrate
+Death Coil
+Howl of Terror
+Spell Lock
+Shadowburn
+Amplify Curse
+Fel Domination
+Shadow Ward
+Soul Link
+Aimed Shot
+Arcane Shot
+Concussive Shot
+Wyvern Sting
+Deterrence
+Feign Death
+Scatter Shot
+Freezing Trap
+Rapid Fire
+Bestial Wrath
+Intimidation
+Aspect of the Cheetah
+Feral Charge
+Nature's Grasp
+Hurricane
+Barkskin
+Innervate
+Nature's Swiftness
+Bash
+Frenzied Regeneration
+Dash
+Travel Form
+Cat Form
+Earth Shock
+Frost Shock
+Flame Shock
+Grounding Totem
+Mana Tide Totem
+Elemental Mastery
+Stormstrike
+Earthbind Totem
+Ghost Wolf
+Reincarnation
+Anyone
+model 
+Enemy
+My group's
+ player
+Any player
+while 
+ is up
+after 
+when 
+ on cooldown
+their own look
+, riding 
+Type a spell name.
+" is on.
+Type a player's name, or target them and press Add target.
+ is already on this rule.
+ added: this rule now only counts the players on its list.
+Nobody there.
+ taken off the rule.
+%s's rule
+|cff33ff99DMorph|r: %s
+Others see your morph: %s. You see theirs: %s. DMorph users seen: %s (%s morphed).
+SuperWoW GUIDs: %s.
+Messages sent this session: %s on the channel, %s hidden to your group or guild.
+dmo2
+their ported race
+Other DMorph users now see your party tricks.
+Your party tricks stay on your screen.
+Target morphs are shared: other DMorph users see yours, you see theirs.
+Target morphs stay on your screen, and you don't see other people's.
+([pq])([ot%-])([bs%-])
+Other DMorph users now run your PvP and Fun rules.
+Your PvP and Fun rules stay on your screen.
+'s rule
+Other DMorph users now see your morph.
+Other DMorph users no longer see your morph.
+You now see other DMorph users' morphs.
+You no longer see other DMorph users' morphs (they come off as you see each player).
+not tried yet
+yes, nearby players show without a target
+no, target or mouse over players to show them
+Others see your morph: 
+. You see theirs: 
+. DMorph users seen: 
+SuperWoW GUIDs: 
+Messages sent this session: 
+ on the channel, 
+ hidden to your group or guild.
+Usage: .share on/off, .share others on/off. Only friendly players can be morphed.
+Skin colour %s
+%s is still loading from the server: click it again in a second.
+%s is a shop skin the server unlocks in its barbershop. Its colours are in this list as "Skin colour" rows (scroll to the end) for the race you show.
+%s: skin colour %s on.
+Skin colour 
+ (shop)
+Shop skin
+That shop entry is gone: the list changed.
+ is still loading from the server: click it again in a second.
+ is a shop skin the server unlocks in its barbershop. Its colours are in this list as 
+"Skin colour" rows (scroll to the end) for the race you show.
+: skin colour 
+ on.
+Morphing your target needs DmorphHelper v%s or newer (run the Octo Installer, then restart the game).
+You have %s targets morphed: put some back first (Morph my target > Put everyone back).
+The helper couldn't morph %s.
+%s is now %s.
+No model called "%s" (a name, part of one, or a display ID).
+%s has their own look back.
+%s back to their own look.
+Random (Pool: %s)
+Favourite: %s
+Put everyone back (%s)
+Target something first: a player, an NPC, an enemy, a boss.
+Morphing your target needs SuperWoW (run the Octo Installer).
+Morphing your target needs DmorphHelper v
+ or newer (run the Octo Installer, then restart the game).
+You have 
+ targets morphed: put some back first (Morph my target > Put everyone back).
+The helper couldn't morph 
+ is now 
+No models in the pool.
+No model called "
+" (a name, part of one, or a display ID).
+You haven't morphed them.
+ has their own look back.
+Nobody is morphed.
+ back to their own look.
+My look (model + gear)
+Random (Pool: 
+Type a name or ID...
+Favourite: 
+Their own look back
+Put everyone back (
+Type a model's name or display ID.
+Morph your target into (a name, part of one, or a display ID):
+Accept
+Cancel
+Language: %s. Type /reload to redraw the window.
+%s Chinese and Korean letters only show on a Chinese or Korean game client.
+Auto (game language)
+English
+Deutsch
+Français
+Español
+Languages: auto, enUS, deDE, frFR, esES, ruRU, koKR, zhCN, zhTW.
+. Type /reload to redraw the window.
+ Chinese and Korean letters only show on a Chinese or Korean game client.

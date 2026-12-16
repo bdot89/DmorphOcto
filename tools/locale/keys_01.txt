@@ -1,0 +1,369 @@
+one-hand (sheathed at your side)
+two-hand (on your back)
+as the weapon is
+: held 
+ once you morph a weapon there.
+Sheathe: as it is
+Sheathe: back
+Sheathe: side
+Only the main hand and off hand can be sheathed another way.
+Sheathe on: back, side or nothing (as the weapon is).
+Choosing where a weapon is sheathed needs DmorphHelper v17. 
+on your back
+at your side
+: sheathed 
+Birthday suit: every armour slot shows nothing. Pick pieces to build up from here.
+This VanillaHelpers can't morph mounts: update it to v1.1.0 or newer.
+ crashes the game (broken model), so DMorph won't use it.
+all your mounts
+Skin for 
+ removed.
+ It shows when you mount.
+Sets hide your own gear in the slots they have no piece for (from the next set you wear).
+Sets keep your own gear in the slots they have no piece for (from the next set you wear).
+Pick a set in the list first.
+set worn again
+ more still being looked up: try again in a minute.
+None of 
+'s pieces are known yet.
+ pieces
+1 piece
+, your own gear hidden in 
+ slots
+Pick a model first.
+favourite models
+favourite mounts
+Removed 
+ from your 
+Added 
+ to your 
+Type a name for the outfit first.
+Updated outfit "
+Saved outfit "
+There is no outfit called "
+Loaded outfit "
+Put on.
+Deleted outfit "
+/dmorph outfit 
+This game has no macros to put on an action bar.
+Your macro slots are full (18 + 18): delete a macro first (Esc > Macros).
+The game would not make the macro.
+Drop "
+" on an action bar (macro "
+" on an action bar. It's also a macro now ("
+Pick an outfit in the list first.
+New icon for "
+". Drag the icon onto an action bar.
+ - /dmorph opens the morph window. Chat commands:
+.morph <displayID> - morph into any model (.morph 0 resets)
+.race <1-10> - 
+.gender - swap the gender of your race or race morph
+.item <slot> <itemID or item link> - morph a visible item (itemID 0 resets the slot). Slots: 
+.demorph - reset your model (DMorph's F5); .demorph all - reset model and items (F10)
+.outfit [name] - list or put on saved outfits; .outfit save <name>; .outfit delete <name>
+.trick <name> - a party trick (model, race, outfit, set, mount, face, glow, chaos, copy, disco, wobble, timelapse, weather); .trick stop; .trick undo
+.target <model name or ID>|me|random|reset|all - morph your target: players, NPCs, enemies, bosses (DmorphHelper v39; others with DMorph see it)
+.mount <displayID> - morph your mount (.mount 0 resets)
+.scale <size> - your size, e.g. .scale 0.5 or .scale 2 (.scale 0 resets; needs DmorphHelper)
+.weather <clear/rain/snow/sandstorm> [light/heavy/5-100%] - the weather on your screen (.weather off: the server's; needs DmorphHelper)
+.time <hh:mm or dawn/noon/dusk/night> - the time of day on your screen (.time off: the real one; needs DmorphHelper)
+.glow <mainhand/offhand/ranged> <enchantID> - a weapon's enchant glow (0 none, own your own); needs DmorphHelper.dll
+/dmorph follow on|off|forget - weapons follow your gear: each real weapon keeps its own morph and glow
+.share on/off - whether other DMorph users see your morph; .share others on/off - whether you see theirs
+.dmorph status - show what is morphed; .dmorph check - is everything DMorph needs running, and how to fix it. Keys: Key Bindings > DMorph.
+ is loaded.
+ is loaded, an older one: this DMorph comes with v
+ is loaded: weapon glows, size and real skin, face and hair work.
+Your character: 
+Model: 
+Model: not morphed.
+Items: not morphed.
+Items: 
+Glow, 
+Own face, skin and hair picked for: 
+Mount skin: 
+Item check: off (/dmorph itemcheck on).
+Item morphs the game switched back and DMorph put back this session: 
+Race byte left on the wrong race and put right this session: 
+ times.
+Usage: .morph <displayID>  (.morph 0 resets)
+Draenei need the race pack and DmorphHelper v33. Races: 
+Usage: .race <1-10>  (
+Usage: .item <slot> <itemID>  (slots: 
+Usage: .item <slot> <itemID>  (itemID 0 resets the slot)
+Usage: .mount <displayID>  (.mount 0 resets)
+Usage: .glow <mainhand/offhand/ranged> <enchantID>  (0 for no glow, own for your own)
+Usage: .scale <size>, e.g. .scale 0.5 (half), .scale 2 or .scale 200% (double); .scale 0 resets.
+Usage: .time <hh:mm or dawn/noon/dusk/night>, e.g. .time 22:30; .time off for the real time.
+Usage: .weather <clear/rain/snow/sandstorm> [light/heavy or 5-100%], e.g. .weather rain heavy; 
+.weather off for the server's weather.
+No outfits saved yet. Save your current look with .outfit save <name>.
+Outfits: 
+Tricks: 
+. Also .trick stop and .trick undo.
+.target <model name or display ID> - morphs your target (players, NPCs, enemies, bosses). Also: me, random, reset, all.
+|cff33ff99
+|cffaaaaaa
+NOT WORKING
+not running
+Item check off: DMorph no longer puts item morphs back that the game switched back (until /reload or /dmorph itemcheck on).
+Item check on.
+Item check on, and every item morph it puts back is named in chat.
+Usage: /dmorph itemcheck on | off | log
+No whole-character pops since the game started.
+Whole-character pops, newest first (/dmorph pops watch names each as it happens):
+Quiet item morphs (one slot redrawn, no whole-model pop): 
+ - needs DmorphHelper v25
+ /dmorph quiet on | off (until /reload)
+Usage: /dmorph follow on | off | forget (weapons follow your gear: 
+Orcish
+/dmorph
+dmorph 
+DMorph
+Open or close the DMorph window
+Reset model (DMorph F5)
+Reset model and items (DMorph F10)
+demorph all
+Open the window (/dmorph) and click Setup, or type /dmorph check, to see what's running.
+two-hander
+one-hand + shield
+two one-handers
+one-hand
+Weapons follow your gear: each weapon you equip keeps its own morph and glow, 
+and one you never had on gets the last look of its kind (two-hander, one-hand + shield, two one-handers).
+Weapons follow your gear: off. Your weapon morphs stay as they are when you swap.
+Forgot every weapon's look.
+race morph camera height
+DMorph: weapon surface glows need DmorphHelper v37 or newer.
+DMorph weapon surface glows: 
+ loaded, drawing 
+NOT hooked
+ passes drawn, 
+ marks seen, 
+ found on weapons, 
+ passes skipped, 
+ see-through parts left out. (/dmorph shaderglows on|off)
+DMorph surface check: 
+ markers seen, 
+ not on a weapon, 
+ weapon parts drawn.
+Display ID %s
+%s - 1 item
+%s - %s items
+%s - mount skin
+%s - size %s%%
+Morphed into %s
+Page %s/%s  (%s)
+%s didn't load.
+Display ID %s - you have it on
+Display ID %s - click to morph
+Display %s
+%s - you have it on
+Mount %s
+Model %s
+%s - click to wear it
+Your character: %s
+%s: NPC look %s of %s (display %s)
+%s: your own face, skin and hair
+%s: your model, with a look you picked
+%s of %s
+%s (NPC)
+The game has no %s NPC looks.
+Your own model now, with that NPC's face, skin and hair, so your gear shows. %s
+The plainest %s NPC. NPC look < > goes through the others; the rows above take you back to your model.
+Your own face can't be changed bit by bit, so this is the plainest %s NPC. Now use the < > rows.
+Every %s NPC has the same %s.
+%s %s of %s.
+%s No NPC has it with your other choices, so the %s changed too.
+Then the < > rows go through the game's %s NPC looks.
+You're riding |cffffffff%s|r, shown as |cffffd100%s|r.
+You're riding |cffffffff%s|r, with no skin on it.
+Display ID %s - for %s
+Display ID %s - click to use it
+%s - also %s other enchant%s
+your own (%s)
+Effect: %s
+Glow %s, shown with enchant %s.
+Click: on your %s.
+on your %s - see it on the left
+Shows only the %s glows.
+%s, NPC weapons included
+%s shows nothing
+Item %s
+Item %s - click to wear it
+%s, item %s
+%s - what your wand, bow or gun fires
+%s, %s of %s worn
+Wearing: %s
+Item %s: still being looked up
+%s colours %s
+Click "%s" again, or press Load, to put it on.
+Page %s of %s
+Choose an icon for "%s"
+DMorph can't morph anything: VanillaHelpers isn't running.\n\n%s
+Your DmorphHelper is out of date: v%s is running, this DMorph needs v%s.\n\nClose the game, double-click "Install DmorphHelper.bat" in Interface\AddOns\DmorphOcto, then start the game from OctoLauncher.
+Weather: |cff33ff99%s|r (yours)
+%s; the server's is %s
+Time: |cff33ff99%s|r (yours)
+%s; the real time is %s
+Strength %s%%
+Time %s
+Weather and time need DmorphHelper v9 or newer: close the game and double-click "Install DmorphHelper.bat" in the DmorphOcto folder.
+%s-%s of %s
+mount %s
+Riding %s
+%s min
++%s more
+Look: %s
+%s spells
+Added %s preset rule(s).
+%s size
+Mount: %s
+My mount skin: %s
+No mount models called "%s".
+Looking up %s...
+%s skins
+|cffffcc00Old helper v%s: fix|r
+|cff33ff99Setup OK|r |cffccccccHelper v%s|r
+DMorph users seen: %s (%s morphed).
+DMorph frame test: display %s (%s)
+Scourge
+A creature from the world database.
+No creature has this look, so it's named after its model file.
+New in OctoWoW: a creature from Turtle WoW's database.
+New in OctoWoW, named after its model file.
+Ported from a later expansion: needs the DMorph packs (Octo Installer), others without them see your own look.
+My look
+Home
+Sets
+Items
+Slutmog
+Extras
+Extrawear
+Glows
+Models
+Races
+Favourites
+Loadouts
+Wardrobe
+Triggers
+World
+Weather
+Fun
+Party tricks
+Tricks
+All favourites
+Button
+Row
+Sort: ID
+Sort: A-Z
+Sort order
+Click to list by name (A-Z) or by ID.
+Model
+Unlisted model
+Display ID 
+Race morph
+Your character
+Not morphed
+ - 1 item
+ - mount skin
+ - size 
+Showing your own gear.
+Left-click: browse items for this slot
+Right-click: back to your own gear
+Page 
+Grid view
+List view
+Boss
+Rare creature
+Mount
+Click to morph into it.
+Right-click to take it off your favourites.
+Right-click to add it to your favourites.
+Loading from the server...
+The server didn't send this.
+ piece
+ didn't load.
+3D previews need ClassicAPI.
+Box
+Heading
+Reset
+Reset view
+The whole model again, turning.
+Zoom in
+Or: mouse wheel over the model. Drag turns it, right-drag moves it.
+Zoom out
+Title
+Info
+Status
+Previous
+Prev
+Puts on the one above yours in the list.
+Next
+Puts on the one below yours in the list.
+ - you have it on
+Your own model
+Hover a model to see it here.
+ - click to morph
+No models in the list: clear the search or pick another filter.
+Search
+Which models to list
+Creatures, bosses, rare creatures, mounts, models no creature uses,
+or only the ones OctoWoW added.
+Preview
+Display ID
+Type a display ID first.
+Morph
+< and > step through every ID.
+Display 
+Mount 
+Model 
+No favourite on
+Hover one to see it here.
+No favourites in the list.
+Click a row to wear it
+ - click to wear it
+No favourites yet. Right-click a model in the Models tab to star it.
+Click to wear it. Right-click to take it off the list.
+Star more: right-click a model (Models tab) or a mount skin (Mounts tab).
+_Female
+_Male
+Female
+Male
+: NPC look 
+ (display 
+Morphed into a creature. Pick a portrait to go back to a race.
+: your own face, skin and hair
+: your model, with a look you picked
+ (NPC)
+your gear
+NPC look
+< > change your model's real skin, face and hair; NPC look wears a whole NPC.
+< > go to the next value an NPC has; other rows change only if they must.
+The game has no 
+ NPC looks.
+Your own model now, with that NPC's face, skin and hair, so your gear shows. 
+The plainest 
+ NPC. NPC look < > goes through the others; the rows above take you back to your model.
+Your own face can't be changed bit by bit, so this is the plainest 
+ NPC. Now use the < > rows.
+Every 
+ NPC has the same 
+ No NPC has it with your other choices, so the 
+ changed too.
+Races and looks
+Then the < > rows go through the game's 
+Then the < > rows change its skin colour, face and hair.
+Click: this race with your own face, skin and hair.
+Male or female
+Which the race icons show. Changes your race morph at once.
+Random look
+Any skin colour, face and hair this race can have, on your model.
+Any NPC face, skin, hair and outfit of this race.
+My own look
+Swap gender
+Favourite
+Pick an NPC look first: your own look is always one portrait away.
+Favourite this look
+Adds the NPC look you wear to the Favourites tab.
+Portraits keep your own face, skin and hair, and your item morphs show.

@@ -1,0 +1,396 @@
+VanillaHelpers v%s is running, but morphing needs v1.1.0 or newer. Update the 'vanillaHelpers' mod in OctoLauncher, close the game and start it again.
+VanillaHelpers is running but its morph functions are missing: reinstall the 'vanillaHelpers' mod in OctoLauncher and restart the game.
+VanillaHelpers isn't running, so morphing is unavailable (your other client mods are, so only it is missing). Tick the 'vanillaHelpers' mod in OctoLauncher, close the game completely and press Play again.
+VanillaHelpers isn't running, so morphing is unavailable. No client mods are running at all: start the game from OctoLauncher (not WoW.exe), with the 'vanillaHelpers' mod ticked. Close the game completely first.
+%s female
+%s male
+display %s
+item %s
+%s, own face
+%s, extra wear
+%s, glows
+%s, mount
+%s, 1 item%s
+%s, %s items%s
+Slot %s
+%s: "%s" is a %s piece (from an outfit saved with an older ported pack?), so your own gear shows there.
+The game hasn't loaded an item to copy for this ported %s yet. Wait a few seconds and pick it again.
+%s: this weapon %s, so it's held as it is.
+%s (classic)
+Spell %s
+hu %s
+Extra wear needs DmorphHelper v17. %s
+Took off %s.
+You can wear %s looks at once; take one off first.
+Wearing %s.
+Choosing your shots needs DmorphHelper v18. %s
+Shooting %s.
+Shooting visual %s.
+Arrows need DmorphHelper. %s
+Running%s: morphing works.
+An older DmorphHelper (v%s) is in the game folder; this DMorph comes with v%s. %s
+%s HD skin: on (512x512).
+%s HD skin: asked for, but the game had set up its skin first (it stays 256x256).
+%s HD skin: asked for, but this WoW.exe isn't the one it knows.
+Running v%s (this DMorph comes with v%s): weapon glows, size, real skin, face and hair, and your own faction and languages during race morphs work.%s
+Optional, not running: weapon glows and real skin, face and hair need it. %s
+Glow %s
+%s ported
+enchant %s
+%s: the game keeps switching it back (it shows item %s), so DMorph leaves it alone for a minute rather than reload your model nonstop.
+%s showed item %s: put %s back.
+DMorph: %s
+VanillaHelpers (a morph went on or off) [%s]
+the game itself [%s]
+Pop watch on: every whole-character pop is named in chat as it happens. Setup > Copy pop report gives you the text to send.
+DMorph %s, helper v%s | %s | 
+%sPOP LOG NOT RUNNING (send this line anyway)
+|cffff6060Pop|r %s |cff999999(Setup > Copy pop report)|r
+Changing your size needs DmorphHelper v2 (this DMorph comes with it). %s
+Changing the time of day needs DmorphHelper v9 (this DMorph comes with it). %s
+Time of day: %s. Only you see it.
+Changing the weather needs DmorphHelper v8 (this DMorph comes with it). %s
+Weather: %s. Only you see it, outdoors.
+%s: your own glow.
+%s and %s
+%s has no such %s, so the closest one is on.
+%s has just one %s.
+%s %s of %s
+%s (an NPC-only one)
+%s The %s changed too: this one doesn't come with the old one.
+A random %s look.
+Look %s crashes the game (broken model), so DMorph won't wear it.
+Morphed into %s.
+Unknown race. Races: %s
+Race: %s.
+Neck, rings and trinkets don't show on your model. Slots: %s
+%s reset.
+%s: invisible.
+Holding a weapon another way needs DmorphHelper. %s
+%s: held %s once you morph a weapon there.
+%s: held %s.
+Choosing where a weapon is sheathed needs DmorphHelper v17. %s
+%s: sheathed %s once you morph a weapon there.
+%s: sheathed %s.
+Look %s crashes the game (broken model), so DMorph won't use it.
+Skin for %s removed.
+Skin for %s: %s.%s
+ %s more still being looked up: try again in a minute.
+None of %s's pieces are known yet.%s
+%s pieces
+%s, your own gear hidden in %s slots
+Wearing %s (%s).%s
+Removed %s from your %s.
+Added %s to your %s.
+Updated outfit "%s".
+Saved outfit "%s".
+There is no outfit called "%s".
+Loaded outfit "%s".
+Deleted outfit "%s".
+/dmorph outfit %s
+Drop "%s" on an action bar (macro "%s").
+Drop "%s" on an action bar. It's also a macro now ("%s").
+New icon for "%s". Drag the icon onto an action bar.
+v%s - /dmorph opens the morph window. Chat commands:
+.race <1-10> - %s
+.item <slot> <itemID or item link> - morph a visible item (itemID 0 resets the slot). Slots: %s
+VanillaHelpers v%s is loaded.
+Your character: %s.
+Model: %s.
+Items: %s.
+Glow, %s: %s.
+Own face, skin and hair picked for: %s.
+Mount skin: %s.
+Weather: %s.
+Time of day: %s.
+Item morphs the game switched back and DMorph put back this session: %s.
+Race byte left on the wrong race and put right this session: %s times.
+Skin for %s: %s.
+Draenei need the race pack and DmorphHelper v33. Races: %s
+Usage: .race <1-10>  (%s)
+Usage: .item <slot> <itemID>  (slots: %s)
+Usage: .weather <clear/rain/snow/sandstorm> [light/heavy or 5-100%%], e.g. .weather rain heavy; .weather off for the server's weather.
+Outfits: %s.
+Tricks: %s. Also .trick stop and .trick undo.
+Quiet item morphs (one slot redrawn, no whole-model pop): %s. %s /dmorph quiet on | off (until /reload)
+Usage: /dmorph follow on | off | forget (weapons follow your gear: %s)
+dmorph %s
+Weapons follow your gear: each weapon you equip keeps its own morph and glow, and one you never had on gets the last look of its kind (two-hander, one-hand + shield, two one-handers).
+DMorph weapon surface glows: %s, %s loaded, drawing %s, %s passes drawn, %s marks seen, %s found on weapons, %s passes skipped, %s see-through parts left out. (/dmorph shaderglows on|off)
+DMorph surface check: %s markers seen, %s not on a weapon, %s weapon parts drawn.
+|cff33ff99DMorph|r: 
+VanillaHelpers v
+ is running, but morphing needs v1.1.0 or newer. 
+Update the 'vanillaHelpers' mod in OctoLauncher, close the game and start it again.
+VanillaHelpers is running but its morph functions are missing: reinstall the 'vanillaHelpers' mod in OctoLauncher 
+and restart the game.
+VanillaHelpers isn't running, so morphing is unavailable (your other client mods are, so only it is missing). 
+Tick the 'vanillaHelpers' mod in OctoLauncher, close the game completely and press Play again.
+VanillaHelpers isn't running, so morphing is unavailable. No client mods are running at all: start the game 
+from OctoLauncher (not WoW.exe), with the 'vanillaHelpers' mod ticked. Close the game completely first.
+Human
+Alliance
+Orc
+Horde
+Dwarf
+Night Elf
+Undead
+Tauren
+Gnome
+Troll
+Goblin
+High Elf
+Head
+Shoulder
+Shirt
+Chest
+Waist
+Legs
+Feet
+Wrist
+Hands
+Back
+Main hand
+Off hand
+Ranged
+Tabard
+ female
+ male
+All models
+Creatures
+Bosses
+Rare creatures
+Mounts
+Other models
+New in OctoWoW
+Ported (later expansions)
+All items
+1.12 items
+All sets
+1.12 sets
+Fits my race
+Cloth
+Leather
+Mail
+Plate
+Shield
+Miscellaneous
+Libram
+Idol
+Totem
+Dagger
+Fist weapon
+One-handed axe
+One-handed mace
+One-handed sword
+Two-handed axe
+Two-handed mace
+Two-handed sword
+Polearm
+Staff
+Spear
+Bow
+Crossbow
+Gun
+Thrown
+Wand
+Miscellaneous weapon
+Fishing pole
+One-Handed Axes
+Two-Handed Axes
+One-Handed Maces
+Two-Handed Maces
+One-Handed Swords
+Two-Handed Swords
+Fist Weapons
+Fishing Pole
+Any quality
+Poor
+Common
+Uncommon
+Rare
+Epic
+Legendary
+dragonwrath, tarecgosa's rest
+golad, twilight of aspects
+tiriosh, nightmare of ages
+Skin colour
+Face
+Hair style
+Hair colour
+Facial hair
+Outfit
+unseen fashion
+display 
+nothing (your own gear hidden)
+item 
+your own model
+, own face
+, extra wear
+, glows
+, mount
+, 1 item
+ items
+left ported race
+ported race
+Frame
+quick race changes: one repaint
+gender byte repaired
+race byte repaired
+isn't in DMorph's weapon list
+waits for the game to load a weapon to copy (a second or two)
+waits for the game to load this weapon (a second or two)
+Slot 
+" is a 
+ piece (from an outfit saved with an older ported pack?), 
+so your own gear shows there.
+Ported items need DmorphHelper v11: close the game, double-click "Install DmorphHelper.bat" 
+The game hasn't loaded an item to copy for this ported 
+ yet. Wait a few seconds and pick it again.
+Weapon
+: this weapon 
+, so it's held as it is.
+then start the game from OctoLauncher.
+are unavailable. 
+Orb: Scythe of Elune (trinket)
+ (classic)
+Spell 
+hu 
+hu m
+That isn't a look DMorph knows.
+Extra wear needs DmorphHelper v17. 
+Took off 
+You can wear 
+ looks at once; take one off first.
+Wearing 
+Extra wear taken off.
+Projectile
+Retail
+Arrow
+Missile
+Choosing your shots needs DmorphHelper v18. 
+Your weapon's own shots again.
+Shooting 
+Shooting visual 
+Arrows need DmorphHelper. 
+Your own ammo again.
+Running
+: morphing works.
+An older DmorphHelper (v
+) is in the game folder; this DMorph 
+comes with v
+ Riders stand on discs, boards and carpets.
+ It couldn't change the riding pose (another mod changed that part of the game?).
+ HD skin: on (512x512).
+ HD skin: asked for, but the game had set up its skin first (it stays 256x256).
+ HD skin: asked for, but this WoW.exe isn't the one it knows.
+Running v
+ (this DMorph comes with v
+): weapon 
+glows, size, real skin, face and hair, and your own faction and languages during race morphs work.
+Optional, not running: weapon glows and real skin, face and hair need it. 
+Running: 3D previews of models work.
+Optional, not running: the Models tab shows a list instead of 3D previews.
+Running: other DMorph users' morphs show without targeting them.
+Optional, not running: target or mouse over other DMorph users to see their morphs.
+Glow 
+ ported
+no glow
+enchant 
+: the game keeps switching it back (it shows item 
+), so DMorph leaves it alone for a minute rather than reload your model nonstop.
+ showed item 
+: put 
+ back.
+DMorph: 
+VanillaHelpers (a morph went on or off) [
+the game itself [
+%ds ago: %s%s
+The pop log needs DmorphHelper v26: close the game and run Install DmorphHelper.bat.
+Pop watch on: every whole-character pop is named in chat as it happens. 
+Setup > Copy pop report gives you the text to send.
+Pop watch off.
+Hook on, %d rebuilds held back, %d slots redrawn.
+Hook FAILED (MinHook %s, bytes %s): items use the no-hook way, %d slots redrawn; the pop log is off.
+Hook not tried yet.
+DMorph 
+, helper v
+POP LOG NOT RUNNING (send this line anyway)
+no pops since the game started
+no pop log (needs helper v26)
+|cffff6060Pop|r 
+ |cff999999(Setup > Copy pop report)|r
+item morphs loaded after login
+Your gear changed: your model was rebuilt with your item morphs.
+Changing your size needs DmorphHelper v2 (this DMorph comes with it). 
+Size is a number from 0.1 to 10 (1 is normal).
+Size: %d%%.
+Your own size again.
+Clear skies
+Rain
+Snow
+Sandstorm
+Clear
+Light rain
+Heavy rain
+Light snow
+Blizzard
+Light sandstorm
+Heavy sandstorm
+Unknown weather
+Dawn
+Noon
+Dusk
+Night
+Midnight
+Changing the time of day needs DmorphHelper v9 (this DMorph comes with it). 
+The time is hours and minutes, e.g. 22:30.
+Time of day: 
+. Only you see it.
+The real time of day again.
+Changing the weather needs DmorphHelper v8 (this DMorph comes with it). 
+There's no weather to change outside the world.
+The server's weather again.
+Weather is 0 (clear), 1 (rain), 2 (snow) or 3 (sandstorm).
+Weather strength is 5% to 100%.
+Weather: 
+. Only you see it, outdoors.
+Glows show on weapons: main hand (16), off hand (17) or ranged (18).
+Enchant IDs are whole numbers.
+: your own glow.
+Features
+Couldn't detect your race, pick one first.
+There's no skin, face and hair list for 
+ and 
+ has no such 
+, so the closest one is on.
+Look set.
+Couldn't read your look from the game.
+ has just one 
+ of 
+ (an NPC-only one)
+ The 
+ changed too: this one doesn't come with the old one.
+A random 
+ look.
+Your own face, skin and hair.
+|cffff5555
+Model reset.
+Model and items reset.
+Display IDs are whole numbers.
+Look 
+ crashes the game (broken model), so DMorph won't wear it.
+Morphed into 
+Unknown race. Races: 
+Race: 
+Neck, rings and trinkets don't show on your model. Slots: 
+Item IDs are whole numbers.
+ reset.
+Only armour slots can be made invisible.
+: invisible.
+Hold: as it is
+Hold: one-hand
+Hold: two-hand
+Only the main hand and off hand can be held another way.
+Hold as: one, two or nothing (as the weapon is).
+Holding a weapon another way needs DmorphHelper. 

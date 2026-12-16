@@ -93,6 +93,8 @@ end
 function methods:ClearAllPoints() self.point, self.points = nil, nil end
 function methods:SetAllPoints(target) self.point, self.points = { "ALL", target }, { ALL = target or self.parent } end
 function methods:GetName() return self.name end
+-- 1.12 has it (WoW.exe string; pfUI bubbles.lua uses it). Locale.lua uses it.
+function methods:GetObjectType() return self.kind end
 function methods:GetParent() return self.parent end
 function methods:IsShown() return self.shown end
 function methods:IsVisible()
@@ -176,6 +178,7 @@ end
 -- Buttons, font strings, edit boxes
 function methods:SetText(text)
 	assert(text == nil or type(text) == "string" or type(text) == "number", "SetText needs text")
+	if DMORPH_TEXTS and text and self.kind ~= "EditBox" then DMORPH_TEXTS[tostring(text)] = true end
 	local old = self.text
 	if text ~= nil then
 		text = tostring(text)
@@ -304,7 +307,18 @@ function methods:SetVerticalScroll(v) RunScript(self, "OnVerticalScroll", v) end
 
 -- Tooltip
 function methods:SetOwner(owner) self.owner = owner; self.lines = {} end
-function methods:AddLine(text) table.insert(self.lines, text) end
+function methods:AddLine(text)
+	if DMORPH_TEXTS and text then DMORPH_TEXTS[tostring(text)] = true end
+	table.insert(self.lines, text)
+end
+-- 1.12 has it (WoW.exe string; pfUI addons.lua uses it).
+function methods:AddDoubleLine(left, right)
+	if DMORPH_TEXTS then
+		if left then DMORPH_TEXTS[tostring(left)] = true end
+		if right then DMORPH_TEXTS[tostring(right)] = true end
+	end
+	table.insert(self.lines, left)
+end
 -- A GameTooltipTemplate tooltip's lines are <name>TextLeft1..; SetInventoryItem
 -- fills them from Mock.gear ({ itemID, count, durability, max durability }).
 function methods:ClearLines()
@@ -403,7 +417,10 @@ function Mock.ResetUI()
 	UIParent = NewWidget("Frame", "UIParent")
 	Minimap = NewWidget("Frame", "Minimap", UIParent)
 	GameTooltip = NewWidget("Frame", "GameTooltip", UIParent)
-	DEFAULT_CHAT_FRAME = { AddMessage = function(self, msg) table.insert(Mock.chat, msg) end }
+	DEFAULT_CHAT_FRAME = { AddMessage = function(self, msg)
+		if DMORPH_TEXTS and msg then DMORPH_TEXTS[tostring(msg)] = true end
+		table.insert(Mock.chat, msg)
+	end }
 	-- Channel messages (Share.lua) are kept apart from what you type.
 	Mock.channelSent, Mock.addonSent, Mock.channels = {}, {}, {}
 	function SendChatMessage(msg, chatType, language, channel)

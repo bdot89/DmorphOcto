@@ -2,7 +2,7 @@
 ## Title: DMorph |cff33ff99(OctoWoW)|r
 ## Notes: Morph window for OctoWoW: 16,000+ creatures (every model in the client, with 3D previews, bosses and 950 mounts), every race, 13,000+ items and 351 item sets. Skins for your mount, favourites, and DMorph users see each other's morphs. Weapon glows, real skin, face and hair, size, weather and time of day with the bundled DmorphHelper.dll. Optional ported packs add later-expansion models, armour and glows. Type /dmorph. Needs VanillaHelpers v1.1.0+ (OctoLauncher's vanillaHelpers mod); previews need ClassicAPI.
 ## Author: bdot89
-## Version: 4.4.4
+## Version: 4.5.0
 ## X-Website: https://github.com/bdot89/DmorphOcto
 ## OptionalDeps: DMorph_Ported
 ## SavedVariables: DmorphOctoAccount
@@ -31,6 +31,14 @@ Data\ModelFrames.lua
 Data\PortedFrames.lua
 Data\Ported.lua
 Data\PortedRaces.lua
+Locale_deDE.lua
+Locale_frFR.lua
+Locale_esES.lua
+Locale_ruRU.lua
+Locale_koKR.lua
+Locale_zhCN.lua
+Locale_zhTW.lua
+Locale.lua
 DmorphOcto.lua
 Share.lua
 PvP.lua
@@ -40,4 +48,5 @@ TargetMorph.lua
 SkinData.lua
 UI.lua
 TricksUI.lua
+Specials.lua
 Dances.lua

@@ -2382,7 +2382,7 @@ function M.SetSeeing(on)
 end
 
 local function Report(ok, message)
-	DEFAULT_CHAT_FRAME:AddMessage("|cff33ff99DMorph|r: " .. message)
+	DEFAULT_CHAT_FRAME:AddMessage("|cff33ff99DMorph|r: " .. DmorphOcto_T(message))
 end
 
 M.commands.share = function(args)

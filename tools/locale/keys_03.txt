@@ -1,0 +1,476 @@
+Which creatures they pick from.
+Tell everyone
+When a spin lands, an /emote says where:
+"spins the DMorph morph roulette... and lands on Ragnaros!"
+Spins change you.
+Spins change your party or raid (every member something different). Not you.
+Spins change you and your party or raid.
+Spins change you and every player in view, no group needed (each something different).
+Who: Me
+Who spins
+Others: Morph, Set and Mount roulette and Chaos (tiles marked + GROUP).
+Everyone = every player in view, no group needed (DmorphHelper v38).
+Needs DmorphHelper and SuperWoW. Only on your screen. Undo gives everyone their own look back.
+Length: 10 s
+1 minute
+ seconds
+Spins run for 
+, at a random speed.
+Spin length
+How long a roulette spins before it lands.
+The speed is random every beat: totally random!
+Triggers: on
+Triggers: off
+My debuffs ...
+My buffs ...
+Loadout: 
+Pick a loadout ...
+Trigger on
+Trigger off
+|cff33ff99Firing now:|r 
+|cffff5555The loadout "
+" is gone: pick another.|r
+You have no debuffs right now: type the name instead.
+You have no buffs right now: cast it (or wait for the proc), then press this again. Or type the name.
+When 
+ is on you.
+No loadouts yet: save one on the Loadouts tab first.
+When a buff, proc or fight starts, your loadout changes. When it ends, it changes back.
+|cff888888
+No triggers yet.\n\nPress New, pick "Buff on me",\nthen the buff and a loadout.
+New trigger: pick when, then the loadout.
+Up
+Down
+Top of the list wins when two fire.
+Pick from what's on you
+Cast the buff (or wait for the proc), then pick it here.
+No typing, no spelling mistakes.
+Put on
+Weapons only
+Only the loadout's main hand, off hand and ranged (and their glows).
+The rest of your look stays.
+Then
+Change back
+Keep it on
+Test (5 s)
+Ideas: Recklessness = a huge axe. Stealth = all black. Low health = ghost. Combat = battle gear.
+Size %s
+Roulette: %s
+Roulette: %s = %s
+spins the DMorph %s on everyone around!
+spins the DMorph %s on the whole group!
+spins the DMorph %s... and lands on %s!
+There's no trick called %s.
+%s only works on you. Group spins: Morph, Set and Mount roulette, Chaos.
+%s is still spinning.
+ (%s Just you this time.)
+%s! %s seconds, random speed.%s
+Any creature
+Rares
+This trick needs DmorphHelper: close the game and run "Install DmorphHelper.bat".
+Morph roulette
+Spins through creatures and lands on one. Pick the pool: any, bosses or rares.
+Race roulette
+Every race and gender, round and round.
+Loadout roulette
+Can't choose? It picks one of your saved loadouts.
+Save at least two loadouts first (Loadouts tab).
+Set roulette
+A random armour set from every expansion you have.
+Mount roulette
+A random mount skin. Shows while you ride.
+Face shuffle
+Your own race, new skin, face and hair every beat.
+A new face
+Glow roulette
+Lands on a random weapon glow, both hands.
+Chaos
+Model, size and glow all at once. Good luck.
+Copycat
+Become whatever you have targeted: an NPC, a boss, a critter.
+Target something first.
+Couldn't read your target's model.
+your target
+Morph my target
+Your target becomes what you pick: your look, a favourite, any name.
+Target roulette
+Spins your target (NPC, enemy, boss...) through the pool.
+That's you: use Morph roulette (or target someone else).
+Target
+Your target
+Disco glows
+10 seconds of flashing weapon glows, then yours again.
+Wobble
+Grow, shrink, grow, shrink... then back to your size.
+Size 
+Time-lapse
+A whole day and night in ten seconds.
+Weather party
+Rain, snow, sandstorm, all in 12 seconds.
+Me + group
+Everyone needs DmorphHelper v38 or newer (run the Octo Installer).
+Nobody else is in view.
+You're not in a party or raid.
+Roulette: 
+spins the DMorph 
+ on everyone around!
+ on the whole group!
+... and lands on 
+There's no trick called 
+ only works on you. Group spins: Morph, Set and Mount roulette, Chaos.
+ is still spinning.
+only you
+ Just you this time.)
+Nothing to do.
+ seconds, random speed.
+Stopped.
+Nothing is running.
+Your group has their own looks back.
+Nothing to undo.
+Back to what you wore before.
+Spin something first.
+Buff on me
+Debuff on me
+In combat
+Health under 35%
+Stealth / Prowl
+Whole loadout
+Pick a trigger first.
+Trigger deleted.
+ (debuff)
+weapons of 
+no loadout yet
+Pick a loadout for this trigger first.
+Testing for 5 seconds...
+PvP morphs need DmorphHelper v%s (v%s is running): close the game and double-click "Install DmorphHelper.bat" in the DmorphOcto folder.
+PvP morphs need DmorphHelper: close the game and double-click "Install DmorphHelper.bat" in the DmorphOcto folder.
+%s dildo, %s size
+%s isn't in the pack.
+DMorph doesn't know how big model %s is, so it can't be used on players.
+%s is too big for PvP looks (its size is its click box).
+"%s" turns them into: %s.
+"%s" now wears %s.
+"%s" turns them into %s.
+%s piece%s
+Showing "%s" on %s for 10 seconds.
+"%s" now wears your current look (%s pieces).
+"%s": they all look like you now.
+Friendly players in this rule ride %s (enemies can't get mount skins).
+model %s
+%s player
+while %s is up
+after %s
+when %s on cooldown
+, riding %s
+"%s" is on.
+%s is already on this rule.
+%s added: this rule now only counts the players on its list.
+%s taken off the rule.
+From their cast until the spell is ready again.
+While active
+While the buff or debuff is on them.
+All the time, whenever DMorph sees them.
+After a cast
+For a number of seconds after they cast it.
+Enemies
+Friends
+Bubbled pally = priest
+Divine Shield
+Priest T1 + Benediction
+PvP morphs need DmorphHelper v
+ is running): close 
+the game and double-click "Install DmorphHelper.bat" in the DmorphOcto folder.
+PvP morphs need DmorphHelper: close the game and double-click "Install DmorphHelper.bat" 
+in the DmorphOcto folder.
+PvP morphs need SuperWoW: it tells DMorph who cast what (OctoLauncher's SuperWoW mod).
+Tier 1
+Priest T1 (Prophecy)
+Paladin T1 (Lawbringer)
+Warrior T1 (Might)
+Rogue T1 (Nightslayer)
+Mage T1 (Arcanist)
+Warlock T1 (Felheart)
+Hunter T1 (Giantstalker)
+Druid T1 (Cenarion)
+Shaman T1 (Earthfury)
+Tier 2
+Priest T2 (Transcendence)
+Paladin T2 (Judgement)
+Warrior T2 (Wrath)
+Rogue T2 (Bloodfang)
+Mage T2 (Netherwind)
+Warlock T2 (Nemesis)
+Hunter T2 (Dragonstalker)
+Druid T2 (Stormrage)
+Shaman T2 (Ten Storms)
+Tier 3
+Priest T3 (Faith)
+Paladin T3 (Redemption)
+Warrior T3 (Dreadnaught)
+Rogue T3 (Bonescythe)
+Mage T3 (Frostfire)
+Warlock T3 (Plagueheart)
+Hunter T3 (Cryptstalker)
+Druid T3 (Dreamwalker)
+Shaman T3 (Earthshatterer)
+Chicken
+Sheep
+Frog
+Squirrel
+Rabbit
+Rat
+Cow
+Cockroach
+Murloc
+Kobold
+Leper Gnome
+Skeleton
+Imp
+Wisp
+Panda Cub
+Mini Diablo
+Zergling
+Mr. Bigglesworth
+Hogger
+Hot Pink
+Bubblegum
+Red
+Orange
+Gold
+Lime
+Green
+Teal
+Sky Blue
+Blue
+Purple
+Violet
+White
+Black
+Silver
+Mint
+ dildo, 
+Priest T1
+No such look.
+ isn't in the pack.
+DMorph doesn't know how big model 
+ is, so it can't be used on players.
+ is too big for PvP looks (its size is its click box).
+" turns them into: 
+This set isn't in your game's item sets.
+" now wears 
+No model: the rule shows gear only.
+" turns them into 
+any class
+Target another player first (enemies work too).
+Showing "
+" on 
+ for 10 seconds.
+New rule
+Your look has no item morphs: dress yourself up first (Items or Sets), then press this.
+my look
+" now wears your current look (
+ pieces).
+": they all look like you now.
+Their own mounts again.
+Friendly players in this rule ride 
+ (enemies can't get mount skins).
+Lay on Hands
+Blessing of Protection
+Divine Protection
+Hammer of Justice
+Blessing of Freedom
+Blessing of Sacrifice
+Divine Favor
+Repentance
+Holy Shock
+Judgement
+Hammer of Wrath
+Exorcism
+Consecration
+Holy Shield
+Holy Wrath
+Divine Intervention
+Forbearance
+Mind Blast
+Psychic Scream
+Power Word: Shield
+Fear Ward
+Inner Focus
+Power Infusion
+Silence
+Desperate Prayer
+Shadowform
+Pummel
+Shield Bash
+Mortal Strike
+Overpower
+Charge
+Shield Wall
+Recklessness
+Retaliation
+Intercept
+Intimidating Shout
+Death Wish
+Berserker Rage
+Sweeping Strikes
+Gouge
+Kidney Shot
+Vanish
+Evasion
+Blind
+Sprint
+Kick
+Preparation
+Adrenaline Rush
+Cold Blood
+Fire Blast
+Cone of Cold
+Ice Barrier
+Ice Block
+Blink
+Counterspell
+Cold Snap
+Frost Nova
+Evocation
+Combustion
+Presence of Mind
+Conflagrate
+Death Coil
+Howl of Terror
+Spell Lock
+Shadowburn
+Amplify Curse
+Fel Domination
+Shadow Ward
+Soul Link
+Aimed Shot
+Arcane Shot
+Concussive Shot
+Wyvern Sting
+Deterrence
+Feign Death
+Scatter Shot
+Freezing Trap
+Rapid Fire
+Bestial Wrath
+Intimidation
+Aspect of the Cheetah
+Feral Charge
+Nature's Grasp
+Hurricane
+Barkskin
+Innervate
+Nature's Swiftness
+Bash
+Frenzied Regeneration
+Dash
+Travel Form
+Cat Form
+Earth Shock
+Frost Shock
+Flame Shock
+Grounding Totem
+Mana Tide Totem
+Elemental Mastery
+Stormstrike
+Earthbind Totem
+Ghost Wolf
+Reincarnation
+Anyone
+model 
+Enemy
+My group's
+ player
+Any player
+while 
+ is up
+after 
+when 
+ on cooldown
+their own look
+, riding 
+Type a spell name.
+" is on.
+Type a player's name, or target them and press Add target.
+ is already on this rule.
+ added: this rule now only counts the players on its list.
+Nobody there.
+ taken off the rule.
+%s's rule
+|cff33ff99DMorph|r: %s
+Others see your morph: %s. You see theirs: %s. DMorph users seen: %s (%s morphed).
+SuperWoW GUIDs: %s.
+Messages sent this session: %s on the channel, %s hidden to your group or guild.
+dmo2
+their ported race
+Other DMorph users now see your party tricks.
+Your party tricks stay on your screen.
+Target morphs are shared: other DMorph users see yours, you see theirs.
+Target morphs stay on your screen, and you don't see other people's.
+([pq])([ot%-])([bs%-])
+Other DMorph users now run your PvP and Fun rules.
+Your PvP and Fun rules stay on your screen.
+'s rule
+Other DMorph users now see your morph.
+Other DMorph users no longer see your morph.
+You now see other DMorph users' morphs.
+You no longer see other DMorph users' morphs (they come off as you see each player).
+not tried yet
+yes, nearby players show without a target
+no, target or mouse over players to show them
+Others see your morph: 
+. You see theirs: 
+. DMorph users seen: 
+SuperWoW GUIDs: 
+Messages sent this session: 
+ on the channel, 
+ hidden to your group or guild.
+Usage: .share on/off, .share others on/off. Only friendly players can be morphed.
+Skin colour %s
+%s is still loading from the server: click it again in a second.
+%s is a shop skin the server unlocks in its barbershop. Its colours are in this list as "Skin colour" rows (scroll to the end) for the race you show.
+%s: skin colour %s on.
+Skin colour 
+ (shop)
+Shop skin
+That shop entry is gone: the list changed.
+ is still loading from the server: click it again in a second.
+ is a shop skin the server unlocks in its barbershop. Its colours are in this list as 
+"Skin colour" rows (scroll to the end) for the race you show.
+: skin colour 
+ on.
+Morphing your target needs DmorphHelper v%s or newer (run the Octo Installer, then restart the game).
+You have %s targets morphed: put some back first (Morph my target > Put everyone back).
+The helper couldn't morph %s.
+%s is now %s.
+No model called "%s" (a name, part of one, or a display ID).
+%s has their own look back.
+%s back to their own look.
+Random (Pool: %s)
+Favourite: %s
+Put everyone back (%s)
+Target something first: a player, an NPC, an enemy, a boss.
+Morphing your target needs SuperWoW (run the Octo Installer).
+Morphing your target needs DmorphHelper v
+ or newer (run the Octo Installer, then restart the game).
+You have 
+ targets morphed: put some back first (Morph my target > Put everyone back).
+The helper couldn't morph 
+ is now 
+No models in the pool.
+No model called "
+" (a name, part of one, or a display ID).
+You haven't morphed them.
+ has their own look back.
+Nobody is morphed.
+ back to their own look.
+My look (model + gear)
+Random (Pool: 
+Type a name or ID...
+Favourite: 
+Their own look back
+Put everyone back (
+Type a model's name or display ID.
+Morph your target into (a name, part of one, or a display ID):
+Accept
+Cancel

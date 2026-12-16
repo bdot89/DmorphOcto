@@ -89,6 +89,8 @@ local TABS = {
 	{ key = "extra", text = "Extras", name = "Extrawear" },
 	{ key = "glows", text = "Glows" },
 	{ key = "models", text = "Models" },
+	-- (16 Dec 2026, user: "a section for all our models we are making call it Upsi's Specials! next to the models tab")
+	{ key = "specials", text = "Upsi's Specials", name = "Specials" },
 	{ key = "races", text = "Races" },
 	{ key = "favourites", text = "Favourites", group = "models" },
 	{ key = "mounts", text = "Mounts" },
@@ -214,7 +216,7 @@ local C = {
 	lineHi = { 0.5, 0.38, 0.7 }, text = { 0.94, 0.93, 0.96 }, dim = { 0.62, 0.6, 0.68 },
 	accent = { 0.71, 0.42, 1 }, deep = { 0.29, 0.15, 0.5 }, gold = { 1, 0.82, 0.3 },
 }
-local FONTS = { friz = "Fonts\\FRIZQT__.TTF", roboto = "Interface\\AddOns\\DmorphOcto\\media\\fonts\\FiraSansCondensed-Regular.ttf",
+local FONTS = { friz = STANDARD_TEXT_FONT or "Fonts\\FRIZQT__.TTF", roboto = "Interface\\AddOns\\DmorphOcto\\media\\fonts\\FiraSansCondensed-Regular.ttf",
 	semi = "Interface\\AddOns\\DmorphOcto\\media\\fonts\\FiraSansCondensed-SemiBold.ttf", title = "Fonts\\MORPHEUS.TTF" }
 -- A failed SetFont keeps the old font, so GetFont tells whether Fira loaded
 -- (a font file added while the game runs needs a game restart).
@@ -222,6 +224,10 @@ local function UIFont()
 	if not FONTS.ui then
 		FONTS.ui = FONTS.friz
 		FONTS.bold = FONTS.friz
+		-- Chinese and Korean (Locale.lua): Fira has none of their letters; the game's font has.
+		if DmorphOcto_L and DmorphOcto_L.UseGameFont() then
+			return FONTS.ui
+		end
 		local probe = UIParent:CreateFontString(nil, "OVERLAY")
 		probe:SetFont(FONTS.roboto, 12, "")
 		local now = probe:GetFont()
@@ -4710,7 +4716,7 @@ setupNag:SetScript("OnUpdate", function()
 	end
 	local problem = P.SetupProblem()
 	if problem then
-		StaticPopup_Show("DMORPHOCTO_SETUP", problem)
+		StaticPopup_Show("DMORPHOCTO_SETUP", DmorphOcto_T(problem))
 	end
 end)
 
@@ -5872,6 +5878,7 @@ local REFRESH = {
 	fun = function() P.RefreshFun() end,
 	weather = RefreshWeather,
 	models = RefreshModels,
+	specials = function() P.RefreshSpecials() end,
 	mounts = RefreshMounts,
 	favourites = RefreshFavourites,
 	races = RefreshRaces,
@@ -6581,7 +6588,7 @@ P.EXPANSIONS = {
 	{ id = 8, text = "Shadowlands", art = "sl", short = "SL" }, { id = 9, text = "Dragonflight", art = "df", short = "DF" },
 	{ id = 10, text = "The War Within", art = "tww", short = "TWW" }, { id = 11, text = "Midnight", art = "mid", short = "Mid" },
 }
-P.TAB_TITLES = { home = "My look", sets = "Armour sets", items = "Items", extra = "Extras", glows = "Weapon glows", models = "Models", races = "Races", mounts = "Mounts", wardrobe = "Loadouts", weather = "World", pvp = "PvP morphs", fun = "Fun" }
+P.TAB_TITLES = { home = "My look", sets = "Armour sets", items = "Items", extra = "Extras", glows = "Weapon glows", models = "Models", specials = "Upsi's Specials", races = "Races", mounts = "Mounts", wardrobe = "Loadouts", weather = "World", pvp = "PvP morphs", fun = "Fun" }
 
 function P.BuildBanner()
 	local banner = CreateFrame("Frame", "DmorphOctoBanner", frame)
@@ -6763,6 +6770,7 @@ P.TAB_HINTS = {
 	races = "Any race, with your own face or an NPC's.",
 	items = "Any item, in any slot.",
 	models = "Become any creature in the game.",
+	specials = "Our own hand-made models. Click one to become it.",
 	mounts = "A new look for whatever you ride.",
 	wardrobe = "Your saved looks, on all your characters.",
 	weather = "Weather and time of day, on your screen only.",
@@ -6962,7 +6970,8 @@ end
 P.Lib = { Button = Button, Label = Label, EditBox = EditBox, Tooltip = Tooltip, HideTooltip = HideTooltip,
 	Flat = Flat, Hover = Hover, Highlight = Highlight, OpenMenu = OpenMenu, SetStatus = SetStatus,
 	SetEnabled = SetEnabled, Font = Font, List = List, C = C, ui = ui, PAGE_W = PAGE_W, PAGE_H = PAGE_H,
-	ROW_HEIGHT = ROW_HEIGHT, WHITE = WHITE }
+	ROW_HEIGHT = ROW_HEIGHT, WHITE = WHITE, NewView = NewView, LoadView = LoadView, TickView = TickView,
+	Morph = Morph, FONTS = FONTS }
 M.UIP = P
 
 local function BuildTabs()
@@ -7024,6 +7033,7 @@ local function BuildTabs()
 	P.BuildBanner()
 	P.BuildHomePage(ui.pages.home)
 	BuildModelsPage(ui.pages.models)
+	P.BuildSpecialsPage(ui.pages.specials)
 	BuildMountsPage(ui.pages.mounts)
 	BuildFavouritesPage(ui.pages.favourites)
 	BuildRacesPage(ui.pages.races)
@@ -7328,6 +7338,24 @@ local function Build()
 			"DMorph users seen: " .. known .. " (" .. morphed .. " morphed).")
 	end)
 	share:SetScript("OnLeave", HideTooltip)
+	-- (4.5.0) Language (Locale.lua): the game's or a picked one; the window redraws after /reload.
+	local lang = Button(frame, "Language", 80, W - 286, -626, function()
+		local L = DmorphOcto_L
+		local options = {}
+		for i = 1, table.getn(L.NAMES) do
+			local code = L.NAMES[i][1]
+			if code == "auto" or code == "enUS" or DmorphOcto_L.available[code] then
+				table.insert(options, { text = L.NAMES[i][2], key = code, checked = L.GetSetting() == code })
+			end
+		end
+		OpenMenu(this, options, function(option)
+			SetStatus(L.Set(option.key))
+		end, true)
+	end, "DmorphOctoLanguage")
+	lang:SetScript("OnEnter", function()
+		Tooltip(this, "Language", "DMorph's language: the game's, or pick one.", "Type /reload after changing it.")
+	end)
+	lang:SetScript("OnLeave", HideTooltip)
 	local version = Font(frame:CreateFontString(nil, "OVERLAY", "GameFontDisableSmall"), 10, C.dim)
 	version:SetPoint("TOPRIGHT", frame, "TOPRIGHT", -34, -632)
 	version:SetText("v" .. M.VERSION)

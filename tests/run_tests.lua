@@ -3426,7 +3426,7 @@ do
 	Mock.Click(DmorphOctoSetupPopCopy)
 	DmorphHelper_GetQuietItems = nil
 	local report = DmorphOctoSetupPopReport:GetText() or ""
-	check(DmorphOctoSetupPopReport:IsShown() and DmorphOctoSetupPopReport.focus and contains(report, "DMorph 4.4.4")
+	check(DmorphOctoSetupPopReport:IsShown() and DmorphOctoSetupPopReport.focus and contains(report, "DMorph 4.5.0")
 		and contains(report, "race byte repaired") and contains(report, "VanillaHelpers"),
 		"Copy pop report shows the versions and the latest pops, selected to copy")
 	Mock.Click(DmorphOctoSetupPopWatch)
@@ -5063,6 +5063,71 @@ end)()
 	T.SetLength(10)
 	DmorphHelper_Version, DmorphHelper_SetUnitDisplay, DmorphHelper_SetUnitItem = nil, nil, nil
 	Mock.superWoW, Mock.playerGUID = savedSuper, savedGuid
+end)()
+
+------------------------------------------------------------------------------
+-- Translations (4.5.0, Locale.lua): text is translated as it is drawn.
+;(function()
+	newClient(49)
+	installMorphAPI()
+	DmorphOctoDB, DmorphOctoAccount = nil, nil
+	loadUI()
+	check(DmorphOcto_T("Sharing") == "Sharing", "English: texts stay as they are")
+	DmorphOctoAccount.lang = "deDE"
+	DmorphOcto_Locales.deDE = {
+		["Sharing"] = "Teilen",
+		["Sharing with DMorph users"] = "Mit DMorph-Nutzern teilen",
+		["%s of %s"] = "%s von %s",
+		["Surface glows: %s"] = "Oberflächen: %s",
+		["on"] = "an",
+		["Wearing %s (%s).%s"] = "%2$s: %1$s trägt.%3$s",
+		["Size: %s%%."] = "Größe: %s%%.",
+		["%s piece%s"] = "%s Teile%s",
+		["Helper v%s is running."] = "Helfer v%s läuft.",
+		["Language: %s. Type /reload to redraw the window."] = "Sprache: %s. /reload zeichnet das Fenster neu.",
+	}
+	DmorphOcto_L.Reload()
+	local T = DmorphOcto_T
+	check(T("Sharing") == "Teilen", "an exact text is translated")
+	check(T("5 of 11") == "5 von 11", "a template with numbers is translated: " .. T("5 of 11"))
+	check(T("Lord of Ash") == "Lord of Ash", "a short template doesn't eat names")
+	check(T("Surface glows: on") == "Oberflächen: an", "a template's value is translated too: " .. T("Surface glows: on"))
+	check(T("Wearing Thrall (4527). Hi") == "4527: Thrall trägt. Hi", "%1$s puts values in another order: "
+		.. T("Wearing Thrall (4527). Hi"))
+	check(T("Size: 150%.") == "Größe: 150%.", "%% stays a percent sign: " .. T("Size: 150%."))
+	check(T("Thrall") == "Thrall", "unknown text stays English")
+	check(T("3 pieces") == "3 Teile" and T("1 piece") == "1 Teile", "an English plural s is dropped: " .. T("3 pieces"))
+	check(T("Helper v38 is running.") == "Helfer v38 läuft.", "v%s is not a plural: " .. T("Helper v38 is running."))
+	DmorphOcto.ToggleUI()
+	local ok = pcall(Mock.FindButton, "Teilen")
+	check(ok, "the window's buttons are drawn translated")
+	local share = Mock.FindButton("Teilen")
+	_G.this = share
+	share:GetScript("OnEnter")()
+	check(GameTooltip.text == "Mit DMorph-Nutzern teilen", "DMorph's tooltips are translated: " .. tostring(GameTooltip.text))
+	GameTooltip:SetOwner(UIParent)
+	GameTooltip:SetText("Sharing")
+	check(GameTooltip.text == "Sharing", "other addons' tooltips are left alone")
+	slash("lang deDE")
+	check(contains(lastChat(), "Sprache: Deutsch."), "chat lines are translated: " .. lastChat())
+	check(DmorphOcto_L.UseGameFont() == false, "German keeps DMorph's font")
+	slash("lang zhCN")
+	check(DmorphOcto_L.UseGameFont() == (DmorphOcto_Locales.zhCN ~= nil), "Chinese uses the game's font")
+	slash("lang auto")
+	check(DmorphOctoAccount.lang == nil, "/dmorph lang auto goes back to the game's language")
+	slash("lang xx")
+	check(contains(lastChat(), "Languages:"), "an unknown language lists the choices")
+	-- only the language in use stays loaded
+	if DmorphOcto_Locales.zhCN and DmorphOcto_Locales.frFR then
+		DmorphOctoAccount.lang = "zhCN"
+		Mock.Fire("ADDON_LOADED", "DmorphOcto")
+		check(DmorphOcto_Locales.frFR == nil and DmorphOcto_Locales.zhCN ~= nil, "unused languages are let go after loading")
+		check(DmorphOcto_L.available.frFR, "a language let go can still be picked")
+		check(DmorphOcto_T("Grid view") ~= "Grid view", "the language in use still translates")
+		DmorphOctoAccount.lang = nil
+	end
+	DmorphOcto_Locales.deDE = nil
+	DmorphOcto_L.Reload()
 end)()
 print(format("%d checks, %d failures", checks, failures))
 if failures > 0 then

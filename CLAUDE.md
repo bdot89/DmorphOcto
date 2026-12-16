@@ -231,6 +231,27 @@ below and Read history.md at that line (offset) instead of guessing. Line number
   full look (late joiners). Sharing menu "Share + see target morphs" (DmorphOctoAccount.shareTargetsOff) turns both ways off.
   A "C" about your own GUID is ignored.
 
+## Translations (4.5.0, 16 Dec 2026, untested in game)
+
+- User: "DMorph, all pfUI languages" (deDE frFR esES ruRU koKR zhCN zhTW; a Chinese group asked first).
+- `Locale.lua` translates text AS IT IS DRAWN, so the code keeps writing English: CreateFrame is wrapped (once per game,
+  DMORPH_L_CREATEFRAME) and marks every frame named Dmorph* or made inside a marked one (f.dmL); marked frames' font
+  strings and buttons translate in SetText. GameTooltip translates while its owner is marked. Chat (Print, Share's Report),
+  the setup pop-up's argument and StaticPopupDialogs DMORPHOCTO_* (at PLAYER_LOGIN) call DmorphOcto_T.
+- `Locale_<code>.lua`: DmorphOcto_Locales[code][english] = text. Keys with %s/%d/%.1f are templates (values translated too
+  if the table has them); %1$s reorders. Templates with under 6 letters of their own ("%s of %s") only take numbers, so
+  creature names aren't eaten. Unknown text stays English. Results are cached (4000).
+  A value right after a word ("enchant%s") that is "s"/"es" is an English plural and is dropped. At ADDON_LOADED only the
+  language in use stays in DmorphOcto_Locales (L.available remembers the rest; picking one needs /reload anyway).
+- Choice: Language button in the footer or `/dmorph lang <code|auto>` (DmorphOctoAccount.lang), needs /reload.
+  zhCN/zhTW/koKR draw in the game's font (STANDARD_TEXT_FONT): Fira has no CJK letters, so CJK only shows on a CJK client.
+- New/changed English texts: `tools\LuaHost\bin\LuaHost.exe tools/locale/extract.lua` (writes tools/locale/keys.txt
+  from the source: literals + ".." joins as templates), `tools/locale/dump_texts.lua` (texts the tests draw, seen.txt),
+  then translate the new keys and check each file: `LOCALE_CODE=zhCN tools/LuaHost/bin/LuaHost.exe tools/locale/check.lua`
+  (placeholders, colour codes, unknown keys). A text built in a way extract.lua can't see simply stays English.
+- Not translated: data names (creatures, items, sets from Data/*.lua). Unknown items' type guess (SUBTYPES) reads English
+  GetItemInfo sub-types, so on other clients those items show without a type. PvP presets match spells by ID (fine).
+
 ## Hero dances (DmorphHelper v40, 16 Dec 2026, untested in game)
 
 - User: "/dance1". `Dances.lua`: /dance1-/dance4 play animation IDs 153-156 (Custom0-3, never used on players) on you through
@@ -239,3 +260,11 @@ below and Read history.md at that line (offset) instead of guessing. Line number
   (D.LIST len) until you move, cast, fight or /dance0. Models without the ID fall back to Stand.
 - The hero models (wowport heroanim, patch-Z-octo-zhero) carry the clips: Uprock on /dance (69) AND 153 for all three heroes.
 - Not shared with other DMorph users yet (would need a Share.lua message).
+
+## Upsi's Specials (16 Dec 2026, untested in game)
+
+- User: "a section in dmorph for all our models we are making call it Upsi's Specials! next to the models tab".
+- `Specials.lua` (after TricksUI.lua): top tab "Upsi's Specials" right after Models; one card per hero (turning preview,
+  Become / Dance (/dance1) / Back to me). A new hero model = one line in `M.SPECIALS` (display ID from wowport heropack).
+- `M.SpecialName` feeds `M.GetDisplayName` (kind 3), so Share.lua's Display() accepts them: others see you as one if they have
+  `patch-Z-octo-zhero.mpq`. UI.lua's P.Lib now also hands out NewView / LoadView / TickView / Morph / FONTS.

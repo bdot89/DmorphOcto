@@ -11,7 +11,7 @@
 -- The client runs Lua 5.0: no #, no %, no string.match, no select(), and
 -- table.getn() counts element by element, so long lists keep their own count.
 
-local VERSION = "4.4.4"
+local VERSION = "4.5.0"
 local PREFIX = "|cff33ff99DMorph|r: "
 -- VANILLAHELPERS_VERSION is major * 10000 + minor * 100 + patch; morphing
 -- came in v1.1.0. Older versions load and set it, but can't morph.
@@ -140,7 +140,7 @@ local looks = {}
 local InitDB -- defined under State; the catalogue needs it first
 
 local function Print(msg)
-	DEFAULT_CHAT_FRAME:AddMessage(PREFIX .. msg)
+	DEFAULT_CHAT_FRAME:AddMessage(PREFIX .. DmorphOcto_T(msg))
 end
 
 local function Report(ok, message)
@@ -1217,6 +1217,11 @@ function M.GetDisplayName(displayID)
 	local index = catalog.byID[displayID]
 	if index then
 		return catalog.names[index], catalog.kind[index]
+	end
+	-- Upsi's Specials (Specials.lua): our own models, not in the model list.
+	local special = M.SpecialName and M.SpecialName(displayID)
+	if special then
+		return special, 3
 	end
 end
 
@@ -5263,6 +5268,15 @@ end
 local commands = {}
 -- Other files (Share.lua) add their own chat commands here.
 M.commands = commands
+-- (4.5.0) .lang <auto|enUS|deDE|frFR|esES|ruRU|koKR|zhCN|zhTW> (Locale.lua)
+commands.lang = function(args)
+	if not args[1] then
+		return Print("Language: " .. DmorphOcto_L.NameOf(DmorphOcto_L.GetSetting())
+			.. ". /dmorph lang auto, enUS, deDE, frFR, esES, ruRU, koKR, zhCN or zhTW.")
+	end
+	Report(DmorphOcto_L.Set(args[1]))
+end
+commands.language = commands.lang
 
 function commands.morph(args)
 	local displayID = ParseID(args[1] or "0")
@@ -6196,7 +6210,7 @@ function M.SetShaderGlows(on)
 end
 function M.ShaderGlowsCommand(what)
 	if not M.GetShaderGlows() and type(DmorphHelper_GlowShaders) ~= "function" then
-		return DEFAULT_CHAT_FRAME:AddMessage("DMorph: weapon surface glows need DmorphHelper v37 or newer.")
+		return DEFAULT_CHAT_FRAME:AddMessage(DmorphOcto_T("DMorph: weapon surface glows need DmorphHelper v37 or newer."))
 	end
 	if what == "on" or what == "off" then
 		M.SetShaderGlows(what == "on")
