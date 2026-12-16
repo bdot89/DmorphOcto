@@ -153,6 +153,12 @@ function S.SkinsFor(race, gender)
 	for _, v in ipairs(S.SERVER_SKINS[race .. ":" .. gender] or {}) do
 		shop[v] = true
 	end
+	-- The realm shop's own skins (CharSections flag-1 rows, at the slots 1.12 gives them; 4.5.5).
+	if type(o.shopSkin) == "table" then
+		for v in pairs(o.shopSkin) do
+			shop[v] = true
+		end
+	end
 	for k = 1, table.getn(o.skin) do
 		local v = o.skin[k]
 		table.insert(out, { skin = v, name = "Skin colour " .. (v + 1), shop = shop[v] })

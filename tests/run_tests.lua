@@ -2844,6 +2844,16 @@ end)()
 		end
 	end
 	check(table.getn(dwarf) == 13 and shopSkins == 3, "a dwarf's 13 skins, the shop's marked (10-12 here, not 13)")
+	-- 4.5.5: the realm shop's flag-1 rows come in CharOptions' shopSkin (Human male 10-17 in the real file).
+	DmorphOcto_CharOptions["3:0"].shopSkin = { [6] = true, [7] = true }
+	dwarf, shopSkins = DmorphOcto.Shop.SkinsFor(3, 0), 0
+	for i = 1, table.getn(dwarf) do
+		if dwarf[i].shop then
+			shopSkins = shopSkins + 1
+		end
+	end
+	check(shopSkins == 5 and dwarf[7].shop and dwarf[8].shop and not dwarf[6].shop, "shopSkin marks the shop's own skins too")
+	DmorphOcto_CharOptions["3:0"].shopSkin = nil
 	local bodyRace = DmorphOcto.GetBodyRace()
 	DmorphOcto.SetSkin(2)
 	Mock.Tick(0.5)

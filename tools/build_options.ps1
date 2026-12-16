@@ -366,6 +366,26 @@ if (-not $cols) {
   $skin0 = @($rows | Where-Object { $_.section -eq 0 -and $_.colour -eq 0 })
   $flagged = @($skin0 | Where-Object { ($_.flags -band 1) -ne 0 }).Count
   $markNpc = $skin0.Count -gt 0 -and $flagged -ge $skin0.Count * 0.8
+  # Shop rows (16 Dec 2026, Khijazi "shop skins are STILL not added"): OctoWoW's CharSections adds a
+  # second set of rows with flag 1 that start their colours at 0 again (Human male: 0-9 flag 0, then
+  # 0-7 flag 1 = 100, NecroBlue, WizardFel, ...). 1.12 (WoW.exe 0x4765AA) puts a flag-1 row at slot
+  # colour + (flag-0 rows of the same race, gender, section and variation), so those are the values
+  # a player wears: Human male skin 10-17. Mark them shop.
+  $shopRows = 0
+  if (-not $markNpc) {
+    $plain = @{}
+    foreach ($row in $rows) {
+      if (($row.flags -band 1) -eq 0) { $k = "$($row.race):$($row.gender):$($row.section):$($row.variation)"; $plain[$k] = 1 + [int]$plain[$k] }
+    }
+    foreach ($row in $rows) {
+      $row | Add-Member -NotePropertyName shop -NotePropertyValue $false
+      if (($row.flags -band 1) -ne 0) {
+        $k = "$($row.race):$($row.gender):$($row.section):$($row.variation)"
+        $row.colour += [int]$plain[$k]
+        $row.shop = $true; $shopRows++
+      }
+    }
+  }
   $hairStyles = Find-Variations $hairGeo
   $facialStyles = Find-Variations $facialGeo
   if (-not $hairStyles) { Write-Output "warning: CharHairGeosets.dbc is missing or doesn't look as expected; hair styles come from CharSections" }
@@ -380,9 +400,10 @@ if (-not $cols) {
     if (-not $row.shows) { continue }
     $key = "$($row.race):$($row.gender)"
     if (-not $options.ContainsKey($key)) {
-      $options[$key] = @{ skin = @{}; face = @{}; hair = @{}; facialTex = @{} }
+      $options[$key] = @{ skin = @{}; face = @{}; hair = @{}; facialTex = @{}; shopSkin = @{} }
     }
     $o = $options[$key]
+    if ($row.shop -and $row.section -eq 0 -and $row.variation -eq 0) { $o.shopSkin[$row.colour] = $true }
     $player = (-not $markNpc) -or (($row.flags -band 1) -ne 0)
     switch ($row.section) {
       0 { if ($row.variation -eq 0) { Add-Value $o.skin "all" $row.colour $player } }
@@ -397,6 +418,7 @@ if (-not $cols) {
     $optionNote += ", {0} of {1} looks left out ({2}; no texture, e.g. {3})" -f $dropped, $withTexture, $by, ($missingTex -join ", ")
   }
   if ($partial) { $optionNote += ", {0} kept without an extra layer the game doesn't have" -f $partial }
+  if ($shopRows) { $optionNote += ", {0} shop rows (flag 1) at their game slots" -f $shopRows }
 }
 
 # A Lua list of numbers, and the NPC-only ones of a value set as a Lua set.
@@ -440,6 +462,9 @@ foreach ($key in ($options.Keys | Sort-Object { [int]($_ -split ':')[0] }, { [in
 
   [void]$sb.Append("`t[""$key""] = {`n")
   [void]$sb.Append("`t`tskin = $(Format-List $skins.Keys), npcSkin = $(Format-Npc $skins),`n")
+  if ($o.shopSkin.Count) {
+    [void]$sb.Append("`t`tshopSkin = { " + ((@($o.shopSkin.Keys) | Sort-Object { [int]$_ } | ForEach-Object { "[$_] = true" }) -join ", ") + " },`n")
+  }
   [void]$sb.Append("`t`tface = {")
   foreach ($s in ($o.face.Keys | Sort-Object { [int]$_ })) { if ($skins.ContainsKey($s)) { [void]$sb.Append(" [$s] = $(Format-List $o.face[$s].Keys),") } }
   [void]$sb.Append(" }, npcFace = $(Format-Npc $facePlayer),`n")
