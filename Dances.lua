@@ -1,4 +1,4 @@
--- Dances (16 Dec 2026, user: "/dance1"): /dance1 .. /dance4 play extra dance clips on hero models.
+-- Dances (16 Dec 2026, user: "/dance1"): /dance1 .. /dance10 play extra dance clips on hero models.
 -- The clips sit in animation slots no player model uses (Custom0-3 = 153-156), put there by wowport
 -- `heroanim` (Mixamo clips retargeted to the HumanMale skeleton). DmorphHelper v40's
 -- DmorphHelper_PlayAnim(unit, id) plays one through the game's own one-shot emote player (0x5FE2F0),
@@ -10,9 +10,18 @@ DmorphOcto_Dances = D
 -- anim = animation ID in the hero models, len = clip length in seconds (from heroanim's output)
 D.LIST = {
 	{ anim = 153, len = 2.1, name = "Breakdance Uprock" },
-	{ anim = 154, len = 0, name = nil },
-	{ anim = 155, len = 0, name = nil },
-	{ anim = 156, len = 0, name = nil },
+	-- (16 Dec) Punisher: Rokoko "Matcho_walk" 0.7-20.0 s, 580 frames x 33.3 ms, ends where it starts (wowport hero/punisher/anim/flex.sh; replaced Chest Pop)
+	{ anim = 154, len = 19.3, name = "Macho Walk" },
+	-- (16 Dec) Punisher, Rokoko takes (wowport hero/punisher/anim/flex.sh). /dance5-10 use IDs that only ships,
+	-- corpses or despawning creatures play (157-159, 162-164), never a player model.
+	{ anim = 155, len = 30.0, name = "Popping Solo" },
+	{ anim = 156, len = 42.3, name = "Cooking" },
+	{ anim = 158, len = 14.3, name = "Rope Mime" },
+	{ anim = 157, len = 8.2, name = "Arm Wave" },
+	{ anim = 159, len = 11.0, name = "Wheelchair Stuntin'" },
+	{ anim = 162, len = 10.0, name = "Rock Paper Scissors" },
+	{ anim = 163, len = 70.7, name = "The Egg Walk" },
+	{ anim = 164, len = 33.5, name = "Party Vibe" },
 }
 
 local function Say(text)
@@ -87,3 +96,15 @@ SLASH_DMORPHDANCEC1 = "/dance3"
 SlashCmdList["DMORPHDANCEC"] = function() D.Play(3) end
 SLASH_DMORPHDANCED1 = "/dance4"
 SlashCmdList["DMORPHDANCED"] = function() D.Play(4) end
+SLASH_DMORPHDANCEE1 = "/dance5"
+SlashCmdList["DMORPHDANCEE"] = function() D.Play(5) end
+SLASH_DMORPHDANCEF1 = "/dance6"
+SlashCmdList["DMORPHDANCEF"] = function() D.Play(6) end
+SLASH_DMORPHDANCEG1 = "/dance7"
+SlashCmdList["DMORPHDANCEG"] = function() D.Play(7) end
+SLASH_DMORPHDANCEH1 = "/dance8"
+SlashCmdList["DMORPHDANCEH"] = function() D.Play(8) end
+SLASH_DMORPHDANCEI1 = "/dance9"
+SlashCmdList["DMORPHDANCEI"] = function() D.Play(9) end
+SLASH_DMORPHDANCEJ1 = "/dance10"
+SlashCmdList["DMORPHDANCEJ"] = function() D.Play(10) end
