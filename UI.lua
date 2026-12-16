@@ -794,6 +794,8 @@ local function StartView(view, displayID)
 	view.fresh = 4
 	-- Drop the old model and its skins first, so none carry over to the new one.
 	pcall(model.ClearModel, model)
+	-- ClassicAPI adds SetDisplayInfo; without it (DLL missing or failed) the view stays empty instead of erroring.
+	if type(model.SetDisplayInfo) ~= "function" then return end
 	model:SetDisplayInfo(displayID)
 	-- Its full-body camera if it has one, else the portrait camera (P.ViewCamera);
 	-- a Model has no light of its own.
