@@ -9,16 +9,26 @@ local P = M.UIP
 local L = P.Lib
 local C, ui = L.C, L.ui
 
--- id = display ID, note = the card's line, colour = its stripe and name.
+-- id = display ID, note = the card's line, colour = its stripe and name. A weapon card has item (virtual item ID) and slot
+-- instead of id: the card wields it (M.SetItem) rather than turning you into a model.
 M.SPECIALS = {
 	{ id = 990951, name = "The Punisher", note = "Skull vest, long coat, no mercy.", colour = { 0.75, 0.8, 0.9 } },
 	{ id = 990952, name = "Rosalynx", note = "The Pink Riot. Bounces when she moves.", colour = { 1, 0.45, 0.8 } },
+	{ item = 990960, slot = 18, icon = "Interface\\Icons\\INV_Drink_04", name = "Stacey's Rum",
+		note = "Throw it: smashes on the target and soaks them in rum. Needs a real thrown weapon equipped.", colour = { 0.85, 0.55, 0.2 } },
+}
+-- Our own weapons (wowport Rum.cs: ItemDisplayInfo 990960 with its own throw visual, in the core pack). DmorphOcto.lua's
+-- PortedItems() takes them in, so they wear, share and show like ported items. Template 2947 = Small Throwing Knife (thrown).
+M.SPECIAL_ITEMS = {
+	[990960] = { display = 990960, kind = 216, template = 2947, name = "Stacey's Rum", slot = 18, quality = 4 },
 }
 M.SPECIAL_PACK = "patch-Z-octo-core.mpq" -- the DMorph core pack (Octo Installer, DMorph packs tab)
 
 local byID = {}
 for i = 1, table.getn(M.SPECIALS) do
-	byID[M.SPECIALS[i].id] = M.SPECIALS[i]
+	if M.SPECIALS[i].id then
+		byID[M.SPECIALS[i].id] = M.SPECIALS[i]
+	end
 end
 
 -- The special's name, or nil (GetDisplayName and Share.lua ask this: they aren't in the model list).
@@ -33,15 +43,24 @@ local function Wearing()
 	return M.GetState().display
 end
 
+-- Whether you have this special on: its model, or for a weapon card its item in that slot.
+local function IsOn(special)
+	if special.item then
+		local items = M.GetState().items
+		return items and items[special.slot] == special.item
+	end
+	return special.id == Wearing()
+end
+
 local function CardLook(card)
 	local line = C.line
 	if card.hover then
 		line = C.accent
-	elseif card.special.id == Wearing() then
+	elseif IsOn(card.special) then
 		line = C.gold
 	end
 	card:SetBackdropBorderColor(line[1], line[2], line[3], 1)
-	if card.special.id == Wearing() then
+	if IsOn(card.special) then
 		card.badge:Show()
 	else
 		card.badge:Hide()
@@ -49,7 +68,11 @@ local function CardLook(card)
 end
 
 local function Become(special)
-	L.Morph(M.SetDisplay, special.id)
+	if special.item then
+		L.Morph(M.SetItem, special.slot, special.item)
+	else
+		L.Morph(M.SetDisplay, special.id)
+	end
 end
 
 local function Card(page, i, count)
@@ -79,6 +102,14 @@ local function Card(page, i, count)
 	shade:SetAllPoints(cover)
 	shade:SetTexture(L.WHITE)
 	shade:SetGradientAlpha("VERTICAL", 0.04, 0.035, 0.06, 1, colour[1] * 0.25, colour[2] * 0.25, colour[3] * 0.25, 1)
+	if special.icon then
+		-- a weapon card shows its icon: the preview only draws creature models
+		local icon = cover:CreateTexture(nil, "ARTWORK")
+		icon:SetTexture(special.icon)
+		icon:SetWidth(64)
+		icon:SetHeight(64)
+		icon:SetPoint("CENTER", cover, "CENTER", 0, 0)
+	end
 
 	local text = CreateFrame("Frame", nil, card)
 	text:SetFrameLevel(base + 5)
@@ -100,11 +131,11 @@ local function Card(page, i, count)
 	card.note:SetText(special.note or "")
 	card.badge = L.Font(text:CreateFontString(nil, "OVERLAY", "GameFontNormalSmall"), 11, C.gold, true)
 	card.badge:SetPoint("BOTTOM", card, "BOTTOM", 0, 48)
-	card.badge:SetText("You are this one")
+	card.badge:SetText(special.item and "In your hand" or "You are this one")
 	card.badge:Hide()
 
 	local half = math.floor((width - 14) / 2)
-	card.become = L.Button(text, "Become " .. special.name, width - 10, 5, -(height - 44), function()
+	card.become = L.Button(text, (special.item and "Wield " or "Become ") .. special.name, width - 10, 5, -(height - 44), function()
 		Become(special)
 	end, "DmorphOctoSpecial" .. i .. "Become")
 	card.dance = L.Button(text, "Dance", half, 5, -(height - 22), function()
@@ -117,8 +148,15 @@ local function Card(page, i, count)
 			"Needs DmorphHelper v40. Plain /dance works too.")
 	end)
 	card.dance:SetScript("OnLeave", L.HideTooltip)
-	card.back = L.Button(text, "Back to me", half, width - 5 - half, -(height - 22), function()
-		L.Morph(M.ResetModel)
+	if special.item then
+		card.dance:Hide()
+	end
+	card.back = L.Button(text, special.item and "Put it away" or "Back to me", half, width - 5 - half, -(height - 22), function()
+		if special.item then
+			L.Morph(M.SetItem, special.slot, 0)
+		else
+			L.Morph(M.ResetModel)
+		end
 	end, "DmorphOctoSpecial" .. i .. "Back")
 
 	card:SetScript("OnClick", function()
@@ -127,7 +165,11 @@ local function Card(page, i, count)
 	card:SetScript("OnEnter", function()
 		this.hover = true
 		CardLook(this)
-		L.Tooltip(this, this.special.name, "Display ID " .. this.special.id, "Click to become it.")
+		if this.special.item then
+			L.Tooltip(this, this.special.name, "Ranged slot, item " .. this.special.item, "Click to wield it. Throw with a real thrown weapon equipped.")
+		else
+			L.Tooltip(this, this.special.name, "Display ID " .. this.special.id, "Click to become it.")
+		end
 	end)
 	card:SetScript("OnLeave", function()
 		this.hover = nil
@@ -157,10 +199,10 @@ function P.RefreshSpecials()
 	local cards = ui.specialCards or {}
 	for i = 1, table.getn(cards) do
 		local card = cards[i]
-		if card.view.displayID ~= card.special.id then
+		if card.special.id and card.view.displayID ~= card.special.id then
 			L.LoadView(card.view, card.special.id)
 		end
-		local wearing = card.special.id == Wearing()
+		local wearing = IsOn(card.special)
 		L.SetEnabled(card.dance, wearing)
 		L.SetEnabled(card.back, wearing)
 		CardLook(card)

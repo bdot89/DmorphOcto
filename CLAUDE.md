@@ -268,3 +268,12 @@ below and Read history.md at that line (offset) instead of guessing. Line number
   Become / Dance (/dance1) / Back to me). A new hero model = one line in `M.SPECIALS` (display ID from wowport heropack).
 - `M.SpecialName` feeds `M.GetDisplayName` (kind 3), so Share.lua's Display() accepts them: others see you as one if they have
   the core pack (heroes merged into patch-Z-octo-core 16 Dec by hero/merge-into-core.sh; no separate zhero any more). UI.lua's P.Lib now also hands out NewView / LoadView / TickView / Morph / FONTS.
+
+## Stacey's Rum throwing bottle (16 Dec 2026, untested in game)
+- User: a rum bottle throwing weapon for a friend: held by the neck, thrown, smashes on impact with a smash sound, leaves liquid.
+- Specials.lua: weapon cards (`item` + `slot` instead of `id`; Wield / Put it away) and `M.SPECIAL_ITEMS` (virtual item 990960,
+  IDI 990960, template 2947 Small Throwing Knife); DmorphOcto.lua PortedItems() takes SPECIAL_ITEMS in like ported weapons.
+- Art + tables: wowport `hero/rum/rum.sh <core in> <core out>` (Rum.cs). IDI 990960 field 10 -> SpellVisual 990960 (stock thrown 98 +
+  spinning bottle missile + impact kit 990960: Retail glass shatter chest, dark-beer splash, puddle at the feet, drips on the head,
+  SoundEntries 65301 = 10 Retail bottle breaks). Rows live in the core pack: rerun rum.sh on the newest core before each upload.
+- The throw only happens with a REAL thrown weapon equipped (the look is a morph). Impact effects' lifetime in 1.12 is unproven.

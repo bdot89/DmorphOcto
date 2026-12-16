@@ -620,6 +620,10 @@ local function PortedItems()
 				name = name, slot = slot, quality = tonumber(quality) or 4, sheath = tonumber(sheath) }
 		end
 		DmorphOcto_PortedItems = nil
+		-- Upsi's Specials items (Specials.lua M.SPECIAL_ITEMS: our own weapons in the core pack) work like ported ones.
+		for id, p in pairs(M.SPECIAL_ITEMS or {}) do
+			portedItems[id] = p
+		end
 	end
 	return portedItems
 end
