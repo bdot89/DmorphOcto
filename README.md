@@ -25,10 +25,10 @@ Only want the addon? [**Download DmorphOcto.zip**](https://github.com/bdot89/Dmo
 
 ## ⭐ New in 4.5: Upsi's Specials + 8 languages
 
-- ⭐ **Upsi's Specials:** a new tab next to Models with our own hand-made models: **Spider-Man**, **The Punisher** and **Rosalynx**. Click one to become it, hit **Dance** for the breakdance, **Back to me** to undo.
-- 🗣️ They talk: voice lines on emotes, heard from the model's head.
+- ⭐ **Upsi's Specials:** a new tab next to Models with our own hand-made models: **The Punisher** and **Rosalynx**. Click one to become it, hit **Dance** for the breakdance, **Back to me** to undo.
+- 🗣️ Rosalynx talks: a voice line on /point, heard from her head.
 - 💃 **/dance1** plays the extra dance on them (move, cast or **/dance0** to stop). Needs **DmorphHelper v40**.
-- 👀 Other DMorph users see you as one too, if they have the Specials pack (`patch-Z-octo-zhero.mpq`).
+- 👀 Other DMorph users see you as one too. The models come with the DMorph core pack (Octo Installer, **DMorph packs** tab).
 - 🌍 **Languages:** Deutsch, Français, Español, Русский, 한국어, 简体中文, 繁體中文 (Language button at the bottom, or `/dmorph lang`).
 
 ## 🎯 New in 4.4: morph your target

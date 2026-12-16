@@ -1,6 +1,6 @@
 -- Upsi's Specials (16 Dec 2026, user: "a section in dmorph for all our models we are making call it Upsi's
 -- Specials! It shows in the UI next to the models tab"). Our own hand-made models (wowport hero pipeline,
--- Data\patch-Z-octo-zhero.mpq): one card each with a turning preview. Click a card = become it.
+-- merged into the DMorph core pack patch-Z-octo-core since 16 Dec): one card each with a turning preview. Click a card = become it.
 -- A new model = one line in M.SPECIALS (display ID from heropack). UI.lua builds the page (BuildTabs) and hands
 -- over its helpers as DmorphOcto.UIP.Lib, since that file is at Lua's 200-locals cap.
 
@@ -11,11 +11,10 @@ local C, ui = L.C, L.ui
 
 -- id = display ID, note = the card's line, colour = its stripe and name.
 M.SPECIALS = {
-	{ id = 990950, name = "Spider-Man", note = "Web-slinger, with his own voice lines.", colour = { 1, 0.25, 0.25 } },
 	{ id = 990951, name = "The Punisher", note = "Skull vest, long coat, no mercy.", colour = { 0.75, 0.8, 0.9 } },
 	{ id = 990952, name = "Rosalynx", note = "The Pink Riot. Bounces when she moves.", colour = { 1, 0.45, 0.8 } },
 }
-M.SPECIAL_PACK = "patch-Z-octo-zhero.mpq"
+M.SPECIAL_PACK = "patch-Z-octo-core.mpq" -- the DMorph core pack (Octo Installer, DMorph packs tab)
 
 local byID = {}
 for i = 1, table.getn(M.SPECIALS) do
@@ -151,7 +150,7 @@ function P.BuildSpecialsPage(page)
 	foot:SetPoint("BOTTOMLEFT", page, "BOTTOMLEFT", GAP + 2, 8)
 	foot:SetWidth(L.PAGE_W - 2 * GAP)
 	foot:SetJustifyH("LEFT")
-	foot:SetText("Needs the Upsi's Specials pack (Data\\" .. M.SPECIAL_PACK .. "). Others see you as one only if they have it too.")
+	foot:SetText("Comes with the DMorph core pack (Octo Installer, DMorph packs tab). Others see you as one if they have it too.")
 end
 
 function P.RefreshSpecials()

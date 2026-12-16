@@ -264,7 +264,7 @@ below and Read history.md at that line (offset) instead of guessing. Line number
 ## Upsi's Specials (16 Dec 2026, untested in game)
 
 - User: "a section in dmorph for all our models we are making call it Upsi's Specials! next to the models tab".
-- `Specials.lua` (after TricksUI.lua): top tab "Upsi's Specials" right after Models; one card per hero (turning preview,
+- `Specials.lua` (after TricksUI.lua): top tab "Upsi's Specials" right after Models; one card per hero (Punisher 990951, Rosalynx 990952; Spider-Man 990950 taken out 16 Dec at the user's request) (turning preview,
   Become / Dance (/dance1) / Back to me). A new hero model = one line in `M.SPECIALS` (display ID from wowport heropack).
 - `M.SpecialName` feeds `M.GetDisplayName` (kind 3), so Share.lua's Display() accepts them: others see you as one if they have
-  `patch-Z-octo-zhero.mpq`. UI.lua's P.Lib now also hands out NewView / LoadView / TickView / Morph / FONTS.
+  the core pack (heroes merged into patch-Z-octo-core 16 Dec by hero/merge-into-core.sh; no separate zhero any more). UI.lua's P.Lib now also hands out NewView / LoadView / TickView / Morph / FONTS.
