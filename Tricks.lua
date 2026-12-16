@@ -118,6 +118,17 @@ local function RandomModel()
 	local i = p.list[math.random(p.count)]
 	return p.catalog.ids[i], p.catalog.names[i]
 end
+T.RandomModel = RandomModel -- (4.4.0) TargetMorph.lua
+
+function T.PoolName()
+	local pool = T.GetPool()
+	for i = 1, table.getn(T.POOLS) do
+		if T.POOLS[i][1] == pool then
+			return T.POOLS[i][2]
+		end
+	end
+	return pool
+end
 
 local function MountPool()
 	if not T.mountCache then
@@ -261,6 +272,53 @@ T.LIST = {
 			end
 			M.SetDisplay(display)
 			return UnitName("target") or "your target"
+		end },
+	-- (4.4.0) Your target becomes something: players, NPCs, enemies, bosses (TargetMorph.lua). The tile opens a
+	-- menu (my look, random, a favourite, type a name); `.target` does it from a macro. Others with DMorph see it.
+	{ key = "targetmorph", name = "Morph my target", icon = "Interface\\Icons\\Spell_Shadow_Charm", kind = "now", menu = true,
+		info = "Your target becomes what you pick: your look, a favourite, any name.",
+		step = function()
+			local ok, message = M.Target.SetRandom()
+			if not ok then
+				return nil, message
+			end
+			return UnitName("target") or "your target"
+		end },
+	{ key = "targetspin", name = "Target roulette", icon = "Interface\\Icons\\INV_Misc_Dice_02", kind = "spin", other = true,
+		info = "Spins your target (NPC, enemy, boss...) through the pool.",
+		check = function()
+			local ok, err = M.Target.Check()
+			if ok == "self" then
+				return false, "That's you: use Morph roulette (or target someone else)."
+			end
+			return ok, err
+		end,
+		start = function(s)
+			s.guid, s.targetName = M.Target.TargetGuid(), UnitName("target")
+		end,
+		step = function(s)
+			local id, name = RandomModel()
+			if not id then
+				return nil
+			end
+			M.Target.Apply(s.guid, id) -- only here while it spins; the landing is shared
+			s.lastID = id
+			return (s.targetName or "Target") .. ": " .. name
+		end,
+		finish = function(s)
+			if s.lastID and s.guid and UnitExists("target") then
+				local _, now = UnitExists("target")
+				if now == s.guid then
+					M.Target.Set(s.lastID)
+					return
+				end
+			end
+			if s.lastID and s.guid then
+				M.Target.active[s.guid] = { display = s.lastID, name = s.targetName or "Your target" }
+				if M.ShareTargetMorph then
+					M.ShareTargetMorph(s.guid, s.lastID)
+				end
+			end
 		end },
 	{ key = "disco", name = "Disco glows", icon = "Interface\\Icons\\Spell_Holy_SealOfMight", kind = "show", helper = true,
 		info = "10 seconds of flashing weapon glows, then yours again.", beats = 28, beat = 0.35,
@@ -607,7 +665,7 @@ local function Beat()
 	if s.rules then
 		shown = GroupBeat(s)
 	end
-	if s.me then
+	if s.me or s.trick.other then
 		shown = s.trick.step(s) or shown
 	end
 	if shown then
@@ -668,6 +726,9 @@ function T.Start(key)
 		end
 	end
 	local who = T.GetWho()
+	if trick.other then
+		who = "me" -- (4.4.0) target tricks change your target, whoever "Who" says
+	end
 	if who == "group" and not T.CanDoGroup(key) then
 		return false, trick.name .. " only works on you. Group spins: Morph, Set and Mount roulette, Chaos."
 	end
@@ -678,7 +739,7 @@ function T.Start(key)
 		T.Stop()
 	end
 	local s = { trick = trick, step = 0, steps = trick.beats or SPIN_STEPS, delay = trick.beat or SPIN_START, wait = 0,
-		me = who ~= "group" or not T.CanDoGroup(key), who = who, time = 0 }
+		me = (who ~= "group" or not T.CanDoGroup(key)) and not trick.other, who = who, time = 0 }
 	if trick.kind == "spin" then
 		s.length = T.GetLength()
 		s.delay = T.RandomBeat()
@@ -738,6 +799,15 @@ end
 function T.Undo()
 	if T.IsRunning() then
 		T.Stop()
+	end
+	local last = T.spin
+	if last and last.trick.other and last.guid and M.Target then
+		-- (4.4.0) a target roulette: their own look back
+		local guid = last.guid
+		last.guid = nil
+		local ok, message = M.Target.Reset(guid)
+		Changed()
+		return ok, message
 	end
 	local group = T.ClearGroup()
 	if not T.before then

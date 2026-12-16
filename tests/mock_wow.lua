@@ -499,7 +499,10 @@ function Mock.ResetUI()
 			return 1, Mock.superWoW and u.guid or nil
 		end
 	end
-	function UnitIsPlayer(unit) return unit == "player" or Mock.Unit(unit) ~= nil end
+	function UnitIsPlayer(unit)
+		local u = Mock.Unit(unit)
+		return unit == "player" or (u ~= nil and not u.npc)
+	end
 	-- A group member out of sight has a token but no model (u.far).
 	function UnitIsVisible(unit)
 		local u = Mock.Unit(unit)

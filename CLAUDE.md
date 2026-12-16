@@ -207,3 +207,26 @@ below and Read history.md at that line (offset) instead of guessing. Line number
 - User: "his look has gone ? while duel shouldnt". A duel makes the other player attackable and VanillaHelpers refuses
   ("Unit is not friendly"). Share.lua SetBody/SetGear: while UnitCanAttack, model + gear go through DmorphHelper_SetUnitDisplay /
   SetUnitItem (done.viaHelper); a flip either way forces a full re-apply and lets the helper's hold go.
+
+## Macro icons by name (4.3.2, shipped in 4.4.0, 16 Dec 2026, untested in game)
+
+- User: "when u put on bars there is no icons" (loadout buttons and Party tricks). OctoWoW's own macro window (patch-4
+  Blizzard_MacroUI) passes CreateMacro/EditMacro the icon's FILE NAME ("INV_Chest_Cloth_17"), not stock 1.12's index: the number
+  made icon "1" = blank. DmorphOcto.lua IconName / FixMacroIcon: name first, index only if GetMacroInfo doesn't show it; old blank
+  macros are mended on the next drag. The test mock behaves like OctoWoW (GetMacroInfo = "Interface\Icons\" .. what was passed).
+
+## Target morphs (4.4.0 + DmorphHelper v39, 16 Dec 2026, untested in game)
+
+- User: "a party trick that we can change players and all users see ... a friendly NPC to something quick of our choice
+  and one thats random we can choose enemies bosses anything! can be turned off in share options ... EVEN OUR OWN LOOK".
+- Helper v39: DmorphHelper_SetUnitDisplay / ClearUnit take ANY unit but you (AnyUnitArg, TYPEMASK_UNIT 0x08); a GUID not
+  in sight is held for later. The holds were already per GUID for any object (SetBlock_h, QuietDisplay_h). Gear stays
+  player-only (NPCs have no visible-item fields). Lua HELPER_VERSION 39.
+- `TargetMorph.lua` (M.Target, after Shop.lua): Set / SetMine (model + your gear on players) / SetRandom (Tricks pool) /
+  SetByText (display ID or name, exact then contains) / Reset / ResetAll; at most 20 at once (TM.MAX). Needs SuperWoW GUIDs.
+- Tiles: "Morph my target" (menu: my look, random, type a name, favourites, back, everyone back) and "Target roulette"
+  (spin, trick.other: changes the target only, ignores Who, lands with M.Target.Set; Undo puts them back). Tiles marked TARGET.
+- `.target <name or ID>|me|random|reset|all` (macros).
+- Share.lua "C <guid> <display b36> <items|->" (0 = back), sent from timers.targets; up to 8 active ones resent with each
+  full look (late joiners). Sharing menu "Share + see target morphs" (DmorphOctoAccount.shareTargetsOff) turns both ways off.
+  A "C" about your own GUID is ignored.

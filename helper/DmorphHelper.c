@@ -21,7 +21,7 @@
 //   DmorphHelper_WriteSlotItem(slot, itemID)                 (v27: the item your slot shows, no redraw: the no-hook way)
 //   DmorphHelper_SetUnitItem(unit or GUID, slot, itemID)     (v34: any other player, enemies too, held per GUID; 0 = real)
 //   DmorphHelper_ClearUnit([unit or GUID]) / _GetUnitMorphs() (v34: let go of one / all; -> held, kept, hooked)
-//   DmorphHelper_SetUnitDisplay(unit or GUID, displayID or 0)   (v35: a model on any other player, held per GUID)
+//   DmorphHelper_SetUnitDisplay(unit or GUID, displayID or 0)   (v35: a model on any other player, held per GUID; v39: NPCs too)
 //   DmorphHelper_GetPlayers()                                -> "0x... 0x..." (v38: every other player in view)
 //   DmorphHelper_BatchBegin() / _BatchEnd()                  (v28: the helper's rebuilds in between become one)
 //   DmorphHelper_QuietGlows(1/0)                             (v29: glows redraw only their weapon, 0 = whole rebuild) -> weapons redrawn
@@ -78,7 +78,7 @@
 #define GAME_FASTCALL __attribute__((fastcall))
 #define GAME_THISCALL __attribute__((thiscall))
 
-#define HELPER_VERSION 38
+#define HELPER_VERSION 39
 static int GAME_FASTCALL Script_SetGlowShader(void *L); // shader glows, near the skin hooks
 static int GAME_FASTCALL Script_GlowShaders(void *L);
 
@@ -166,6 +166,7 @@ static int GAME_FASTCALL Script_GlowShaders(void *L);
 // PLAYER_AMMO_ID (UNIT_END 0xBC + 0x40D), only in your own player's fields.
 #define PLAYER_AMMO_ID 0x4C9
 
+#define TYPEMASK_UNIT 0x08 // v39: NPCs and players
 #define TYPEMASK_PLAYER 0x10
 // Any other display: switching to it and back makes the game rebuild the
 // model, which is how VanillaHelpers redraws a unit too.
@@ -869,6 +870,34 @@ static void *AnyPlayerArg(void *L, int index, uint32_t *guid, const char *usage)
     return unit;
 }
 
+// v39 (user, 16 Dec 2026: "change a friendly NPC ... enemies bosses anything"): any unit but you, NPCs too,
+// for the model only (NPCs have no visible-item fields). The holds (SetBlock_h, QuietDisplay_h) go by the GUID
+// in the object's fields, which every unit has. A GUID not in sight is held for when it comes.
+static void *AnyUnitArg(void *L, int index, uint32_t *guid, const char *usage) {
+    if (!LuaIsString(L, index)) {
+        LuaError(L, usage);
+        return NULL;
+    }
+    const char *s = LuaToString(L, index);
+    uint64_t g = 0;
+    if (ParseGuid(s, guid)) {
+        g = ((uint64_t)guid[1] << 32) | guid[0];
+    } else {
+        g = GetGUIDFromName(s);
+        guid[0] = (uint32_t)g;
+        guid[1] = (uint32_t)(g >> 32);
+    }
+    if (!g) {
+        LuaError(L, "Unit not found.");
+        return NULL;
+    }
+    if (g == GetActivePlayer()) {
+        LuaError(L, "Not for yourself: use your own look.");
+        return NULL;
+    }
+    return ObjectPtr(TYPEMASK_UNIT, NULL, g, 0);
+}
+
 // Shows `item` in a player's slot (0-based s) with the one-slot redraw, as a real equip does.
 static void ShowUnitItem(void *unit, uint32_t s, uint32_t item) {
     uint32_t *block = Fields(unit) + PLAYER_VISIBLE_ITEM_1_CREATOR + s * VISIBLE_ITEM_STRIDE;
@@ -946,7 +975,7 @@ static void ShowRealDisplay(void *unit, UnitMorph *m) {
 static int GAME_FASTCALL Script_SetUnitDisplay(void *L) {
     static const char *usage = "Usage: DmorphHelper_SetUnitDisplay(unit or GUID, displayID or 0)";
     uint32_t guid[2];
-    void *unit = AnyPlayerArg(L, 1, guid, usage);
+    void *unit = AnyUnitArg(L, 1, guid, usage);
     uint32_t display = NumberArg(L, 2, 0, 1000000, usage);
     int hooked = HoldHook() & QuietHook();
     UnitMorph *m = FindUnitMorph(guid);
@@ -990,7 +1019,7 @@ static int GAME_FASTCALL Script_ClearUnit(void *L) {
         while (g_unitMorphs) {
             UnitMorph *m = &g_unitMorph[--g_unitMorphs];
             uint64_t g = ((uint64_t)m->guid[1] << 32) | m->guid[0];
-            void *unit = ObjectPtr(TYPEMASK_PLAYER, NULL, g, 0);
+            void *unit = ObjectPtr(TYPEMASK_UNIT, NULL, g, 0);
             if (m->display) {
                 m->display = 0;
                 ShowRealDisplay(unit, m);
@@ -1004,7 +1033,7 @@ static int GAME_FASTCALL Script_ClearUnit(void *L) {
         return 0;
     }
     uint32_t guid[2];
-    void *unit = AnyPlayerArg(L, 1, guid, "Usage: DmorphHelper_ClearUnit([unit or GUID])");
+    void *unit = AnyUnitArg(L, 1, guid, "Usage: DmorphHelper_ClearUnit([unit or GUID])");
     UnitMorph *found = FindUnitMorph(guid);
     if (found) {
         UnitMorph copy = *found; // taken out first, so the rebuild detour leaves them alone

@@ -2172,7 +2172,7 @@ local function installHelper(look)
 		return type(v) == "number" and v >= 0 and v <= max and v == math.floor(v)
 	end
 	function DmorphHelper_Version()
-		return 38
+		return 39
 	end
 	-- v35: a model on another player (game.unitDisplay[guid])
 	game.unitDisplay = {}
@@ -2444,16 +2444,16 @@ DmorphOctoDB, DmorphOctoAccount = nil, nil
 loadWithHelper()
 Mock.Tick(1.1)
 slash("dmorph status")
-check(contains(allChat(), "DmorphHelper v38 is loaded"), "status shows the helper's version")
+check(contains(allChat(), "DmorphHelper v39 is loaded"), "status shows the helper's version")
 slash("dmorph check")
 check(contains(allChat(), "DmorphHelper: |cff33ff99OK"), "the check says the helper runs")
-check(contains(allChat(), "Running v38 (this DMorph comes with v38)"), "and which version runs")
+check(contains(allChat(), "Running v39 (this DMorph comes with v39)"), "and which version runs")
 local openedForSetup = not (DmorphOctoFrame and DmorphOctoFrame:IsVisible())
 if openedForSetup then
 	slash("")
 end
 Mock.Click(DmorphOctoSetupButton)
-check(contains(DmorphOctoSetupButton.text, "Helper v38") and contains(DmorphOctoSetupText2.text, "Running v38"),
+check(contains(DmorphOctoSetupButton.text, "Helper v39") and contains(DmorphOctoSetupText2.text, "Running v39"),
 	"the Setup button and panel show the helper version")
 Mock.Click(DmorphOctoSetupClose)
 local currentVersion = DmorphHelper_Version
@@ -3408,7 +3408,7 @@ do
 	Mock.Click(DmorphOctoSetupPopCopy)
 	DmorphHelper_GetQuietItems = nil
 	local report = DmorphOctoSetupPopReport:GetText() or ""
-	check(DmorphOctoSetupPopReport:IsShown() and DmorphOctoSetupPopReport.focus and contains(report, "DMorph 4.3.1")
+	check(DmorphOctoSetupPopReport:IsShown() and DmorphOctoSetupPopReport.focus and contains(report, "DMorph 4.4.0")
 		and contains(report, "race byte repaired") and contains(report, "VanillaHelpers"),
 		"Copy pop report shows the versions and the latest pops, selected to copy")
 	Mock.Click(DmorphOctoSetupPopWatch)
@@ -4500,7 +4500,8 @@ end)()
 	end
 	GetMacroInfo = function(i)
 		local m = macros[i]
-		if m then return m.name, icons[m.icon], m.body, 1 end
+		-- OctoWoW: the icon is a file name; a number becomes a file that isn't there (blank button)
+		if m then return m.name, "Interface\\Icons\\" .. tostring(m.icon), m.body, 1 end
 	end
 	CreateMacro = function(name, icon, body, _, perChar)
 		local first = perChar and 19 or 1
@@ -4520,11 +4521,16 @@ end)()
 	DmorphOcto.SaveOutfit("A very long outfit name")
 	local ok = DmorphOcto.PickupOutfit("A very long outfit name")
 	check(ok and cursor == 1 and macros[1].body == "/dmorph outfit A very long outfit name", "dragging an outfit picks up its macro")
-	check(strlen(macros[1].name) <= 16 and macros[1].icon == 3, "macro name fits 16 letters, default icon")
+	check(strlen(macros[1].name) <= 16 and macros[1].icon == "INV_Chest_Cloth_17", "macro name fits 16 letters, default icon (by name: OctoWoW)")
 	DmorphOcto.PickupOutfit("A very long outfit name")
 	check(GetNumMacros() == 1, "a second drag reuses the same macro")
 	DmorphOcto.SetOutfitIcon("A very long outfit name", icons[2])
-	check(macros[1].icon == 2, "a new icon changes the macro already on bars")
+	check(macros[1].icon == "Ability_Kick", "a new icon changes the macro already on bars")
+	macros[1].icon = 2 -- made by 4.3.1 or older: a number = blank
+	DmorphOcto.PickupOutfit("A very long outfit name")
+	check(macros[1].icon == "Ability_Kick", "a blank macro from before gets its icon on the next drag")
+	check(DmorphOcto.PickupCommandMacro("Trick stop", "/dmorph trick stop", "Interface\\Icons\\Spell_Frost_Stun") and macros[cursor].icon == "Spell_Frost_Stun", "party trick buttons get their icon too")
+	DeleteMacro(cursor)
 	DmorphOcto.SaveOutfit("A very long outfit name")
 	check(DmorphOcto.GetOutfitIcon("A very long outfit name") == icons[2], "saving again keeps the icon")
 	check(not DmorphOcto.PickupOutfit("nope"), "an unknown outfit is refused")
@@ -4931,6 +4937,103 @@ end)()
 	DmorphHelper_SetScale, DmorphHelper_SetRace, DmorphHelper_SetGender = ownSetScale, ownSetRace, ownSetGender
 	DmorphHelper_SetNativeDisplay, DmorphHelper_SetLook, DmorphHelper_GetLook = ownSetNative, ownSetLook, ownGetLook
 	Mock.portedRaces = nil
+end)()
+-- 4.4.0 target morphs: NPCs, enemies and bosses get a model (helper v39), players your look; shared as "C".
+;(function()
+	local T, TM = DmorphOcto.Tricks, DmorphOcto.Target
+	local savedSuper, savedGuid = Mock.superWoW, Mock.playerGUID
+	Mock.superWoW, Mock.playerGUID = true, "0x0000000000000042"
+	local held = {}
+	local heldItems = {}
+	DmorphHelper_Version = function() return 38 end
+	DmorphHelper_SetUnitDisplay = function(guid, display)
+		assert(type(guid) == "string" and strfind(guid, "^0x"), "GUID")
+		held[guid] = display ~= 0 and display or nil
+		return 1
+	end
+	DmorphHelper_SetUnitItem = function(guid, slot, item)
+		heldItems[guid] = heldItems[guid] or {}
+		heldItems[guid][slot] = item ~= 0 and item or nil
+		return 1
+	end
+	local boss = "0xF130003E9C001234"
+	Mock.units.target = { name = "Ragnaros", guid = boss, npc = true, enemy = true, display = 11121 }
+	local ok, message = TM.SetByText("856")
+	check(not ok and strfind(message, "v39", 1, true), "an older helper: says target morphs need v39")
+	DmorphHelper_Version = function() return 39 end
+	ok = TM.SetByText("856")
+	check(ok and held[boss] == 856, "a boss (enemy NPC) gets the model you typed, by display ID")
+	local name = DmorphOcto.GetDisplayName(856)
+	ok = TM.SetByText(strsub(name, 1, 5))
+	check(ok and held[boss] ~= nil, "or by (part of) a name")
+	check(not TM.SetByText("no such model xyz"), "an unknown name says so")
+	ok = TM.SetMine()
+	check(ok and held[boss] and not heldItems[boss], "my look on an NPC: the model, no gear (NPCs have none)")
+	local friend = "0x0000000000000E77"
+	Mock.units.target = { name = "Pal", guid = friend, friendly = true, display = 51 }
+	DmorphOcto.SetItem(5, 19019)
+	ok = TM.SetMine()
+	check(ok and held[friend] and heldItems[friend] and heldItems[friend][5] == 19019, "my look on a player: model and gear")
+	check(TM.Reset() and not held[friend] and not heldItems[friend][5], "their own look back")
+	DmorphOcto.SetItem(5, nil)
+	-- the menu
+	local options = TM.MenuOptions()
+	check(options[1].key == "me" and options[2].key == "random", "the tile's menu: my look, random, type, favourites, back")
+	ok = TM.Pick({ key = "random" })
+	check(ok and held[friend], "random from the pool")
+	-- the roulette spins the target, lands, and Undo puts them back
+	Mock.units.target = { name = "Ragnaros", guid = boss, npc = true, enemy = true, display = 11121 }
+	T.SetLength(5)
+	check(T.Start("targetspin") and T.IsRunning(), "target roulette spins")
+	local seen, last = 0, nil
+	for i = 1, 120 do
+		Mock.Tick(0.05)
+		if held[boss] ~= last then
+			seen, last = seen + 1, held[boss]
+		end
+	end
+	check(not T.IsRunning() and seen > 3 and TM.active[boss] and TM.active[boss].display == held[boss], "through several models, landing on one")
+	check(DmorphOcto.SnapshotLook().display == nil, "and you stay as you are")
+	check(T.Undo() and not held[boss], "Undo gives them their own look back")
+	Mock.units.target = { name = "Tester", guid = "0x0000000000000042" }
+	check(not T.Start("targetspin"), "target roulette on yourself says to use Morph roulette")
+	Mock.units.target = nil
+	check(not TM.SetByText("856"), "no target: says so")
+	-- sharing: theirs arrive as "C", 0 = back; the switch turns it off
+	local npc = "0xF130000B9A00ABCD"
+	hearAddon("Friendo", "C " .. npc .. " NS -", "PARTY")
+	check(held[npc] == 856, "a target morph from another DMorph user shows here")
+	hearAddon("Friendo", "C " .. npc .. " 0 -", "PARTY")
+	check(not held[npc], "and goes when they put it back")
+	hearAddon("Friendo", "C 0x0000000000000042 NS -", "PARTY")
+	check(not held["0x0000000000000042"], "a morph sent about you is left alone")
+	DmorphOcto.SetShareTargets(false)
+	hearAddon("Friendo", "C " .. npc .. " NS -", "PARTY")
+	check(not held[npc], "Share + see target morphs off: theirs aren't shown")
+	DmorphOcto.SetShareTargets(true)
+	-- ours go out
+	local savedParty = Mock.party
+	Mock.party = 1
+	Mock.units.party1 = { name = "Ann", guid = "0x0000000000000E01", friendly = true, display = 51 }
+	Mock.units.target = { name = "Ragnaros", guid = boss, npc = true, enemy = true, display = 11121 }
+	Mock.addonSent, Mock.channelSent = {}, {}
+	TM.SetByText("856")
+	for i = 1, 20 do Mock.Tick(0.25) end
+	local out
+	for i = 1, table.getn(Mock.addonSent) do
+		if strfind(Mock.addonSent[i].text, "^C " .. boss) then out = Mock.addonSent[i].text end
+	end
+	for i = 1, table.getn(Mock.channelSent) do
+		local _, _, text = strfind(Mock.channelSent[i].msg, "^%S+ (C .*)$")
+		if text and strfind(text, "^C " .. boss) then out = text end
+	end
+	check(out == "C " .. boss .. " NS -", "our target morph goes out to other DMorph users: " .. tostring(out))
+	SlashCmdList["DMORPHOCTO"]("target all")
+	check(not held[boss], "/dmorph target all puts everyone back")
+	Mock.units.target, Mock.units.party1, Mock.party = nil, nil, savedParty
+	T.SetLength(10)
+	DmorphHelper_Version, DmorphHelper_SetUnitDisplay, DmorphHelper_SetUnitItem = nil, nil, nil
+	Mock.superWoW, Mock.playerGUID = savedSuper, savedGuid
 end)()
 print(format("%d checks, %d failures", checks, failures))
 if failures > 0 then

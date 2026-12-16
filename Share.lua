@@ -818,6 +818,67 @@ function M.ShareTrick(key, length)
 	end
 end
 
+-- Shared target morphs (4.4.0, TargetMorph.lua): "C <guid> <display> <items>", display 0 = their own look back.
+-- "Share + see target morphs" in the Sharing menu (DmorphOctoAccount.shareTargetsOff) turns both ways off.
+local function TargetsShared()
+	return Sharing() and not M.GetAccount().shareTargetsOff
+end
+
+function M.GetShareTargets()
+	return not M.GetAccount().shareTargetsOff
+end
+
+function M.SetShareTargets(on)
+	M.GetAccount().shareTargetsOff = (not on) or nil
+	if on then
+		return true, "Target morphs are shared: other DMorph users see yours, you see theirs."
+	end
+	return true, "Target morphs stay on your screen, and you don't see other people's."
+end
+
+local function TargetText(guid, display, items)
+	local parts = {}
+	for slot = 1, 19 do
+		if items and items[slot] then
+			table.insert(parts, string.char(96 + slot) .. Encode(items[slot]))
+		end
+	end
+	return "C " .. guid .. " " .. Encode(display or 0) .. " " .. (table.getn(parts) > 0 and table.concat(parts) or "-")
+end
+
+function M.ShareTargetMorph(guid, display, items)
+	if TargetsShared() then
+		timers.targets = timers.targets or {}
+		timers.targets[guid] = TargetText(guid, display, items)
+	end
+end
+
+local function ReadTarget(rest)
+	if not (Seeing() and not M.GetAccount().shareTargetsOff and M.Target) then
+		return
+	end
+	local _, _, guid, displayText, itemText = strfind(rest or "", "^(0x%x+) (%w+) ?(%S*)$")
+	if not guid or guid == M.Target.MyGuid() then
+		return
+	end
+	local display = 0
+	if Decode(displayText) ~= 0 then
+		display = Display(displayText)
+		if not display then
+			return -- a model this PC doesn't have
+		end
+	end
+	local items
+	for letter, id in string.gfind(itemText or "", "([a-s])([0-9A-Z]+)") do
+		local item = Decode(id)
+		if item and item >= 0 and item < VIRTUAL_FROM then
+			items = items or {}
+			items[string.byte(letter) - 96] = item
+		end
+	end
+	M.Target.ApplyRemote(guid, display, items)
+end
+
 local function StartFx(name, key, length)
 	local T = M.Tricks
 	local peer = peers[name]
@@ -1791,6 +1852,8 @@ local function Receive(sender, text, way)
 			end
 			StartFx(sender, key, length)
 		end
+	elseif kind == "C" then
+		ReadTarget(rest)
 	elseif kind == "M" then
 		ReadMount(sender, rest)
 	elseif kind == "H" then
@@ -2039,6 +2102,17 @@ local function SendLook(ways)
 		Send(text, way)
 		replies[way] = nil
 	end
+	-- (4.4.0) DMorph users who just arrived get our target morphs too (at most 8, so our look isn't held up)
+	if TargetsShared() and M.Target then
+		local n = 0
+		for guid, a in pairs(M.Target.active) do
+			if n < 8 then
+				n = n + 1
+				timers.targets = timers.targets or {}
+				timers.targets[guid] = TargetText(guid, a.display, a.items)
+			end
+		end
+	end
 	if ways.CHANNEL then
 		replies = {} -- everyone with DMorph is on it
 	end
@@ -2071,6 +2145,12 @@ local function SendNext()
 		timers.trick, timers.trickLength = nil, nil
 		for way in pairs(ChangeWays()) do
 			Send("T " .. key .. (length and (" " .. length) or ""), way)
+		end
+	elseif timers.targets and next(timers.targets) then
+		local guid, text = next(timers.targets)
+		timers.targets[guid] = nil
+		for way in pairs(ChangeWays()) do
+			Send(text, way)
 		end
 	elseif timers.send and clock >= timers.send then
 		SendLook(ChangeWays())

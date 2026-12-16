@@ -6938,6 +6938,8 @@ local function ShareMenu()
 		-- (4.1.0) user: "WE CAN PUT OPTIONS SHARE PARTY TRICKS SHARE PVP IN THE DROP DOWN"
 		{ text = "Share my party tricks", key = "tricks", checked = M.GetShareTricks and M.GetShareTricks() },
 		{ text = "Share my PvP + Fun rules", key = "rules", checked = M.GetShareRules and M.GetShareRules() },
+		-- (4.4.0) user: "can be turned off in share options"
+		{ text = "Share + see target morphs", key = "targets", checked = M.GetShareTargets and M.GetShareTargets() },
 	}
 	OpenMenu(this, options, function(option)
 		if option.key == "share" then
@@ -6946,6 +6948,8 @@ local function ShareMenu()
 			SetStatus(M.SetShareTricks(not M.GetShareTricks()))
 		elseif option.key == "rules" then
 			SetStatus(M.SetShareRules(not M.GetShareRules()))
+		elseif option.key == "targets" then
+			SetStatus(M.SetShareTargets(not M.GetShareTargets()))
 		else
 			SetStatus(M.SetSeeing(not seeing))
 		end

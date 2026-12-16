@@ -70,11 +70,21 @@ local function Tile(page, i, trick)
 	tile.badge = L.Font(tile:CreateFontString(nil, "OVERLAY", "GameFontDisableSmall"), 9, C.dim)
 	tile.badge:SetPoint("BOTTOMLEFT", tile, "BOTTOMLEFT", 10, compact and 4 or 5)
 	tile.badge:SetText((trick.kind == "show" and "SHOW" or (trick.kind == "now" and "NOW" or "SPIN"))
-		.. (T.CanDoGroup(trick.key) and "  |cff33ff99+ GROUP|r" or ""))
+		.. (T.CanDoGroup(trick.key) and "  |cff33ff99+ GROUP|r" or "") .. ((trick.menu or trick.other) and "  |cffff9933TARGET|r" or ""))
 	L.Hover(tile, 0.2)
 	tile.key = trick.key
 	tile:SetScript("OnClick", function()
 		PlaySound("igMainMenuOptionCheckBoxOn")
+		if T.BY_KEY[this.key].menu then
+			-- (4.4.0) Morph my target: pick what they become
+			local ok, err = M.Target.Check()
+			if not ok then
+				return L.SetStatus(false, err)
+			end
+			return L.OpenMenu(this, M.Target.MenuOptions(), function(option)
+				L.SetStatus(M.Target.Pick(option))
+			end)
+		end
 		L.SetStatus(T.Start(this.key))
 	end)
 	-- drag onto an action bar = a "/dmorph trick <key>" macro
@@ -124,7 +134,7 @@ function P.RefreshTricks()
 		stage.bar:Hide()
 	end
 	L.SetEnabled(ui.trickStop, running)
-	L.SetEnabled(ui.trickUndo, T.before ~= nil)
+	L.SetEnabled(ui.trickUndo, T.before ~= nil or (s ~= nil and s.trick.other and s.guid ~= nil))
 	L.SetEnabled(ui.trickKeep, s ~= nil and s.done and s.me and s.trick.kind ~= "show" and s.current ~= nil)
 	local who = T.GetWho()
 	for i = 1, table.getn(T.WHO) do

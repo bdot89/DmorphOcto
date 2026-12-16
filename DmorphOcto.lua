@@ -11,7 +11,7 @@
 -- The client runs Lua 5.0: no #, no %, no string.match, no select(), and
 -- table.getn() counts element by element, so long lists keep their own count.
 
-local VERSION = "4.3.1"
+local VERSION = "4.4.0"
 local PREFIX = "|cff33ff99DMorph|r: "
 -- VANILLAHELPERS_VERSION is major * 10000 + minor * 100 + patch; morphing
 -- came in v1.1.0. Older versions load and set it, but can't morph.
@@ -2702,7 +2702,7 @@ local MISSING_HELPER = "DmorphHelper.dll isn't loaded, so weapon glows, your siz
 M.MISSING_HELPER = MISSING_HELPER
 -- The DmorphHelper_Version() the DLL in helper\ reports. An older one in the
 -- game folder (DMorph was updated, the DLL wasn't copied again) is flagged.
-local HELPER_VERSION = 38
+local HELPER_VERSION = 39
 -- Rows 1-5 of the Races tab, in DmorphHelper_GetLook's order.
 local OWN_LOOK_NPC = { "npcSkin", "npcFace", "npcHairStyle", "npcHairColour" }
 
@@ -4996,6 +4996,30 @@ local function MacroIconIndex(texture)
 	return 1
 end
 
+-- (4.3.1) OctoWoW's client takes the icon as its file name ("INV_Chest_Cloth_17", what its own macro
+-- window passes); the number above made an icon "1" = a blank button (user, 15 Dec 2026: "when u put on
+-- bars there is no icons"). The name first; a client that wants the number still gets it.
+local function IconName(texture)
+	local name = string.gsub(texture or "", "^[Ii][Nn][Tt][Ee][Rr][Ff][Aa][Cc][Ee]\\[Ii][Cc][Oo][Nn][Ss]\\", "")
+	return name
+end
+local function IconIsRight(index, texture)
+	local _, now = GetMacroInfo(index)
+	now = strlower(now or "")
+	local want = strlower(IconName(texture))
+	return want ~= "" and strlen(now) >= strlen(want) and strsub(now, -strlen(want)) == want
+end
+local function FixMacroIcon(index, texture)
+	if not (index and EditMacro) or IconIsRight(index, texture) then
+		return
+	end
+	pcall(EditMacro, index, nil, IconName(texture))
+	if not IconIsRight(index, texture) then
+		pcall(EditMacro, index, nil, MacroIconIndex(texture))
+	end
+end
+M.FixMacroIcon = FixMacroIcon
+
 function M.FindOutfitMacro(name)
 	if not GetMacroInfo or not name then
 		return nil
@@ -5019,15 +5043,10 @@ function M.OutfitMacro(name)
 	if not (CreateMacro and EditMacro and GetMacroInfo and PickupMacro) then
 		return nil, "This game has no macros to put on an action bar."
 	end
-	local icon = MacroIconIndex(M.GetOutfitIcon(name))
 	local index = M.FindOutfitMacro(name)
 	if index then
-		local _, texture = GetMacroInfo(index)
-		if strlower(texture or "") ~= strlower(M.GetOutfitIcon(name)) then
-			pcall(EditMacro, index, nil, icon)
-			index = M.FindOutfitMacro(name)
-		end
-		return index
+		FixMacroIcon(index, M.GetOutfitIcon(name)) -- also mends a blank one from before 4.3.2
+		return M.FindOutfitMacro(name)
 	end
 	local accountCount, characterCount = 0, 0
 	if GetNumMacros then
@@ -5040,11 +5059,12 @@ function M.OutfitMacro(name)
 		end
 		perCharacter = 1
 	end
-	pcall(CreateMacro, strsub(name, 1, 16), icon, M.OutfitMacroText(name), 1, perCharacter)
+	pcall(CreateMacro, strsub(name, 1, 16), IconName(M.GetOutfitIcon(name)), M.OutfitMacroText(name), 1, perCharacter)
 	index = M.FindOutfitMacro(name)
 	if not index then
 		return nil, "The game would not make the macro."
 	end
+	FixMacroIcon(index, M.GetOutfitIcon(name))
 	return index
 end
 
@@ -5076,12 +5096,13 @@ function M.PickupCommandMacro(title, text, iconPath)
 			end
 			perCharacter = 1
 		end
-		pcall(CreateMacro, strsub(title, 1, 16), MacroIconIndex(iconPath), text, 1, perCharacter)
+		pcall(CreateMacro, strsub(title, 1, 16), IconName(iconPath), text, 1, perCharacter)
 		index = Find()
 		if not index then
 			return false, "The game would not make the macro."
 		end
 	end
+	FixMacroIcon(index, iconPath)
 	PickupMacro(index)
 	return true, "Drop \"" .. title .. "\" on an action bar (macro \"" .. text .. "\")."
 end
@@ -5105,9 +5126,7 @@ function M.SetOutfitIcon(name, texture)
 	end
 	outfit.icon = texture
 	local index = M.FindOutfitMacro(name)
-	if index and EditMacro then
-		pcall(EditMacro, index, nil, MacroIconIndex(texture))
-	end
+	FixMacroIcon(index, texture)
 	return true, "New icon for \"" .. name .. "\". Drag the icon onto an action bar."
 end
 end -- do (outfit macros: no locals at file level, it is at the 200 cap)
@@ -5123,6 +5142,7 @@ local function ShowHelp()
 	Print(".demorph - reset your model (DMorph's F5); .demorph all - reset model and items (F10)")
 	Print(".outfit [name] - list or put on saved outfits; .outfit save <name>; .outfit delete <name>")
 	Print(".trick <name> - a party trick (model, race, outfit, set, mount, face, glow, chaos, copy, disco, wobble, timelapse, weather); .trick stop; .trick undo")
+	Print(".target <model name or ID>|me|random|reset|all - morph your target: players, NPCs, enemies, bosses (DmorphHelper v39; others with DMorph see it)")
 	Print(".mount <displayID> - morph your mount (.mount 0 resets)")
 	Print(".scale <size> - your size, e.g. .scale 0.5 or .scale 2 (.scale 0 resets; needs DmorphHelper)")
 	Print(".weather <clear/rain/snow/sandstorm> [light/heavy/5-100%] - the weather on your screen (.weather off: the server's; needs DmorphHelper)")
@@ -5386,6 +5406,25 @@ function commands.trick(args)
 	end
 	Report(T.Start(key))
 end
+-- (4.4.0) .target <name or ID> | me | random | reset | all: morphs your target (macros: fast).
+function commands.target(args)
+	local TM = M.Target
+	local text = table.concat(args, " ")
+	local key = strlower(text)
+	if key == "" then
+		return Print(".target <model name or display ID> - morphs your target (players, NPCs, enemies, bosses). Also: me, random, reset, all.")
+	elseif key == "me" then
+		return Report(TM.SetMine())
+	elseif key == "random" then
+		return Report(TM.SetRandom())
+	elseif key == "reset" then
+		return Report(TM.Reset())
+	elseif key == "all" then
+		return Report(TM.ResetAll())
+	end
+	Report(TM.SetByText(text))
+end
+M.Report = Report
 -- /dmorph check: is everything DMorph uses running, and how to fix what isn't.
 local CHECK_COLOURS = { ok = "|cff33ff99", bad = "|cffff5555", off = "|cffaaaaaa" }
 local CHECK_WORDS = { ok = "OK", bad = "NOT WORKING", off = "not running" }

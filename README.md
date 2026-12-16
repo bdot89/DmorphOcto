@@ -23,6 +23,15 @@ Only want the addon? [**Download DmorphOcto.zip**](https://github.com/bdot89/Dmo
 ![Install in one click](docs/art/11-installer.jpg)
 
 
+## 🎯 New in 4.4: morph your target
+
+- 🎯 **Morph my target:** target anyone (a player, a friendly NPC, an **enemy**, a **boss**) and pick what they become: **your own look**, a random model, a favourite, or type any name or display ID.
+- 🎲 **Target roulette:** spins your target through the pool (any, bosses, rares) and lands on one.
+- ⚡ **Fast:** `/dmorph target Ragnaros`, `/dmorph target me`, `/dmorph target random`, `/dmorph target reset` in a macro, or drag a tile onto your bars.
+- 👀 **Everyone with DMorph sees it** (Sharing menu: **Share + see target morphs** turns it off).
+- 🖼️ Loadout and party trick buttons on your action bars show their icons again.
+- Needs **DmorphHelper v39** (the Octo Installer's DMorph packs tab) and SuperWoW. Only DMorph users see the change: to the server and everyone else, nothing changed.
+
 ## 🎰 New in 4.3: roulette for Everyone
 
 - 🌍 **Who: Everyone** spins you **and every player in view**, no group needed: each of them lands on something different.
