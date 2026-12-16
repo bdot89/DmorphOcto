@@ -78,7 +78,7 @@
 #define GAME_FASTCALL __attribute__((fastcall))
 #define GAME_THISCALL __attribute__((thiscall))
 
-#define HELPER_VERSION 40
+#define HELPER_VERSION 41
 static int GAME_FASTCALL Script_SetGlowShader(void *L); // shader glows, near the skin hooks
 static int GAME_FASTCALL Script_GlowShaders(void *L);
 
@@ -2157,6 +2157,58 @@ static void PatchShotVisual(void) {
     static const uint8_t stock[] = { 0x8B, 0x40, 0x28, 0x85, 0xC0 };
     g_shotPatched = WriteCall(SHOT_VISUAL_AT, stock, sizeof stock, (void *)&ShotVisualStub);
 }
+// v41 Missile impacts (16 Dec 2026, user: "no sound or splash still" for RagsRumBottle). When a missile lands,
+// 0x61E1xx (esi = the missile: +0 its model, +0x18 the spell ID) takes the SPELL's own visual (0x6EC1E0 at 0x61E240)
+// and hands it to 0x61D870, which plays its impact kit (+0x0C) on the target. The shooter's weapon visual (merged in
+// at the cast by 0x60D450) is never asked, so a weapon's impact never plays. Here, a missile whose model file is one
+// of ours gets that weapon's own SpellVisual row instead (its impact kit; the rest 0x61D870 doesn't read).
+#define MISSILE_IMPACT_AT 0x61E240
+static const struct { const char *file; uint32_t visual; } MISSILE_IMPACTS[] = {
+    { "staceysrum_missile", 990960 },   // RagsRumBottle: glass, rum splash, puddle, drips, bottle smash sound
+};
+static BOOL g_impactPatched = FALSE;
+__attribute__((used)) static void *MissileVisual(void *spell, void *missile) __asm__("DmorphHelper_MissileVisual");
+__attribute__((used)) static void *MissileVisual(void *spell, void *missile) {
+    void *visual = ((void *(__fastcall *)(void *, void *))0x6EC1E0)(spell, NULL);
+    void *model = missile && !IsBadReadPtr(missile, 4) ? *(void **)missile : NULL;
+    const char *shared = model && !IsBadReadPtr((char *)model + 0x30, 4) ? *(const char **)((char *)model + 0x30) : NULL;
+    if (!shared || IsBadReadPtr(shared + 0x20, 0x104)) {
+        return visual;
+    }
+    const char *name = shared + 0x20;
+    for (size_t i = 0; i < sizeof MISSILE_IMPACTS / sizeof MISSILE_IMPACTS[0]; i++) {
+        size_t n = strlen(MISSILE_IMPACTS[i].file);
+        for (const char *p = name; *p && p < name + 0x104 - n; p++) {
+            if (_strnicmp(p, MISSILE_IMPACTS[i].file, n) == 0) {
+                uint32_t id = MISSILE_IMPACTS[i].visual;
+                return ShotVisualExists(id) ? (*(void ***)0xC0D738)[id] : visual;
+            }
+        }
+    }
+    return visual;
+}
+// call 0x6EC1E0 (ecx = spell) -> call here: same registers in, eax out; esi is the missile.
+__attribute__((naked)) static void MissileVisualStub(void) {
+    __asm__ volatile(
+        "push %edx\n\t"
+        "push %esi\n\t"
+        "push %ecx\n\t"
+        "call DmorphHelper_MissileVisual\n\t"
+        "add $8, %esp\n\t"
+        "pop %edx\n\t"
+        "ret\n\t");
+}
+static void PatchMissileImpact(void) {
+    static BOOL tried = FALSE;
+    if (tried) {
+        return;
+    }
+    tried = TRUE;
+    int32_t rel = 0x6EC1E0 - (MISSILE_IMPACT_AT + 5);
+    uint8_t stock[5] = { 0xE8 };
+    memcpy(stock + 1, &rel, 4);
+    g_impactPatched = WriteCall(MISSILE_IMPACT_AT, stock, sizeof stock, (void *)&MissileVisualStub);
+}
 static const char *SHOT_USAGE = "Usage: DmorphHelper_SetShotVisual(spellVisualID or 0)";
 static int GAME_FASTCALL Script_SetShotVisual(void *L) {
     uint32_t visual = NumberArg(L, 1, 0, 1000000, SHOT_USAGE);
@@ -2459,6 +2511,7 @@ static void GAME_FASTCALL LoadScriptFunctions_h(void) {
     GrowWorldLineCells();
     PatchRiderPoses();
     PatchShotVisual();
+    PatchMissileImpact();
     RegisterFunction("DmorphHelper_Version", (uintptr_t)&Script_Version);
     RegisterFunction("DmorphHelper_GetItemEnchants", (uintptr_t)&Script_GetItemEnchants);
     RegisterFunction("DmorphHelper_SetItemEnchants", (uintptr_t)&Script_SetItemEnchants);
