@@ -11,7 +11,7 @@
 -- The client runs Lua 5.0: no #, no %, no string.match, no select(), and
 -- table.getn() counts element by element, so long lists keep their own count.
 
-local VERSION = "4.4.1"
+local VERSION = "4.4.2"
 local PREFIX = "|cff33ff99DMorph|r: "
 -- VANILLAHELPERS_VERSION is major * 10000 + minor * 100 + patch; morphing
 -- came in v1.1.0. Older versions load and set it, but can't morph.
@@ -607,16 +607,17 @@ local portedItems
 local function PortedItems()
 	if not portedItems then
 		portedItems = {}
-		-- virtualID<TAB>display<TAB>kind<TAB>template<TAB>name[<TAB>slot[<TAB>quality]]
-		-- (slot 0 or none: the slots its kind fits; quality none: epic).
-		for id, display, kind, template, name, slot, quality in string.gfind(DmorphOcto_PortedItems or "",
-			"(%d+)\t(%d+)\t(%d+)\t(%d+)\t([^\t\r\n]+)\t?(%d*)\t?(%d*)") do
+		-- virtualID<TAB>display<TAB>kind<TAB>template<TAB>name[<TAB>slot[<TAB>quality[<TAB>sheath]]]
+		-- (slot 0 or none: the slots its kind fits; quality none: epic; sheath none: the template's.
+		-- 4.4.2: the TBC Warglaives sheathe on the back, 1, as in TBC; older DMorphs skip the column).
+		for id, display, kind, template, name, slot, quality, sheath in string.gfind(DmorphOcto_PortedItems or "",
+			"(%d+)\t(%d+)\t(%d+)\t(%d+)\t([^\t\r\n]+)\t?(%d*)\t?(%d*)\t?(%d*)") do
 			slot = tonumber(slot)
 			if slot == 0 then
 				slot = nil
 			end
 			portedItems[tonumber(id)] = { display = tonumber(display), kind = tonumber(kind), template = tonumber(template),
-				name = name, slot = slot, quality = tonumber(quality) or 4 }
+				name = name, slot = slot, quality = tonumber(quality) or 4, sheath = tonumber(sheath) }
 		end
 		DmorphOcto_PortedItems = nil
 	end
@@ -642,7 +643,11 @@ local function RegisterPortedItems()
 	portedRegistered = true
 	local asked = {}
 	for id, p in pairs(PortedItems()) do
-		pcall(DmorphHelper_SetVirtualItem, id, p.template, p.display)
+		if p.sheath then
+			pcall(DmorphHelper_SetVirtualItem, id, p.template, p.display, p.sheath)
+		else
+			pcall(DmorphHelper_SetVirtualItem, id, p.template, p.display)
+		end
 		if not asked[p.template] then
 			asked[p.template] = true
 			local ok, name = pcall(GetItemInfo, p.template)
@@ -2292,8 +2297,9 @@ local function StyledCopy(slot, itemID, style, sheath)
 		styleData.count = styleData.count + 1
 		styleData.ids[key] = vid
 	end
-	if sheath then
-		pcall(DmorphHelper_SetVirtualItem, vid, template, display, styleData.sheaths[sheath])
+	local own = PortedItems()[itemID] and PortedItems()[itemID].sheath
+	if sheath or own then
+		pcall(DmorphHelper_SetVirtualItem, vid, template, display, sheath and styleData.sheaths[sheath] or own)
 	else
 		pcall(DmorphHelper_SetVirtualItem, vid, template, display)
 	end
