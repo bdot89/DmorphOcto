@@ -10,19 +10,19 @@ DmorphOcto_Dances = D
 -- anim = animation ID in the hero models, len = clip length in seconds (from heroanim's output)
 D.LIST = {
 	-- (16 Dec) Every clip loops: its end is blended into its start (wowport hero/anim/loopcut.py -> hero/anim/cut). User first
-	-- asked for <=15 s, then "longer if needed ... on all of them": Macho Walk, Popping Solo, Cooking, Egg Walk and Party Vibe
-	-- now cover their whole move. /flex (anim 82) is the Rokoko Triceps_pop cut to 8.0 s.
+	-- asked for <=15 s, then "longer if needed", then "20 second max": each dance is its best-looping stretch of <=20 s
+	-- (Macho Walk is the whole walk). /flex (anim 82) is the Rokoko Triceps_pop cut to 8.0 s.
 	{ anim = 153, len = 2.1, name = "Breakdance Uprock" },
 	{ anim = 154, len = 19.3, name = "Macho Walk" },
 	-- /dance5-10 use IDs that only ships, corpses or despawning creatures play (157-159, 162-164), never a player model.
-	{ anim = 155, len = 30.0, name = "Popping Solo" },
+	{ anim = 155, len = 16.933, name = "Popping Solo" },
 	{ anim = 156, len = 13.367, name = "Cooking (Whisking)" },
 	{ anim = 158, len = 14.3, name = "Rope Mime" },
 	{ anim = 157, len = 8.2, name = "Arm Wave" },
 	{ anim = 159, len = 11.0, name = "Wheelchair Stuntin'" },
 	{ anim = 162, len = 10.0, name = "Rock Paper Scissors" },
-	{ anim = 163, len = 67.2, name = "The Egg Walk" },
-	{ anim = 164, len = 33.067, name = "Party Vibe" },
+	{ anim = 163, len = 17.867, name = "The Egg Walk" },
+	{ anim = 164, len = 18.733, name = "Party Vibe" },
 }
 
 local function Say(text)
