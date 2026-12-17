@@ -21,6 +21,7 @@ M.SPECIALS = {
 	{ id = 990957, name = "John Cena", note = "You can't see me. Chain and medal swing when he moves.", colour = { 0.35, 0.75, 0.35 } },
 	{ id = 990958, name = "50 Cent", note = "Black cap, vest, desert camo. Get rich or die tryin'.", colour = { 0.85, 0.7, 0.3 } },
 	{ id = 990959, name = "The Boss", note = "Fedora, cigar, leather vest. The vest swings when he moves.", colour = { 0.7, 0.35, 0.2 } },
+	{ id = 990960, name = "Copzombie", note = "Zombie bobby: stab vest, chequered cap. His batons and pouch swing on his belt.", colour = { 0.45, 0.6, 0.35 } },
 }
 M.SPECIAL_PACK = "patch-Z-octo-core.mpq" -- the DMorph core pack (Octo Installer, DMorph packs tab)
 
