@@ -350,3 +350,13 @@ below and Read history.md at that line (offset) instead of guessing. Line number
   `/dmorph layer <move|ID> [part] [loop] [speed] [target] | off | list`. Only your screen (no Share message yet).
 - Limits (user asked about faces and fingers): only motions the model's own sequences have. Stock faces = jaw only;
   fingers only as another animation poses them (HandsClosed fist, Point). New poses would need new keyframes in models.
+
+## Originals over Retail (DMorph 4.6.0 packs, 17 Dec 2026, untested in game)
+- User: "skins Blizzard replaced in Retail must be used", then "will WotLK models downgrade anything?". Rule: keep Retail where it
+  is the same design (just sharper); take the WotLK/MoP/game ORIGINAL only where the art changed. wowport `wotlkswap <list> <out>
+  [game]` gets originals (textures <=512, model Check, game files never written), `artdiff` measures picture difference (>= 0.03 = changed).
+- Shipped: ~1,080 armour textures + axe_2h_nexus_d_01, firearm_2h_rifle_sunwell_d_01, sword_1h_northrend_c_03, stave_2h_cataclysm_c_01
+  with their textures (items-1/2/3 rebuilt with packbuild, core + weapons by mpqadd). Warglaives = BugfixKeenhoof's glaivewotlk.
+  Left Retail on purpose: helmets of Retail-model races, chained weapons, helm_mail_pvpshaman_e_01 (textures in the shared pack).
+- Our items pack covers 12,267 of OctoWoW's own patch-3 armour textures with Retail copies; 12,259 are the same picture (left).
+- Backups: C:\Games\OctoWoW\_Backups\2026-12-17-originals (old packs + DMorph-packs.json); old R2 list _Packs\packs.before-wotlk-mop-upload.json.
