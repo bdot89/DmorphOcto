@@ -2802,7 +2802,7 @@ M.MISSING_HELPER = MISSING_HELPER
 -- 41 (16 Dec 2026): missile impacts from our own weapons (RagsRumBottle smash).
 -- 43 (17 Dec 2026): WotLK missile motions (DmorphHelper_SetMissileMotion; 42 is a parked, unreleased build).
 -- 46 (17 Dec 2026): MoP 5.4.8's 538 missile motions (functions, loops, math library in the runner).
-local HELPER_VERSION = 46
+local HELPER_VERSION = 47
 -- Rows 1-5 of the Races tab, in DmorphHelper_GetLook's order.
 local OWN_LOOK_NPC = { "npcSkin", "npcFace", "npcHairStyle", "npcHairColour" }
 
@@ -5561,6 +5561,8 @@ function commands.dmorph(args)
 		return M.ChainsCommand(strlower(args[2] or ""))
 	elseif action == "shake" then
 		return M.ShakeCommand(args)
+	elseif action == "layer" then
+		return M.LayerCommand(args)
 	elseif action == "itemcheck" then
 		local what = strlower(args[2] or "")
 		if what == "off" then
@@ -6527,6 +6529,109 @@ function M.ShakeCommand(args)
 			.. ((DmorphOctoAccount and DmorphOctoAccount.shakesOff) and " - now OFF" or ""))
 	end
 	local ok, message = M.Shake(what, tonumber(args[3] or ""), tonumber(args[4] or ""))
+	return M.MotionSay(message)
+end
+end
+
+-- Animation layers (DmorphHelper 47), after MoP's AnimKit: one part of a body plays another animation while the rest
+-- keeps its own (wave while running, a talking jaw, a fist). The model's OWN animations only: a part moves as far as
+-- one of its sequences moves it (stock faces have only the jaw). Only your screen; any unit, you included.
+do
+-- name, MoP AnimKitBoneSet ID, what it is
+M.LAYER_PARTS = {
+	{ "upper", 1, "upper body" }, { "rshoulder", 2, "right shoulder" }, { "lshoulder", 3, "left shoulder" },
+	{ "head", 4, "head" }, { "rarm", 5, "right arm" }, { "larm", 6, "left arm" }, { "rhand", 7, "right hand" },
+	{ "lhand", 8, "left hand" }, { "jaw", 9, "jaw" },
+}
+-- name, animation ID, part, loop
+M.LAYER_MOVES = {
+	{ "wave", 67, "upper" }, { "salute", 113, "upper" }, { "point", 84, "upper" }, { "cheer", 68, "upper" },
+	{ "talk", 60, "upper" }, { "ask", 65, "upper" }, { "exclaim", 64, "upper" }, { "laugh", 70, "upper" },
+	{ "roar", 74, "upper" }, { "flex", 82, "upper" }, { "applaud", 80, "upper" }, { "shout", 81, "upper" },
+	{ "rude", 73, "upper" }, { "kiss", 76, "upper" }, { "bow", 66, "upper" }, { "drink", 61, "upper" },
+	{ "chatter", 60, "jaw", true }, { "fist", 15, "rhand", true }, { "fists", 15, "upper", true },
+	{ "cast", 32, "upper" }, { "pray", 75, "upper" },
+}
+function M.CanLayer()
+	return type(DmorphHelper_AnimLayer) == "function"
+end
+function M.LayerFind(list, what)
+	for _, v in ipairs(list) do
+		if v[1] == what then
+			return v
+		end
+	end
+end
+-- Play a layer: move name or animation ID, part name (or the move's), loop, speed, unit (default you). -> ok, message
+function M.PlayLayer(what, part, loop, speed, unit)
+	if not M.CanLayer() then
+		return false, "Animation layers need DmorphHelper v47. " .. INSTALL_HELPER
+	end
+	local move = M.LayerFind(M.LAYER_MOVES, what)
+	local anim = move and move[2] or tonumber(what or "")
+	if not anim then
+		return false, "No move called \"" .. tostring(what) .. "\" (/dmorph layer list)."
+	end
+	local p = M.LayerFind(M.LAYER_PARTS, part or (move and move[3]) or "upper")
+	if not p then
+		return false, "No part called \"" .. tostring(part) .. "\" (/dmorph layer list)."
+	end
+	unit = unit or "player"
+	if unit ~= "player" and not UnitExists(unit) then
+		return false, "No " .. unit .. "."
+	end
+	local isLoop = loop or (move and move[4])
+	local ok, n = pcall(DmorphHelper_AnimLayer, unit, anim, p[2], speed or 1, isLoop and 1 or 0)
+	if not ok then
+		return false, "Layer didn't play: " .. tostring(n)
+	end
+	if n == 0 then
+		return false, "That model has no " .. (move and move[1] or ("animation " .. anim)) .. " for its " .. p[3] .. "."
+	end
+	return true, "Layer: " .. (move and move[1] or ("animation " .. anim)) .. " on the " .. p[3]
+		.. (isLoop and " (looping, /dmorph layer off)" or "") .. "."
+end
+function M.StopLayers(unit)
+	if not M.CanLayer() then
+		return false, "Animation layers need DmorphHelper v47. " .. INSTALL_HELPER
+	end
+	local ok, n = pcall(DmorphHelper_AnimLayer, unit or "player")
+	return ok, ok and ("Layers off: " .. (n or 0) .. ".") or ("Couldn't: " .. tostring(n))
+end
+M.LAYER_UNITS = { player = true, target = true, mouseover = true, focus = true, pet = true }
+-- /dmorph layer <move|animID> [part] [loop] [speed] [target|mouseover] | off [unit] | list
+function M.LayerCommand(args)
+	local what = strlower(args[2] or "")
+	if what == "" or what == "list" then
+		local moves, parts = "", ""
+		for _, v in ipairs(M.LAYER_MOVES) do
+			moves = moves .. (moves == "" and "" or ", ") .. v[1]
+		end
+		for _, v in ipairs(M.LAYER_PARTS) do
+			parts = parts .. (parts == "" and "" or ", ") .. v[1]
+		end
+		M.MotionSay("DMorph layer moves: " .. moves .. ". Or an animation ID.")
+		M.MotionSay("Parts: " .. parts .. ".")
+		return M.MotionSay("/dmorph layer <move|ID> [part] [loop] [speed] [target] | off [target]")
+	end
+	local part, loop, speed, unit
+	for i = 3, table.getn(args) do
+		local a = strlower(args[i])
+		if a == "loop" then
+			loop = true
+		elseif M.LAYER_UNITS[a] then
+			unit = a
+		elseif tonumber(a) then
+			speed = tonumber(a)
+		else
+			part = a
+		end
+	end
+	if what == "off" or what == "stop" then
+		local _, message = M.StopLayers(unit or part)
+		return M.MotionSay(message)
+	end
+	local _, message = M.PlayLayer(what, part, loop, speed, unit)
 	return M.MotionSay(message)
 end
 end

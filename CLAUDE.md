@@ -338,3 +338,15 @@ below and Read history.md at that line (offset) instead of guessing. Line number
   `while ... do ... end`, `a, b = x, y`, math.pow/exp/log/ceil/rad/deg/random/pi/huge, asin/acos; math.sin/cos/tan/atan/asin/acos are
   RADIANS (plain Lua), the globals sin/cos/... degrees (WoW). Backward jumps are bounded by MV_STEP_BUDGET (50000 ops per run).
 - 4 MoP scripts are broken in Blizzard's own data (2918, 2950, 3153, 3234) and stay out; test_motions.c: "536 of 536 scripts compile".
+
+## Animation layers (DmorphHelper v47, 17 Dec 2026, untested in game)
+- User: "build the camera shakes and AnimKit stuff next". MoP's AnimKit plays an animation on a BONE SET while the body keeps
+  its own. `helper/AnimLayer.h` (pure C, `helper/test_layer.c` checks it with gcc) evaluates the 1.12 M2's own sequence
+  for a set (key bone + everything under it; MoP AnimKitBoneSet 1-9 -> key bones 4,3,2,6,1,0,8,13,7) and overwrites those
+  matrices in the v45 bone-loop hook (0x715966), before particles/attachments, so held weapons follow. Unit model = unit+0xD8.
+- `DmorphHelper_AnimLayer(unit, anim, part[, speed, loop])` -> 1/0 (model lacks it); `(unit)` clears; `()` -> count, frames,
+  patch in. 150 ms fade in/out (matrix blend), one layer per unit + part, 12 at most, kept per GUID.
+- Lua: `M.LAYER_PARTS`, `M.LAYER_MOVES` (wave, salute, point, chatter = Talk looping on the jaw, fist...), `M.PlayLayer`,
+  `/dmorph layer <move|ID> [part] [loop] [speed] [target] | off | list`. Only your screen (no Share message yet).
+- Limits (user asked about faces and fingers): only motions the model's own sequences have. Stock faces = jaw only;
+  fingers only as another animation poses them (HandsClosed fist, Point). New poses would need new keyframes in models.

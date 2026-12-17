@@ -85,7 +85,7 @@
 #define GAME_FASTCALL __attribute__((fastcall))
 #define GAME_THISCALL __attribute__((thiscall))
 
-#define HELPER_VERSION 46
+#define HELPER_VERSION 47
 static int GAME_FASTCALL Script_SetGlowShader(void *L); // shader glows, near the skin hooks
 static int GAME_FASTCALL Script_GlowShaders(void *L);
 
@@ -3058,6 +3058,7 @@ static void GrowWorldLineCells(void) {
 }
 
 static void PatchChainBones(void); // v45, with the chain code
+static int GAME_FASTCALL Script_AnimLayer(void *L); // v46, with the chain code
 static void GAME_FASTCALL LoadScriptFunctions_h(void) {
     LoadScriptFunctions_o();
     GrowWorldLineCells();
@@ -3123,6 +3124,7 @@ static void GAME_FASTCALL LoadScriptFunctions_h(void) {
     RegisterFunction("DmorphHelper_ClearMissileMotions", (uintptr_t)&Script_ClearMissileMotions);
     RegisterFunction("DmorphHelper_MissileMotions", (uintptr_t)&Script_MissileMotions);
     RegisterFunction("DmorphHelper_CameraShake", (uintptr_t)&Script_CameraShake);
+    RegisterFunction("DmorphHelper_AnimLayer", (uintptr_t)&Script_AnimLayer);
     RegisterFunction("DmorphHelper_GetRiderPose", (uintptr_t)&Script_GetRiderPose);
     RegisterFunction("DmorphHelper_SetGlowShader", (uintptr_t)&Script_SetGlowShader);
     RegisterFunction("DmorphHelper_GlowShaders", (uintptr_t)&Script_GlowShaders);
@@ -4027,12 +4029,184 @@ static int GAME_FASTCALL Script_ChainPhysics(void *L) {
 // become call ChainBonesStub + nop: the chain moves the bones, then everything after uses the moved ones. The
 // after-return hooks still run ChainAfter, which sees its own write and does nothing.
 #define CHAIN_BONES_DONE_AT 0x715966
+
+// v46 animation layers (user 17 Dec: "build the camera shakes and AnimKit stuff next"). MoP's AnimKit plays a second
+// animation on a bone set while the body keeps its own; AnimLayer.h evaluates the 1.12 M2's sequence for that set and
+// overwrites its matrices here, at the end of the game's bone loop, so weapons, particles and attachments follow.
+// Layers are kept per unit GUID (any unit, you too); each unit's model is unit+0xD8 (0x5FE2F0 uses it the same way),
+// looked up again every 100 ms, so a rebuilt model is found and a gone one simply matches nothing.
+#include "AnimLayer.h"
+#define LAYER_MAX 12
+#define LAYER_FADE_MS 150.0f
+#define UNIT_MODEL 0xD8
+typedef struct {
+    uint32_t guid[2];
+    uint32_t anim, part, loop;
+    float speed;
+    DWORD started;
+    void *model;           // the unit's model at the last look-up
+    const uint8_t *data;   // the M2 the set below was made from
+    int seq, n;
+    uint32_t start, end;
+    uint16_t set[AL_MAX_BONES];
+} AnimLayerState;
+static AnimLayerState g_layers[LAYER_MAX];
+static int g_layerCount = 0;
+static uint32_t g_layerFrames = 0;
+static DWORD g_layerLookup = 0;
+// AnimKitBoneSet 1-9 (MoP) -> 1.12 key bone: Upper Body, Right/Left Shoulder, Head, Right/Left Arm, Right/Left Hand, Jaw
+static const int LAYER_KEY_BONE[10] = { -1, 4, 3, 2, 6, 1, 0, 8, 13, 7 };
+static void *LayerModelOf(const uint32_t *guid) {
+    void *unit = ObjectPtr(TYPEMASK_UNIT, NULL, ((uint64_t)guid[1] << 32) | guid[0], 0);
+    if (!unit || IsBadReadPtr((char *)unit + UNIT_MODEL, 4)) {
+        return NULL;
+    }
+    return *(void **)((char *)unit + UNIT_MODEL);
+}
+static void LayerRemove(int i) {
+    g_layers[i] = g_layers[--g_layerCount];
+}
+// Sets up the bone list for the model's current M2. -> 1, or 0 when the model can't play it (no such animation or part).
+static int LayerPrepare(AnimLayerState *ly, void *model, const uint8_t *data) {
+    ly->data = data;
+    ly->n = 0;
+    uint32_t nb = *(const uint32_t *)(data + 0x34);
+    const uint8_t *bones = M2Array(data, 0x38);
+    if (!bones || nb == 0 || nb > AL_MAX_BONES || IsBadReadPtr(bones, nb * AL_BONE_SIZE)) {
+        return 0;
+    }
+    float *mats = *(float **)((char *)model + 0x94);
+    if (!mats || IsBadReadPtr(mats, nb * 64)) {
+        return 0;
+    }
+    ly->seq = AL_FindSequence(data, ly->anim, &ly->start, &ly->end);
+    int root = AL_KeyBone(data, LAYER_KEY_BONE[ly->part]);
+    if (ly->seq < 0 || root < 0) {
+        return 0;
+    }
+    ly->n = AL_BoneSet(data, root, ly->set, AL_MAX_BONES);
+    return ly->n > 0;
+}
+static void AnimLayerAfter(void *model, const uint8_t *data) {
+    if (g_layerCount == 0) {
+        return;
+    }
+    DWORD now = GetTickCount();
+    if (now - g_layerLookup > 100) {
+        g_layerLookup = now;
+        for (int i = 0; i < g_layerCount; i++) {
+            g_layers[i].model = LayerModelOf(g_layers[i].guid);
+        }
+    }
+    for (int i = 0; i < g_layerCount; i++) {
+        AnimLayerState *ly = &g_layers[i];
+        if (ly->model != model) {
+            continue;
+        }
+        if (ly->data != data && !LayerPrepare(ly, model, data)) {
+            continue; // this model can't play it (a morph without the animation): kept for when it can
+        }
+        float real = (float)(now - ly->started);
+        float ms = real * ly->speed;
+        uint32_t len = ly->end > ly->start ? ly->end - ly->start : 1;
+        float weight = real < LAYER_FADE_MS ? real / LAYER_FADE_MS : 1.0f;
+        uint32_t at;
+        if (ly->loop) {
+            at = (uint32_t)ms % len;
+        } else if (ms >= (float)len) {
+            float out = (ms - (float)len) / ly->speed;
+            if (out >= LAYER_FADE_MS) {
+                LayerRemove(i--);
+                continue;
+            }
+            weight *= 1.0f - out / LAYER_FADE_MS;
+            at = len - 1;
+        } else {
+            at = (uint32_t)ms;
+        }
+        AL_Apply(data, *(float **)((char *)model + 0x94), ly->set, ly->n, ly->seq, ly->start, at, weight);
+        g_layerFrames++;
+    }
+}
+
 __attribute__((used)) static void ChainBonesDone(void *model) __asm__("DmorphHelper_ChainBonesDone");
 static void ChainBonesDone(void *model) {
     const uint8_t *data = M2Data(model);
     if (data) {
+        AnimLayerAfter(model, data);
         ChainAfter(model, data);
     }
+}
+
+// DmorphHelper_AnimLayer(unit or GUID, animationID, part 1-9 [, speed 0.1-5 [, loop 0|1]]) -> 1 playing, 0 when the
+//   unit's model can't (no such animation or part); parts are MoP's AnimKitBoneSet: 1 upper body, 2 right shoulder,
+//   3 left shoulder, 4 head, 5 right arm, 6 left arm, 7 right hand, 8 left hand, 9 jaw. One layer per unit and part.
+// DmorphHelper_AnimLayer(unit) -> layers taken off that unit. DmorphHelper_AnimLayer() -> layers playing, frames drawn,
+//   1 when the bone-loop patch is in (else layers are drawn after the game placed particles and attachments).
+#define ANIM_LAYER_USAGE "Usage: DmorphHelper_AnimLayer(unit, animationID, part 1-9[, speed 0.1-5[, loop 0|1]])"
+static int GAME_FASTCALL Script_AnimLayer(void *L) {
+    if (!LuaIsString(L, 1)) {
+        LuaPushNumber(L, g_layerCount);
+        LuaPushNumber(L, g_layerFrames);
+        LuaPushNumber(L, g_chainMidPatched);
+        return 3;
+    }
+    const char *s = LuaToString(L, 1);
+    uint32_t guid[2];
+    if (!ParseGuid(s, guid)) {
+        uint64_t g = GetGUIDFromName(s);
+        guid[0] = (uint32_t)g;
+        guid[1] = (uint32_t)(g >> 32);
+    }
+    if (!guid[0] && !guid[1]) {
+        LuaError(L, "Unit not found.");
+        return 0;
+    }
+    if (!LuaIsNumber(L, 2)) {
+        int removed = 0;
+        for (int i = 0; i < g_layerCount; i++) {
+            if (g_layers[i].guid[0] == guid[0] && g_layers[i].guid[1] == guid[1]) {
+                LayerRemove(i--);
+                removed++;
+            }
+        }
+        LuaPushNumber(L, removed);
+        return 1;
+    }
+    AnimLayerState ly;
+    memset(&ly, 0, sizeof ly);
+    memcpy(ly.guid, guid, sizeof ly.guid);
+    ly.anim = NumberArg(L, 2, 0, 505, ANIM_LAYER_USAGE);
+    ly.part = NumberArg(L, 3, 1, 9, ANIM_LAYER_USAGE);
+    ly.speed = 1.0f;
+    if (LuaIsNumber(L, 4)) {
+        double v = LuaToNumber(L, 4);
+        ly.speed = (float)(v < 0.1 ? 0.1 : v > 5 ? 5 : v);
+    }
+    ly.loop = LuaIsNumber(L, 5) && LuaToNumber(L, 5) != 0;
+    ly.started = GetTickCount();
+    ly.model = LayerModelOf(guid);
+    const uint8_t *data = ly.model ? M2Data(ly.model) : NULL;
+    if (data && !LayerPrepare(&ly, ly.model, data)) {
+        LuaPushNumber(L, 0);
+        return 1;
+    }
+    int slot = g_layerCount;
+    for (int i = 0; i < g_layerCount; i++) {
+        if (g_layers[i].guid[0] == guid[0] && g_layers[i].guid[1] == guid[1] && g_layers[i].part == ly.part) {
+            slot = i;
+        }
+    }
+    if (slot == LAYER_MAX) {
+        LayerRemove(0); // the oldest goes
+        slot = g_layerCount;
+    }
+    g_layers[slot] = ly;
+    if (slot == g_layerCount) {
+        g_layerCount++;
+    }
+    LuaPushNumber(L, 1);
+    return 1;
 }
 __attribute__((naked)) static void ChainBonesStub(void) {
     __asm__ volatile(
@@ -4060,6 +4234,9 @@ static void SkinAfter(void *model) {
     const uint8_t *data = M2Data(model);
     if (data) {
         GlowMarkAfter(model, data);
+        if (!g_chainMidPatched) {
+            AnimLayerAfter(model, data); // no bone-loop patch: at least the body moves
+        }
         ChainAfter(model, data);
     }
     if (!data || !IsSkinPiece(data)) {

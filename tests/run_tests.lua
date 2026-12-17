@@ -2189,7 +2189,7 @@ local function installHelper(look)
 		return type(v) == "number" and v >= 0 and v <= max and v == math.floor(v)
 	end
 	function DmorphHelper_Version()
-		return 46
+		return 47
 	end
 	-- v35: a model on another player (game.unitDisplay[guid])
 	game.unitDisplay = {}
@@ -2501,16 +2501,16 @@ DmorphOctoDB, DmorphOctoAccount = nil, nil
 loadWithHelper()
 Mock.Tick(1.1)
 slash("dmorph status")
-check(contains(allChat(), "DmorphHelper v46 is loaded"), "status shows the helper's version")
+check(contains(allChat(), "DmorphHelper v47 is loaded"), "status shows the helper's version")
 slash("dmorph check")
 check(contains(allChat(), "DmorphHelper: |cff33ff99OK"), "the check says the helper runs")
-check(contains(allChat(), "Running v46 (this DMorph comes with v46)"), "and which version runs")
+check(contains(allChat(), "Running v47 (this DMorph comes with v47)"), "and which version runs")
 local openedForSetup = not (DmorphOctoFrame and DmorphOctoFrame:IsVisible())
 if openedForSetup then
 	slash("")
 end
 Mock.Click(DmorphOctoSetupButton)
-check(contains(DmorphOctoSetupButton.text, "Helper v46") and contains(DmorphOctoSetupText2.text, "Running v46"),
+check(contains(DmorphOctoSetupButton.text, "Helper v47") and contains(DmorphOctoSetupText2.text, "Running v47"),
 	"the Setup button and panel show the helper version")
 Mock.Click(DmorphOctoSetupClose)
 local currentVersion = DmorphHelper_Version
@@ -2552,6 +2552,47 @@ do
 	check(game.chainsOn == 1 and not DmorphOctoAccount.chainsOff and contains(lastChat(), "weapon chains: on"),
 		"/dmorph chains on")
 	DmorphHelper_ChainPhysics = saved
+end
+
+-- Animation layers (DmorphHelper v47): a move on one part of the body.
+do
+	local saved = DmorphHelper_AnimLayer
+	DmorphHelper_AnimLayer = nil
+	slash("dmorph layer wave")
+	check(contains(lastChat(), "need DmorphHelper v47"), "/dmorph layer without the helper says what it needs")
+	local calls = {}
+	DmorphHelper_AnimLayer = function(unit, anim, part, speed, loop)
+		table.insert(calls, { unit, anim, part, speed, loop })
+		if anim == nil then
+			return 2
+		end
+		return anim == 999 and 0 or 1
+	end
+	slash("dmorph layer wave")
+	local c = calls[1]
+	check(c and c[1] == "player" and c[2] == 67 and c[3] == 1 and c[4] == 1 and c[5] == 0
+		and contains(lastChat(), "wave on the upper body"), "/dmorph layer wave: Wave on your upper body, once")
+	slash("dmorph layer chatter")
+	c = calls[2]
+	check(c and c[2] == 60 and c[3] == 9 and c[5] == 1 and contains(lastChat(), "looping"), "chatter loops Talk on the jaw")
+	slash("dmorph layer 84 rarm loop 2")
+	c = calls[3]
+	check(c and c[2] == 84 and c[3] == 5 and c[4] == 2 and c[5] == 1, "an animation ID with a part, loop and speed")
+	slash("dmorph layer 999 head")
+	check(contains(lastChat(), "has no animation 999 for its head"), "a model without that animation says so")
+	slash("dmorph layer wave elbow")
+	check(contains(lastChat(), "No part called"), "an unknown part says so")
+	slash("dmorph layer moonwalk")
+	check(contains(lastChat(), "No move called"), "an unknown move says so")
+	local before = table.getn(calls)
+	slash("dmorph layer wave target")
+	check(table.getn(calls) == before and contains(lastChat(), "No target"), "no target: nothing is sent")
+	slash("dmorph layer off")
+	c = calls[table.getn(calls)]
+	check(c[1] == "player" and c[2] == nil and contains(lastChat(), "Layers off: 2"), "/dmorph layer off takes yours off")
+	slash("dmorph layer list")
+	check(contains(allChat(), "wave, salute") and contains(allChat(), "upper, rshoulder"), "/dmorph layer list")
+	DmorphHelper_AnimLayer = saved
 end
 
 -- Camera shakes (DmorphHelper v45): names or MoP set IDs, strength/length, on/off kept per account.
@@ -5200,7 +5241,7 @@ end)()
 	Mock.units.target = { name = "Ragnaros", guid = boss, npc = true, enemy = true, display = 11121 }
 	local ok, message = TM.SetByText("856")
 	check(not ok and strfind(message, "v39", 1, true), "an older helper: says target morphs need v39")
-	DmorphHelper_Version = function() return 46 end
+	DmorphHelper_Version = function() return 47 end
 	ok = TM.SetByText("856")
 	check(ok and held[boss] == 856, "a boss (enemy NPC) gets the model you typed, by display ID")
 	local name = DmorphOcto.GetDisplayName(856)
