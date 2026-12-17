@@ -3768,6 +3768,19 @@ for i = 2, sc.count do
 	end
 end
 check(setsSorted, "the sets stay sorted by name")
+do
+	-- Expansion sets have no names in the client: a Chinese search uses Data/SetNamesZh.lua (MarcoH, 17 Dec).
+	local real = DmorphOcto.SetLocalNames()
+	check(real and real["astral gladiator's plate armor"] and real["arcanist regalia"],
+		"Retail's Chinese set names are read from Data/SetNamesZh.lua")
+	DmorphOcto.setLocalNames = { ["ported plate set"] = "\230\152\159\231\149\140\230\157\191\231\148\178" }
+	local found, c = DmorphOcto.FilterCatalog(sc, "\230\152\159\231\149\140")
+	check(c == 2 and sc.kind[found[1]] == DmorphOcto.KIND_PORTED and sc.kind[found[2]] == DmorphOcto.KIND_PORTED,
+		"a Chinese search finds a ported set and its looks by the set's Chinese name")
+	local _, z = DmorphOcto.FilterCatalog(sc, "\233\190\153\233\190\153")
+	check(z == 0, "and a Chinese word in no name finds no ported set")
+	DmorphOcto.setLocalNames = real
+end
 -- The game answers a ported item with its template's record (name included):
 -- set tooltips and messages use the ported name.
 Mock.serverItems[901001] = { "Hooded Cowl", 1, "INVTYPE_HEAD" }

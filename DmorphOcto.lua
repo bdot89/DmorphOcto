@@ -1186,9 +1186,35 @@ end
 -- names (GetItemInfo, cached items only): items by their name, sets by any piece's (MarcoH, 17 Dec: his Bloodfang
 -- pieces show in Chinese, but the Sets search only knew the English names).
 M.localNames = {}
+-- Ported (Retail) sets have no names in the client, so their Chinese names come from Data/SetNamesZh.lua
+-- (MarcoH, 17 Dec: Chinese search found the level 60 sets but none from the expansions).
+function M.SetLocalNames()
+	if not M.setLocalNames then
+		local names = {}
+		local all = DmorphOcto_SetNamesLocal or {}
+		local mine = all[GetLocale and GetLocale() or ""]
+		for code, text in pairs(all) do
+			if not mine or text == mine then
+				for english, name in string.gfind(text, "([^\t\r\n]+)\t([^\t\r\n]+)") do
+					names[english] = names[english] or strlower(name)
+				end
+			end
+		end
+		M.setLocalNames = names
+		DmorphOcto_SetNamesLocal = nil
+	end
+	return M.setLocalNames
+end
+
 function M.LocalNameAt(catalog, i, query)
 	local ids
 	if catalog.pieces then
+		local english = string.gsub(catalog.lower[i], " %(.-%)$", "")
+		local name = M.SetLocalNames()[english]
+		local at = name and strfind(name, query, 1, true)
+		if at then
+			return at
+		end
 		ids = catalog.pieces[i]
 	elseif catalog.itemIDs then
 		ids = { catalog.ids[i] }

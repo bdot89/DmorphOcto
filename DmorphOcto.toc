@@ -31,6 +31,7 @@ Data\ModelFrames.lua
 Data\PortedFrames.lua
 Data\Ported.lua
 Data\PortedRaces.lua
+Data\SetNamesZh.lua
 Locale_deDE.lua
 Locale_frFR.lua
 Locale_esES.lua
