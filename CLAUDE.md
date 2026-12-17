@@ -326,3 +326,6 @@ below and Read history.md at that line (offset) instead of guessing. Line number
 - `DmorphHelper_CameraShake(set [, strength, length])`, `()` -> sets, played; `("info", i)`; `("on"|"off")` (also stops impact thuds).
 - Stacey's Rum: set 131 x2 from where it lands (MISSILE_IMPACTS.shake). Lua: `M.SHAKES` names (DMorph's, MoP has none),
   `M.Shake(name|id, strength, length)`, `/dmorph shake [name|ID [s [l]] | list | on | off]`, DmorphOctoAccount.shakesOff.
+- Glow follows the swing (v45, user 17 Dec: "the glow does not move with the weapon"): 0x714260 places particles, ribbons and
+  attachments from the bones in the SAME call, so the chain now runs at the bone loop's end, 0x715966 (call ChainBonesStub;
+  6 stock bytes checked). DmorphHelper_ChainPhysics()'s 11th value = 1 when that patch is in.

@@ -3057,6 +3057,7 @@ static void GrowWorldLineCells(void) {
     }
 }
 
+static void PatchChainBones(void); // v45, with the chain code
 static void GAME_FASTCALL LoadScriptFunctions_h(void) {
     LoadScriptFunctions_o();
     GrowWorldLineCells();
@@ -3064,6 +3065,7 @@ static void GAME_FASTCALL LoadScriptFunctions_h(void) {
     PatchShotVisual();
     PatchMissileImpact();
     PatchMissileMotions();
+    PatchChainBones();
     RegisterFunction("DmorphHelper_Version", (uintptr_t)&Script_Version);
     RegisterFunction("DmorphHelper_GetItemEnchants", (uintptr_t)&Script_GetItemEnchants);
     RegisterFunction("DmorphHelper_SetItemEnchants", (uintptr_t)&Script_SetItemEnchants);
@@ -3707,7 +3709,7 @@ typedef struct {
     Chain c[CHAIN_MAX];
 } ChainState;
 static ChainState g_chainStates[CHAIN_SLOTS];
-static uint32_t g_chainModels = 0, g_chainSteps = 0, g_chainOff = 0;
+static uint32_t g_chainModels = 0, g_chainSteps = 0, g_chainOff = 0, g_chainMidPatched = 0;
 static int g_chainRowVec = -1; // matrices: translation in [12..14] (1) or [3,7,11] (0); -1 until seen
 static float g_chainLastG[3], g_chainLastT[3];
 static const char *ChainName(const uint8_t *data) {
@@ -4015,7 +4017,44 @@ static int GAME_FASTCALL Script_ChainPhysics(void *L) {
     for (int i = 0; i < 3; i++) {
         LuaPushNumber(L, g_chainLastT[i]);
     }
-    return 10;
+    LuaPushNumber(L, g_chainMidPatched);
+    return 11;
+}
+// v45 (user 17 Dec: "the glow does not move with the weapon"): 0x714260 computes a model's bones and, in the SAME
+// call, places its particle emitters, ribbons and attached models from them. Moving the chain after it returned left
+// the glow at the unswung spot. The bone loop ends at 0x715966 (both exits: the loop's jb and the no-bones jbe at
+// 0x714527); there ebx = the model, [ebp-0x14] = its M2 data. Those 6 bytes (mov ecx,[ebp-0x14]; mov eax,[ecx+0x54])
+// become call ChainBonesStub + nop: the chain moves the bones, then everything after uses the moved ones. The
+// after-return hooks still run ChainAfter, which sees its own write and does nothing.
+#define CHAIN_BONES_DONE_AT 0x715966
+__attribute__((used)) static void ChainBonesDone(void *model) __asm__("DmorphHelper_ChainBonesDone");
+static void ChainBonesDone(void *model) {
+    const uint8_t *data = M2Data(model);
+    if (data) {
+        ChainAfter(model, data);
+    }
+}
+__attribute__((naked)) static void ChainBonesStub(void) {
+    __asm__ volatile(
+        "pushal\n\t"
+        "pushfl\n\t"
+        "push %ebx\n\t"
+        "call DmorphHelper_ChainBonesDone\n\t"
+        "add $4, %esp\n\t"
+        "popfl\n\t"
+        "popal\n\t"
+        "mov -0x14(%ebp), %ecx\n\t"
+        "mov 0x54(%ecx), %eax\n\t"
+        "ret\n\t");
+}
+static void PatchChainBones(void) {
+    static BOOL tried = FALSE;
+    if (tried) {
+        return;
+    }
+    tried = TRUE;
+    static const uint8_t stock[6] = { 0x8B, 0x4D, 0xEC, 0x8B, 0x41, 0x54 };
+    g_chainMidPatched = WriteCall(CHAIN_BONES_DONE_AT, stock, sizeof stock, (void *)&ChainBonesStub) ? 1 : 0;
 }
 static void SkinAfter(void *model) {
     const uint8_t *data = M2Data(model);
