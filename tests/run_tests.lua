@@ -488,6 +488,18 @@ local sets = DmorphOcto.GetSetCatalog()
 result, count = DmorphOcto.FilterCatalog(sets, "battlegear of wrath")
 check(sets.count > 300 and count >= 1 and sets.names[result[1]] == "Battlegear of Wrath"
 	and sets.quality[result[1]] == 4, "every item set is listed, with its quality")
+do
+	-- A Chinese client: the game's names for the pieces are Chinese, the lists English (MarcoH, 17 Dec).
+	local wrath = result[1]
+	local piece = sets.pieces[wrath][1]
+	Mock.serverItems[piece] = { "\231\150\190\230\128\146\233\148\129\231\148\178", 4, "INVTYPE_CHEST" }
+	local found, c = DmorphOcto.FilterCatalog(sets, "\231\150\190\230\128\146")
+	check(c >= 1 and found[1] == wrath, "a Chinese search finds a set by its pieces' game names")
+	local none, z = DmorphOcto.FilterCatalog(sets, "\233\190\153\233\190\153")
+	check(z == 0, "a Chinese search with no matching piece finds nothing")
+	Mock.serverItems[piece] = nil
+	DmorphOcto.localNames[piece] = nil
+end
 local looks = DmorphOcto.GetLooks(4, 1)
 check(table.getn(looks) > 300 and table.getn(looks[1]) == 8, "Night Elf females have hundreds of NPC looks")
 local skins = DmorphOcto.GetLookValues(4, 1, 1)

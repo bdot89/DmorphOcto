@@ -765,6 +765,7 @@ function M.GetItemCatalog(slot)
 		for i = 1, catalog.count do
 			catalog.types[i] = M.GetItemType(catalog.ids[i])
 		end
+		catalog.itemIDs = true
 		items[slot] = catalog
 	end
 	return items[slot]
@@ -1181,14 +1182,48 @@ end
 -- Positions of the catalogue entries matching the text, plus how many there
 -- are: an exact ID first, then names starting with the text, then names
 -- containing it. byID lists them by ID instead; kind keeps only one item kind.
+-- Search text with non-English letters (a Chinese, Korean or Russian client) also matches the client's own item
+-- names (GetItemInfo, cached items only): items by their name, sets by any piece's (MarcoH, 17 Dec: his Bloodfang
+-- pieces show in Chinese, but the Sets search only knew the English names).
+M.localNames = {}
+function M.LocalNameAt(catalog, i, query)
+	local ids
+	if catalog.pieces then
+		ids = catalog.pieces[i]
+	elseif catalog.itemIDs then
+		ids = { catalog.ids[i] }
+	else
+		return nil
+	end
+	for k = 1, table.getn(ids) do
+		local id = ids[k]
+		local name = M.localNames[id]
+		if not name and id < 900000 then
+			name = GetItemInfo(id)
+			if name then
+				name = strlower(name)
+				M.localNames[id] = name
+			end
+		end
+		local at = name and strfind(name, query, 1, true)
+		if at then
+			return at
+		end
+	end
+end
+
 function M.FilterCatalog(catalog, text, filter, quality, byID, kind)
 	local query = strlower(Trim(text))
 	local result, n = {}, 0
 	local number = ParseID(query)
 	local later, m = {}, 0
+	local localized = strfind(query, "[\128-\255]") and true
 	for i = 1, catalog.count do
 		if Keep(catalog, i, filter, quality, kind) then
 			local at = query == "" or strfind(catalog.lower[i], query, 1, true)
+			if not at and localized then
+				at = M.LocalNameAt(catalog, i, query)
+			end
 			if query == "" or catalog.ids[i] == number or at == 1 then
 				n = n + 1
 				result[n] = i
