@@ -317,3 +317,12 @@ below and Read history.md at that line (offset) instead of guessing. Line number
   No "/" = v42 behaviour (110/70 deg, 1.6 /s); unknown "/" blocks are skipped.
 - Lua: `/dmorph chains [on|off]` (DmorphOctoAccount.chainsOff), applied at PLAYER_ENTERING_WORLD. Re-marked weapons:
   `_Packs\weaponfix\v6\add-weapons` (281 files) replace v5's; they still need packing into the weapons pack + upload (Dmorph#2).
+
+## Camera shakes (DmorphHelper v45, 17 Dec 2026, untested in game)
+- User: "build the camera shakes". 1.12 already shakes the camera (CameraShakes.dbc, 24 rows): camera = [0xB4B2BC]+0x65B8,
+  0x511C60 (thiscall camera; source*, type, direction, amplitude/36, frequency, duration, phase, coefficient; ret 0x20) queues one
+  on camera+0x25C and fades it by distance to the source (0x5116E0). MoP's 162 shakes / 61 sets (one per axis) live in
+  `helper/CameraShakes.h` (GENERATED: wowport `wotlkshakes <out.h>` with WOTLK_DATA = the MoP Data folder); no DBC change.
+- `DmorphHelper_CameraShake(set [, strength, length])`, `()` -> sets, played; `("info", i)`; `("on"|"off")` (also stops impact thuds).
+- Stacey's Rum: set 131 x2 from where it lands (MISSILE_IMPACTS.shake). Lua: `M.SHAKES` names (DMorph's, MoP has none),
+  `M.Shake(name|id, strength, length)`, `/dmorph shake [name|ID [s [l]] | list | on | off]`, DmorphOctoAccount.shakesOff.

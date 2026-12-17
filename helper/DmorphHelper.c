@@ -85,7 +85,7 @@
 #define GAME_FASTCALL __attribute__((fastcall))
 #define GAME_THISCALL __attribute__((thiscall))
 
-#define HELPER_VERSION 44
+#define HELPER_VERSION 45
 static int GAME_FASTCALL Script_SetGlowShader(void *L); // shader glows, near the skin hooks
 static int GAME_FASTCALL Script_GlowShaders(void *L);
 
@@ -2164,14 +2164,114 @@ static void PatchShotVisual(void) {
     static const uint8_t stock[] = { 0x8B, 0x40, 0x28, 0x85, 0xC0 };
     g_shotPatched = WriteCall(SHOT_VISUAL_AT, stock, sizeof stock, (void *)&ShotVisualStub);
 }
+// v45 Camera shakes (17 Dec 2026, user: "build the camera shakes"). 1.12 already shakes the camera for a few spells:
+// callers do `camera = 0x4818F0()` (the world frame [0xB4B2BC] +0x65B8) then 0x511D40 (thiscall camera; shake ID,
+// float *source; ret 8), which looks the ID up in CameraShakes.dbc (0xC0DFC8) and hands the row to 0x511C60
+// (thiscall camera; source, type, direction, amplitude / 36, frequency, duration, phase, coefficient; ret 0x20). That
+// queues it on the camera's list (+0x25C, source kept at entry +0x24); the camera fades it with the distance to the
+// source (0x5116E0). Here MoP 5.4.8's 162 shakes in 61 sets (one shake per axis; CameraShakes.h from wowport
+// wotlkshakes) go straight into 0x511C60, so the game's DBC is untouched.
+#include "CameraShakes.h"
+#define CAMERA_WORLD 0xB4B2BC
+#define CAMERA_SHAKE_ADD 0x511C60
+typedef void (GAME_THISCALL *ShakeAddFn)(void *camera, const float *source, int type, int direction, float amplitude,
+                                          float frequency, float duration, float phase, float coefficient);
+static uint32_t g_shakesPlayed = 0, g_shakesOff = 0;
+static void *ActiveCamera(void) {
+    void **world = (void **)CAMERA_WORLD;
+    if (IsBadReadPtr(world, 4) || !*world || IsBadReadPtr((char *)*world + 0x65B8, 4)) {
+        return NULL;
+    }
+    void *camera = *(void **)((char *)*world + 0x65B8);
+    return camera && !IsBadReadPtr(camera, 0x264) ? camera : NULL;
+}
+static const MopShakeSet *FindShakeSet(uint32_t id) {
+    for (int i = 0; i < MOP_SHAKE_SET_COUNT; i++) {
+        if (MOP_SHAKE_SETS[i].id == id) {
+            return &MOP_SHAKE_SETS[i];
+        }
+    }
+    return NULL;
+}
+static const MopShake *FindShake(uint32_t id) {
+    for (int i = 0; i < MOP_SHAKE_COUNT; i++) {
+        if (MOP_SHAKES[i].id == id) {
+            return &MOP_SHAKES[i];
+        }
+    }
+    return NULL;
+}
+// Plays shake set `id` (strength and length as factors), from `at` (NULL = the camera itself: full strength).
+static int PlayShakeSet(uint32_t id, float strength, float length, const float *at) {
+    const MopShakeSet *set = FindShakeSet(id);
+    void *camera = g_shakesOff ? NULL : ActiveCamera();
+    if (!set || !camera) {
+        return 0;
+    }
+    float source[3];
+    memcpy(source, at ? at : (const float *)((char *)camera + 0x8), sizeof source);
+    int played = 0;
+    for (int k = 0; k < 3; k++) {
+        const MopShake *s = set->s[k] ? FindShake(set->s[k]) : NULL;
+        if (!s) {
+            continue;
+        }
+        ((ShakeAddFn)CAMERA_SHAKE_ADD)(camera, source, s->type, s->dir, s->amp * strength / 36.0f, s->freq, s->dur * length,
+                                       s->phase, s->coef);
+        played++;
+    }
+    g_shakesPlayed += played ? 1 : 0;
+    return played;
+}
+// DmorphHelper_CameraShake(set [, strength 0-5 [, length 0.1-5]]) -> shakes started (0: no such set / no camera)
+// DmorphHelper_CameraShake()                                     -> sets known, sets played so far
+// DmorphHelper_CameraShake("info", i)                            -> set ID, biggest amplitude, longest duration (i = 1..count)
+// DmorphHelper_CameraShake("on" | "off")                         -> 1/0: all of DMorph's shakes (impacts too) on or off
+static int GAME_FASTCALL Script_CameraShake(void *L) {
+    if (!LuaIsNumber(L, 1) && LuaIsString(L, 1) && (LuaToString(L, 1)[0] == 'o')) {
+        g_shakesOff = LuaToString(L, 1)[1] != 'n';
+        LuaPushNumber(L, g_shakesOff ? 0 : 1);
+        return 1;
+    }
+    if (!LuaIsNumber(L, 1) && LuaIsString(L, 1)) {
+        uint32_t i = NumberArg(L, 2, 1, MOP_SHAKE_SET_COUNT, "Usage: DmorphHelper_CameraShake(\"info\", index)");
+        const MopShakeSet *set = &MOP_SHAKE_SETS[i - 1];
+        float amp = 0, dur = 0;
+        for (int k = 0; k < 3; k++) {
+            const MopShake *s = set->s[k] ? FindShake(set->s[k]) : NULL;
+            if (s) {
+                amp = s->amp > amp ? s->amp : amp;
+                dur = s->dur > dur ? s->dur : dur;
+            }
+        }
+        LuaPushNumber(L, set->id);
+        LuaPushNumber(L, amp);
+        LuaPushNumber(L, dur);
+        return 3;
+    }
+    if (!LuaIsNumber(L, 1)) {
+        LuaPushNumber(L, MOP_SHAKE_SET_COUNT);
+        LuaPushNumber(L, g_shakesPlayed);
+        return 2;
+    }
+    uint32_t id = NumberArg(L, 1, 1, 65535, "Usage: DmorphHelper_CameraShake(set [, strength [, length]])");
+    float strength = LuaIsNumber(L, 2) ? (float)LuaToNumber(L, 2) : 1.0f;
+    float length = LuaIsNumber(L, 3) ? (float)LuaToNumber(L, 3) : 1.0f;
+    strength = strength < 0 ? 0 : strength > 5 ? 5 : strength;
+    length = length < 0.1f ? 0.1f : length > 5 ? 5 : length;
+    LuaPushNumber(L, strength > 0 ? PlayShakeSet(id, strength, length, NULL) : 0);
+    return 1;
+}
+
 // v41 Missile impacts (16 Dec 2026, user: "no sound or splash still" for RagsRumBottle). When a missile lands,
 // 0x61E1xx (esi = the missile: +0 its model, +0x18 the spell ID) takes the SPELL's own visual (0x6EC1E0 at 0x61E240)
 // and hands it to 0x61D870, which plays its impact kit (+0x0C) on the target. The shooter's weapon visual (merged in
 // at the cast by 0x60D450) is never asked, so a weapon's impact never plays. Here, a missile whose model file is one
 // of ours gets that weapon's own SpellVisual row instead (its impact kit; the rest 0x61D870 doesn't read).
 #define MISSILE_IMPACT_AT 0x61E240
-static const struct { const char *file; uint32_t visual; } MISSILE_IMPACTS[] = {
-    { "staceysrum_missile", 990960 },   // RagsRumBottle: glass, rum splash, puddle, drips, bottle smash sound
+// v45: and a camera shake set (CameraShakes.h, strength x2) from where it lands: the game fades it with distance.
+static const struct { const char *file; uint32_t visual, shake; } MISSILE_IMPACTS[] = {
+    { "staceysrum_missile", 990960, 131 },   // RagsRumBottle: glass, rum splash, puddle, drips, bottle smash sound, a thud
 };
 static BOOL g_impactPatched = FALSE;
 __attribute__((used)) static void *MissileVisual(void *spell, void *missile) __asm__("DmorphHelper_MissileVisual");
@@ -2188,6 +2288,9 @@ __attribute__((used)) static void *MissileVisual(void *spell, void *missile) {
         for (const char *p = name; *p && p < name + 0x104 - n; p++) {
             if (_strnicmp(p, MISSILE_IMPACTS[i].file, n) == 0) {
                 uint32_t id = MISSILE_IMPACTS[i].visual;
+                if (MISSILE_IMPACTS[i].shake && !IsBadReadPtr((char *)missile + 0x2C, 12)) {
+                    PlayShakeSet(MISSILE_IMPACTS[i].shake, 2.0f, 1.0f, (const float *)((char *)missile + 0x2C));
+                }
                 return ShotVisualExists(id) ? (*(void ***)0xC0D738)[id] : visual;
             }
         }
@@ -3017,6 +3120,7 @@ static void GAME_FASTCALL LoadScriptFunctions_h(void) {
     RegisterFunction("DmorphHelper_GetMissileMotion", (uintptr_t)&Script_GetMissileMotion);
     RegisterFunction("DmorphHelper_ClearMissileMotions", (uintptr_t)&Script_ClearMissileMotions);
     RegisterFunction("DmorphHelper_MissileMotions", (uintptr_t)&Script_MissileMotions);
+    RegisterFunction("DmorphHelper_CameraShake", (uintptr_t)&Script_CameraShake);
     RegisterFunction("DmorphHelper_GetRiderPose", (uintptr_t)&Script_GetRiderPose);
     RegisterFunction("DmorphHelper_SetGlowShader", (uintptr_t)&Script_SetGlowShader);
     RegisterFunction("DmorphHelper_GlowShaders", (uintptr_t)&Script_GlowShaders);

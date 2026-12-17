@@ -2189,7 +2189,7 @@ local function installHelper(look)
 		return type(v) == "number" and v >= 0 and v <= max and v == math.floor(v)
 	end
 	function DmorphHelper_Version()
-		return 44
+		return 45
 	end
 	-- v35: a model on another player (game.unitDisplay[guid])
 	game.unitDisplay = {}
@@ -2501,16 +2501,16 @@ DmorphOctoDB, DmorphOctoAccount = nil, nil
 loadWithHelper()
 Mock.Tick(1.1)
 slash("dmorph status")
-check(contains(allChat(), "DmorphHelper v44 is loaded"), "status shows the helper's version")
+check(contains(allChat(), "DmorphHelper v45 is loaded"), "status shows the helper's version")
 slash("dmorph check")
 check(contains(allChat(), "DmorphHelper: |cff33ff99OK"), "the check says the helper runs")
-check(contains(allChat(), "Running v44 (this DMorph comes with v44)"), "and which version runs")
+check(contains(allChat(), "Running v45 (this DMorph comes with v45)"), "and which version runs")
 local openedForSetup = not (DmorphOctoFrame and DmorphOctoFrame:IsVisible())
 if openedForSetup then
 	slash("")
 end
 Mock.Click(DmorphOctoSetupButton)
-check(contains(DmorphOctoSetupButton.text, "Helper v44") and contains(DmorphOctoSetupText2.text, "Running v44"),
+check(contains(DmorphOctoSetupButton.text, "Helper v45") and contains(DmorphOctoSetupText2.text, "Running v45"),
 	"the Setup button and panel show the helper version")
 Mock.Click(DmorphOctoSetupClose)
 local currentVersion = DmorphHelper_Version
@@ -2552,6 +2552,49 @@ do
 	check(game.chainsOn == 1 and not DmorphOctoAccount.chainsOff and contains(lastChat(), "weapon chains: on"),
 		"/dmorph chains on")
 	DmorphHelper_ChainPhysics = saved
+end
+
+-- Camera shakes (DmorphHelper v45): names or MoP set IDs, strength/length, on/off kept per account.
+do
+	local M = DmorphOcto
+	local saved = DmorphHelper_CameraShake
+	DmorphHelper_CameraShake = nil
+	slash("dmorph shake quake")
+	check(contains(lastChat(), "need DmorphHelper v45"), "/dmorph shake without the helper says what it needs")
+	game.shakes, game.shakesOn = {}, 1
+	DmorphHelper_CameraShake = function(a, b, c)
+		if a == nil then
+			return 61, table.getn(game.shakes)
+		elseif a == "on" or a == "off" then
+			game.shakesOn = a == "on" and 1 or 0
+			return game.shakesOn
+		end
+		if a ~= 1 and a ~= 68 and a ~= 131 then
+			return 0
+		end
+		table.insert(game.shakes, { a, b, c })
+		return 3
+	end
+	slash("dmorph shake quake")
+	check(game.shakes[1] and game.shakes[1][1] == 1 and game.shakes[1][2] == 1 and contains(lastChat(), "Shake: quake."),
+		"/dmorph shake <name> plays its MoP set")
+	slash("dmorph shake 68 2 0.5")
+	check(game.shakes[2] and game.shakes[2][1] == 68 and game.shakes[2][2] == 2 and game.shakes[2][3] == 0.5
+		and contains(lastChat(), "Shake: slam."), "a set ID with strength and length works, and finds its name")
+	slash("dmorph shake 999")
+	check(contains(lastChat(), "didn't play"), "an unknown set says so")
+	slash("dmorph shake wobble")
+	check(contains(lastChat(), "No shake called"), "an unknown name says so")
+	slash("dmorph shake list")
+	check(contains(allChat(), "shiver, tap, bump") and contains(allChat(), "(61 sets)"), "/dmorph shake list names them")
+	slash("dmorph shake off")
+	check(game.shakesOn == 0 and DmorphOctoAccount.shakesOff, "/dmorph shake off reaches the helper (impacts too) and is kept")
+	local before = table.getn(game.shakes)
+	slash("dmorph shake bump")
+	check(table.getn(game.shakes) == before and contains(lastChat(), "are off"), "nothing shakes while off")
+	slash("dmorph shake on")
+	check(game.shakesOn == 1 and not DmorphOctoAccount.shakesOff, "/dmorph shake on")
+	DmorphHelper_CameraShake = saved
 end
 
 -- Missile motions (DmorphHelper v43).
@@ -5157,7 +5200,7 @@ end)()
 	Mock.units.target = { name = "Ragnaros", guid = boss, npc = true, enemy = true, display = 11121 }
 	local ok, message = TM.SetByText("856")
 	check(not ok and strfind(message, "v39", 1, true), "an older helper: says target morphs need v39")
-	DmorphHelper_Version = function() return 44 end
+	DmorphHelper_Version = function() return 45 end
 	ok = TM.SetByText("856")
 	check(ok and held[boss] == 856, "a boss (enemy NPC) gets the model you typed, by display ID")
 	local name = DmorphOcto.GetDisplayName(856)

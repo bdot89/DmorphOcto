@@ -2801,7 +2801,7 @@ M.MISSING_HELPER = MISSING_HELPER
 -- game folder (DMorph was updated, the DLL wasn't copied again) is flagged.
 -- 41 (16 Dec 2026): missile impacts from our own weapons (RagsRumBottle smash).
 -- 43 (17 Dec 2026): WotLK missile motions (DmorphHelper_SetMissileMotion; 42 is a parked, unreleased build).
-local HELPER_VERSION = 44
+local HELPER_VERSION = 45
 -- Rows 1-5 of the Races tab, in DmorphHelper_GetLook's order.
 local OWN_LOOK_NPC = { "npcSkin", "npcFace", "npcHairStyle", "npcHairColour" }
 
@@ -5558,6 +5558,8 @@ function commands.dmorph(args)
 		return M.MotionCommand(args)
 	elseif action == "chains" then
 		return M.ChainsCommand(strlower(args[2] or ""))
+	elseif action == "shake" then
+		return M.ShakeCommand(args)
 	elseif action == "itemcheck" then
 		local what = strlower(args[2] or "")
 		if what == "off" then
@@ -6451,7 +6453,81 @@ M.motionFrame:SetScript("OnEvent", function()
 	this:UnregisterEvent("PLAYER_ENTERING_WORLD")
 	M.ApplyMissileMotions()
 	M.SetChainPhysics(not (DmorphOctoAccount and DmorphOctoAccount.chainsOff))
+	M.SetShakes(not (DmorphOctoAccount and DmorphOctoAccount.shakesOff))
 end)
+end
+
+-- Camera shakes (DmorphHelper 45): MoP 5.4.8's 61 shake sets played through 1.12's own camera shake. Only your
+-- screen shakes. Names below are DMorph's (MoP's sets have none); any set ID works too. Stacey's Rum thuds where it
+-- lands (helper). DmorphOctoAccount.shakesOff turns every DMorph shake off (/dmorph shake off).
+do
+M.SHAKES = {
+	{ "shiver", 80, "a faint shiver" }, { "tap", 130, "a tiny tap" }, { "bump", 131, "a small bump" },
+	{ "hit", 3, "a quick hit" }, { "tremor", 81, "a short tremor" }, { "jolt", 138, "a hard jolt" },
+	{ "slam", 68, "a heavy slam" }, { "boom", 79, "an explosion" }, { "blast", 70, "a big blast" },
+	{ "buzz", 133, "a fast buzz" }, { "sway", 83, "a slow sway" }, { "rumble", 86, "a rumble" },
+	{ "quake", 1, "an earthquake (4 s)" }, { "bigquake", 26, "an earthquake (10 s)" }, { "titan", 125, "a giant's steps (8 s)" },
+	{ "seasick", 126, "rolling like a ship (20 s)" },
+}
+function M.CanShake()
+	return type(DmorphHelper_CameraShake) == "function"
+end
+function M.SetShakes(on)
+	if DmorphOctoAccount then
+		DmorphOctoAccount.shakesOff = (not on) or nil
+	end
+	if M.CanShake() then
+		pcall(DmorphHelper_CameraShake, on and "on" or "off")
+	end
+end
+-- name or set ID -> set ID, name
+function M.FindShake(what)
+	local id = tonumber(what)
+	for _, s in ipairs(M.SHAKES) do
+		if s[1] == what or s[2] == id then
+			return s[2], s[1]
+		end
+	end
+	return id
+end
+-- Shake the camera: name or set ID, strength and length factors (default 1). -> ok, message
+function M.Shake(what, strength, length)
+	if not M.CanShake() then
+		return false, "Camera shakes need DmorphHelper v45. " .. INSTALL_HELPER
+	end
+	if DmorphOctoAccount and DmorphOctoAccount.shakesOff then
+		return false, "Camera shakes are off (/dmorph shake on)."
+	end
+	local id, name = M.FindShake(what)
+	if not id then
+		return false, "No shake called \"" .. tostring(what) .. "\" (/dmorph shake list)."
+	end
+	local ok, n = pcall(DmorphHelper_CameraShake, id, strength or 1, length or 1)
+	if not ok or not n or n == 0 then
+		return false, "Shake " .. (name or id) .. " didn't play (no such set, or no camera yet)."
+	end
+	return true, "Shake: " .. (name or ("set " .. id)) .. "."
+end
+-- /dmorph shake [name|ID [strength [length]] | list | on | off]
+function M.ShakeCommand(args)
+	local what = strlower(args[2] or "")
+	if what == "on" or what == "off" then
+		M.SetShakes(what == "on")
+		return M.MotionSay("DMorph camera shakes " .. what .. ".")
+	end
+	if what == "list" or what == "" then
+		local names = ""
+		for _, s in ipairs(M.SHAKES) do
+			names = names .. (names == "" and "" or ", ") .. s[1]
+		end
+		M.MotionSay("DMorph camera shakes: " .. names .. ". Or a MoP set ID"
+			.. (M.CanShake() and (" (" .. DmorphHelper_CameraShake() .. " sets)") or "") .. ".")
+		return M.MotionSay("/dmorph shake <name|ID> [strength 0-5] [length 0.1-5] | on | off"
+			.. ((DmorphOctoAccount and DmorphOctoAccount.shakesOff) and " - now OFF" or ""))
+	end
+	local ok, message = M.Shake(what, tonumber(args[3] or ""), tonumber(args[4] or ""))
+	return M.MotionSay(message)
+end
 end
 
 -- Weapon chain physics (DmorphHelper 44): flails, chains and dangling pieces on ported weapons swing live, each
