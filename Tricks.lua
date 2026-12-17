@@ -158,6 +158,10 @@ end
 local WOBBLE = { 1, 1.25, 1.5, 1.7, 1.5, 1.25, 1, 0.8, 0.6, 0.5, 0.6, 0.8 }
 local WEATHER_SHOW = { { 1, 1 }, { 2, 1 }, { 3, 1 }, { 2, 0.5 }, { 1, 0.6 } }
 
+-- Warglaive throw: Ported.lua's shot 70080 "Hungering Glaive" (7fx_demonhunter_warglaivesofthedeceiver_missile),
+-- WotLK SpellMissileMotion 35 "Glaive" out and back.
+T.GLAIVE_SHOT, T.GLAIVE_MODEL, T.GLAIVE_MOTION = 70080, "warglaivesofthedeceiver_missile", 35
+
 -- Each trick: key, name, icon, what it does, kind "spin" (lands on its last pick) or "show"
 -- (fixed beats, then finish puts things back). step(s) does one beat and returns what shows.
 T.LIST = {
@@ -272,6 +276,38 @@ T.LIST = {
 			end
 			M.SetDisplay(display)
 			return UnitName("target") or "your target"
+		end },
+	-- (helper v43, 17 Dec 2026, untested in game) Illidan's glaive throw: your shots become a warglaive (the pack's Hungering Glaive, else the
+	-- game's boomerang) flying WotLK's "Glaive" motion (spinning, curving out to the side) and coming back to you.
+	-- Undo puts your own shot back; the motion stays on that missile model (/dmorph motion <model> off).
+	{ key = "glaive", name = "Warglaive throw", icon = "Interface\\Icons\\INV_ThrowingAxe_01", kind = "now", helper = true,
+		info = "Your ranged shots fly as a spinning warglaive that curves out and comes back to you, like Illidan's.",
+		check = function()
+			if not (M.CanSetMissileMotion and M.CanSetMissileMotion()) then
+				return false, "This trick needs DmorphHelper v43: close the game and run \"Install DmorphHelper.bat\"."
+			end
+			if not (M.CanSetShot and M.CanSetShot()) then
+				return false, "This trick needs DmorphHelper v18 or newer."
+			end
+			return true
+		end,
+		step = function()
+			local shot, model = 3740, "missile_boomerang"
+			local catalog = M.GetShotCatalog()
+			for i = 1, catalog.count do
+				if catalog.ids[i] == T.GLAIVE_SHOT then
+					shot, model = T.GLAIVE_SHOT, T.GLAIVE_MODEL
+				end
+			end
+			local ok, err = M.SetMissileMotion(model, T.GLAIVE_MOTION, T.GLAIVE_MOTION)
+			if not ok then
+				return nil, err
+			end
+			ok, err = M.SetShot(shot)
+			if not ok then
+				return nil, err
+			end
+			return shot == T.GLAIVE_SHOT and "Warglaive" or "Boomerang"
 		end },
 	-- (4.4.0) Your target becomes something: players, NPCs, enemies, bosses (TargetMorph.lua). The tile opens a
 	-- menu (my look, random, a favourite, type a name); `.target` does it from a macro. Others with DMorph see it.

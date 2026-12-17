@@ -55,6 +55,11 @@
 //   DmorphHelper_SetShotVisual(spellVisualID)                (v18: your ranged attacks' missile; 0 = the weapon's own)
 //   DmorphHelper_GetShotVisual()                             -> picked visual, patch in (1/0)
 //   DmorphHelper_SetUnitShotVisual(unit, spellVisualID)      (v19: a friendly player's missile, for sharing; 0 = theirs)
+//   DmorphHelper_SetMissileMotion(text, motionID[, returnID]) (v43: missiles whose model file holds text fly by
+//                                                            WotLK SpellMissileMotion motionID or DMorph 90001+; 0 = off)
+//   DmorphHelper_GetMissileMotion(text)                      -> motionID, returnID
+//   DmorphHelper_ClearMissileMotions()
+//   DmorphHelper_MissileMotions([i])                         -> count, hooked, rules, moved, turned, flying / id, name, n, runs
 // unit is a unit token for a player you could help ("player", "target", ...);
 // slot is an inventory slot, 1-19. The functions only write the values: the
 // addon keeps what it wants and puts it back after the server resends them.
@@ -72,13 +77,14 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <math.h>
+#include <ctype.h>
 
 #include "MinHook.h"
 
 #define GAME_FASTCALL __attribute__((fastcall))
 #define GAME_THISCALL __attribute__((thiscall))
 
-#define HELPER_VERSION 41
+#define HELPER_VERSION 43
 static int GAME_FASTCALL Script_SetGlowShader(void *L); // shader glows, near the skin hooks
 static int GAME_FASTCALL Script_GlowShaders(void *L);
 
@@ -2209,6 +2215,446 @@ static void PatchMissileImpact(void) {
     memcpy(stock + 1, &rel, 4);
     g_impactPatched = WriteCall(MISSILE_IMPACT_AT, stock, sizeof stock, (void *)&MissileVisualStub);
 }
+
+// v43 Missile motions (17 Dec 2026, user: everything from WotLK that makes DMorph better). 1.12 flies every
+// missile in a straight line; WotLK runs a little Lua script per missile (SpellMissileMotion.dbc, 204 of them:
+// arcs, spirals, boomerangs, Illidan's glaives). Here those scripts run (MotionScript.h, all 204 + DMorph's own
+// in DmorphMotions.h) for missiles whose MODEL FILE contains a text DMorph names; every other missile is untouched.
+// Found by disassembling WoW.exe (build 5875); the missile (C3 layout, 0x88 bytes):
+//   +0x00 model, +0x08 caster GUID, +0x10 target GUID, +0x18 spell ID, +0x1C speed (yd/s),
+//   +0x20 position now, +0x2C where it lands, +0x38 flags, +0x48 path type, +0x84 next in its list.
+// 0x61CEB0 (thiscall missile, float start[3]; ret 4) launches it: start -> +0x20, onto the flying list
+//   0xC4DE28, then 0x61D230 (aim at the target) and the first 0x61E2A0 with dt 0.
+// 0x61E2A0 (thiscall missile, float dt, int; ret 8), every frame from 0x61CE00 for each missile in 0xC4DE28:
+//   aims (0x61D230 unless flag 8), lands if |+0x2C - +0x20| <= dt * speed (0x61E1D0, the v41 impact),
+//   else steps +0x20 towards it and builds the model's 4x4 matrix on its stack: row 0 = the way it flies,
+//   row 1 = (-y, x, 0) normalised (its left), row 2 = row 0 x row 1 (up), row 3 = position; then at 0x61E650
+//   `call 0x710620` (thiscall model, matrix; copies 16 floats to model+0xBC) puts it on the model. The trail and
+//   sound after it read the same matrix.
+// So: the offset and turn go on that matrix at 0x61E650 (the flight itself stays straight, landing on time,
+// exactly as WotLK's trans* are drawn offsets); speedScalar scales dt; a return motion turns the missile round
+// where it would land (target GUID := caster GUID, so 0x61D230 aims it at the thrower) and lands on you.
+// (1.12's own return, flag 0x80 / path type 11 at 0x61E17B, only runs for ground-aimed missiles.)
+#include "MotionScript.h"
+#include "MissileMotions.h"
+#include "DmorphMotions.h"
+#define FUN_MISSILE_LAUNCH 0x61CEB0
+#define FUN_MISSILE_UPDATE 0x61E2A0
+#define MISSILE_MATRIX_AT 0x61E650
+#define FUN_MODEL_SET_MATRIX 0x710620
+#define WOTLK_MOTION_COUNT ((int)(sizeof WOTLK_MOTIONS / sizeof WOTLK_MOTIONS[0]))
+#define MOTION_TOTAL ((int)(sizeof WOTLK_MOTIONS / sizeof WOTLK_MOTIONS[0] + sizeof DMORPH_MOTIONS / sizeof DMORPH_MOTIONS[0]))
+#define MOTION_RULES 24
+#define MISSILE_STATES 64
+typedef int(GAME_THISCALL *MissileLaunch_t)(void *missile, const float *start);
+typedef int(GAME_THISCALL *MissileUpdate_t)(void *missile, float dt, int flag);
+static MissileLaunch_t MissileLaunch_o;
+static MissileUpdate_t MissileUpdate_o;
+static int g_motionHooks;            // 1 launch, 2 update, 4 matrix: 7 = working
+static MotionProgram *g_motionProgs[sizeof WOTLK_MOTIONS / sizeof WOTLK_MOTIONS[0] + sizeof DMORPH_MOTIONS / sizeof DMORPH_MOTIONS[0]];
+static int8_t g_motionReady[sizeof WOTLK_MOTIONS / sizeof WOTLK_MOTIONS[0] + sizeof DMORPH_MOTIONS / sizeof DMORPH_MOTIONS[0]];
+static struct { char text[64]; int motion, back; } g_motionRules[MOTION_RULES]; // motion/back: table index, -1 none
+static int g_motionRuleCount;
+typedef struct {
+    void *missile;
+    int motion, back, phase;
+    DWORD launchMs, seenMs;
+    float fire[3], startDist, flightTime, rand[3], speedScale;
+} MissileState;
+static MissileState g_missiles[MISSILE_STATES];
+static int g_missilesInUse;
+static uint32_t g_motionMoved, g_motionTurned, g_motionRandom = 0x2545F491;
+
+static const MotionRow *MotionAt(int i) {
+    return i < WOTLK_MOTION_COUNT ? &WOTLK_MOTIONS[i] : &DMORPH_MOTIONS[i - WOTLK_MOTION_COUNT];
+}
+static int MotionIndex(uint32_t id) {
+    for (int i = 0; i < MOTION_TOTAL; i++) {
+        if (MotionAt(i)->id == id) {
+            return i;
+        }
+    }
+    return -1;
+}
+// Compiled on first use; NULL if the script is one the runner leaves out (none of today's 206).
+static const MotionProgram *MotionProgramAt(int i) {
+    if (i < 0 || i >= MOTION_TOTAL) {
+        return NULL;
+    }
+    if (!g_motionReady[i]) {
+        MotionProgram *p = (MotionProgram *)calloc(1, sizeof *p);
+        g_motionReady[i] = -1;
+        if (p && MotionCompile(p, MotionAt(i)->script)) {
+            g_motionProgs[i] = p;
+            g_motionReady[i] = 1;
+        } else {
+            free(p);
+        }
+    }
+    return g_motionReady[i] == 1 ? g_motionProgs[i] : NULL;
+}
+
+// The missile model's file name (as MissileVisual reads it), or NULL.
+static const char *MissileModelName(void *missile) {
+    void *model = missile && !IsBadReadPtr(missile, 4) ? *(void **)missile : NULL;
+    const char *shared = model && !IsBadReadPtr((char *)model + 0x30, 4) ? *(const char **)((char *)model + 0x30) : NULL;
+    return shared && !IsBadReadPtr(shared + 0x20, 0x104) ? shared + 0x20 : NULL;
+}
+static BOOL NameHas(const char *name, size_t max, const char *text) {
+    size_t n = strlen(text);
+    for (const char *p = name; *p && p + n <= name + max; p++) {
+        if (_strnicmp(p, text, n) == 0) {
+            return TRUE;
+        }
+    }
+    return FALSE;
+}
+static int MotionRuleFor(void *missile) {
+    const char *name = g_motionRuleCount ? MissileModelName(missile) : NULL;
+    for (int i = 0; name && i < g_motionRuleCount; i++) {
+        if (NameHas(name, 0x104, g_motionRules[i].text)) {
+            return i;
+        }
+    }
+    return -1;
+}
+static MissileState *FindMissile(void *missile) {
+    for (int i = 0; g_missilesInUse && i < MISSILE_STATES; i++) {
+        if (g_missiles[i].missile == missile) {
+            return &g_missiles[i];
+        }
+    }
+    return NULL;
+}
+static float MotionRandom(void) {
+    g_motionRandom = g_motionRandom * 1664525u + 1013904223u;
+    return (float)((g_motionRandom >> 8) & 0xFFFF) / 65535.0f;
+}
+
+static void MissileLaunched(void *missile, const float *start) {
+    MissileState *s = FindMissile(missile);
+    int rule = MotionRuleFor(missile);
+    if (rule < 0 || !start || IsBadReadPtr(start, 12)) {
+        if (s) {
+            s->missile = NULL; // a reused missile that isn't ours any more
+            g_missilesInUse--;
+        }
+        return;
+    }
+    DWORD now = GetTickCount();
+    if (!s) {
+        // a free slot, else the one seen longest ago (a missile freed without landing)
+        int best = 0;
+        for (int i = 0; i < MISSILE_STATES; i++) {
+            if (!g_missiles[i].missile) {
+                best = i;
+                break;
+            }
+            if (now - g_missiles[i].seenMs > now - g_missiles[best].seenMs) {
+                best = i;
+            }
+        }
+        s = &g_missiles[best];
+        if (!s->missile) {
+            g_missilesInUse++;
+        }
+    }
+    memset(s, 0, sizeof *s);
+    s->missile = missile;
+    s->motion = g_motionRules[rule].motion;
+    s->back = g_motionRules[rule].back;
+    s->launchMs = s->seenMs = now;
+    memcpy(s->fire, start, sizeof s->fire);
+    s->startDist = -1; // measured at the first matrix, once 0x61D230 has aimed it
+    s->speedScale = 1;
+    for (int i = 0; i < 3; i++) {
+        s->rand[i] = MotionRandom();
+    }
+    g_motionMoved++;
+}
+
+static int GAME_THISCALL MissileLaunch_h(void *missile, const float *start) {
+    if (g_motionRuleCount || g_missilesInUse) {
+        MissileLaunched(missile, start);
+    }
+    return MissileLaunch_o(missile, start);
+}
+
+// Where it would land this frame: fly back to the thrower instead (once).
+static void TurnBack(MissileState *s, char *m, float dt) {
+    float speed = *(float *)(m + 0x1C);
+    float *now = (float *)(m + 0x20), *land = (float *)(m + 0x2C);
+    float dx = land[0] - now[0], dy = land[1] - now[1], dz = land[2] - now[2], step = dt * speed;
+    uint64_t caster = *(uint64_t *)(m + 0x08), *target = (uint64_t *)(m + 0x10);
+    if (speed <= 0 || dx * dx + dy * dy + dz * dz > step * step || !caster || caster == *target) {
+        return;
+    }
+    *target = caster;              // 0x61D230 aims at the thrower from now on
+    memcpy(land, s->fire, 12);     // and where it was thrown from, if it can't (flag 8)
+    memcpy(s->fire, now, 12);
+    s->phase = 1;
+    s->motion = s->back;
+    s->launchMs = GetTickCount();
+    s->startDist = -1;
+    s->speedScale = 1;
+    g_motionTurned++;
+}
+
+static int GAME_THISCALL MissileUpdate_h(void *missile, float dt, int flag) {
+    MissileState *s = g_missilesInUse ? FindMissile(missile) : NULL;
+    if (s) {
+        s->seenMs = GetTickCount();
+        dt *= s->speedScale;
+        if (s->back >= 0 && s->phase == 0 && dt > 0) {
+            TurnBack(s, (char *)missile, dt);
+        }
+    }
+    return MissileUpdate_o(missile, dt, flag);
+}
+
+static float Dist3(const float *a, const float *b) {
+    float x = a[0] - b[0], y = a[1] - b[1], z = a[2] - b[2];
+    return sqrtf(x * x + y * y + z * z);
+}
+
+// m: 16 floats, rows front / left / up / position (see above). Runs the script, then moves and turns the model.
+__attribute__((used)) static void MotionMatrix(void *missile, float *m) __asm__("DmorphHelper_MotionMatrix");
+__attribute__((used)) static void MotionMatrix(void *missile, float *m) {
+    MissileState *s = g_missilesInUse ? FindMissile(missile) : NULL;
+    const MotionProgram *pr = s ? MotionProgramAt(s->motion) : NULL;
+    if (!pr) {
+        return;
+    }
+    char *c = (char *)missile;
+    float speed = *(float *)(c + 0x1C);
+    const float *now = (const float *)(c + 0x20), *land = (const float *)(c + 0x2C);
+    float toFire = Dist3(now, s->fire), toImpact = Dist3(now, land), total = toFire + toImpact;
+    if (s->startDist < 0) {
+        s->startDist = total;
+        s->flightTime = speed > 0.01f ? total / speed : 0;
+    }
+    double v[MV_MAX_VARS];
+    memset(v, 0, sizeof v);
+    v[MV_PROGRESS] = total > 0.001f ? toFire / total : 1;
+    v[MV_TIME] = (GetTickCount() - s->launchMs) / 1000.0;
+    v[MV_INDEX] = 0; // 1.12 flies one missile per visual: the first of the WotLK spell's missileCount
+    v[MV_COUNT] = MotionAt(s->motion)->count ? MotionAt(s->motion)->count : 1;
+    v[MV_STARTDIST] = s->startDist;
+    v[MV_TOTALDIST] = total;
+    v[MV_TOFIRE] = toFire;
+    v[MV_TOIMPACT] = toImpact;
+    v[MV_RAND1] = s->rand[0];
+    v[MV_RAND2] = s->rand[1];
+    v[MV_RAND3] = s->rand[2];
+    v[MV_FLIGHTTIME] = s->flightTime;
+    v[MV_SPEEDSCALAR] = 1;
+    v[MV_SPEEDABS] = speed;
+    v[MV_SCALE] = 1;
+    MotionRun(pr, v);
+    double scalar = v[MV_SPEEDSCALAR];
+    if (speed > 0.01f && v[MV_SPEEDABS] != speed) {
+        scalar *= v[MV_SPEEDABS] / speed;
+    }
+    s->speedScale = (float)(scalar < 0.05 ? 0.05 : scalar > 20 ? 20 : scalar); // from the next frame on
+    // offset: transMag at transAngle round the path (0 = up, 90 = right), plus right / up / front
+    double a = v[MV_ANGLE] * MV_RAD;
+    double side = v[MV_MAG] * sin(a) + v[MV_RIGHT], up = v[MV_MAG] * cos(a) + v[MV_UP], front = v[MV_FRONT];
+    float f[3], l[3], u[3];
+    memcpy(f, m, 12);
+    memcpy(l, m + 4, 12);
+    memcpy(u, m + 8, 12);
+    for (int k = 0; k < 3; k++) {
+        m[12 + k] += (float)(front * f[k] - side * l[k] + up * u[k]);
+    }
+    double yaw = v[MV_YAW] * MV_RAD, pitch = v[MV_PITCH] * MV_RAD, roll = v[MV_ROLL] * MV_RAD, scale = v[MV_SCALE];
+    if (yaw == 0 && pitch == 0 && roll == 0 && scale == 1) {
+        return;
+    }
+    scale = scale < 0.01 ? 0.01 : scale > 20 ? 20 : scale;
+    // R = yaw (round up, to the left) * pitch (nose up) * roll (round the way it flies), in the missile's own
+    // frame (x front, y left, z up); model axis i = sum_j R[j][i] * frame_j.
+    double cy = cos(yaw), sy = sin(yaw), cp = cos(pitch), sp = sin(pitch), cr = cos(roll), sr = sin(roll);
+    double rz[3][3] = { { cy, -sy, 0 }, { sy, cy, 0 }, { 0, 0, 1 } };
+    double ry[3][3] = { { cp, 0, -sp }, { 0, 1, 0 }, { sp, 0, cp } };
+    double rx[3][3] = { { 1, 0, 0 }, { 0, cr, -sr }, { 0, sr, cr } };
+    double t[3][3], r[3][3];
+    for (int i = 0; i < 3; i++) {
+        for (int j = 0; j < 3; j++) {
+            t[i][j] = rz[i][0] * ry[0][j] + rz[i][1] * ry[1][j] + rz[i][2] * ry[2][j];
+        }
+    }
+    for (int i = 0; i < 3; i++) {
+        for (int j = 0; j < 3; j++) {
+            r[i][j] = t[i][0] * rx[0][j] + t[i][1] * rx[1][j] + t[i][2] * rx[2][j];
+        }
+    }
+    for (int i = 0; i < 3; i++) {
+        for (int k = 0; k < 3; k++) {
+            m[i * 4 + k] = (float)(scale * (r[0][i] * f[k] + r[1][i] * l[k] + r[2][i] * u[k]));
+        }
+    }
+}
+// call 0x710620 at 0x61E650 (ecx = model, [esp+4] = matrix; ebx = the missile all through 0x61E2A0) -> here:
+// change the matrix, then on into 0x710620 as if called from there (its ret 4 returns to 0x61E655).
+__attribute__((naked)) static void MotionMatrixStub(void) {
+    __asm__ volatile(
+        "push %ecx\n\t"
+        "push 8(%esp)\n\t"
+        "push %ebx\n\t"
+        "call DmorphHelper_MotionMatrix\n\t"
+        "add $8, %esp\n\t"
+        "pop %ecx\n\t"
+        "mov $0x710620, %eax\n\t"
+        "jmp *%eax\n\t");
+}
+// On the game's thread (LoadScriptFunctions), all three or none: each place must hold the stock bytes.
+static void PatchMissileMotions(void) {
+    static BOOL tried = FALSE;
+    if (tried) {
+        return;
+    }
+    tried = TRUE;
+    static const uint8_t launch[11] = { 0x55, 0x8B, 0xEC, 0x83, 0xEC, 0x4C, 0x53, 0x56, 0x57, 0x8B, 0xF1 };
+    static const uint8_t update[12] = { 0x55, 0x8B, 0xEC, 0x81, 0xEC, 0xDC, 0x00, 0x00, 0x00, 0x53, 0x8B, 0xD9 };
+    int32_t rel = FUN_MODEL_SET_MATRIX - (MISSILE_MATRIX_AT + 5);
+    uint8_t call[5] = { 0xE8 };
+    memcpy(call + 1, &rel, 4);
+    if (memcmp((const void *)FUN_MISSILE_LAUNCH, launch, sizeof launch) != 0 ||
+        memcmp((const void *)FUN_MISSILE_UPDATE, update, sizeof update) != 0 ||
+        memcmp((const void *)MISSILE_MATRIX_AT, call, sizeof call) != 0) {
+        return;
+    }
+    if (MH_CreateHook((LPVOID)FUN_MISSILE_LAUNCH, (LPVOID)&MissileLaunch_h, (LPVOID *)&MissileLaunch_o) != MH_OK ||
+        MH_CreateHook((LPVOID)FUN_MISSILE_UPDATE, (LPVOID)&MissileUpdate_h, (LPVOID *)&MissileUpdate_o) != MH_OK) {
+        return;
+    }
+    if (MH_EnableHook((LPVOID)FUN_MISSILE_LAUNCH) == MH_OK) {
+        g_motionHooks |= 1;
+    }
+    if (MH_EnableHook((LPVOID)FUN_MISSILE_UPDATE) == MH_OK) {
+        g_motionHooks |= 2;
+    }
+    if (g_motionHooks == 3 && WriteCall(MISSILE_MATRIX_AT, call, sizeof call, (void *)&MotionMatrixStub)) {
+        g_motionHooks |= 4;
+    }
+}
+
+static const char *MOTION_USAGE = "Usage: DmorphHelper_SetMissileMotion(\"model file text\", motionID or 0[, returnMotionID])";
+static int MotionTextArg(void *L, char *out, const char *usage) {
+    if (!LuaIsString(L, 1)) {
+        LuaError(L, usage);
+        return 0;
+    }
+    const char *s = LuaToString(L, 1);
+    size_t n = s ? strlen(s) : 0;
+    if (n < 3 || n > 63) {
+        LuaError(L, "The model file text must be 3 to 63 letters.");
+        return 0;
+    }
+    for (size_t i = 0; i <= n; i++) {
+        out[i] = (char)tolower((unsigned char)s[i]);
+    }
+    return 1;
+}
+static int MotionArg(void *L, int index, int optional) {
+    if (optional && !LuaIsNumber(L, index)) {
+        return -1;
+    }
+    uint32_t id = NumberArg(L, index, 0, 1000000, MOTION_USAGE);
+    if (id == 0) {
+        return -1;
+    }
+    int i = MotionIndex(id);
+    if (i < 0) {
+        LuaError(L, "There's no missile motion with that ID (DmorphHelper_MissileMotions(i) lists them).");
+        return -1;
+    }
+    if (!MotionProgramAt(i)) {
+        LuaError(L, "DmorphHelper can't run that motion's script.");
+        return -1;
+    }
+    return i;
+}
+// DmorphHelper_SetMissileMotion(text, motion[, returnMotion]): missiles whose model file contains text (any case)
+// fly by that motion (WotLK SpellMissileMotion ID, or DMorph's 90001+); with a return motion they come back to
+// the thrower. motion 0 = that text's rule off. Returns how many rules there are.
+static int GAME_FASTCALL Script_SetMissileMotion(void *L) {
+    char text[64];
+    if (!MotionTextArg(L, text, MOTION_USAGE)) {
+        return 0;
+    }
+    int motion = MotionArg(L, 2, 0), back = MotionArg(L, 3, 1);
+    if (g_motionHooks != 7) {
+        LuaError(L, "DmorphHelper couldn't reach the game's missiles.");
+        return 0;
+    }
+    int at = -1;
+    for (int i = 0; i < g_motionRuleCount; i++) {
+        if (strcmp(g_motionRules[i].text, text) == 0) {
+            at = i;
+        }
+    }
+    if (motion < 0) {
+        if (at >= 0) {
+            g_motionRules[at] = g_motionRules[--g_motionRuleCount];
+        }
+    } else {
+        if (at < 0) {
+            if (g_motionRuleCount >= MOTION_RULES) {
+                LuaError(L, "DmorphHelper keeps at most 24 missile motions.");
+                return 0;
+            }
+            at = g_motionRuleCount++;
+        }
+        memcpy(g_motionRules[at].text, text, sizeof text);
+        g_motionRules[at].motion = motion;
+        g_motionRules[at].back = back;
+    }
+    LuaPushNumber(L, g_motionRuleCount);
+    return 1;
+}
+// -> motion ID, return motion ID (0 = none) for that text.
+static int GAME_FASTCALL Script_GetMissileMotion(void *L) {
+    char text[64];
+    if (!MotionTextArg(L, text, "Usage: DmorphHelper_GetMissileMotion(\"model file text\")")) {
+        return 0;
+    }
+    for (int i = 0; i < g_motionRuleCount; i++) {
+        if (strcmp(g_motionRules[i].text, text) == 0) {
+            LuaPushNumber(L, MotionAt(g_motionRules[i].motion)->id);
+            LuaPushNumber(L, g_motionRules[i].back >= 0 ? MotionAt(g_motionRules[i].back)->id : 0);
+            return 2;
+        }
+    }
+    LuaPushNumber(L, 0);
+    LuaPushNumber(L, 0);
+    return 2;
+}
+static int GAME_FASTCALL Script_ClearMissileMotions(void *L) {
+    (void)L;
+    g_motionRuleCount = 0;
+    return 0;
+}
+// () -> motions known, hooks in (1/0), rules, missiles moved, missiles turned back, missiles in flight now.
+// (i) -> ID, name, missiles the WotLK spell fired, runs (1/0) of motion i (1 to the count).
+static int GAME_FASTCALL Script_MissileMotions(void *L) {
+    if (LuaIsNumber(L, 1)) {
+        uint32_t i = NumberArg(L, 1, 1, MOTION_TOTAL, "Usage: DmorphHelper_MissileMotions([index])");
+        const MotionRow *row = MotionAt((int)i - 1);
+        LuaPushNumber(L, row->id);
+        LuaPushString(L, row->name);
+        LuaPushNumber(L, row->count ? row->count : 1);
+        LuaPushNumber(L, MotionProgramAt((int)i - 1) ? 1 : 0);
+        return 4;
+    }
+    LuaPushNumber(L, MOTION_TOTAL);
+    LuaPushNumber(L, g_motionHooks == 7 ? 1 : 0);
+    LuaPushNumber(L, g_motionRuleCount);
+    LuaPushNumber(L, g_motionMoved);
+    LuaPushNumber(L, g_motionTurned);
+    LuaPushNumber(L, g_missilesInUse);
+    return 6;
+}
 static const char *SHOT_USAGE = "Usage: DmorphHelper_SetShotVisual(spellVisualID or 0)";
 static int GAME_FASTCALL Script_SetShotVisual(void *L) {
     uint32_t visual = NumberArg(L, 1, 0, 1000000, SHOT_USAGE);
@@ -2512,6 +2958,7 @@ static void GAME_FASTCALL LoadScriptFunctions_h(void) {
     PatchRiderPoses();
     PatchShotVisual();
     PatchMissileImpact();
+    PatchMissileMotions();
     RegisterFunction("DmorphHelper_Version", (uintptr_t)&Script_Version);
     RegisterFunction("DmorphHelper_GetItemEnchants", (uintptr_t)&Script_GetItemEnchants);
     RegisterFunction("DmorphHelper_SetItemEnchants", (uintptr_t)&Script_SetItemEnchants);
@@ -2563,6 +3010,10 @@ static void GAME_FASTCALL LoadScriptFunctions_h(void) {
     RegisterFunction("DmorphHelper_GetHDSkin", (uintptr_t)&Script_GetHDSkin);
     RegisterFunction("DmorphHelper_GetSkinCopies", (uintptr_t)&Script_GetSkinCopies);
     RegisterFunction("DmorphHelper_SetUnitShotVisual", (uintptr_t)&Script_SetUnitShotVisual);
+    RegisterFunction("DmorphHelper_SetMissileMotion", (uintptr_t)&Script_SetMissileMotion);
+    RegisterFunction("DmorphHelper_GetMissileMotion", (uintptr_t)&Script_GetMissileMotion);
+    RegisterFunction("DmorphHelper_ClearMissileMotions", (uintptr_t)&Script_ClearMissileMotions);
+    RegisterFunction("DmorphHelper_MissileMotions", (uintptr_t)&Script_MissileMotions);
     RegisterFunction("DmorphHelper_GetRiderPose", (uintptr_t)&Script_GetRiderPose);
     RegisterFunction("DmorphHelper_SetGlowShader", (uintptr_t)&Script_SetGlowShader);
     RegisterFunction("DmorphHelper_GlowShaders", (uintptr_t)&Script_GlowShaders);

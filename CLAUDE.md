@@ -287,3 +287,20 @@ below and Read history.md at that line (offset) instead of guessing. Line number
 - Throwing works over a WAND (user, a priest, 16 Dec). A shot uses the SPELL's visual and fills only its empty fields from the weapon's (0x60D450):
   wand Shoot (visual 677) had its own impact kit 694, so rum.sh moves 694 onto the 7 wand looks' visuals and clears it on 677.
   Crashes #132 007120D3 were the bottle model never loading: IDI needs BOTH hand fields, and propmake views need bone max 0.
+
+## Missile motions from WotLK (DmorphHelper v43, 17 Dec 2026, untested in game)
+- User: everything from the WotLK client that makes DMorph better. 1.12 flies missiles straight; WotLK's SpellMissileMotion.dbc
+  scripts (204: arcs, spirals, boomerangs, Illidan's glaives) now run in the helper. v42 is the PARKED rope-physics patch in
+  `_Packs\weaponfix\v5` (never released), so this is v43.
+- `helper/MissileMotions.h` is GENERATED (helper/gen_motions.c from the raw DBC, scripts unchanged); `helper/MotionScript.h` runs them
+  (the scripts' Lua subset compiled to a forward-only stack program; sin/cos in degrees); `helper/DmorphMotions.h` = DMorph's own
+  (90001 thrown with gravity 19.29, tumbling; 90002 nose first). `helper/test_motions.c` (gcc, on the PC) compiles all 206 and checks
+  hand-worked values: rerun after touching the runner.
+- Hooks (disassembled, comments in DmorphHelper.c): 0x61CEB0 launch (MinHook, per-missile state), 0x61E2A0 per-frame update (MinHook:
+  speedScalar scales dt; a return motion swaps the target GUID +0x10 to the caster +0x08 where it would land), and the `call 0x710620`
+  at 0x61E650 (WriteCall -> MotionMatrixStub): offset + yaw/pitch/roll + scale on the model's matrix (rows front / left / up / pos).
+  The flight itself stays straight, so landing time is unchanged. Only missiles whose model file contains a rule's text are touched.
+- 1.12 flies ONE missile per visual: multi-missile motions (Spiral Vortex 7, ...) fly missile 0 only.
+- Lua: `M.SetMissileMotion(text, id, backID)`, `/dmorph motion [list [word] | <text> <id>|off [back]]`, DmorphOctoAccount.missileMotions,
+  `M.MOTION_DEFAULTS` (staceysrum_missile = 90001), applied at PLAYER_ENTERING_WORLD. Party trick "glaive" (Warglaive throw): shot
+  70080 (pack) else 3740 boomerang, motion 35 out and back.

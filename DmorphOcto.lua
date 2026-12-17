@@ -2774,7 +2774,8 @@ M.MISSING_HELPER = MISSING_HELPER
 -- The DmorphHelper_Version() the DLL in helper\ reports. An older one in the
 -- game folder (DMorph was updated, the DLL wasn't copied again) is flagged.
 -- 41 (16 Dec 2026): missile impacts from our own weapons (RagsRumBottle smash).
-local HELPER_VERSION = 41
+-- 43 (17 Dec 2026): WotLK missile motions (DmorphHelper_SetMissileMotion; 42 is a parked, unreleased build).
+local HELPER_VERSION = 43
 -- Rows 1-5 of the Races tab, in DmorphHelper_GetLook's order.
 local OWN_LOOK_NPC = { "npcSkin", "npcFace", "npcHairStyle", "npcHairColour" }
 
@@ -5221,6 +5222,7 @@ local function ShowHelp()
 	Print(".time <hh:mm or dawn/noon/dusk/night> - the time of day on your screen (.time off: the real one; needs DmorphHelper)")
 	Print(".glow <mainhand/offhand/ranged> <enchantID> - a weapon's enchant glow (0 none, own your own); needs DmorphHelper.dll")
 	Print("/dmorph follow on|off|forget - weapons follow your gear: each real weapon keeps its own morph and glow")
+	Print("/dmorph motion - WotLK missile flight (arcs, spirals, boomerangs) for a missile model: /dmorph motion list")
 	Print(".share on/off - whether other DMorph users see your morph; .share others on/off - whether you see theirs")
 	Print(".dmorph status - show what is morphed; .dmorph check - is everything DMorph needs running, and how to fix it. Keys: Key Bindings > DMorph.")
 	if not HasMorphAPI() then
@@ -5526,6 +5528,8 @@ function commands.dmorph(args)
 		return ShowCheck()
 	elseif action == "shaderglows" then
 		return M.ShaderGlowsCommand(strlower(args[2] or ""))
+	elseif action == "motion" then
+		return M.MotionCommand(args)
 	elseif action == "itemcheck" then
 		local what = strlower(args[2] or "")
 		if what == "off" then
@@ -6279,5 +6283,144 @@ M.shaderFrame:RegisterEvent("PLAYER_ENTERING_WORLD")
 M.shaderFrame:SetScript("OnEvent", function()
 	this:UnregisterEvent("PLAYER_ENTERING_WORLD")
 	M.LoadGlowShaders()
+end)
+end
+
+-- Missile motions (DmorphHelper v43, 17 Dec 2026, untested in game). 1.12 flies every missile straight; WotLK
+-- runs a script per missile (SpellMissileMotion.dbc: arcs, spirals, boomerangs, Illidan's glaives). The helper
+-- runs all 204 of them plus DMorph's own (90001 thrown with gravity, tumbling; 90002 nose first) for missiles
+-- whose MODEL FILE contains a text; every other missile, yours or anyone's, flies as before.
+-- DmorphOctoAccount.missileMotions[text] = { motion, return motion } (motion 0 = that default switched off).
+-- M.MOTION_DEFAULTS are on unless switched off: Stacey's Rum bottle arcs and tumbles.
+do
+M.MOTION_DEFAULTS = { staceysrum_missile = { 90001, 0 } }
+function M.CanSetMissileMotion()
+	return type(DmorphHelper_SetMissileMotion) == "function" and type(DmorphHelper_MissileMotions) == "function"
+end
+-- text -> { motion, back } in force now (defaults + your own).
+function M.GetMissileMotions()
+	local out = {}
+	for text, m in pairs(M.MOTION_DEFAULTS) do
+		out[text] = { m[1], m[2] }
+	end
+	local saved = DmorphOctoAccount and DmorphOctoAccount.missileMotions
+	if type(saved) == "table" then
+		for text, m in pairs(saved) do
+			if type(text) == "string" and type(m) == "table" and tonumber(m[1]) then
+				out[text] = (tonumber(m[1]) > 0) and { tonumber(m[1]), tonumber(m[2]) or 0 } or nil
+			end
+		end
+	end
+	return out
+end
+-- The motion's name, or nil (needs the helper).
+function M.MissileMotionName(id)
+	if not M.CanSetMissileMotion() then
+		return nil
+	end
+	local count = DmorphHelper_MissileMotions()
+	for i = 1, count do
+		local mid, name = DmorphHelper_MissileMotions(i)
+		if mid == id then
+			return name
+		end
+	end
+	return nil
+end
+function M.PutMissileMotion(text, motion, back)
+	if motion and motion > 0 then
+		return pcall(DmorphHelper_SetMissileMotion, text, motion, back or 0)
+	end
+	return pcall(DmorphHelper_SetMissileMotion, text, 0)
+end
+-- Missiles whose model file contains text fly by motion (0 = straight again); back = the motion home (0 = none).
+function M.SetMissileMotion(text, motion, back)
+	if not M.CanSetMissileMotion() then
+		return false, "Missile motions need DmorphHelper v43. " .. INSTALL_HELPER
+	end
+	text = strlower(tostring(text or ""))
+	motion, back = tonumber(motion) or 0, tonumber(back) or 0
+	if strlen(text) < 3 or strlen(text) > 63 then
+		return false, "Give 3 to 63 letters of the missile's model file name."
+	end
+	local ok, err = M.PutMissileMotion(text, motion, back)
+	if not ok then
+		return false, tostring(err)
+	end
+	DmorphOctoAccount = DmorphOctoAccount or {}
+	DmorphOctoAccount.missileMotions = DmorphOctoAccount.missileMotions or {}
+	if motion == 0 and not M.MOTION_DEFAULTS[text] then
+		DmorphOctoAccount.missileMotions[text] = nil
+	else
+		DmorphOctoAccount.missileMotions[text] = { motion, back }
+	end
+	if motion == 0 then
+		return true, "Missiles of \"" .. text .. "\" fly straight again."
+	end
+	local name = M.MissileMotionName(motion) or tostring(motion)
+	if back > 0 then
+		return true, "Missiles of \"" .. text .. "\" fly \"" .. name .. "\" and come back to you (\""
+			.. (M.MissileMotionName(back) or back) .. "\")."
+	end
+	return true, "Missiles of \"" .. text .. "\" fly \"" .. name .. "\"."
+end
+-- Once per session (the helper forgets them at /reload too: they're set again).
+function M.ApplyMissileMotions()
+	if not M.CanSetMissileMotion() then
+		return
+	end
+	pcall(DmorphHelper_ClearMissileMotions)
+	for text, m in pairs(M.GetMissileMotions()) do
+		M.PutMissileMotion(text, m[1], m[2])
+	end
+end
+function M.MotionSay(msg)
+	DEFAULT_CHAT_FRAME:AddMessage(DmorphOcto_T and DmorphOcto_T(msg) or msg)
+end
+-- /dmorph motion                      what's on, and whether the helper can
+-- /dmorph motion list [word]          motion IDs and names
+-- /dmorph motion <text> <id> [back]   missiles whose model file holds <text>; <id> off = straight
+function M.MotionCommand(args)
+	if not M.CanSetMissileMotion() then
+		return M.MotionSay("DMorph: missile motions need DmorphHelper v43. " .. INSTALL_HELPER)
+	end
+	local what = strlower(args[2] or "")
+	if what == "" then
+		local count, hooked, rules, moved, turned, flying = DmorphHelper_MissileMotions()
+		M.MotionSay("DMorph missile motions: " .. count .. " known, " .. (hooked == 1 and "ready" or "NOT hooked") .. ", "
+			.. rules .. " on, " .. moved .. " missiles moved, " .. turned .. " came back, " .. flying .. " in flight.")
+		for text, m in pairs(M.GetMissileMotions()) do
+			M.MotionSay("  " .. text .. ": " .. m[1] .. " " .. (M.MissileMotionName(m[1]) or "?")
+				.. (m[2] > 0 and (", back " .. m[2] .. " " .. (M.MissileMotionName(m[2]) or "?")) or ""))
+		end
+		return M.MotionSay("/dmorph motion list [word] | /dmorph motion <model file text> <ID>|off [return ID]")
+	end
+	if what == "list" then
+		local word, shown = strlower(args[3] or ""), 0
+		local count = DmorphHelper_MissileMotions()
+		for i = 1, count do
+			local id, name, n, runs = DmorphHelper_MissileMotions(i)
+			if word == "" or strfind(strlower(name), word, 1, true) then
+				shown = shown + 1
+				if shown <= 40 then
+					M.MotionSay("  " .. id .. "  " .. name .. (n > 1 and (" (" .. n .. " missiles in WotLK, 1 here)") or "")
+						.. (runs == 1 and "" or " - can't run"))
+				end
+			end
+		end
+		return M.MotionSay(shown .. " motions" .. (shown > 40 and ", first 40 shown: add a word to narrow it." or "."))
+	end
+	local id = strlower(args[3] or "")
+	if id == "" or (id ~= "off" and not tonumber(id)) then
+		return M.MotionSay("Usage: /dmorph motion <model file text> <ID>|off [return ID]")
+	end
+	local ok, message = M.SetMissileMotion(what, id == "off" and 0 or tonumber(id), tonumber(args[4] or ""))
+	return M.MotionSay(message)
+end
+M.motionFrame = CreateFrame("Frame")
+M.motionFrame:RegisterEvent("PLAYER_ENTERING_WORLD")
+M.motionFrame:SetScript("OnEvent", function()
+	this:UnregisterEvent("PLAYER_ENTERING_WORLD")
+	M.ApplyMissileMotions()
 end)
 end

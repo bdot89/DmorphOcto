@@ -2189,7 +2189,7 @@ local function installHelper(look)
 		return type(v) == "number" and v >= 0 and v <= max and v == math.floor(v)
 	end
 	function DmorphHelper_Version()
-		return 41
+		return 43
 	end
 	-- v35: a model on another player (game.unitDisplay[guid])
 	game.unitDisplay = {}
@@ -2287,6 +2287,46 @@ local function installHelper(look)
 	end
 	function DmorphHelper_GetShotVisual()
 		return game.shot
+	end
+	-- v43 missile motions: rules by model-file text (like the helper: lower case, unknown IDs are errors).
+	game.motions, game.motionList = {}, { { 13, "Parabola", 1 }, { 19, "Spiral Vortex", 7 }, { 24, "Boomerang", 1 },
+		{ 35, "Glaive", 1 }, { 221, "Black Temple - Glaive Throw (Illidan)", 1 }, { 2104, "Boomerang (Return)", 1 },
+		{ 90001, "Thrown (gravity, tumbling)", 1 }, { 90002, "Thrown (gravity, nose first)", 1 } }
+	local function knownMotion(id)
+		for _, m in ipairs(game.motionList) do
+			if m[1] == id then
+				return true
+			end
+		end
+	end
+	function DmorphHelper_SetMissileMotion(text, motion, back)
+		if type(text) ~= "string" or type(motion) ~= "number" then
+			error("Usage: DmorphHelper_SetMissileMotion(\"model file text\", motionID or 0[, returnMotionID])")
+		end
+		if (motion ~= 0 and not knownMotion(motion)) or (back and back ~= 0 and not knownMotion(back)) then
+			error("There's no missile motion with that ID (DmorphHelper_MissileMotions(i) lists them).")
+		end
+		text = strlower(text)
+		game.motions[text] = motion ~= 0 and { motion, back or 0 } or nil
+		local n = 0
+		for _ in pairs(game.motions) do
+			n = n + 1
+		end
+		return n
+	end
+	function DmorphHelper_ClearMissileMotions()
+		game.motions = {}
+	end
+	function DmorphHelper_MissileMotions(i)
+		if i then
+			local m = game.motionList[i]
+			return m[1], m[2], m[3], 1
+		end
+		local n = 0
+		for _ in pairs(game.motions) do
+			n = n + 1
+		end
+		return table.getn(game.motionList), 1, n, 0, 0, 0
 	end
 	-- Aura fields per unit GUID (v17, Extra wear).
 	game.auras = {}
@@ -2461,16 +2501,16 @@ DmorphOctoDB, DmorphOctoAccount = nil, nil
 loadWithHelper()
 Mock.Tick(1.1)
 slash("dmorph status")
-check(contains(allChat(), "DmorphHelper v41 is loaded"), "status shows the helper's version")
+check(contains(allChat(), "DmorphHelper v43 is loaded"), "status shows the helper's version")
 slash("dmorph check")
 check(contains(allChat(), "DmorphHelper: |cff33ff99OK"), "the check says the helper runs")
-check(contains(allChat(), "Running v41 (this DMorph comes with v41)"), "and which version runs")
+check(contains(allChat(), "Running v43 (this DMorph comes with v43)"), "and which version runs")
 local openedForSetup = not (DmorphOctoFrame and DmorphOctoFrame:IsVisible())
 if openedForSetup then
 	slash("")
 end
 Mock.Click(DmorphOctoSetupButton)
-check(contains(DmorphOctoSetupButton.text, "Helper v41") and contains(DmorphOctoSetupText2.text, "Running v41"),
+check(contains(DmorphOctoSetupButton.text, "Helper v43") and contains(DmorphOctoSetupText2.text, "Running v43"),
 	"the Setup button and panel show the helper version")
 Mock.Click(DmorphOctoSetupClose)
 local currentVersion = DmorphHelper_Version
@@ -2488,6 +2528,51 @@ slash("dmorph check")
 check(contains(allChat(), "An older DmorphHelper (v3)") and contains(allChat(), "Install DmorphHelper.bat"),
 	"an older DLL in the game folder is flagged, with how to update it")
 DmorphHelper_Version = currentVersion
+
+-- Missile motions (DmorphHelper v43).
+do
+	local M = DmorphOcto
+	M.ApplyMissileMotions()
+	check(game.motions["staceysrum_missile"] and game.motions["staceysrum_missile"][1] == 90001,
+		"Stacey's Rum bottle flies the gravity arc by default")
+	slash("dmorph motion")
+	check(contains(allChat(), "DMorph missile motions: 8 known, ready") and contains(allChat(), "staceysrum_missile: 90001 Thrown"),
+		"/dmorph motion says what's on")
+	slash("dmorph motion list glaive")
+	check(contains(allChat(), "35  Glaive") and contains(allChat(), "221  Black Temple - Glaive Throw (Illidan)")
+		and contains(lastChat(), "2 motions."), "/dmorph motion list <word> finds motions by name")
+	slash("dmorph motion list vortex")
+	check(contains(allChat(), "19  Spiral Vortex (7 missiles in WotLK, 1 here)"), "multi-missile motions say only one flies")
+	slash("dmorph motion Missile_Boomerang 24 2104")
+	check(game.motions["missile_boomerang"] and game.motions["missile_boomerang"][1] == 24
+		and game.motions["missile_boomerang"][2] == 2104 and contains(lastChat(), "come back to you"),
+		"a motion with a return motion, text in any case")
+	check(DmorphOctoAccount.missileMotions["missile_boomerang"][2] == 2104, "and it's saved")
+	slash("dmorph motion missile_boomerang off")
+	check(not game.motions["missile_boomerang"] and not DmorphOctoAccount.missileMotions["missile_boomerang"],
+		"off: straight again and forgotten")
+	slash("dmorph motion staceysrum_missile off")
+	M.ApplyMissileMotions()
+	check(not game.motions["staceysrum_missile"] and DmorphOctoAccount.missileMotions["staceysrum_missile"][1] == 0,
+		"a default switched off stays off")
+	slash("dmorph motion staceysrum_missile 90001")
+	check(game.motions["staceysrum_missile"][1] == 90001, "and can come back")
+	slash("dmorph motion abc 99999")
+	check(contains(lastChat(), "no missile motion with that ID") and not game.motions["abc"], "unknown IDs are refused")
+	slash("dmorph motion abc tumble")
+	check(contains(lastChat(), "Usage: /dmorph motion"), "a word instead of an ID shows the usage")
+	-- the Warglaive party trick: a glaive shot (the pack's, else the game's boomerang) out and back with motion 35
+	local T = M.Tricks
+	local ok, msg = T.Start("glaive")
+	local model = game.shot == T.GLAIVE_SHOT and T.GLAIVE_MODEL or "missile_boomerang"
+	check(ok and (game.shot == T.GLAIVE_SHOT or game.shot == 3740) and game.motions[model]
+		and game.motions[model][1] == 35 and game.motions[model][2] == 35, "Warglaive throw: glaive shot, out and back")
+	T.Undo()
+	Mock.Tick(1.1)
+	check(game.shot == 0 and not M.GetShot(), "Undo puts your own shot back")
+	game.motions[model] = nil
+	DmorphOctoAccount.missileMotions[model] = nil
+end
 
 -- Weather (DmorphHelper v8).
 slash("weather rain heavy")
@@ -5034,7 +5119,7 @@ end)()
 	Mock.units.target = { name = "Ragnaros", guid = boss, npc = true, enemy = true, display = 11121 }
 	local ok, message = TM.SetByText("856")
 	check(not ok and strfind(message, "v39", 1, true), "an older helper: says target morphs need v39")
-	DmorphHelper_Version = function() return 41 end
+	DmorphHelper_Version = function() return 43 end
 	ok = TM.SetByText("856")
 	check(ok and held[boss] == 856, "a boss (enemy NPC) gets the model you typed, by display ID")
 	local name = DmorphOcto.GetDisplayName(856)
