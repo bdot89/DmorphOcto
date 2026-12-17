@@ -85,7 +85,7 @@
 #define GAME_FASTCALL __attribute__((fastcall))
 #define GAME_THISCALL __attribute__((thiscall))
 
-#define HELPER_VERSION 45
+#define HELPER_VERSION 46
 static int GAME_FASTCALL Script_SetGlowShader(void *L); // shader glows, near the skin hooks
 static int GAME_FASTCALL Script_GlowShaders(void *L);
 
@@ -2321,8 +2321,8 @@ static void PatchMissileImpact(void) {
 }
 
 // v43 Missile motions (17 Dec 2026, user: everything from WotLK that makes DMorph better). 1.12 flies every
-// missile in a straight line; WotLK runs a little Lua script per missile (SpellMissileMotion.dbc, 204 of them:
-// arcs, spirals, boomerangs, Illidan's glaives). Here those scripts run (MotionScript.h, all 204 + DMorph's own
+// missile in a straight line; WotLK runs a little Lua script per missile (SpellMissileMotion, MoP 5.4.8: 538 of them since v46:
+// arcs, spirals, boomerangs, Illidan's glaives). Here those scripts run (MotionScript.h, all but 4 broken in Blizzard's own data, + DMorph's own
 // in DmorphMotions.h) for missiles whose MODEL FILE contains a text DMorph names; every other missile is untouched.
 // Found by disassembling WoW.exe (build 5875); the missile (C3 layout, 0x88 bytes):
 //   +0x00 model, +0x08 caster GUID, +0x10 target GUID, +0x18 spell ID, +0x1C speed (yd/s),
@@ -2380,7 +2380,7 @@ static int MotionIndex(uint32_t id) {
     }
     return -1;
 }
-// Compiled on first use; NULL if the script is one the runner leaves out (none of today's 206).
+// Compiled on first use; NULL if the script is one the runner leaves out (4 of MoP's 538 are broken in its own data).
 static const MotionProgram *MotionProgramAt(int i) {
     if (i < 0 || i >= MOTION_TOTAL) {
         return NULL;

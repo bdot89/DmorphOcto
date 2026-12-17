@@ -2801,7 +2801,8 @@ M.MISSING_HELPER = MISSING_HELPER
 -- game folder (DMorph was updated, the DLL wasn't copied again) is flagged.
 -- 41 (16 Dec 2026): missile impacts from our own weapons (RagsRumBottle smash).
 -- 43 (17 Dec 2026): WotLK missile motions (DmorphHelper_SetMissileMotion; 42 is a parked, unreleased build).
-local HELPER_VERSION = 45
+-- 46 (17 Dec 2026): MoP 5.4.8's 538 missile motions (functions, loops, math library in the runner).
+local HELPER_VERSION = 46
 -- Rows 1-5 of the Races tab, in DmorphHelper_GetLook's order.
 local OWN_LOOK_NPC = { "npcSkin", "npcFace", "npcHairStyle", "npcHairColour" }
 
@@ -6433,7 +6434,7 @@ function M.MotionCommand(args)
 			if word == "" or strfind(strlower(name), word, 1, true) then
 				shown = shown + 1
 				if shown <= 40 then
-					M.MotionSay("  " .. id .. "  " .. name .. (n > 1 and (" (" .. n .. " missiles in WotLK, 1 here)") or "")
+					M.MotionSay("  " .. id .. "  " .. name .. (n > 1 and (" (" .. n .. " missiles in MoP, 1 here)") or "")
 						.. (runs == 1 and "" or " - can't run"))
 				end
 			end

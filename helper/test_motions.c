@@ -82,6 +82,11 @@ int main(void) {
                     }
                 }
             }
+        } else if (row->id == 2918 || row->id == 2950 || row->id == 3153 || row->id == 3234) {
+            // broken in Blizzard's own MoP data (a stray "end", unbalanced brackets, ".0.5", "1(1-progress)"):
+            // MoP's Lua can't load them either
+            printf("left out (broken in MoP too): %u %s\n", row->id, row->name);
+            total--;
         } else {
             printf("left out: %u %s\n", row->id, row->name);
         }
@@ -158,8 +163,30 @@ int main(void) {
     MotionRun(&prog, vars);
     Check(Near(vars[MV_PITCH], 45), "Thrown (nose first) 45 deg up at the start");
     // something this runner must refuse rather than guess
-    Check(!MotionCompile(&prog, "while true do end"), "loops are left out");
+    Check(!MotionCompile(&prog, "while true do end"), "while true is left out (no booleans)");
     Check(!MotionCompile(&prog, "x = foo(1)"), "unknown functions are left out");
+    Check(!MotionCompile(&prog, "return 1"), "return outside a function is left out");
+    // v46: what MoP's scripts added
+    Check(MotionCompile(&prog, "local i = 1 while i > 0 do i = i + 1 end") && !MotionRun(&prog, vars),
+          "an endless while stops at the step budget");
+    Check(MotionCompile(&prog, "local i = 0 while i < 5 do i = i + 1 end transUp = i") && MotionRun(&prog, vars) &&
+          Near(vars[MV_UP], 5), "while");
+    Check(MotionCompile(&prog, "local function f(a, b) local t = a * b return t + progress end transUp = f(2, f(1, 3))") &&
+          (Inputs(0.5, 0, 10), MotionRun(&prog, vars)) && Near(vars[MV_UP], 2 * 3.5 + 0.5), "local function, nested call");
+    Check(MotionCompile(&prog, "local function t() return 7 end local t2 = 1 transUp = t() + t2") &&
+          MotionRun(&prog, vars) && Near(vars[MV_UP], 8), "function locals are its own");
+    Check(MotionCompile(&prog, "transUp = math.sin(math.pi / 2) + sin(90) + math.pow(2, 3) + math.deg(math.rad(30))") &&
+          MotionRun(&prog, vars) && Near(vars[MV_UP], 1 + 1 + 8 + 30), "math.sin radians, sin degrees, pow/rad/deg");
+    Check(MotionCompile(&prog, "local a, b = 1, 2 transUp = a + b local c, d = 5 transRight = d") &&
+          MotionRun(&prog, vars) && Near(vars[MV_UP], 3) && Near(vars[MV_RIGHT], 0), "a, b = x, y");
+    Check(MotionCompile(&prog, "transUp = math.random(8, 27)") && MotionRun(&prog, vars) && vars[MV_UP] >= 8 &&
+          vars[MV_UP] <= 27 && vars[MV_UP] == floor(vars[MV_UP]), "math.random(a, b)");
+#ifdef MOP_MOTIONS
+    Run(3130, 0.5, 0.5, 20); // High Seas Shotgun: missile 0 goes through its while
+    Check(Near(vars[MV_MAG], 0.25 * 1 / 3 + 0.05), "High Seas Shotgun (while)");
+    Run(3058, 0.5, 0.5, 20);
+    Check(Near(vars[MV_YAW], 17.5), "Murder of Crows Fly In (math.pow)");
+#endif
 
     printf(failures ? "%d FAILED\n" : "all checks ok\n", failures);
     return failures ? 1 : 0;

@@ -329,3 +329,12 @@ below and Read history.md at that line (offset) instead of guessing. Line number
 - Glow follows the swing (v45, user 17 Dec: "the glow does not move with the weapon"): 0x714260 places particles, ribbons and
   attachments from the bones in the SAME call, so the chain now runs at the bone loop's end, 0x715966 (call ChainBonesStub;
   6 stock bytes checked). DmorphHelper_ChainPhysics()'s 11th value = 1 when that patch is in.
+
+## MoP missile motions (DmorphHelper v46, 17 Dec 2026, untested in game)
+- `helper/MissileMotions.h` is now MoP 5.4.8's SpellMissileMotion.db2 (538 rows; every WotLK row is in it, same IDs): wowport (built
+  fresh) `casc.exe wotlkget "DBFilesClient\SpellMissileMotion.db2" <file>` with WOTLK_DATA = the MoP Data folder, then
+  `gen_motions.exe <file> helper/MissileMotions.h` (reads WDBC or WDB2; MoP writes `#define MOP_MOTIONS 1`).
+- MotionScript.h learned what MoP's scripts use: `[local] function f(a, b) ... return x end` (real calls, own params/locals as "f.x"),
+  `while ... do ... end`, `a, b = x, y`, math.pow/exp/log/ceil/rad/deg/random/pi/huge, asin/acos; math.sin/cos/tan/atan/asin/acos are
+  RADIANS (plain Lua), the globals sin/cos/... degrees (WoW). Backward jumps are bounded by MV_STEP_BUDGET (50000 ops per run).
+- 4 MoP scripts are broken in Blizzard's own data (2918, 2950, 3153, 3234) and stay out; test_motions.c: "536 of 536 scripts compile".

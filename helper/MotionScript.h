@@ -20,6 +20,7 @@
 #define DMORPH_MOTION_SCRIPT_H
 
 #include <math.h>
+#include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
 #include <stdint.h>
@@ -45,28 +46,49 @@ static const char *const MV_NAMES[MV_FIXED] = {
     "modelYaw", "modelRoll", "scale",
 };
 
-#define MV_MAX_VARS 48
-#define MV_MAX_CODE 1024
-#define MV_MAX_CONST 96
-#define MV_STACK 32
+#define MV_MAX_VARS 96
+#define MV_MAX_CODE 2048
+#define MV_MAX_CONST 192
+#define MV_STACK 64
+#define MV_MAX_FUNCS 8
+#define MV_MAX_PARAMS 4
+#define MV_CALL_DEPTH 16
+#define MV_STEP_BUDGET 50000 // ops per run: loops and calls (MoP scripts) can't run away
 
 enum {
     OP_END, OP_CONST, OP_LOAD, OP_STORE, OP_ADD, OP_SUB, OP_MUL, OP_DIV, OP_POW, OP_MOD, OP_NEG, OP_NOT,
-    OP_LT, OP_LE, OP_GT, OP_GE, OP_EQ, OP_NE, OP_AND, OP_OR, OP_CALL, OP_JMP, OP_JZ,
+    OP_LT, OP_LE, OP_GT, OP_GE, OP_EQ, OP_NE, OP_AND, OP_OR, OP_CALL, OP_JMP, OP_JZ, OP_CALLU, OP_RET,
 };
-enum { FN_SIN, FN_COS, FN_TAN, FN_ATAN, FN_FMOD, FN_ABS, FN_SQRT, FN_MIN, FN_MAX, FN_FLOOR, FN_COUNT };
+// Global sin/cos/tan/asin/acos/atan work in degrees (WoW's Lua); math.sin & co. in radians (plain Lua).
+enum {
+    FN_SIN, FN_COS, FN_TAN, FN_ATAN, FN_FMOD, FN_ABS, FN_SQRT, FN_MIN, FN_MAX, FN_FLOOR,
+    FN_POW, FN_EXP, FN_LOG, FN_CEIL, FN_ASIN, FN_ACOS, FN_RAD, FN_DEG, FN_RANDOM, FN_RANDOM1, FN_RANDOM2,
+    FN_RSIN, FN_RCOS, FN_RTAN, FN_RATAN, FN_RASIN, FN_RACOS, FN_COUNT
+};
 static const struct { const char *name; int args; } MV_FUNCS[FN_COUNT] = {
     { "sin", 1 }, { "cos", 1 }, { "tan", 1 }, { "atan", 1 }, { "fmod", 2 }, { "abs", 1 }, { "sqrt", 1 }, { "min", 2 },
     { "max", 2 }, { "floor", 1 },
+    { "pow", 2 }, { "exp", 1 }, { "log", 1 }, { "ceil", 1 }, { "asin", 1 }, { "acos", 1 }, { "rad", 1 }, { "deg", 1 },
+    { "random", 0 }, { "random", 1 }, { "random", 2 },
+    { "math.sin", 1 }, { "math.cos", 1 }, { "math.tan", 1 }, { "math.atan", 1 }, { "math.asin", 1 }, { "math.acos", 1 },
 };
+
+typedef struct {
+    char name[48];
+    int entry;                 // code index of the body
+    int params;
+    int paramVar[MV_MAX_PARAMS];
+} MotionFunc;
 
 typedef struct {
     int16_t code[MV_MAX_CODE];
     int codeLen;
     double konst[MV_MAX_CONST];
     int konstLen;
-    char names[MV_MAX_VARS][32];
+    char names[MV_MAX_VARS][40];
     int varCount;
+    MotionFunc funcs[MV_MAX_FUNCS];
+    int funcCount;
 } MotionProgram;
 
 // ---- reading -------------------------------------------------------------------------------------
@@ -78,6 +100,10 @@ typedef struct {
     char text[32];
     int bad;
     MotionProgram *prog;
+    int inFunc;                // compiling a function body: its params/locals get "<fn>." names
+    char funcName[32];
+    char funcLocals[24][32];
+    int funcLocalCount;
 } MotionParser;
 
 static void MvSkip(MotionParser *ps) {
@@ -178,19 +204,58 @@ static void MvEmit(MotionParser *ps, int v) {
     ps->prog->code[ps->prog->codeLen++] = (int16_t)v;
 }
 
-static int MvVar(MotionParser *ps, const char *name) {
+static int MvVarRaw(MotionParser *ps, const char *name) {
     MotionProgram *pr = ps->prog;
     for (int i = 0; i < pr->varCount; i++) {
         if (strcmp(pr->names[i], name) == 0) {
             return i;
         }
     }
-    if (pr->varCount >= MV_MAX_VARS) {
+    if (pr->varCount >= MV_MAX_VARS || strlen(name) >= sizeof pr->names[0]) {
         ps->bad = 1;
         return 0;
     }
     strcpy(pr->names[pr->varCount], name);
     return pr->varCount++;
+}
+// Inside a function body its params and locals are its own ("fn.x"); everything else is the script's.
+static int MvVar(MotionParser *ps, const char *name) {
+    if (ps->inFunc) {
+        for (int i = 0; i < ps->funcLocalCount; i++) {
+            if (strcmp(ps->funcLocals[i], name) == 0) {
+                char full[72];
+                snprintf(full, sizeof full, "%s.%s", ps->funcName, name);
+                return MvVarRaw(ps, full);
+            }
+        }
+    }
+    return MvVarRaw(ps, name);
+}
+static int MvVarLocal(MotionParser *ps, const char *name) {
+    if (ps->inFunc) {
+        int known = 0;
+        for (int i = 0; i < ps->funcLocalCount; i++) {
+            known |= strcmp(ps->funcLocals[i], name) == 0;
+        }
+        if (!known) {
+            if (ps->funcLocalCount >= 24) {
+                ps->bad = 1;
+                return 0;
+            }
+            strcpy(ps->funcLocals[ps->funcLocalCount++], name);
+        }
+    }
+    return MvVar(ps, name);
+}
+static void MvConst(MotionParser *ps, double v) {
+    MotionProgram *pr = ps->prog;
+    if (pr->konstLen >= MV_MAX_CONST) {
+        ps->bad = 1;
+        return;
+    }
+    pr->konst[pr->konstLen] = v;
+    MvEmit(ps, OP_CONST);
+    MvEmit(ps, pr->konstLen++);
 }
 
 static int MvKeyword(const char *w) {
@@ -233,7 +298,7 @@ static void MvPrimary(MotionParser *ps) {
         ps->bad = 1;
         return;
     }
-    char name[32];
+    char name[48];
     strcpy(name, ps->text);
     MvNext(ps);
     if (strcmp(name, "math") == 0 && MvOp(ps, ".")) {
@@ -242,23 +307,34 @@ static void MvPrimary(MotionParser *ps) {
             ps->bad = 1;
             return;
         }
-        strcpy(name, ps->text);
+        char sub[32];
+        strcpy(sub, ps->text);
         MvNext(ps);
         if (!MvOp(ps, "(")) {
-            ps->bad = 1; // math.pi and friends: none of the scripts use them
+            if (strcmp(sub, "pi") == 0) {
+                MvConst(ps, 3.14159265358979323846);
+            } else if (strcmp(sub, "huge") == 0) {
+                MvConst(ps, 1e300);
+            } else {
+                ps->bad = 1;
+            }
             return;
+        }
+        // plain Lua's trig is in radians; the rest are the same as WoW's globals
+        if (!strcmp(sub, "sin") || !strcmp(sub, "cos") || !strcmp(sub, "tan") || !strcmp(sub, "atan") ||
+            !strcmp(sub, "asin") || !strcmp(sub, "acos")) {
+            snprintf(name, sizeof name, "math.%s", sub);
+        } else {
+            strcpy(name, sub);
         }
     }
     if (MvOp(ps, "(")) {
-        int fn = -1;
-        for (int i = 0; i < FN_COUNT; i++) {
-            if (strcmp(MV_FUNCS[i].name, name) == 0) {
-                fn = i;
+        MotionProgram *pr = ps->prog;
+        int user = -1;
+        for (int i = 0; i < pr->funcCount; i++) {
+            if (strcmp(pr->funcs[i].name, name) == 0) {
+                user = i;
             }
-        }
-        if (fn < 0) {
-            ps->bad = 1;
-            return;
         }
         MvNext(ps);
         int args = 0;
@@ -266,14 +342,33 @@ static void MvPrimary(MotionParser *ps) {
             for (;;) {
                 MvExpr(ps);
                 args++;
-                if (!MvOp(ps, ",")) {
+                if (!MvOp(ps, ",") || ps->bad) {
                     break;
                 }
                 MvNext(ps);
             }
         }
         MvExpect(ps, 0, ")");
-        if (args != MV_FUNCS[fn].args) {
+        if (ps->bad) {
+            return;
+        }
+        if (user >= 0) {
+            // missing args are nil (0 here), extra ones are dropped
+            for (; args < pr->funcs[user].params; args++) {
+                MvConst(ps, 0);
+            }
+            MvEmit(ps, OP_CALLU);
+            MvEmit(ps, user);
+            MvEmit(ps, args);
+            return;
+        }
+        int fn = -1;
+        for (int i = 0; i < FN_COUNT; i++) {
+            if (strcmp(MV_FUNCS[i].name, name) == 0 && MV_FUNCS[i].args == args) {
+                fn = i;
+            }
+        }
+        if (fn < 0) {
             ps->bad = 1;
             return;
         }
@@ -407,31 +502,138 @@ static void MvStatement(MotionParser *ps) {
         MvIf(ps);
         return;
     }
+    if (MvWord(ps, "while")) { // MoP: the only backward jump; MV_STEP_BUDGET ends a run that loops on
+        MvNext(ps);
+        int top = ps->prog->codeLen;
+        MvExpr(ps);
+        MvExpect(ps, 1, "do");
+        MvEmit(ps, OP_JZ);
+        int out = ps->prog->codeLen;
+        MvEmit(ps, 0);
+        MvBlock(ps);
+        MvExpect(ps, 1, "end");
+        MvEmit(ps, OP_JMP);
+        MvEmit(ps, top);
+        if (!ps->bad) {
+            ps->prog->code[out] = (int16_t)ps->prog->codeLen;
+        }
+        return;
+    }
+    if (MvWord(ps, "return")) { // only inside a function (its value; none = 0)
+        MvNext(ps);
+        if (!ps->inFunc) {
+            ps->bad = 1;
+            return;
+        }
+        if (MvWord(ps, "end") || MvWord(ps, "else") || MvWord(ps, "elseif") || ps->kind == TK_EOF) {
+            MvConst(ps, 0);
+        } else {
+            MvExpr(ps);
+        }
+        MvEmit(ps, OP_RET);
+        return;
+    }
     int isLocal = 0;
     if (MvWord(ps, "local")) {
         isLocal = 1;
         MvNext(ps);
     }
+    if (MvWord(ps, "function")) { // `[local] function name(a, b) ... end` (MoP); no nesting, no recursion
+        MotionProgram *pr = ps->prog;
+        MvNext(ps);
+        if (ps->inFunc || ps->kind != TK_NAME || MvKeyword(ps->text) || pr->funcCount >= MV_MAX_FUNCS) {
+            ps->bad = 1;
+            return;
+        }
+        MotionFunc *f = &pr->funcs[pr->funcCount];
+        memset(f, 0, sizeof *f);
+        strcpy(f->name, ps->text);
+        MvNext(ps);
+        MvExpect(ps, 0, "(");
+        ps->inFunc = 1;
+        strcpy(ps->funcName, f->name);
+        ps->funcLocalCount = 0;
+        while (!ps->bad && ps->kind == TK_NAME && !MvKeyword(ps->text)) {
+            if (f->params >= MV_MAX_PARAMS) {
+                ps->bad = 1;
+                break;
+            }
+            f->paramVar[f->params++] = MvVarLocal(ps, ps->text);
+            MvNext(ps);
+            if (!MvOp(ps, ",")) {
+                break;
+            }
+            MvNext(ps);
+        }
+        MvExpect(ps, 0, ")");
+        MvEmit(ps, OP_JMP); // the definition itself runs nothing
+        int over = pr->codeLen;
+        MvEmit(ps, 0);
+        f->entry = pr->codeLen;
+        pr->funcCount++; // known from here on, so a later call finds it
+        MvBlock(ps);
+        MvExpect(ps, 1, "end");
+        MvConst(ps, 0);
+        MvEmit(ps, OP_RET);
+        ps->inFunc = 0;
+        ps->funcLocalCount = 0;
+        if (!ps->bad) {
+            pr->code[over] = (int16_t)pr->codeLen;
+        }
+        return;
+    }
     if (ps->kind != TK_NAME || MvKeyword(ps->text)) {
         ps->bad = 1;
         return;
     }
-    int var = MvVar(ps, ps->text);
+    int var = isLocal ? MvVarLocal(ps, ps->text) : MvVar(ps, ps->text);
     MvNext(ps);
+    if (MvOp(ps, ",")) { // `[local] a, b = x, y` (missing values are 0, extra ones dropped)
+        int vs[4], n = 0, e = 0;
+        vs[n++] = var;
+        while (!ps->bad && MvOp(ps, ",")) {
+            MvNext(ps);
+            if (n >= 4 || ps->kind != TK_NAME || MvKeyword(ps->text)) {
+                ps->bad = 1;
+                return;
+            }
+            vs[n++] = isLocal ? MvVarLocal(ps, ps->text) : MvVar(ps, ps->text);
+            MvNext(ps);
+        }
+        if (MvOp(ps, "=")) {
+            MvNext(ps);
+            for (;;) {
+                MvExpr(ps);
+                e++;
+                if (!MvOp(ps, ",") || ps->bad) {
+                    break;
+                }
+                MvNext(ps);
+            }
+        } else if (!isLocal) {
+            ps->bad = 1;
+            return;
+        }
+        for (; e > n; e--) { // drop extras: store them into the last one, then overwrite in order below
+            MvEmit(ps, OP_STORE);
+            MvEmit(ps, vs[n - 1]);
+        }
+        for (; e < n; e++) {
+            MvConst(ps, 0);
+        }
+        for (int i = n - 1; i >= 0; i--) {
+            MvEmit(ps, OP_STORE);
+            MvEmit(ps, vs[i]);
+        }
+        return;
+    }
     if (!MvOp(ps, "=")) {
         if (!isLocal) {
             ps->bad = 1; // a bare call or something else: none of the scripts do it
             return;
         }
         // `local x`: nil in Lua, 0 here
-        MotionProgram *pr = ps->prog;
-        if (pr->konstLen >= MV_MAX_CONST) {
-            ps->bad = 1;
-            return;
-        }
-        pr->konst[pr->konstLen] = 0;
-        MvEmit(ps, OP_CONST);
-        MvEmit(ps, pr->konstLen++);
+        MvConst(ps, 0);
         MvEmit(ps, OP_STORE);
         MvEmit(ps, var);
         return;
@@ -477,13 +679,27 @@ static int MotionCompile(MotionProgram *pr, const char *script) {
 
 // Runs the program on vars (MV_MAX_VARS long; inputs filled in, the rest as the caller wants).
 // 1 = ran to the end; 0 = stopped on something odd (outputs so far are kept).
+static uint32_t g_mvRandState = 0x9E3779B9u;
+static double MvRandom(void) { // math.random(): 0 <= r < 1 (xorshift; only drives looks)
+    uint32_t x = g_mvRandState;
+    x ^= x << 13;
+    x ^= x >> 17;
+    x ^= x << 5;
+    g_mvRandState = x;
+    return (x >> 8) / 16777216.0;
+}
+
 static int MotionRun(const MotionProgram *pr, double *vars) {
     double st[MV_STACK];
-    int sp = 0, pc = 0;
+    int rstack[MV_CALL_DEPTH];
+    int sp = 0, pc = 0, rp = 0, steps = 0;
     for (int i = MV_FIXED; i < pr->varCount; i++) {
         vars[i] = 0;
     }
     while (pc < pr->codeLen) {
+        if (++steps > MV_STEP_BUDGET) {
+            return 0;
+        }
         int op = pr->code[pc++];
         double a, b;
         switch (op) {
@@ -516,11 +732,14 @@ static int MotionRun(const MotionProgram *pr, double *vars) {
                 return 0;
             }
             int fn = pr->code[pc++];
-            int n = MV_FUNCS[fn].args;
-            if (sp < n) {
+            if (fn < 0 || fn >= FN_COUNT) {
                 return 0;
             }
-            a = st[sp - n];
+            int n = MV_FUNCS[fn].args;
+            if (sp < n || sp >= MV_STACK) {
+                return 0;
+            }
+            a = n > 0 ? st[sp - n] : 0;
             b = n > 1 ? st[sp - 1] : 0;
             sp -= n;
             double r = 0;
@@ -535,18 +754,61 @@ static int MotionRun(const MotionProgram *pr, double *vars) {
             case FN_MIN: r = a < b ? a : b; break;
             case FN_MAX: r = a > b ? a : b; break;
             case FN_FLOOR: r = floor(a); break;
+            case FN_POW: r = pow(a, b); break;
+            case FN_EXP: r = exp(a); break;
+            case FN_LOG: r = a > 0 ? log(a) : 0; break;
+            case FN_CEIL: r = ceil(a); break;
+            case FN_ASIN: r = a >= -1 && a <= 1 ? asin(a) / MV_RAD : 0; break;
+            case FN_ACOS: r = a >= -1 && a <= 1 ? acos(a) / MV_RAD : 0; break;
+            case FN_RAD: r = a * MV_RAD; break;
+            case FN_DEG: r = a / MV_RAD; break;
+            case FN_RANDOM: r = MvRandom(); break;
+            case FN_RANDOM1: r = a >= 1 ? floor(MvRandom() * floor(a)) + 1 : 0; break;
+            case FN_RANDOM2: r = b >= a ? floor(a) + floor(MvRandom() * (floor(b) - floor(a) + 1)) : 0; break;
+            case FN_RSIN: r = sin(a); break;
+            case FN_RCOS: r = cos(a); break;
+            case FN_RTAN: r = tan(a); break;
+            case FN_RATAN: r = atan(a); break;
+            case FN_RASIN: r = a >= -1 && a <= 1 ? asin(a) : 0; break;
+            case FN_RACOS: r = a >= -1 && a <= 1 ? acos(a) : 0; break;
             }
-            st[sp++] = r;
+            st[sp++] = isfinite(r) ? r : 0;
             break;
         }
+        case OP_CALLU: { // fn, args: the args go into the function's own variables (last pushed = last param)
+            if (pc + 1 >= pr->codeLen) {
+                return 0;
+            }
+            int fi = pr->code[pc], n = pr->code[pc + 1];
+            pc += 2;
+            if (fi < 0 || fi >= pr->funcCount || n < 0 || sp < n || rp >= MV_CALL_DEPTH) {
+                return 0;
+            }
+            const MotionFunc *f = &pr->funcs[fi];
+            for (int i = n - 1; i >= 0; i--) {
+                double v = st[--sp];
+                if (i < f->params) {
+                    vars[f->paramVar[i]] = v;
+                }
+            }
+            rstack[rp++] = pc;
+            pc = f->entry;
+            break;
+        }
+        case OP_RET:
+            if (rp < 1 || sp < 1) {
+                return 0;
+            }
+            pc = rstack[--rp];
+            break; // the value stays on the stack for the caller
         case OP_JMP:
         case OP_JZ: {
             if (pc >= pr->codeLen) {
                 return 0;
             }
             int to = pr->code[pc++];
-            if (to < pc || to > pr->codeLen) {
-                return 0; // forward only: every run ends
+            if (to < 0 || to > pr->codeLen) {
+                return 0; // backward jumps (while) are bounded by MV_STEP_BUDGET
             }
             if (op == OP_JMP) {
                 pc = to;
