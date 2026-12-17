@@ -304,3 +304,16 @@ below and Read history.md at that line (offset) instead of guessing. Line number
 - Lua: `M.SetMissileMotion(text, id, backID)`, `/dmorph motion [list [word] | <text> <id>|off [back]]`, DmorphOctoAccount.missileMotions,
   `M.MOTION_DEFAULTS` (staceysrum_missile = 90001), applied at PLAYER_ENTERING_WORLD. Party trick "glaive" (Warglaive throw): shot
   70080 (pack) else 3740 boomerang, motion 35 out and back.
+
+## Live weapon chains (DmorphHelper v44, 17 Dec 2026, untested in game)
+- User waited for the MoP 5.4.8 client (C:\Users\bdot1\Downloads\World of Warcraft 5.4.8) before finishing chain physics. v44 =
+  v43 (missile motions) + the parked v42 rope (`_Packs\weaponfix\v5`) + laws from MoP's and Retail's model physics.
+- MoP's physics: Box2D-style rigid bodies on bones (Physics.cpp, CVars physEnable/physCulling). Only 3 .phys files in MoP (belt buckles
+  on weld springs 3-15 Hz, damping 0.5-1.1); Retail's chained weapons have the same chunks in PFDC (wowport PhysData.cs: physdump,
+  physsurvey). Of 255 chained weapons 234 have Retail physics: shoulder joints with cones 45-120 deg, or welds (springs, 3-5 Hz).
+- `helper/ChainSim.h` = the step (pure C), `helper/test_chain.c` its checks (gcc, on the PC; rerun after touching it):
+  per chain from the marker "/k,c1,c2,hz,dr,ld,hd,hg,hm" after the tip (wowport `chainparams <dir> <out>` writes it): weld or
+  shoulder, first/other cone, spring Hz + damping ratio (implicit, stable), link/head damping per second, head gravity, head mass.
+  No "/" = v42 behaviour (110/70 deg, 1.6 /s); unknown "/" blocks are skipped.
+- Lua: `/dmorph chains [on|off]` (DmorphOctoAccount.chainsOff), applied at PLAYER_ENTERING_WORLD. Re-marked weapons:
+  `_Packs\weaponfix\v6\add-weapons` (281 files) replace v5's; they still need packing into the weapons pack + upload (Dmorph#2).

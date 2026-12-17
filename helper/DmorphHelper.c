@@ -60,6 +60,7 @@
 //   DmorphHelper_GetMissileMotion(text)                      -> motionID, returnID
 //   DmorphHelper_ClearMissileMotions()
 //   DmorphHelper_MissileMotions([i])                         -> count, hooked, rules, moved, turned, flying / id, name, n, runs
+//   DmorphHelper_ChainPhysics([1|0])                         (v42/v44) -> on, chained weapons seen, steps, down xyz, row/col, root xyz
 // unit is a unit token for a player you could help ("player", "target", ...);
 // slot is an inventory slot, 1-19. The functions only write the values: the
 // addon keeps what it wants and puts it back after the server resends them.
@@ -84,7 +85,7 @@
 #define GAME_FASTCALL __attribute__((fastcall))
 #define GAME_THISCALL __attribute__((thiscall))
 
-#define HELPER_VERSION 43
+#define HELPER_VERSION 44
 static int GAME_FASTCALL Script_SetGlowShader(void *L); // shader glows, near the skin hooks
 static int GAME_FASTCALL Script_GlowShaders(void *L);
 
@@ -2890,6 +2891,7 @@ static void ArchiveStart(void) {
 }
 // -> 1/0, and why: 0 no DmorphHelper_HD.txt, 1 on, 2 too late, 3 unexpected WoW.exe.
 static int GAME_FASTCALL Script_GetSkinCopies(void *L);   // skinned pieces, further down
+static int GAME_FASTCALL Script_ChainPhysics(void *L);   // chain physics, further down
 static int GAME_FASTCALL Script_GetHDSkin(void *L) {
     LuaPushNumber(L, g_hdSkin ? 1 : 0);
     LuaPushNumber(L, g_hdWhy);
@@ -3009,6 +3011,7 @@ static void GAME_FASTCALL LoadScriptFunctions_h(void) {
     RegisterFunction("DmorphHelper_GetShotVisual", (uintptr_t)&Script_GetShotVisual);
     RegisterFunction("DmorphHelper_GetHDSkin", (uintptr_t)&Script_GetHDSkin);
     RegisterFunction("DmorphHelper_GetSkinCopies", (uintptr_t)&Script_GetSkinCopies);
+    RegisterFunction("DmorphHelper_ChainPhysics", (uintptr_t)&Script_ChainPhysics);
     RegisterFunction("DmorphHelper_SetUnitShotVisual", (uintptr_t)&Script_SetUnitShotVisual);
     RegisterFunction("DmorphHelper_SetMissileMotion", (uintptr_t)&Script_SetMissileMotion);
     RegisterFunction("DmorphHelper_GetMissileMotion", (uintptr_t)&Script_GetMissileMotion);
@@ -3580,10 +3583,341 @@ static int GAME_FASTCALL Script_GlowShaders(void *L) {
 // Diagnostics (1 Nov: the first test copied nothing): hook installed, updates seen, DMSKIN
 // models seen, of those with a parent.
 static uint32_t g_skinHooked = 0, g_skinCalls = 0, g_skinNamed = 0, g_skinParented = 0;
+// Chain physics (v42, 17 Dec 2026, user: "the weapon chain is bent but stiff, it has no physics ... follow character
+// movements"). A held weapon only ever plays its first sequence in 1.12, so chains baked per animation never show.
+// wowport (WeapAnim.ChainMark) names a weapon with Retail physics chains "DMCHAIN <b,b,...@x,y,z> ...;<old name>":
+// bones root to end, the tip below the last one (bind space). After the game places the weapon's bones (+0x94, scene
+// space) each chain is a rope of point masses kept per weapon from frame to frame: pinned at the root bone's pivot,
+// gravity along the carrier's down (its bone 0's z axis, so it holds in whatever space the matrices are), air damping,
+// fixed link lengths, a bend limit; then each chain bone, and every bone below it, is turned so its link lies along the
+// rope. Swings, runs, jumps and turns drag the chain behind and it swings back under gravity.
+#define CHAIN_SLOTS 64
+#include "ChainSim.h"
+typedef struct {
+    void *model;
+    const uint8_t *data;
+    DWORD used;
+    LARGE_INTEGER t;
+    int count, live;
+    float wrote[3];
+    Chain c[CHAIN_MAX];
+} ChainState;
+static ChainState g_chainStates[CHAIN_SLOTS];
+static uint32_t g_chainModels = 0, g_chainSteps = 0, g_chainOff = 0;
+static int g_chainRowVec = -1; // matrices: translation in [12..14] (1) or [3,7,11] (0); -1 until seen
+static float g_chainLastG[3], g_chainLastT[3];
+static const char *ChainName(const uint8_t *data) {
+    uint32_t len = *(const uint32_t *)(data + 0x8), at = *(const uint32_t *)(data + 0xC);
+    if (len < 8 || len > 2048 || at == 0) {
+        return NULL;
+    }
+    const char *as_ptr = (const char *)(uintptr_t)at, *as_ofs = (const char *)data + at;
+    if (!IsBadReadPtr(as_ptr, len) && memcmp(as_ptr, "DMCHAIN", 7) == 0) {
+        return as_ptr;
+    }
+    if (at < 0x4000000 && !IsBadReadPtr(as_ofs, len) && memcmp(as_ofs, "DMCHAIN", 7) == 0) {
+        return as_ofs;
+    }
+    return NULL;
+}
+static const uint8_t *M2Array(const uint8_t *data, uint32_t field) {
+    uint32_t v = *(const uint32_t *)(data + field);
+    if (v == 0) {
+        return NULL;
+    }
+    return v >= (uint32_t)(uintptr_t)data ? (const uint8_t *)(uintptr_t)v : data + v;
+}
+static int ChainParse(const char *s, uint32_t nb, ChainState *st) {
+    st->count = 0;
+    s += 7;
+    while (*s == ' ' && st->count < CHAIN_MAX) {
+        s++;
+        Chain *c = &st->c[st->count];
+        c->n = 0;
+        while (*s >= '0' && *s <= '9') {
+            uint32_t b = 0;
+            while (*s >= '0' && *s <= '9') {
+                b = b * 10 + (uint32_t)(*s++ - '0');
+            }
+            if (b >= nb || c->n >= CHAIN_LEN) {
+                return st->count;
+            }
+            c->bone[c->n++] = (uint16_t)b;
+            if (*s == ',') {
+                s++;
+            }
+        }
+        if (*s != '@' || c->n == 0) {
+            return st->count;
+        }
+        s = ChainNum(s + 1, &c->tip[0]);
+        if (*s++ != ',') {
+            return st->count;
+        }
+        s = ChainNum(s, &c->tip[1]);
+        if (*s++ != ',') {
+            return st->count;
+        }
+        s = ChainNum(s, &c->tip[2]);
+        s = ChainParams(s, c);
+        st->count++;
+    }
+    return st->count;
+}
+static void ChainPoint(const float *m, const float *p, float *o) {
+    for (int i = 0; i < 3; i++) {
+        o[i] = g_chainRowVec ? p[0] * m[i] + p[1] * m[4 + i] + p[2] * m[8 + i] + m[12 + i]
+                             : m[4 * i] * p[0] + m[4 * i + 1] * p[1] + m[4 * i + 2] * p[2] + m[4 * i + 3];
+    }
+}
+static void ChainAxis(const float *m, int axis, float *o) {
+    for (int i = 0; i < 3; i++) {
+        o[i] = g_chainRowVec ? m[4 * axis + i] : m[4 * i + axis];
+    }
+}
+static void ChainSetAxis(float *m, int axis, const float *v) { // axis 3 = translation
+    for (int i = 0; i < 3; i++) {
+        if (g_chainRowVec) {
+            m[4 * axis + i] = v[i];
+        } else {
+            m[4 * i + axis] = v[i];
+        }
+    }
+}
+// R (3x3, R*v) turning unit a onto unit b, the shortest way.
+static void ChainTurn(const float *a, const float *b, float R[9]) {
+    float c[3] = { a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0] };
+    float w = 1 + V3Dot(a, b), q[4];
+    if (w < 1e-5f) { // opposite: half a turn about any axis square to a
+        float ax[3] = { 0, -a[2], a[1] };
+        if (V3Len(ax) < 1e-3f) {
+            ax[0] = a[2];
+            ax[1] = 0;
+            ax[2] = -a[0];
+        }
+        float l = V3Len(ax);
+        q[0] = 0;
+        q[1] = ax[0] / l;
+        q[2] = ax[1] / l;
+        q[3] = ax[2] / l;
+    } else {
+        float l = sqrtf(w * w + V3Dot(c, c));
+        q[0] = w / l;
+        q[1] = c[0] / l;
+        q[2] = c[1] / l;
+        q[3] = c[2] / l;
+    }
+    float qw = q[0], x = q[1], y = q[2], z = q[3];
+    R[0] = 1 - 2 * (y * y + z * z); R[1] = 2 * (x * y - z * qw);     R[2] = 2 * (x * z + y * qw);
+    R[3] = 2 * (x * y + z * qw);     R[4] = 1 - 2 * (x * x + z * z); R[5] = 2 * (y * z - x * qw);
+    R[6] = 2 * (x * z - y * qw);     R[7] = 2 * (y * z + x * qw);     R[8] = 1 - 2 * (x * x + y * y);
+}
+static void ChainRot(const float R[9], const float *v, float *o) {
+    float t[3] = { R[0] * v[0] + R[1] * v[1] + R[2] * v[2], R[3] * v[0] + R[4] * v[1] + R[5] * v[2],
+                   R[6] * v[0] + R[7] * v[1] + R[8] * v[2] };
+    o[0] = t[0];
+    o[1] = t[1];
+    o[2] = t[2];
+}
+// Keeps unit d within `limit` radians of unit ref.
+static ChainState *ChainStateFor(void *model, const uint8_t *data, uint32_t nb, const char *name) {
+    DWORD now = GetTickCount();
+    ChainState *free = NULL;
+    for (int i = 0; i < CHAIN_SLOTS; i++) {
+        ChainState *s = &g_chainStates[i];
+        if (s->model == model && s->data == data) {
+            s->used = now;
+            return s;
+        }
+        if (!free || (free->model && (!s->model || now - s->used > now - free->used))) {
+            free = s;
+        }
+    }
+    memset(free, 0, sizeof *free);
+    free->model = model;
+    free->data = data;
+    free->used = now;
+    if (ChainParse(name, nb, free) == 0) {
+        free->count = 0;
+    }
+    g_chainModels++;
+    return free;
+}
+static void ChainAfter(void *model, const uint8_t *data) {
+    if (g_chainOff || !IsItemModel(model)) {
+        return;
+    }
+    const char *name = ChainName(data);
+    if (!name) {
+        return;
+    }
+    uint32_t nb = *(const uint32_t *)(data + 0x34);
+    const uint8_t *bones = M2Array(data, 0x38);
+    float *mats = *(float **)((char *)model + 0x94);
+    if (!bones || !mats || nb == 0 || nb > 512 || IsBadReadPtr(bones, nb * 108)) {
+        return;
+    }
+    ChainState *st = ChainStateFor(model, data, nb, name);
+    if (st->count == 0) {
+        return;
+    }
+    #define PIV(b) ((const float *)(bones + (b) * 108 + 96))
+    #define PAR(b) (*(const int16_t *)(bones + (b) * 108 + 8))
+    #define MAT(b) (mats + (b) * 16)
+    if (g_chainRowVec < 0) {
+        const float *m = MAT(st->c[0].bone[0]);
+        if (fabsf(m[3]) + fabsf(m[7]) + fabsf(m[11]) > 1e-3f) {
+            g_chainRowVec = 0;
+        } else if (fabsf(m[12]) + fabsf(m[13]) + fabsf(m[14]) > 1e-3f) {
+            g_chainRowVec = 1;
+        } else {
+            return;
+        }
+    }
+    float t0[3];
+    ChainAxis(MAT(st->c[0].bone[0]), 3, t0);
+    if (st->live && t0[0] == st->wrote[0] && t0[1] == st->wrote[1] && t0[2] == st->wrote[2]) {
+        return; // the game did not place the bones again since our write
+    }
+    LARGE_INTEGER now, freq;
+    QueryPerformanceCounter(&now);
+    QueryPerformanceFrequency(&freq);
+    float dt = st->live ? (float)(now.QuadPart - st->t.QuadPart) / (float)freq.QuadPart : 0;
+    st->t = now;
+    // down: the carrier's bone 0 z axis (the character stands up along it)
+    float g[3] = { 0, 0, -1 };
+    void *parent = *(void **)((char *)model + 0x1CC);
+    float *pm = parent && !IsItemModel(parent) ? *(float **)((char *)parent + 0x94) : NULL;
+    if (pm && !IsBadReadPtr(pm, 64)) {
+        float up[3];
+        ChainAxis(pm, 2, up);
+        float l = V3Len(up);
+        if (l > 1e-4f && l < 1e4f) {
+            for (int i = 0; i < 3; i++) {
+                g[i] = -up[i] / l;
+            }
+        }
+    }
+    memcpy(g_chainLastG, g, sizeof g);
+    memcpy(g_chainLastT, t0, sizeof t0);
+    // affine per chain bone: q -> R (q - from) + to
+    static float R[CHAIN_MAX][CHAIN_LEN][9], from[CHAIN_MAX][CHAIN_LEN][3], to[CHAIN_MAX][CHAIN_LEN][3];
+    int reset = !st->live || dt <= 0 || dt > 0.5f;
+    for (int ci = 0; ci < st->count; ci++) {
+        Chain *c = &st->c[ci];
+        int n = c->n, np = n + 1;
+        float a[CHAIN_LEN + 1][3], len[CHAIN_LEN], rest[CHAIN_LEN + 1][3];
+        for (int k = 0; k < n; k++) {
+            ChainPoint(MAT(c->bone[k]), PIV(c->bone[k]), a[k]);
+        }
+        ChainPoint(MAT(c->bone[n - 1]), c->tip, a[n]);
+        int pr = PAR(c->bone[0]);
+        const float *rm = MAT(pr >= 0 && (uint32_t)pr < nb ? (uint32_t)pr : c->bone[0]);
+        for (int k = 0; k < n; k++) {
+            ChainPoint(rm, PIV(c->bone[k]), rest[k]);
+        }
+        ChainPoint(rm, c->tip, rest[n]);
+        for (int k = 0; k < n; k++) {
+            float d[3] = { a[k + 1][0] - a[k][0], a[k + 1][1] - a[k][1], a[k + 1][2] - a[k][2] };
+            len[k] = V3Len(d);
+        }
+        float jump[3] = { a[0][0] - c->anchor[0], a[0][1] - c->anchor[1], a[0][2] - c->anchor[2] };
+        if (reset || V3Len(jump) > 20.0f) {
+            memcpy(c->x, a, sizeof(float) * 3 * np);
+            memcpy(c->px, a, sizeof(float) * 3 * np);
+            memcpy(c->anchor, a[0], sizeof c->anchor);
+        } else {
+            ChainSim(c, n, a, len, rest, g, dt);
+            memcpy(c->anchor, a[0], sizeof c->anchor);
+            g_chainSteps++;
+        }
+        for (int k = 0; k < n; k++) {
+            float d0[3], d1[3];
+            for (int i = 0; i < 3; i++) {
+                d0[i] = a[k + 1][i] - a[k][i];
+                d1[i] = c->x[k + 1][i] - c->x[k][i];
+            }
+            float l0 = V3Len(d0), l1 = V3Len(d1);
+            if (l0 < 1e-6f || l1 < 1e-6f) {
+                memcpy(R[ci][k], (const float[9]){ 1, 0, 0, 0, 1, 0, 0, 0, 1 }, sizeof R[ci][k]);
+            } else {
+                for (int i = 0; i < 3; i++) {
+                    d0[i] /= l0;
+                    d1[i] /= l1;
+                }
+                ChainTurn(d0, d1, R[ci][k]);
+            }
+            memcpy(from[ci][k], a[k], sizeof from[ci][k]);
+            memcpy(to[ci][k], c->x[k], sizeof to[ci][k]);
+        }
+    }
+    // every bone under a chain bone follows the nearest one
+    for (uint32_t b = 0; b < nb; b++) {
+        int ci = -1, k = -1, depth = 0;
+        for (int p = (int)b; p >= 0 && (uint32_t)p < nb && depth < 64 && ci < 0; p = PAR(p), depth++) {
+            for (int x = 0; x < st->count && ci < 0; x++) {
+                for (int y = 0; y < st->c[x].n; y++) {
+                    if (st->c[x].bone[y] == (uint16_t)p) {
+                        ci = x;
+                        k = y;
+                        break;
+                    }
+                }
+            }
+        }
+        if (ci < 0) {
+            continue;
+        }
+        float *m = MAT(b);
+        for (int axis = 0; axis < 3; axis++) {
+            float v[3];
+            ChainAxis(m, axis, v);
+            ChainRot(R[ci][k], v, v);
+            ChainSetAxis(m, axis, v);
+        }
+        float t[3];
+        ChainAxis(m, 3, t);
+        for (int i = 0; i < 3; i++) {
+            t[i] -= from[ci][k][i];
+        }
+        ChainRot(R[ci][k], t, t);
+        for (int i = 0; i < 3; i++) {
+            t[i] += to[ci][k][i];
+        }
+        ChainSetAxis(m, 3, t);
+    }
+    ChainAxis(MAT(st->c[0].bone[0]), 3, st->wrote);
+    st->live = 1;
+    #undef PIV
+    #undef PAR
+    #undef MAT
+}
+// DmorphHelper_ChainPhysics([0|1]) -> on (1/0), chain weapons seen, steps run, down x, y, z, matrix layout (1 row, 0
+// column, -1 not seen), last root x, y, z.
+static int GAME_FASTCALL Script_ChainPhysics(void *L) {
+    if (LuaIsNumber(L, 1)) {
+        g_chainOff = LuaToNumber(L, 1) == 0;
+        if (g_chainOff) {
+            memset(g_chainStates, 0, sizeof g_chainStates);
+        }
+    }
+    LuaPushNumber(L, g_chainOff ? 0 : 1);
+    LuaPushNumber(L, g_chainModels);
+    LuaPushNumber(L, g_chainSteps);
+    for (int i = 0; i < 3; i++) {
+        LuaPushNumber(L, g_chainLastG[i]);
+    }
+    LuaPushNumber(L, g_chainRowVec);
+    for (int i = 0; i < 3; i++) {
+        LuaPushNumber(L, g_chainLastT[i]);
+    }
+    return 10;
+}
 static void SkinAfter(void *model) {
     const uint8_t *data = M2Data(model);
     if (data) {
         GlowMarkAfter(model, data);
+        ChainAfter(model, data);
     }
     if (!data || !IsSkinPiece(data)) {
         return;

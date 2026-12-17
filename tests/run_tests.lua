@@ -2189,7 +2189,7 @@ local function installHelper(look)
 		return type(v) == "number" and v >= 0 and v <= max and v == math.floor(v)
 	end
 	function DmorphHelper_Version()
-		return 43
+		return 44
 	end
 	-- v35: a model on another player (game.unitDisplay[guid])
 	game.unitDisplay = {}
@@ -2501,16 +2501,16 @@ DmorphOctoDB, DmorphOctoAccount = nil, nil
 loadWithHelper()
 Mock.Tick(1.1)
 slash("dmorph status")
-check(contains(allChat(), "DmorphHelper v43 is loaded"), "status shows the helper's version")
+check(contains(allChat(), "DmorphHelper v44 is loaded"), "status shows the helper's version")
 slash("dmorph check")
 check(contains(allChat(), "DmorphHelper: |cff33ff99OK"), "the check says the helper runs")
-check(contains(allChat(), "Running v43 (this DMorph comes with v43)"), "and which version runs")
+check(contains(allChat(), "Running v44 (this DMorph comes with v44)"), "and which version runs")
 local openedForSetup = not (DmorphOctoFrame and DmorphOctoFrame:IsVisible())
 if openedForSetup then
 	slash("")
 end
 Mock.Click(DmorphOctoSetupButton)
-check(contains(DmorphOctoSetupButton.text, "Helper v43") and contains(DmorphOctoSetupText2.text, "Running v43"),
+check(contains(DmorphOctoSetupButton.text, "Helper v44") and contains(DmorphOctoSetupText2.text, "Running v44"),
 	"the Setup button and panel show the helper version")
 Mock.Click(DmorphOctoSetupClose)
 local currentVersion = DmorphHelper_Version
@@ -2528,6 +2528,31 @@ slash("dmorph check")
 check(contains(allChat(), "An older DmorphHelper (v3)") and contains(allChat(), "Install DmorphHelper.bat"),
 	"an older DLL in the game folder is flagged, with how to update it")
 DmorphHelper_Version = currentVersion
+
+-- Weapon chain physics (DmorphHelper v44): on by default, /dmorph chains on|off, kept per account.
+do
+	local M = DmorphOcto
+	local saved = DmorphHelper_ChainPhysics
+	DmorphHelper_ChainPhysics = nil
+	slash("dmorph chains")
+	check(contains(lastChat(), "need DmorphHelper v44"), "/dmorph chains without the helper says what it needs")
+	game.chainsOn = 1
+	DmorphHelper_ChainPhysics = function(on)
+		if on ~= nil then
+			game.chainsOn = on
+		end
+		return game.chainsOn, 3, 1200
+	end
+	slash("dmorph chains off")
+	check(game.chainsOn == 0 and DmorphOctoAccount.chainsOff and contains(lastChat(), "weapon chains: off, 3 chained weapons seen"),
+		"/dmorph chains off turns them off and remembers it")
+	M.SetChainPhysics(not DmorphOctoAccount.chainsOff)
+	check(game.chainsOn == 0, "a new session keeps them off")
+	slash("dmorph chains on")
+	check(game.chainsOn == 1 and not DmorphOctoAccount.chainsOff and contains(lastChat(), "weapon chains: on"),
+		"/dmorph chains on")
+	DmorphHelper_ChainPhysics = saved
+end
 
 -- Missile motions (DmorphHelper v43).
 do
@@ -5119,7 +5144,7 @@ end)()
 	Mock.units.target = { name = "Ragnaros", guid = boss, npc = true, enemy = true, display = 11121 }
 	local ok, message = TM.SetByText("856")
 	check(not ok and strfind(message, "v39", 1, true), "an older helper: says target morphs need v39")
-	DmorphHelper_Version = function() return 43 end
+	DmorphHelper_Version = function() return 44 end
 	ok = TM.SetByText("856")
 	check(ok and held[boss] == 856, "a boss (enemy NPC) gets the model you typed, by display ID")
 	local name = DmorphOcto.GetDisplayName(856)

@@ -2775,7 +2775,7 @@ M.MISSING_HELPER = MISSING_HELPER
 -- game folder (DMorph was updated, the DLL wasn't copied again) is flagged.
 -- 41 (16 Dec 2026): missile impacts from our own weapons (RagsRumBottle smash).
 -- 43 (17 Dec 2026): WotLK missile motions (DmorphHelper_SetMissileMotion; 42 is a parked, unreleased build).
-local HELPER_VERSION = 43
+local HELPER_VERSION = 44
 -- Rows 1-5 of the Races tab, in DmorphHelper_GetLook's order.
 local OWN_LOOK_NPC = { "npcSkin", "npcFace", "npcHairStyle", "npcHairColour" }
 
@@ -5530,6 +5530,8 @@ function commands.dmorph(args)
 		return M.ShaderGlowsCommand(strlower(args[2] or ""))
 	elseif action == "motion" then
 		return M.MotionCommand(args)
+	elseif action == "chains" then
+		return M.ChainsCommand(strlower(args[2] or ""))
 	elseif action == "itemcheck" then
 		local what = strlower(args[2] or "")
 		if what == "off" then
@@ -6422,5 +6424,34 @@ M.motionFrame:RegisterEvent("PLAYER_ENTERING_WORLD")
 M.motionFrame:SetScript("OnEvent", function()
 	this:UnregisterEvent("PLAYER_ENTERING_WORLD")
 	M.ApplyMissileMotions()
+	M.SetChainPhysics(not (DmorphOctoAccount and DmorphOctoAccount.chainsOff))
 end)
+end
+
+-- Weapon chain physics (DmorphHelper 44): flails, chains and dangling pieces on ported weapons swing live, each
+-- weapon with its own Retail joint values (cones, springs, damping, head weight; laws checked against MoP's .phys).
+-- DmorphOctoAccount.chainsOff turns it off (/dmorph chains off); the baked swing in the model stays either way.
+do
+function M.CanChainPhysics()
+	return type(DmorphHelper_ChainPhysics) == "function"
+end
+function M.SetChainPhysics(on)
+	if DmorphOctoAccount then
+		DmorphOctoAccount.chainsOff = (not on) or nil
+	end
+	if M.CanChainPhysics() then
+		pcall(DmorphHelper_ChainPhysics, on and 1 or 0)
+	end
+end
+function M.ChainsCommand(what)
+	if not M.CanChainPhysics() then
+		return M.MotionSay("DMorph: live weapon chains need DmorphHelper v44. " .. INSTALL_HELPER)
+	end
+	if what == "on" or what == "off" then
+		M.SetChainPhysics(what == "on")
+	end
+	local on, models, steps = DmorphHelper_ChainPhysics()
+	M.MotionSay("DMorph weapon chains: " .. (on == 1 and "on" or "off") .. ", " .. (models or 0) .. " chained weapons seen, "
+		.. (steps or 0) .. " physics steps. (/dmorph chains on|off)")
+end
 end
