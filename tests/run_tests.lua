@@ -3498,8 +3498,8 @@ press(DmorphOctoRace2Male)
 check(sameLook(game.look, mine), "a look isn't written while the game still builds the new model")
 Mock.Tick(0.2)
 Mock.Tick(1.1)
-check(vh.display == 51 and wearable(game.look, "2:0") and sameLook(game.look, { 0, 0, 0, 0, 0 }),
-	"another race shows your real look, moved to the closest values that race has (no green textures)")
+check(vh.display == 51 and wearable(game.look, "2:0"),
+	"another race your look does not fit gets values that race has (no green textures)")
 Mock.Click(DmorphOctoTabRaces)
 check(not contains(DmorphOctoCreatorValue2.text, "?"), "and the rows show those values")
 press(DmorphOctoCreatorNext1)
@@ -5381,6 +5381,113 @@ end)()
 	DmorphOcto_Locales.deDE = nil
 	DmorphOcto_L.Reload()
 end)()
+-- 18 Dec 2026 (Khijazi): a race switch your own look doesn't fit gets a random valid mix, and race looks can
+-- be kept as favourites and stepped through.
+;(function()
+	newClient(49)
+	installMorphAPI()
+	Mock.ResetUI()
+	Mock.portedRaces = { { race = 11, name = "Draenei", male = 68158, female = 68159, faction = "Alliance", art = "Draenei" } }
+	installHelper({ 0, 1, 0, 1, 2 })
+	DmorphOctoDB, DmorphOctoAccount = nil, nil
+	loadWithHelper()
+	local M = DmorphOcto
+	local saved = { M.GetLookOptions(11, 0), M.GetLookOptions(11, 1) }
+	local all = { 0, 1, 2, 3, 4, 5, 6, 7, 8, 9 }
+	-- Skin 1 has no faces, skin 3 is an NPC's, hair style 5 has colours 6-7 only: your 0/1/0/1/2 does not fit.
+	DmorphOcto_CharOptions["11:0"] = { skin = { 0, 1, 2, 3 }, npcSkin = { [3] = true }, face = { [0] = { 0, 6 }, [2] = { 7 }, [3] = { 8 } },
+		hairStyle = { 0, 5 }, hairColour = { [0] = { 0, 1 }, [5] = { 6, 7 } }, facialHair = { 0, 1 } }
+	DmorphOcto_CharOptions["11:1"] = { skin = all, face = { [0] = all }, hairStyle = all, hairColour = { [0] = all }, facialHair = all }
+	Mock.Tick(1.1)
+	local seen, valid, count = {}, true, 0
+	for _ = 1, 40 do
+		M.ResetModel()
+		local ok, message = M.SetRace(11, 0)
+		Mock.Tick(1.1)
+		local _, _, o, look, picked = M.GetLookState()
+		if not (ok and picked and strfind(message, "random one is on", 1, true)) or look[1] == 1 or look[1] == 3 then
+			valid = false
+		end
+		for f = 1, 5 do
+			local _, pos = M.LookRow(o, look, f)
+			if pos == 0 or game.look[f] ~= look[f] then
+				valid = false
+			end
+		end
+		local key = table.concat(look, "-")
+		if not seen[key] then
+			seen[key], count = true, count + 1
+		end
+	end
+	check(valid, "a race your look doesn't fit gets a mix that race's players can have, on the model too")
+	check(count > 3, "and it's a random one (" .. count .. " different in 40)")
+	local _, _, _, first = M.GetLookState()
+	local kept = table.concat(first, "-")
+	M.SetRace(1, 0)
+	Mock.Tick(1.1)
+	check(table.concat(game.look, "-") == "0-1-0-1-2", "your own body keeps your own look")
+	M.SetRace(11, 0)
+	Mock.Tick(1.1)
+	local _, _, _, again = M.GetLookState()
+	check(table.concat(again, "-") == kept, "the mix stays for that race until you change it")
+	local _, message = M.SetRace(11, 1)
+	Mock.Tick(1.1)
+	local _, _, _, fits, picked = M.GetLookState()
+	check(not picked and table.concat(fits, "-") == "0-1-0-1-2" and not strfind(message, "random", 1, true),
+		"a race your look fits keeps it")
+
+	-- Saved race looks, from the Races page
+	local nextMorph = function(button)
+		Mock.Click(button)
+		Mock.Tick(1.1)
+	end
+	M.SetRace(11, 0)
+	DmorphOcto.ToggleUI()
+	Mock.Click(DmorphOctoTabRaces)
+	Mock.Tick(0.5)
+	check(strfind(DmorphOctoRaceLookPick.text, "No saved looks yet", 1, true) ~= nil, "the bar says how to save one")
+	M.SetOwnLook({ 0, 6, 5, 7, 1 })
+	Mock.Tick(0.5)
+	nextMorph(DmorphOctoCreatorFavourite)
+	check(table.getn(M.GetRaceLooks()) == 1 and M.WornRaceLook() == 1 and strfind(DmorphOctoRaceLookPick.text, "Saved look 1 of 1", 1, true) ~= nil,
+		"Favourite keeps your race look: " .. tostring(DmorphOctoRaceLookPick.text))
+	M.SetOwnLook({ 2, 7, 0, 1, 0 })
+	Mock.Tick(0.5)
+	nextMorph(DmorphOctoCreatorFavourite)
+	M.SetRace(11, 1)
+	Mock.Tick(1.1)
+	nextMorph(DmorphOctoCreatorFavourite)
+	check(table.getn(M.GetRaceLooks()) == 3 and M.RaceLookName(M.GetRaceLooks()[2]) == M.DescribeBody(11, 0) .. " 2"
+		and M.RaceLookName(M.GetRaceLooks()[3]) == M.DescribeBody(11, 1) .. " 1", "each race and gender counts its own")
+	nextMorph(DmorphOctoRaceLookNext)
+	local race, gender = M.GetBodyRace()
+	check(race == 11 and gender == 0 and table.concat(game.look, "-") == "0-6-5-7-1", "> goes round to the first: race, gender and look")
+	nextMorph(DmorphOctoRaceLookPrev)
+	race, gender = M.GetBodyRace()
+	check(race == 11 and gender == 1 and table.concat(game.look, "-") == "0-1-0-1-2", "< goes back to the last")
+	Mock.Click(DmorphOctoRaceLookPick)
+	check(DmorphOctoMenu:IsVisible(), "the middle opens the list")
+	Mock.Click(DmorphOctoRaceLookPick)
+	M.WearRaceLook(2)
+	Mock.Tick(1.1)
+	nextMorph(DmorphOctoCreatorFavourite)
+	check(table.getn(M.GetRaceLooks()) == 2 and not M.WornRaceLook(), "Favourite again takes it off the list")
+	table.insert(DmorphOctoAccount.raceLooks, "junk")
+	table.insert(DmorphOctoAccount.raceLooks, { race = 30, gender = 0, n = 1, look = { 0, 0, 0, 0, 0 } })
+	check(table.getn(M.GetRaceLooks()) == 3, "broken entries go")
+	local ok = M.WearRaceLook(3)
+	check(not ok, "a race this PC doesn't have says so")
+	M.WearRaceLook(2)
+	Mock.Tick(1.1)
+	M.StepRaceLook(1)
+	check(M.WornRaceLook() == 1, "and stepping passes it over")
+	DmorphOcto.ToggleUI()
+	M.ResetAll()
+	Mock.Tick(1.1)
+	DmorphOcto_CharOptions["11:0"], DmorphOcto_CharOptions["11:1"] = saved[1], saved[2]
+	Mock.portedRaces = nil
+end)()
+
 print(format("%d checks, %d failures", checks, failures))
 if failures > 0 then
 	os.exit(1)

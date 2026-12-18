@@ -360,3 +360,9 @@ below and Read history.md at that line (offset) instead of guessing. Line number
   Left Retail on purpose: helmets of Retail-model races, chained weapons, helm_mail_pvpshaman_e_01 (textures in the shared pack).
 - Our items pack covers 12,267 of OctoWoW's own patch-3 armour textures with Retail copies; 12,259 are the same picture (left).
 - Backups: C:\Games\OctoWoW\_Backups\2026-12-17-originals (old packs + DMorph-packs.json); old R2 list _Packs\packs.before-wotlk-mop-upload.json.
+
+## Race looks (18 Dec 2026, Khijazi's two ideas, untested in game)
+- Race switch: when your own look doesn't fit the new body (ClampLook would change it) and you picked none for it, `M.MixForBody` puts a
+  random valid mix in `db.looks` (no NPC-only or shop values). "My own look" still gives the closest-fit own look.
+- `RaceLooks.lua` (after UI.lua): saved looks in `DmorphOctoAccount.raceLooks` ({ race, gender, look = {5}, n }). On the Races page
+  Favourite saves / removes the race look you wear (an NPC look still goes to the Favourites tab); the bar under it steps and lists them.

@@ -1687,3 +1687,11 @@ L["%s Chinese and Korean letters only show on a Chinese or Korean game client."]
 L["Auto (game language)"] = "자동 (게임 언어)"
 L["Languages: auto, enUS, deDE, frFR, esES, ruRU, koKR, zhCN, zhTW."] = "언어: auto, enUS, deDE, frFR, esES, ruRU, koKR, zhCN, zhTW."
 
+-- Saved race looks (18 Dec 2026)
+L["Race: %s. Your own look doesn't fit it, so a random one is on."] = "종족: %s. 내 외형이 맞지 않아 무작위 외형을 적용했습니다."
+L["Saved looks (%d)"] = "저장한 외형 (%d)"
+L["Saved look %d of %d: %s"] = "저장한 외형 %d / %d: %s"
+L["No saved looks yet: set one up and click Favourite."] = "저장한 외형이 없습니다. 외형을 만들고 즐겨찾기를 누르세요."
+L["Saved: %s."] = "저장함: %s."
+L["Taken off your saved looks: %s."] = "저장한 외형에서 뺌: %s."
+L["Saved look: %s."] = "저장한 외형: %s."

@@ -1686,3 +1686,11 @@ L["%s Chinese and Korean letters only show on a Chinese or Korean game client."]
 L["Auto (game language)"] = "Auto (Spielsprache)"
 L["Languages: auto, enUS, deDE, frFR, esES, ruRU, koKR, zhCN, zhTW."] = "Sprachen: auto, enUS, deDE, frFR, esES, ruRU, koKR, zhCN, zhTW."
 
+-- Saved race looks (18 Dec 2026)
+L["Race: %s. Your own look doesn't fit it, so a random one is on."] = "Rasse: %s. Dein eigener Look passt nicht dazu, also ist ein zufälliger an."
+L["Saved looks (%d)"] = "Gespeicherte Looks (%d)"
+L["Saved look %d of %d: %s"] = "Gespeicherter Look %d von %d: %s"
+L["No saved looks yet: set one up and click Favourite."] = "Noch keine gespeicherten Looks: Stelle einen ein und klicke auf Favorit."
+L["Saved: %s."] = "Gespeichert: %s."
+L["Taken off your saved looks: %s."] = "Aus deinen gespeicherten Looks entfernt: %s."
+L["Saved look: %s."] = "Gespeicherter Look: %s."

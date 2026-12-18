@@ -49,5 +49,6 @@ TargetMorph.lua
 SkinData.lua
 UI.lua
 TricksUI.lua
+RaceLooks.lua
 Specials.lua
 Dances.lua

@@ -2291,6 +2291,7 @@ local function RefreshRaces()
 	else
 		ui.racesHint:SetText("< > go to the next value an NPC has; other rows change only if they must.")
 	end
+	P.RefreshRaceLooks(race, gender, look)
 end
 
 local function WearLook(race, gender, index, message)
@@ -2525,16 +2526,19 @@ local function BuildRacesPage(page)
 		local race, gender, index = RaceTarget()
 		local look = index and M.GetLooks(race, gender)[index]
 		if not look then
-			return SetStatus(false, "Pick an NPC look first: your own look is always one portrait away.")
+			SetStatus(M.ToggleRaceLook())
+			return P.RefreshRaceLooks(race, gender)
 		end
 		SetStatus(M.ToggleFavourite(look[1]))
 	end, "DmorphOctoCreatorFavourite")
 	star:SetScript("OnEnter", function()
-		Tooltip(this, "Favourite this look", "Adds the NPC look you wear to the Favourites tab.")
+		Tooltip(this, "Favourite this look", "Keeps this race with its skin, face and hair under Saved looks. Click again to take it off.",
+			"An NPC look goes to the Favourites tab.")
 	end)
 	star:SetScript("OnLeave", HideTooltip)
-	Label(page, "Portraits keep your own face, skin and hair, and your item morphs show.", "GameFontDisableSmall", 14, -340)
-	ui.racesHint = Label(page, "", "GameFontDisableSmall", 14, -354, "DmorphOctoRacesHint")
+	Label(page, "Portraits keep your own face, skin and hair, and your item morphs show.", "GameFontDisableSmall", 14, -353)
+	ui.racesHint = Label(page, "", "GameFontDisableSmall", 14, -366, "DmorphOctoRacesHint")
+	P.BuildRaceLooks(page)
 end
 
 -- Mounts tab -------------------------------------------------------------------------

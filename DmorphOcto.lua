@@ -4409,6 +4409,42 @@ function M.StepOwnLook(f, step)
 	return true, message
 end
 
+-- A mix for a body your own look doesn't fit (Khijazi, 17 Dec 2026: "mismatched textures" after a race
+-- switch): any skin colour, face, hair and facial hair players of that race have. NPC-only and shop
+-- values are left out. nil when your look fits, you picked one for that body, or there's no helper.
+function M.MixForBody(race, gender)
+	local o = M.GetLookOptions(race, gender)
+	if not (o and HasHelper()) or db.looks[race .. ":" .. gender] or (race == nativeRace and gender == nativeGender) then
+		return nil
+	end
+	local real = RealLook()
+	if not real or table.getn(ClampLook(o, CopyLook(real))) == 0 then
+		return nil
+	end
+	local look = { 0, 0, 0, 0, 0 }
+	for f = 1, 5 do
+		local all, players = LookChoices(o, look, f), {}
+		local npc = OWN_LOOK_NPC[f] and o[OWN_LOOK_NPC[f]]
+		for i = 1, table.getn(all) do
+			local v = all[i]
+			local usable = not (type(npc) == "table" and npc[v]) and not (f == 1 and type(o.shopSkin) == "table" and o.shopSkin[v])
+			if usable and f == 1 and table.getn(LookChoices(o, { v }, 2)) == 0 then
+				usable = false -- a skin without faces
+			end
+			if usable then
+				table.insert(players, v)
+			end
+		end
+		if table.getn(players) == 0 then
+			players = all
+		end
+		if table.getn(players) > 0 then
+			look[f] = players[math.random(table.getn(players))]
+		end
+	end
+	return look
+end
+
 -- A random look for your model, from everything its race can wear.
 function M.RandomOwnLook()
 	local ok, err = HelperBegin()
@@ -4554,7 +4590,15 @@ function M.SetRace(race, gender)
 	else
 		db.display, db.race, db.gender = nil, race, gender
 	end
+	local mix = M.MixForBody(race, gender)
+	if mix then
+		db.looks[race .. ":" .. gender] = mix
+	end
 	local ok, err = ApplyBody()
+	if mix then
+		WatchHelper()
+		return Result(ok, err, "Race: " .. M.DescribeBody(race, gender) .. ". Your own look doesn't fit it, so a random one is on.")
+	end
 	return Result(ok, err, "Race: " .. M.DescribeBody(race, gender) .. ".")
 end
 
