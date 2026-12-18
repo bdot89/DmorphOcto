@@ -11,7 +11,7 @@
 -- The client runs Lua 5.0: no #, no %, no string.match, no select(), and
 -- table.getn() counts element by element, so long lists keep their own count.
 
-local VERSION = "4.6.1"
+local VERSION = "4.6.2"
 local PREFIX = "|cff33ff99DMorph|r: "
 -- VANILLAHELPERS_VERSION is major * 10000 + minor * 100 + patch; morphing
 -- came in v1.1.0. Older versions load and set it, but can't morph.
@@ -6550,7 +6550,7 @@ M.LAYER_MOVES = {
 	{ "roar", 74, "upper" }, { "flex", 82, "upper" }, { "applaud", 80, "upper" }, { "shout", 81, "upper" },
 	{ "rude", 73, "upper" }, { "kiss", 76, "upper" }, { "bow", 66, "upper" }, { "drink", 61, "upper" },
 	{ "chatter", 60, "jaw", true }, { "fist", 15, "rhand", true }, { "fists", 15, "upper", true },
-	{ "cast", 32, "upper" }, { "pray", 75, "upper" },
+	{ "cast", 32, "upper" }, { "pray", 75, "upper" }, { "puff", 153, "larm" },
 }
 function M.CanLayer()
 	return type(DmorphHelper_AnimLayer) == "function"

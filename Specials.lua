@@ -14,13 +14,13 @@ local C, ui = L.C, L.ui
 M.SPECIALS = {
 	{ id = 990951, name = "The Punisher", note = "Skull vest, long coat, no mercy.", colour = { 0.75, 0.8, 0.9 } },
 	{ id = 990952, name = "Rosalynx", note = "The Pink Riot. Bounces when she moves.", colour = { 1, 0.45, 0.8 } },
-	{ id = 990953, name = "Rastaman", note = "One love. His dreadlocks swing when he moves.", colour = { 0.95, 0.8, 0.2 } },
+	{ id = 990953, name = "Rastaman", note = "One love, and a cigar. His dreadlocks swing when he moves.", colour = { 0.95, 0.8, 0.2 } },
 	{ id = 990954, name = "Borat", note = "Very nice! Great success.", colour = { 0.55, 0.85, 0.4 } },
 	{ id = 990955, name = "Trump", note = "Blue suit, red tie, the hair.", colour = { 0.85, 0.2, 0.2 } },
 	{ id = 990956, name = "Leonardo", note = "Leads with the blue mask. Shell on his back, scabbards too.", colour = { 0.25, 0.55, 1 } },
 	{ id = 990957, name = "John Cena", note = "You can't see me. Chain and medal swing when he moves.", colour = { 0.35, 0.75, 0.35 } },
 	{ id = 990958, name = "50 Cent", note = "Black cap, vest, desert camo. Get rich or die tryin'.", colour = { 0.85, 0.7, 0.3 } },
-	{ id = 990959, name = "The Boss", note = "Fedora, cigar, leather vest. The vest swings when he moves.", colour = { 0.7, 0.35, 0.2 } },
+	{ id = 990959, name = "The Boss", note = "Fedora, cigar, leather vest. Puff on his cigar: Dance (/dance1), or /dmorph layer puff while walking.", colour = { 0.7, 0.35, 0.2 } },
 	{ id = 990960, name = "Copzombie", note = "Zombie bobby: stab vest, chequered cap. His batons and pouch swing on his belt.", colour = { 0.45, 0.6, 0.35 } },
 	{ id = 990961, name = "Slim Shady", note = "Bleached hair, hoodie, headphones. Full face rig, real fingers, every hero dance; his jacket hem, chain and hood strings swing.", colour = { 0.85, 0.85, 0.9 } },
 }
