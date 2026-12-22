@@ -85,7 +85,7 @@
 #define GAME_FASTCALL __attribute__((fastcall))
 #define GAME_THISCALL __attribute__((thiscall))
 
-#define HELPER_VERSION 47
+#define HELPER_VERSION 48
 static int GAME_FASTCALL Script_SetGlowShader(void *L); // shader glows, near the skin hooks
 static int GAME_FASTCALL Script_GlowShaders(void *L);
 
@@ -2817,6 +2817,7 @@ static int GAME_FASTCALL Script_GetShotVisual(void *L) {
 // 512x512 skin. It needs every painted texture at double size (the HD archives); it is
 // only switched on before the game fills the region table, else left off.
 #define HD_TABLE 0xB42450
+#include "vhcoming.h"
 static BOOL g_hdSkin = FALSE;
 static int g_hdWhy = 0;   // 0 no DmorphHelper_HD.txt, 1 on, 2 too late (table already filled), 3 unexpected WoW.exe
 static void HdFillTable(void) {
@@ -2991,6 +2992,23 @@ static void ArchiveStart(void) {
     if (thread) {
         CloseHandle(thread);
     }
+}
+// v48: says in DmorphHelper_Archives.log why the packs stayed off (only when the packs are in).
+static void NoVanillaHelpersLog(void) {
+    char path[MAX_PATH];
+    DWORD n = GetModuleFileNameA(NULL, path, MAX_PATH);
+    char *slash = n ? strrchr(path, '\\') : NULL;
+    if (!slash || (size_t)(slash - path) + 30 >= MAX_PATH) {
+        return;
+    }
+    strcpy(slash + 1, "DmorphHelper_Archives.txt");
+    if (GetFileAttributesA(path) == INVALID_FILE_ATTRIBUTES) {
+        return;
+    }
+    strcpy(slash + 1, "DmorphHelper_Archives.log");
+    strcpy(g_archLog, path);
+    ArchiveLog("---- start");
+    ArchiveLog("OFF: VanillaHelpers.dll is not in dlls.txt (or not in the game folder), so no packs and no HD skin");
 }
 // -> 1/0, and why: 0 no DmorphHelper_HD.txt, 1 on, 2 too late, 3 unexpected WoW.exe.
 static int GAME_FASTCALL Script_GetSkinCopies(void *L);   // skinned pieces, further down
@@ -4393,8 +4411,14 @@ BOOL WINAPI DllMain(HINSTANCE instance, DWORD reason, LPVOID reserved) {
             return TRUE;
         }
         // Before anything else: the skin size can only change before the game sets it up.
-        HdSkinStart();
-        ArchiveStart();
+        // v48: neither without VanillaHelpers: the HD skin can crash without its paint check, and the packs' double-size
+        // pictures need the HD skin. The game then looks as it always did.
+        if (VanillaHelpersComing()) {
+            HdSkinStart();
+            ArchiveStart();
+        } else {
+            NoVanillaHelpersLog();
+        }
         if (Ready()) {
             InstallHook();
         } else {

@@ -339,6 +339,11 @@ below and Read history.md at that line (offset) instead of guessing. Line number
   RADIANS (plain Lua), the globals sin/cos/... degrees (WoW). Backward jumps are bounded by MV_STEP_BUDGET (50000 ops per run).
 - 4 MoP scripts are broken in Blizzard's own data (2918, 2950, 3153, 3234) and stay out; test_motions.c: "536 of 536 scripts compile".
 
+## No VanillaHelpers = no packs, no HD skin (DmorphHelper v48, 22 Dec 2026, untested in game)
+
+- `helper/vhcoming.h`: before the game starts, the helper checks that VanillaHelpers is loaded, or named in `dlls.txt` with its file there. If not, it leaves the HD skin AND the pack archives off (the game looks stock) and says so in `DmorphHelper_Archives.log`.
+- Why: without VanillaHelpers' paint check a clothing picture smaller than the doubled skin crashes the game (#132 at 0x00477FE8). OctoLauncher takes the VanillaHelpers line out of `dlls.txt` whenever its own vanillaHelpers mod is off, and a new launcher has it off.
+
 ## Animation layers (DmorphHelper v47, 17 Dec 2026, untested in game)
 - User: "build the camera shakes and AnimKit stuff next". MoP's AnimKit plays an animation on a BONE SET while the body keeps
   its own. `helper/AnimLayer.h` (pure C, `helper/test_layer.c` checks it with gcc) evaluates the 1.12 M2's own sequence
