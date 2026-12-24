@@ -11,7 +11,7 @@
 -- The client runs Lua 5.0: no #, no %, no string.match, no select(), and
 -- table.getn() counts element by element, so long lists keep their own count.
 
-local VERSION = "4.7.1"
+local VERSION = "4.7.2"
 local PREFIX = "|cff33ff99DMorph|r: "
 -- VANILLAHELPERS_VERSION is major * 10000 + minor * 100 + patch; morphing
 -- came in v1.1.0. Older versions load and set it, but can't morph.
@@ -3044,7 +3044,7 @@ end
 -- and the ported races' blocks from 1400000 (base + unit * 2 + gender, 20000 each).
 local function IsSkinSpell(spell)
 	local base = DmorphOcto_PortedSkinBase
-	return base and spell >= base and spell < base + 200000 or spell >= 1400000 and spell < 1600000
+	return base and spell >= base and spell < base + 200000 or spell >= 1400000 and spell < 1660000
 end
 
 -- Puts db.extra on in free buff fields and takes off what isn't wanted any
