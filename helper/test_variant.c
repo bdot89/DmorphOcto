@@ -35,6 +35,24 @@ int main(void) {
     P("wxyz.blp", "q1", "w~q1.blp");
     P("a.b\\noend", "q1", "-");
     P("", "q1", "-");
+    { // parts: 0, 2601, 2602, 2701, 2702, 5202, 102; batches point at them in a mixed order
+        unsigned short ids[7] = { 0, 2601, 2602, 2701, 2702, 5202, 102 };
+        unsigned char subs[7 * 32] = { 0 }, b[9 * 24], keep[9 * 24];
+        int order[9] = { 2, 0, 1, 2, 4, 3, 5, 6, 0 };
+        for (int i = 0; i < 7; i++) memcpy(subs + i * 32, ids + i, 2);
+        for (int i = 0; i < 9; i++) { memset(b + i * 24, i + 1, 24); unsigned short s = (unsigned short)order[i]; memcpy(b + i * 24 + 4, &s, 2); }
+        struct { const char *m; int n; int left[9]; } t[] = { { "0a", 5, { 1, 2, 5, 7, 8 } }, { "99", 5, { 1, 2, 5, 7, 8 } }, { "am", 7, { 0, 1, 3, 4, 6, 7, 8 } } };
+        for (int k = 0; k < 3; k++) {
+            memcpy(keep, b, sizeof b);
+            unsigned n = VariantBatches(t[k].m, keep, 9, subs, 7);
+            int good = n == (unsigned)t[k].n;
+            for (unsigned i = 0; good && i < n; i++) good = memcmp(keep + i * 24, b + t[k].left[i] * 24, 24) == 0;
+            if (good) oks++; else { printf("FAIL parts %s: %u\n", t[k].m, n); fails++; }
+        }
+        memcpy(keep, b, sizeof b);
+        unsigned one = VariantBatches("0a", keep, 1, subs, 7); // only an xx02 part: nothing would be left, so all stays
+        if (one == 1 && VariantBatches("0a", keep, 0, subs, 7) == 0 && memcmp(keep, b, sizeof b) == 0) oks++; else { puts("FAIL parts all"); fails++; }
+    }
     char l[300], o[260], m[2];
     memset(l, 'a', 299);
     l[299] = 0;

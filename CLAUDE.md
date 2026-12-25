@@ -395,3 +395,23 @@ below and Read history.md at that line (offset) instead of guessing. Line number
 - Armour, helmets and shoulders swing (`helper/ChainPose.h`, `test_cloth.c`); glows follow the item's colour (`helper/VariantModel.h`: a model named
   `<file>~xy.mdx` is `<file>` with the glow pictures `...~xy.blp`). The core pack's ItemDisplayInfo names need helper v49: ship both together.
 - `test_chain.c` needs `-msse2 -mfpmath=sse`: without it three number comparisons fail on 32-bit rounding only.
+
+## Placed looks, spell hands, tabard (helper v50, in 4.9.0, 25 Dec 2026, not reported seen in game)
+
+- User: "fix positions of items and props etc". Every hat, bag, wing and held prop has a copy per body: spells 1172546-1185329, listed in Ported.lua's
+  `DmorphOcto_PortedExtraRaces` ("<first spell><TAB><spell>:<bodies>;..."), read by `M.ExtraForBody` (23 race codes). `M.IsExtraCopy` knows them.
+  The effect names are `<file>~=<28 signs>.mdx`: `helper/ModelPlace.h` sizes, moves and turns `<file>` as it loads (`test_place.c`).
+- Share.lua KeepExtra asked for the Human man's copy for everybody: now the race and gender their unit shows.
+- `helper/SpellPoints.h` (`test_spellpoints.c <list>`): creature and character models without points 21 / 22 / 34 get them on load (spells left from the floor).
+- `M.CoversTabard` + `DmorphOcto_PortedOverTabard`: hanging waist cloth hides your own tabard (slot 19 = 0), not one picked in DMorph; Share.lua the same.
+- Core pack, Ported.lua and helper v50 ship together. Tools and poses: wowport `extraplace make`, `packlay`, `extras25dec/`.
+
+## Slot control, favourites, locks (in 4.9.0, 25 Dec 2026, not reported seen in game)
+
+- User: "a toggle to go back to our dmorph/set look and to our own gear", "a quick hide option here we should have full control in this menu",
+  "fast options to add to favorite lists", "lock in a item when going through sets so it doesnt toggle anymore".
+- Slots: Shift-click hides, Ctrl-click own gear, Alt-click locks (`db.locks`, gold frame + media/lock.tga), right-click = `P.SlotMenu`. A piece put
+  aside waits in `db.aside`. Squares under the columns: `db.ownGear` (whole look aside) and `account.bareSlots` (looks come off with the item).
+  What a slot shows now is `M.ShownItem(slot)`, not `db.items[slot]`.
+- Locked: M.WearSet (also random sets) and M.BirthdaySuit skip the slot; your own pick for it, a loadout and Reset still change it.
+- `account.favGear` = { set = {name}, item = {id = slot}, extra = {spell} }: star or right-click on any list row; Favourites button on Sets and Items.

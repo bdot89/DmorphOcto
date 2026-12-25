@@ -106,8 +106,11 @@ local TAB_GAP = 3
 local STAR = "Interface\\TargetingFrame\\UI-RaidTargetingIcons"
 local FAV_FILTERS = {
 	{ text = "All favourites" },
-	{ text = "Models", mount = false },
-	{ text = "Mounts", mount = true },
+	{ text = "Models", kind = "model" },
+	{ text = "Mounts", kind = "mount" },
+	{ text = "Sets", kind = "set" },
+	{ text = "Items", kind = "item" },
+	{ text = "Extras", kind = "extra" },
 }
 
 local frame -- the window, built the first time it opens
@@ -542,6 +545,98 @@ local function BuildMenu()
 end
 
 -- A scrolling list of LIST_ROWS rows over a FauxScrollFrame. fill(row, index)
+-- A favourites star on every row (25 Dec): list.fav(index) -> kind, key, slot (M.ToggleFav), nil = none for that row.
+-- Gold = a favourite, faint = click to add it; right-clicking the row does the same. list.favDone() redraws.
+function P.PaintStar(list, row)
+	local kind, key
+	if list.fav then
+		kind, key = list.fav(row.index)
+	end
+	if not kind then
+		if row.starButton then
+			row.starButton:Hide()
+		end
+		return
+	end
+	if not row.starButton then
+		local button = CreateFrame("Button", nil, row)
+		button:SetFrameLevel(row:GetFrameLevel() + 1)
+		button:SetWidth(18)
+		button:SetHeight(ROW_HEIGHT)
+		button:SetPoint("CENTER", row.star, "CENTER", 0, 0)
+		button.faint = button:CreateTexture(nil, "ARTWORK")
+		button.faint:SetTexture(STAR)
+		button.faint:SetTexCoord(0, 0.25, 0, 0.25)
+		button.faint:SetWidth(12)
+		button.faint:SetHeight(12)
+		button.faint:SetPoint("CENTER", button, "CENTER", 0, 0)
+		button.faint:SetVertexColor(0.6, 0.6, 0.65, 0.35)
+		button:SetScript("OnClick", function()
+			P.ToggleStar(list, row.index)
+		end)
+		button:SetScript("OnEnter", function()
+			this.faint:SetVertexColor(1, 1, 1, 0.9)
+			Tooltip(this, "Favourite", "Click the star, or right-click the row: add it to your favourites or take it off.",
+				"All of them: Models > Favourites.")
+		end)
+		button:SetScript("OnLeave", function()
+			this.faint:SetVertexColor(0.6, 0.6, 0.65, 0.35)
+			HideTooltip()
+		end)
+		row.starButton = button
+	end
+	if M.IsFav(kind, key) then
+		row.star:Show()
+		row.starButton.faint:Hide()
+	else
+		row.star:Hide()
+		row.starButton.faint:Show()
+	end
+	row.starButton:Show()
+end
+function P.ToggleStar(list, index)
+	local kind, key, slot = list.fav(index)
+	if kind then
+		local ok, message = M.ToggleFav(kind, key, slot)
+		if ui.status then
+			ui.status:SetText(message)
+		end
+		if list.favDone then
+			list.favDone()
+		else
+			list.Refresh()
+		end
+	end
+end
+-- "Favourites" beside Sort: only the starred ones (prefs[pref]).
+function P.FavOnlyButton(page, name, y, pref, refilter)
+	local button = Button(page, "Favourites", 130, PAGE_W - 236, y, function()
+		Prefs()[pref] = not Prefs()[pref] or nil
+		refilter()
+	end, name)
+	button:SetScript("OnEnter", function()
+		Tooltip(this, "Only your favourites", "Click: only the starred ones, or everything again.",
+			"Star more: click the star on a row, or right-click the row.")
+	end)
+	button:SetScript("OnLeave", HideTooltip)
+	return button
+end
+function P.KeepFavs(button, on, result, count, isFav)
+	if not on then
+		button:UnlockHighlight()
+		return result, count
+	end
+	button:LockHighlight()
+	local kept, n = {}, 0
+	for k = 1, count do
+		if isFav(result[k]) then
+			n = n + 1
+			kept[n] = result[k]
+		end
+	end
+	return kept, n
+end
+
 -- draws entry `index` (row.text, row.info), click(index, mouseButton) handles
 -- a click, enter(index, row) a hover. infoWidth is the right-hand column.
 local function List(parent, name, x, y, infoWidth, fill, click, enter, width, rows)
@@ -572,6 +667,7 @@ local function List(parent, name, x, y, infoWidth, fill, click, enter, width, ro
 				row.tick:Hide()
 				row.text:SetTextColor(C.text[1], C.text[2], C.text[3])
 				fill(row, index)
+				P.PaintStar(list, row)
 				row:Show()
 			else
 				row:Hide()
@@ -667,7 +763,11 @@ local function List(parent, name, x, y, infoWidth, fill, click, enter, width, ro
 			bar:SetValue(bar:GetValue() - arg1 * ROW_HEIGHT * 3)
 		end)
 		row:SetScript("OnClick", function()
-			click(this.index, arg1)
+			if arg1 == "RightButton" and list.fav and list.fav(this.index) then
+				P.ToggleStar(list, this.index)
+			else
+				click(this.index, arg1)
+			end
 		end)
 		if enter then
 			row:SetScript("OnEnter", function()
@@ -1118,7 +1218,7 @@ end
 local function UpdateSlots()
 	local state = M.GetState()
 	for slot, button in pairs(ui.slots) do
-		local itemID = state.items[slot]
+		local itemID = M.ShownItem(slot)
 		if itemID == 0 then
 			-- Shows nothing (Invisible, Birthday suit, own gear hidden under a set):
 			-- the empty slot, purple. It showed a question mark (user, 18 Oct).
@@ -1163,10 +1263,28 @@ local function UpdateSlots()
 			end
 			button.glow:Hide()
 		end
+		if M.IsLocked(slot) then
+			button.lock:Show()
+		else
+			button.lock:Hide()
+		end
 		if currentTab == "items" and slot == itemSlot then
 			button:LockHighlight()
 		else
 			button:UnlockHighlight()
+		end
+	end
+	-- The two quick squares under the slots: lit while on.
+	if ui.gearToggle then
+		if M.GetOwnGear() then
+			ui.gearToggle.glow:Show()
+		else
+			ui.gearToggle.glow:Hide()
+		end
+		if M.GetBareSlots() then
+			ui.bareToggle.glow:Show()
+		else
+			ui.bareToggle.glow:Hide()
 		end
 	end
 	-- The Skin slot: the colour number you show.
@@ -1181,14 +1299,69 @@ local function SlotTooltip()
 	local itemID = M.GetState().items[slot]
 	GameTooltip:SetOwner(this, "ANCHOR_RIGHT")
 	GameTooltip:SetText(M.SLOT_NAMES[slot])
-	if itemID then
+	if itemID and M.ShownItem(slot) then
 		GameTooltip:AddLine("Morphed into " .. M.DescribeItem(itemID, slot), 0.6, 1, 0.6)
+	elseif itemID then
+		GameTooltip:AddLine("Put aside: " .. M.DescribeItem(itemID, slot), 0.8, 0.8, 0.8)
+		GameTooltip:AddLine(M.GetOwnGear() and "Your own gear shows: the square under the slots puts your look back on."
+			or "Nothing worn here, so it shows bare until you put something on.", 0.8, 0.8, 0.8)
 	else
 		GameTooltip:AddLine("Showing your own gear.", 0.8, 0.8, 0.8)
 	end
 	GameTooltip:AddLine("Left-click: browse items for this slot", 1, 1, 1)
-	GameTooltip:AddLine("Right-click: back to your own gear", 1, 1, 1)
+	GameTooltip:AddLine("Right-click: every choice for this slot", 1, 1, 1)
+	if M.BARE_SLOTS[slot] then
+		GameTooltip:AddLine("Shift-click: hide this slot, or show it again", 1, 1, 1)
+	end
+	GameTooltip:AddLine("Ctrl-click: your own gear, or your DMorph piece again", 1, 1, 1)
+	if M.IsLocked(slot) then
+		GameTooltip:AddLine("Alt-click: unlock. Sets leave this slot alone now.", 1, 0.82, 0)
+	else
+		GameTooltip:AddLine("Alt-click: lock it, so going through sets leaves it alone", 1, 1, 1)
+	end
 	GameTooltip:Show()
+end
+
+-- Right-click on a slot: everything you can do with it, then the same for the whole outfit. A tick = how it is now.
+function P.SlotMenu(button, browse)
+	local slot = button.slot
+	local shown, own, look = M.ShownItem(slot), M.GetOwnGear(), M.SlotLook(slot)
+	local options = { { text = M.SLOT_NAMES[slot], header = true }, { text = "Browse items", run = browse, plain = true } }
+	if look then
+		table.insert(options, { text = "Your DMorph piece", run = M.LookSlot, checked = not own and M.GetState().items[slot] == look })
+	end
+	table.insert(options, { text = "Your own gear", run = M.OwnSlot, checked = own or M.GetState().items[slot] == nil })
+	if M.BARE_SLOTS[slot] then
+		table.insert(options, { text = "Hidden", run = M.HideSlot, checked = shown == 0 })
+	end
+	if look then
+		table.insert(options, { text = "Favourite this piece", run = function()
+			SetStatus(M.ToggleFav("item", look, slot))
+			ui.itemList.Refresh()
+		end, plain = true, checked = M.IsFav("item", look) })
+	end
+	table.insert(options, { text = "Locked: sets leave it alone", run = function()
+		SetStatus(M.LockSlot(slot))
+	end, plain = true, checked = M.IsLocked(slot) })
+	table.insert(options, { text = "Every slot", header = true })
+	if next(M.GetState().locks) then
+		table.insert(options, { text = "Unlock every slot", run = function()
+			SetStatus(M.UnlockSlots())
+		end, plain = true })
+	end
+	table.insert(options, { text = "Your DMorph look", run = M.SetOwnGear, value = false, checked = not own and not next(M.GetState().aside) })
+	table.insert(options, { text = "Your own gear", run = M.SetOwnGear, value = true, checked = own })
+	table.insert(options, { text = "Hide all armour", run = M.BirthdaySuit })
+	table.insert(options, { text = "Looks come off with the item", run = M.SetBareSlots, value = not M.GetBareSlots(), checked = M.GetBareSlots() })
+	OpenMenu(button, options, function(option)
+		if option.plain then
+			option.run(slot)
+		elseif option.value ~= nil then
+			Morph(option.run, option.value)
+		elseif option.run then
+			Morph(option.run, slot)
+		end
+	end, slot >= 16 and slot <= 18)
 end
 
 -- Models tab ------------------------------------------------------------------------
@@ -1899,6 +2072,12 @@ local function BuildModelsPage(page)
 		end
 	end, P.ShowModelEntry, LIST_W)
 	ui.modelList.leave = P.RefreshModelBox
+	ui.modelList.fav = function(index)
+		local id = ui.modelResult and M.GetCreatureCatalog().ids[ui.modelResult[index]]
+		if id then
+			return "model", id
+		end
+	end
 	ui.modelBox = P.NewBox(ui.listBox, "Models", "model", -60, LIST_ROWS, "Preview", P.StepModel)
 
 	-- Any display ID, including ones no list has.
@@ -1952,24 +2131,30 @@ local function FilterFavourites(keep)
 	local query = strlower(ui.favSearch:GetText() or "")
 	query = string.gsub(query, "^%s+", "")
 	query = string.gsub(query, "%s+$", "")
-	local favourites, list, n = M.GetFavourites(), {}, 0
+	local favourites, list, n = M.GetFavGear(), {}, 0
+	for _, fav in ipairs(M.GetFavourites()) do
+		table.insert(favourites, { kind = fav.mount and "mount" or "model", id = fav.id, mount = fav.mount,
+			name = M.GetDisplayName(fav.id) or ("Display " .. fav.id) })
+	end
 	for i = 1, table.getn(favourites) do
 		local fav = favourites[i]
-		if filter.mount == nil or filter.mount == (fav.mount == true) then
-			local name = M.GetDisplayName(fav.id) or ("Display " .. fav.id)
-			if query == "" or tostring(fav.id) == query or strfind(strlower(name), query, 1, true) then
+		if not filter.kind or filter.kind == fav.kind then
+			fav.lower = strlower(fav.name)
+			if query == "" or tostring(fav.id) == query or strfind(fav.lower, query, 1, true) then
 				n = n + 1
-				list[n] = { id = fav.id, mount = fav.mount, name = name, lower = strlower(name) }
+				list[n] = fav
 			end
 		end
 	end
 	if prefs.sortFavs then
+		-- (A set has no number of its own here: its place in the set list.)
 		table.sort(list, function(a, b)
-			return a.id < b.id or (a.id == b.id and a.lower < b.lower)
+			local x, y = a.index or a.id, b.index or b.id
+			return x < y or (x == y and a.lower < b.lower)
 		end)
 	else
 		table.sort(list, function(a, b)
-			return a.lower < b.lower or (a.lower == b.lower and a.id < b.id)
+			return a.lower < b.lower or (a.lower == b.lower and tostring(a.id) < tostring(b.id))
 		end)
 	end
 	ui.favResult = list
@@ -2001,32 +2186,89 @@ end
 
 -- The favourite you have on: your model, else your mount's skin.
 function P.WornFavourite()
-	local state = M.GetState()
-	for k = 1, table.getn(ui.favResult or {}) do
-		local fav = ui.favResult[k]
-		if (fav.mount and state.mount == fav.id) or (not fav.mount and state.display == fav.id) then
+	local list = ui.favResult or {}
+	if ui.favPos and list[ui.favPos] and P.FavWorn(list[ui.favPos]) then
+		return ui.favPos -- the one stepped to or clicked last
+	end
+	for k = 1, table.getn(list) do
+		if P.FavWorn(list[k]) then
 			return k
 		end
 	end
 end
+function P.FavWorn(fav)
+	local state = M.GetState()
+	if fav.kind == "mount" then
+		return state.mount == fav.id
+	elseif fav.kind == "set" then
+		return ui.selectedSet == fav.index
+	elseif fav.kind == "item" then
+		return state.items[fav.slot] == fav.id
+	elseif fav.kind == "extra" then
+		return M.IsWearingExtra(fav.id)
+	end
+	return state.display == fav.id
+end
+function P.FavInfo(fav)
+	if fav.kind == "set" then
+		return "Set"
+	elseif fav.kind == "item" then
+		return M.SLOT_NAMES[fav.slot]
+	elseif fav.kind == "extra" then
+		return "Extra"
+	end
+	return (fav.mount and "Mount " or "Model ") .. fav.id
+end
+function P.FavColor(fav)
+	local quality
+	if fav.kind == "set" then
+		quality = M.GetSetCatalog().quality[fav.index]
+	elseif fav.kind == "item" then
+		local catalog = M.GetItemCatalog(fav.slot)
+		quality = catalog.byID and catalog.byID[fav.id] and catalog.quality[catalog.byID[fav.id]]
+	else
+		return fav.kind == "mount" and MOUNT_COLOR or fav.kind == "extra" and C.accent or KIND_COLORS[0]
+	end
+	local r, g, b = QualityColor(quality)
+	return { r, g, b }
+end
 
 function P.ShowFavourite(fav, info)
-	P.BoxShowModel(ui.favBox, fav.id, fav.name, fav.mount and MOUNT_COLOR or KIND_COLORS[0], info)
+	if fav.kind == "model" or fav.kind == "mount" then
+		ui.favDress:Hide()
+		ui.favBox:Show()
+		P.BoxShowModel(ui.favBox, fav.id, fav.name, P.FavColor(fav), info)
+		return
+	end
+	-- Sets and items: on your character (an extra shows its name only).
+	ui.favBox:Hide()
+	ui.favDress:Show()
+	P.BoxShowItems(ui.favDress, fav.kind == "set" and M.GetSetCatalog().pieces[fav.index] or fav.kind == "item" and { fav.id } or nil,
+		fav.name, P.FavColor(fav), info)
 end
 
 function P.RefreshFavBox()
 	local k = P.WornFavourite()
 	if k then
 		local fav = ui.favResult[k]
-		P.ShowFavourite(fav, (fav.mount and "Mount " or "Model ") .. fav.id .. " - you have it on")
+		P.ShowFavourite(fav, P.FavInfo(fav) .. " - you have it on")
 	else
+		ui.favDress:Hide()
+		ui.favBox:Show()
 		P.BoxShowModel(ui.favBox, nil, "No favourite on", C.dim, "Hover one to see it here.")
 	end
 end
 
 function P.WearFavourite(fav)
-	if fav.mount then
+	if fav.kind == "mount" then
 		Morph(M.SetMount, fav.id)
+	elseif fav.kind == "set" then
+		ui.selectedSet = fav.index
+		Morph(M.WearSet, fav.index)
+	elseif fav.kind == "item" then
+		Morph(M.SetItem, fav.slot, fav.id)
+	elseif fav.kind == "extra" then
+		Morph(M.ToggleExtraWear, fav.id)
 	else
 		Morph(M.SetDisplay, fav.id)
 	end
@@ -2038,6 +2280,7 @@ function P.StepFavourite(step)
 	if not pos then
 		return SetStatus(false, "No favourites in the list.")
 	end
+	ui.favPos = pos
 	P.WearFavourite(ui.favResult[pos])
 	ui.favList.Show(pos)
 	P.ShowFavourite(ui.favResult[pos], "Click a row to wear it")
@@ -2059,44 +2302,45 @@ local function BuildFavouritesPage(page)
 
 	ui.favList = List(page, "DmorphOctoFavList", 8, -36, 80, function(row, index)
 		local fav = ui.favResult[index]
-		local state = M.GetState()
 		row.text:SetText(fav.name)
-		local worn
-		if fav.mount then
-			row.text:SetTextColor(MOUNT_COLOR[1], MOUNT_COLOR[2], MOUNT_COLOR[3])
-			row.info:SetText("Mount " .. fav.id)
-			worn = state.mount == fav.id
-		else
-			row.info:SetText("Model " .. fav.id)
-			worn = state.display == fav.id
+		if fav.kind ~= "model" then
+			local color = P.FavColor(fav)
+			row.text:SetTextColor(color[1], color[2], color[3])
 		end
-		if worn then
+		row.info:SetText(P.FavInfo(fav))
+		if P.FavWorn(fav) then
 			row:LockHighlight()
 			row.tick:Show()
 		end
-	end, function(index, button)
-		local fav = ui.favResult[index]
-		if button == "RightButton" then
-			SetStatus(M.ToggleFavourite(fav.id, fav.mount))
-			FilterFavourites(true)
-			P.RefreshFavBox()
-		else
-			P.WearFavourite(fav)
-		end
+	end, function(index)
+		ui.favPos = index
+		P.WearFavourite(ui.favResult[index])
 	end, function(index)
 		local fav = ui.favResult[index]
 		if fav then
-			P.ShowFavourite(fav, (fav.mount and "Mount " or "Model ") .. fav.id .. " - click to wear it")
+			P.ShowFavourite(fav, P.FavInfo(fav) .. " - click to wear it")
 		end
 	end, LIST_W, 16)
 	ui.favList.leave = P.RefreshFavBox
+	ui.favList.fav = function(index)
+		local fav = ui.favResult[index]
+		if fav then
+			return fav.kind, fav.id, fav.slot
+		end
+	end
+	ui.favList.favDone = function()
+		FilterFavourites(true)
+		P.RefreshFavBox()
+	end
 	ui.favBox = P.NewBox(page, "Favourites", "model", -36, 16, "Preview", P.StepFavourite)
+	ui.favDress = P.NewBox(page, "FavouriteGear", "dress", -36, 16, "Preview", P.StepFavourite)
+	ui.favDress:Hide()
 	ui.favCount = Label(page, "", "GameFontDisableSmall", 10, -334, "DmorphOctoFavCount")
-	ui.favEmpty = Label(page, "No favourites yet. Right-click a model in the Models tab to star it.",
+	ui.favEmpty = Label(page, "No favourites yet. Click the star on any set, item, extra, model or mount.",
 		"GameFontDisableSmall", 14, -44)
 	ui.favEmpty:SetWidth(LIST_W - 12)
 	Label(page, "Click to wear it. Right-click to take it off the list.", "GameFontDisableSmall", 10, -350)
-	Label(page, "Star more: right-click a model (Models tab) or a mount skin (Mounts tab).",
+	Label(page, "Star more: click the star on a row, or right-click it, in any list.",
 		"GameFontDisableSmall", 10, -364)
 end
 
@@ -2755,6 +2999,12 @@ local function BuildMountsPage(page)
 		end
 	end, LIST_W, 14)
 	ui.mountList.leave = RefreshMountState
+	ui.mountList.fav = function(index)
+		local id = M.GetCreatureCatalog().ids[ui.mountResult[index]]
+		if id then
+			return "mount", id
+		end
+	end
 	ui.mountBox = P.NewBox(page, "Mounts", "model", -84, 14, "Your skin", StepMount)
 	ui.mountCount = Label(page, "", "GameFontDisableSmall", 10, -346, "DmorphOctoMountCount")
 	Label(page, "Click: use it as the skin. Right-click: star it. Previous / Next: the one above or below.",
@@ -3336,6 +3586,10 @@ local function FilterItems(keep)
 	local kind = prefs.itemTypes[itemSlot]
 	ui.itemResult, count = M.FilterCatalog(M.GetItemCatalog(itemSlot), ui.itemSearch:GetText(),
 		M.ITEM_FILTERS[prefs.itemFilter], M.QUALITY_FILTERS[prefs.itemQuality].quality, prefs.sortItems, kind)
+	local ids = M.GetItemCatalog(itemSlot).ids
+	ui.itemResult, count = P.KeepFavs(ui.itemFavOnly, prefs.favItems, ui.itemResult, count, function(i)
+		return M.IsFav("item", ids[i])
+	end)
 	ui.itemTypeButton:SetText(TypeText(kind))
 	ui.itemQualityButton:SetText(QualityText(prefs.itemQuality))
 	ui.itemSourceButton:SetText(M.ITEM_FILTERS[prefs.itemFilter].text)
@@ -3511,6 +3765,7 @@ local function BuildItemsPage(page)
 		FilterItems()
 	end)
 	SortButton(page, "DmorphOctoItemSort", PAGE_W - 92 - 8, -39, "sortItems", FilterItems)
+	ui.itemFavOnly = P.FavOnlyButton(page, "DmorphOctoItemFavOnly", -39, "favItems", FilterItems)
 
 	-- Type, quality, source: e.g. Cloth + Epic for every epic cloth helmet.
 	ui.itemTypeButton = Button(page, "Any type", 170, 8, -66, function()
@@ -3560,6 +3815,19 @@ local function BuildItemsPage(page)
 		end
 	end, LIST_W, 13)
 	ui.itemList.leave = P.RefreshItemBox
+	ui.itemList.fav = function(index)
+		local id = M.GetItemCatalog(itemSlot).ids[ui.itemResult[index]]
+		if id then
+			return "item", id, itemSlot
+		end
+	end
+	ui.itemList.favDone = function()
+		if Prefs().favItems then
+			FilterItems(true)
+		else
+			ui.itemList.Refresh()
+		end
+	end
 	ui.itemPreview = P.NewBox(page, "Items", "dress", -94, 13, "Try on", P.StepItem)
 
 	local y = -346
@@ -3716,6 +3984,12 @@ local function BuildSlutmogPage(page)
 		end
 	end, LIST_W, 15)
 	ui.slutList.leave = P.RefreshSlutBox
+	ui.slutList.fav = function(index)
+		local catalog, i = M.GetSlutmogCatalog(), ui.slutResult[index]
+		if i then
+			return "item", catalog.ids[i], catalog.slots[i]
+		end
+	end
 	ui.slutBox = P.NewBox(page, "Slutmog", "dress", -66, 15, "Try on", P.StepSlutmog)
 	local y = -346
 	Button(page, "Birthday suit", 120, 8, y, function()
@@ -3743,8 +4017,14 @@ P.EXTRA_CATS = {
 	-- 4.2.0 (user: "a shop list in extras with all skins on and shop items"): the realm shop's entries
 	-- (Shop.lua) and every server/shop skin colour.
 	{ text = "Shop", shop = true },
+	{ text = "Favourites", fav = true },
 }
--- 20 buttons: 16 apart, 15 high (was 17 / 16), so the last stays above "Take all off".
+function P.InExtraCat(cat, catalog, i)
+	local name = catalog.names[i]
+	return (not cat.prefix or strsub(name, 1, strlen(cat.prefix)) == cat.prefix) and (not cat.spells or not catalog.ported[i])
+		and (not cat.fav or M.IsFav("extra", catalog.ids[i]))
+end
+-- 21 buttons: 16 apart, 15 high (was 17 / 16), so the last stays above "Take all off".
 P.EXTRA_CAT_STEP = 16
 -- Row labels per missile kind (M.GetShotCatalog).
 P.SHOT_KINDS = { Retail = "Retail arrow (ported pack)", Arrow = "arrow / shot", Missile = "spell missile" }
@@ -3790,7 +4070,7 @@ function P.FilterExtra(keep)
 	end
 	for i = 1, catalog.count do
 		local name = catalog.names[i]
-		local inCat = (not cat.prefix or strsub(name, 1, strlen(cat.prefix)) == cat.prefix) and (not cat.spells or not catalog.ported[i])
+		local inCat = P.InExtraCat(cat, catalog, i)
 		if inCat and (text == "" or strfind(strlower(name .. " " .. catalog.others[i] .. " " .. catalog.models[i]), text, 1, true)) then
 			m = m + 1
 			result[m] = i
@@ -3888,6 +4168,16 @@ function P.BuildExtraPage(page)
 		Morph(M.ToggleExtraWear, catalog.ids[ui.extraResult[index]])
 		P.FilterExtra(true)
 	end, nil, PAGE_W - 144, 16)
+	ui.extraList.fav = function(index)
+		local id = not ui.extraShop and not ui.extraAmmo and M.GetExtraWearCatalog().ids[ui.extraResult[index]]
+		if id then
+			return "extra", id
+		end
+	end
+	ui.extraList.favDone = function()
+		P.PaintExtraCats()
+		P.FilterExtra(true)
+	end
 	Button(page, "Take all off", 112, 8, -346, function()
 		Morph(M.ClearExtraWear)
 		P.FilterExtra(true)
@@ -3914,7 +4204,7 @@ function P.PaintExtraCats()
 			end
 		else
 			for i = 1, catalog.count do
-				if (not cat.prefix or strsub(catalog.names[i], 1, strlen(cat.prefix)) == cat.prefix) and (not cat.spells or not catalog.ported[i]) then
+				if P.InExtraCat(cat, catalog, i) then
 					n = n + 1
 				end
 			end
@@ -4123,6 +4413,9 @@ local function FilterSets(keep)
 	local catalog = M.GetSetCatalog()
 	ui.setResult, count = M.FilterCatalog(catalog, ui.setSearch:GetText(),
 		M.SET_FILTERS[prefs.setFilter], M.QUALITY_FILTERS[prefs.setQuality].quality, prefs.sortSets, prefs.setType)
+	ui.setResult, count = P.KeepFavs(ui.setFavOnly, prefs.favSets, ui.setResult, count, function(i)
+		return M.IsFav("set", catalog.names[i])
+	end)
 	-- 3.0: one row per set, its colours ("Name (Mythic)") under the row's base name; only the picked expansion.
 	local byName = {}
 	for k = 1, count do
@@ -4239,6 +4532,7 @@ local function SetTooltip(index, row)
 		end
 	end
 	GameTooltip:AddLine("Click to wear every piece.", 0.6, 1, 0.6)
+	GameTooltip:AddLine("Right-click, or click the star: favourite", 1, 0.82, 0)
 	GameTooltip:Show()
 	-- And your character wearing the whole set.
 	P.ShowSet(i, " - click to wear them")
@@ -4291,6 +4585,7 @@ local function BuildSetsPage(page)
 		FilterSets()
 	end)
 	SortButton(page, "DmorphOctoSetSort", PAGE_W - 92 - 8, -7, "sortSets", FilterSets)
+	ui.setFavOnly = P.FavOnlyButton(page, "DmorphOctoSetFavOnly", -7, "favSets", FilterSets)
 	ui.setTypeButton = Button(page, "Any type", 170, 8, -34, function()
 		TypeMenu(this, M.GetSetCatalog(), Prefs().setType, function(kind)
 			Prefs().setType = kind
@@ -4330,6 +4625,19 @@ local function BuildSetsPage(page)
 		P.WearSetAt(pos) -- not the mouse button as its second value
 	end, SetTooltip, LIST_W, 14)
 	ui.setList.leave = P.RefreshSetBox
+	ui.setList.fav = function(index)
+		local i = ui.setResult[index]
+		if i then
+			return "set", M.GetSetCatalog().names[i]
+		end
+	end
+	ui.setList.favDone = function()
+		if Prefs().favSets then
+			FilterSets(true)
+		else
+			ui.setList.Refresh()
+		end
+	end
 	ui.setBox = P.NewBox(page, "Sets", "dress", -62, 14, "Try on", P.StepSet)
 	ui.setCount = Label(page, "", "GameFontDisableSmall", 10, -322, "DmorphOctoSetCount")
 	ui.setLookup = Label(page, "", "GameFontDisableSmall", 110, -322, "DmorphOctoSetLookup")
@@ -6250,7 +6558,7 @@ local function BuildStage()
 			button:SetFrameLevel(base + 6)
 			button:SetWidth(36)
 			button:SetHeight(36)
-			button:SetPoint("TOPLEFT", stage, "TOPLEFT", x, -10 - (i - 1) * 46)
+			button:SetPoint("TOPLEFT", stage, "TOPLEFT", x, -10 - (i - 1) * 44)
 			button:RegisterForClicks("LeftButtonUp", "RightButtonUp")
 			-- A flat square: the icon inside a 1 px line, a purple frame
 			-- round it while the slot is morphed.
@@ -6265,11 +6573,31 @@ local function BuildStage()
 			button.glow:SetPoint("BOTTOMRIGHT", button, "BOTTOMRIGHT", 1, -1)
 			button.glow:SetBackdrop({ edgeFile = WHITE, edgeSize = 2 })
 			button.glow:SetBackdropBorderColor(C.accent[1], C.accent[2], C.accent[3], 1)
+			-- Locked (Alt-click): a gold frame and a padlock in the corner.
+			button.lock = CreateFrame("Frame", nil, button)
+			button.lock:SetFrameLevel(base + 8)
+			button.lock:SetPoint("TOPLEFT", button, "TOPLEFT", -1, 1)
+			button.lock:SetPoint("BOTTOMRIGHT", button, "BOTTOMRIGHT", 1, -1)
+			button.lock:SetBackdrop({ edgeFile = WHITE, edgeSize = 2 })
+			button.lock:SetBackdropBorderColor(1, 0.82, 0, 1)
+			button.lock.icon = button.lock:CreateTexture(nil, "OVERLAY")
+			button.lock.icon:SetWidth(16)
+			button.lock.icon:SetHeight(16)
+			button.lock.icon:SetPoint("TOPRIGHT", button.lock, "TOPRIGHT", -2, -2)
+			button.lock.icon:SetTexture("Interface\\AddOns\\DmorphOcto\\media\\lock")
+			button.lock:Hide()
 			Hover(button, 0.3)
 			button.slot = slot
 			button:SetScript("OnClick", function()
+				HideTooltip()
 				if arg1 == "RightButton" then
-					Morph(M.SetItem, this.slot, 0)
+					P.SlotMenu(this, ShowItemSlot)
+				elseif IsAltKeyDown() then
+					SetStatus(M.LockSlot(this.slot))
+				elseif IsShiftKeyDown() then
+					Morph(M.HideSlot, this.slot, true)
+				elseif IsControlKeyDown() then
+					Morph(M.OwnSlot, this.slot, true)
 				else
 					ShowItemSlot(this.slot)
 				end
@@ -6288,7 +6616,7 @@ local function BuildStage()
 		skin:SetFrameLevel(base + 6)
 		skin:SetWidth(36)
 		skin:SetHeight(36)
-		skin:SetPoint("TOPLEFT", stage, "TOPLEFT", ART_W - 44, -10 - table.getn(RIGHT_SLOTS) * 46)
+		skin:SetPoint("TOPLEFT", stage, "TOPLEFT", ART_W - 44, -10 - table.getn(RIGHT_SLOTS) * 44)
 		Flat(skin, C.field, C.line)
 		skin.icon = skin:CreateTexture(nil, "BORDER")
 		skin.icon:SetPoint("TOPLEFT", skin, "TOPLEFT", 2, -2)
@@ -6323,6 +6651,47 @@ local function BuildStage()
 		skin:SetScript("OnLeave", HideTooltip)
 		ui.skinSlot = skin
 	end
+	-- 25 Dec (user: "it needs a toggle to go back to our dmorph/set look and to our own gear for quick toggles"):
+	-- one square under each column, gold round it while on.
+	local function QuickSquare(name, x, icon, onClick, onEnter)
+		local square = CreateFrame("Button", name, stage)
+		square:SetFrameLevel(base + 6)
+		square:SetWidth(36)
+		square:SetHeight(36)
+		square:SetPoint("TOPLEFT", stage, "TOPLEFT", x, -10 - table.getn(LEFT_SLOTS) * 44)
+		Flat(square, C.field, C.line)
+		square.icon = square:CreateTexture(nil, "BORDER")
+		square.icon:SetPoint("TOPLEFT", square, "TOPLEFT", 2, -2)
+		square.icon:SetPoint("BOTTOMRIGHT", square, "BOTTOMRIGHT", -2, 2)
+		square.icon:SetTexCoord(0.07, 0.93, 0.07, 0.93)
+		square.icon:SetTexture(icon)
+		square.glow = CreateFrame("Frame", nil, square)
+		square.glow:SetFrameLevel(base + 7)
+		square.glow:SetPoint("TOPLEFT", square, "TOPLEFT", -1, 1)
+		square.glow:SetPoint("BOTTOMRIGHT", square, "BOTTOMRIGHT", 1, -1)
+		square.glow:SetBackdrop({ edgeFile = WHITE, edgeSize = 2 })
+		square.glow:SetBackdropBorderColor(C.gold[1], C.gold[2], C.gold[3], 1)
+		square.glow:Hide()
+		Hover(square, 0.3)
+		square:SetScript("OnClick", onClick)
+		square:SetScript("OnEnter", onEnter)
+		square:SetScript("OnLeave", HideTooltip)
+		return square
+	end
+	ui.gearToggle = QuickSquare("DmorphOctoGearToggle", 8, "Interface\\Icons\\INV_Chest_Plate06", function()
+		Morph(M.SetOwnGear, not M.GetOwnGear())
+	end, function()
+		Tooltip(this, M.GetOwnGear() and "Showing: your own gear" or "Showing: your DMorph look",
+			"Click: switch between your own gear and your DMorph look. The look is kept.",
+			"Also: /dmorph gear, or a key (Key Bindings, DMorph).")
+	end)
+	ui.bareToggle = QuickSquare("DmorphOctoBareToggle", ART_W - 44, "Interface\\Icons\\INV_Helmet_08", function()
+		Morph(M.SetBareSlots, not M.GetBareSlots())
+	end, function()
+		Tooltip(this, M.GetBareSlots() and "Looks come off with the item: on" or "Looks come off with the item: off",
+			"On: take a piece of armour off and its look goes too, until you put something on.",
+			"Off: the look stays on an empty slot. Click to switch.")
+	end)
 	P.BuildWeaponRow(stage, AddSlots)
 	P.BuildRaceStrip()
 

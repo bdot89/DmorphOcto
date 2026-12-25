@@ -1096,9 +1096,9 @@ local function Wear(trigger)
 	if trigger.what == "weapons" then
 		for i = 1, table.getn(WEAPON_SLOTS) do
 			local slot = WEAPON_SLOTS[i]
-			M.SetItem(slot, outfit.items[slot] or 0)
+			M.SetItem(slot, outfit.items[slot] or 0, true)
 			if M.HasHelper and M.HasHelper() and slot ~= 18 then
-				M.SetGlow(slot, outfit.glows[slot])
+				M.SetGlow(slot, outfit.glows[slot], true)
 			end
 		end
 	else
@@ -1114,9 +1114,9 @@ function T.EndActive()
 		if active.what == "weapons" then
 			for i = 1, table.getn(WEAPON_SLOTS) do
 				local slot = WEAPON_SLOTS[i]
-				M.SetItem(slot, before.items[slot] or 0)
+				M.SetItem(slot, before.items[slot] or 0, true)
 				if M.HasHelper and M.HasHelper() and slot ~= 18 then
-					M.SetGlow(slot, before.glows[slot])
+					M.SetGlow(slot, before.glows[slot], true)
 				end
 			end
 		else

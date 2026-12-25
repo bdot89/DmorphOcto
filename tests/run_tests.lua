@@ -136,6 +136,8 @@ end
 -- Loads the addon like a fresh UI (login or /reload) and enters the world.
 local function loadUI()
 	Mock.ResetUI()
+	DmorphOcto_PortedOverTabard = "2957,777"
+	DmorphOcto_PortedExtraRaces, DmorphOcto_PortedExtraRange = Mock.portedExtraRaces, { 1172546, 1172549 }
 	DmorphOcto_PortedExtraWear = Mock.portedExtraWear -- DMorph_Ported\Ported.lua loads with every UI
 	DmorphOcto_NoveltyPack = Mock.noveltyPack -- novpack writes it into the same list
 	Mock.LoadAddon("DmorphOcto.toc")
@@ -1148,6 +1150,20 @@ Mock.Tick(1.1)
 check(DmorphOctoSlot6.icon.texture == "Interface\\Icons\\Spell_Magic_LesserInvisibilty" and DmorphOctoSlot6.glow.shown,
 	"a hidden slot shows the invisibility icon, framed")
 DmorphOcto.SetItem(6, 0)
+do
+	-- 25 Dec: hanging waist cloth hides your own tabard, not one you picked; back when the waist piece goes.
+	DmorphOcto.SetItem(6, 2957)
+	local under = vh.items[19]
+	DmorphOcto.SetItem(6, 0)
+	check(under == 0 and vh.items[19] == nil, "waist cloth over the tabard hides it, and gives it back")
+	DmorphOcto.SetItem(6, 2957)
+	DmorphOcto.SetItem(19, 5976)
+	local picked = vh.items[19]
+	DmorphOcto.SetItem(19, 0)
+	check(picked == 5976 and vh.items[19] == 0, "a tabard you picked stays, your own goes under again")
+	DmorphOcto.SetItem(6, 0)
+	check(vh.items[19] == nil, "and your own is back")
+end
 press(DmorphOctoItemListRow3)
 local locked = {}
 for i = 1, 13 do
@@ -1229,8 +1245,9 @@ Mock.RunScript(DmorphOctoSlot1, "OnEnter")
 check(contains(table.concat(GameTooltip.lines, "\n"), "First Mate Hat"), "the slot tooltip names the item")
 Mock.Click(Mock.FindButton(">"))
 check(DmorphOctoItemSlotLabel.text == "Shoulder", "> moves to the next slot")
-press(DmorphOctoSlot1, "RightButton")
-check(vh.items[1] == nil, "right-clicking a slot puts your own gear back")
+Mock.Click(DmorphOctoSlot1, "RightButton")
+pickMenu("Your own gear")
+check(vh.items[1] == nil, "right-click, Your own gear: puts your own gear back in that slot")
 check(DmorphOctoSlot5.icon.texture == "Interface\\Icons\\INV_Chest_Plate01", "unmorphed slots show your gear")
 Mock.Click(DmorphOctoSlot1)
 Mock.Type(DmorphOctoItemID, "2955")
@@ -2135,7 +2152,9 @@ Mock.portedExtraWear = "950040\tWings: Guardian Spirit\t\tpriest_guardianspirit_
 	.. "950200\tBack: Test Cloak [hu m]\t\tcape_hu_m\n950201\tBack: Test Cloak [ni m]\t\tcape_ni_m\n"
 	-- 15 Dec extras audit (Data/ExtraNames.lua): one left out, one renamed, one with a game look's name.
 	.. "960950\tHat: Pepe\t\tfx_pepe_aura\n960951\tHeld: Parasol\t\t1h_umbrella_b_01\n960832\tAura: 6018172\t\tx\n960900\tAura: Monk Chi Cocoon\t\tmonk_chicocoon_state\n960901\tBanner: Alliance Flag\t\tallianceflag\n"
+Mock.portedExtraRaces = "950200\t1172546:drf,ldf;1172547:mgm\n960950\t1172548:gnm,gnf;1172549:tam\n999999\t5:hum\n"
 DmorphOcto_PortedExtraWear = Mock.portedExtraWear
+DmorphOcto_PortedExtraRaces, DmorphOcto_PortedExtraRange = Mock.portedExtraRaces, { 1172546, 1172549 }
 Mock.LoadAddon("DmorphOcto.toc")
 DmorphOcto_HiddenModels, DmorphOcto_HiddenItems = "4527,18088", "2955"
 DmorphOcto_CrashModels = "11502"
@@ -2194,7 +2213,7 @@ local function installHelper(look)
 		return type(v) == "number" and v >= 0 and v <= max and v == math.floor(v)
 	end
 	function DmorphHelper_Version()
-		return 49
+		return 50
 	end
 	-- v35: a model on another player (game.unitDisplay[guid])
 	game.unitDisplay = {}
@@ -2506,16 +2525,16 @@ DmorphOctoDB, DmorphOctoAccount = nil, nil
 loadWithHelper()
 Mock.Tick(1.1)
 slash("dmorph status")
-check(contains(allChat(), "DmorphHelper v49 is loaded"), "status shows the helper's version")
+check(contains(allChat(), "DmorphHelper v50 is loaded"), "status shows the helper's version")
 slash("dmorph check")
 check(contains(allChat(), "DmorphHelper: |cff33ff99OK"), "the check says the helper runs")
-check(contains(allChat(), "Running v49 (this DMorph comes with v49)"), "and which version runs")
+check(contains(allChat(), "Running v50 (this DMorph comes with v50)"), "and which version runs")
 local openedForSetup = not (DmorphOctoFrame and DmorphOctoFrame:IsVisible())
 if openedForSetup then
 	slash("")
 end
 Mock.Click(DmorphOctoSetupButton)
-check(contains(DmorphOctoSetupButton.text, "Helper v49") and contains(DmorphOctoSetupText2.text, "Running v49"),
+check(contains(DmorphOctoSetupButton.text, "Helper v50") and contains(DmorphOctoSetupText2.text, "Running v50"),
 	"the Setup button and panel show the helper version")
 Mock.Click(DmorphOctoSetupClose)
 local currentVersion = DmorphHelper_Version
@@ -2913,6 +2932,14 @@ end)()
 		"a cloak's race copies are one row")
 	check(DmorphOcto.ExtraForBody(950200, 4, 0) == 950201 and DmorphOcto.ExtraForBody(950201, 6, 0) == 950200,
 		"the Night Elf copy for a Night Elf, the Human one for a race without its own")
+	-- 25 Dec: copies for the added races and for looks that had one for everybody.
+	local X = DmorphOcto.ExtraForBody
+	check(X(950201, 11, 1) == 1172546 and X(950200, 17, 1) == 1172546 and X(950200, 23, 0) == 1172547 and X(950200, 23, 1) == 950200
+		and X(950200, 4, 0) == 950201, "the added races wear their own copy, a body without one the Human one")
+	check(X(960950, 7, 0) == 1172548 and X(960950, 7, 1) == 1172548 and X(960950, 6, 0) == 1172549 and X(960950, 1, 0) == 960950
+		and X(960950, 6, 1) == 960950 and X(960950) == 960950, "a hat fits each head")
+	check(X(960951, 7, 0) == 960951 and DmorphOcto.IsExtraCopy(1172547) and not DmorphOcto.IsExtraCopy(950200) and not pc.byID[1172546],
+		"looks without copies stay; copies are known, not listed")
 	DmorphOcto.ToggleExtraWear(950201)
 	DmorphOcto.SetRace(4, 0)
 	Mock.Tick(1.1)
@@ -3647,7 +3674,7 @@ do
 	Mock.Click(DmorphOctoSetupPopCopy)
 	DmorphHelper_GetQuietItems = nil
 	local report = DmorphOctoSetupPopReport:GetText() or ""
-	check(DmorphOctoSetupPopReport:IsShown() and DmorphOctoSetupPopReport.focus and contains(report, "DMorph 4.8.0")
+	check(DmorphOctoSetupPopReport:IsShown() and DmorphOctoSetupPopReport.focus and contains(report, "DMorph 4.9.0")
 		and contains(report, "race byte repaired") and contains(report, "VanillaHelpers"),
 		"Copy pop report shows the versions and the latest pops, selected to copy")
 	Mock.Click(DmorphOctoSetupPopWatch)
@@ -3816,6 +3843,14 @@ check(morphOf(pally).items[16] == 900002, "the ported part is read after a size 
 	wait(1.5)
 	local theirAuras = game.auras[pally] or {}
 	check(theirAuras[31] == 15473, "a DMorph user's extra wear shows on them")
+	-- 25 Dec: the copy for the body they show, not the Human man's.
+	local raceWas, sexWas = UnitRace, UnitSex
+	function UnitRace(unit) if unit == "player" then return raceWas(unit) end return "Tauren", "Tauren" end
+	function UnitSex(unit) if unit == "player" then return sexWas(unit) end return 2 end
+	hear("Porter", "X " .. b36(960950))
+	wait(1.5)
+	check(theirAuras[31] == 1172549, "their hat is the one made for their race (" .. tostring(theirAuras[31]) .. ")")
+	UnitRace, UnitSex = raceWas, sexWas
 	hear("Porter", "X -")
 	wait(1.5)
 	check(theirAuras[31] == 0, "an X message without looks takes theirs off")
@@ -3901,6 +3936,26 @@ wore = DmorphOcto.WearSet(ps)
 check(vh.items[1] == 901001 and vh.items[5] == 901002 and vh.items[7] == 0 and vh.items[15] == 0,
 	"with own gear hidden a set shows only its pieces (an item picked on its own goes too)")
 check(vh.items[16] == 900002, "weapons the set has none for keep what they show")
+-- Locked slots (user, 25 Dec): going through sets leaves them alone.
+DmorphOcto.SetItem(1, 2955)
+DmorphOcto.LockSlot(1)
+DmorphOcto.LockSlot(7)
+DmorphOcto.SetItem(7, 0)
+wore, msg = DmorphOcto.WearSet(robeSet)
+check(wore and vh.items[1] == 2955 and vh.items[5] == 901003 and vh.items[7] == nil and contains(msg, "Locked slots kept: 2."),
+	"a set leaves locked slots alone: the piece, and your own gear")
+wore = DmorphOcto.WearSet(ps)
+check(vh.items[1] == 2955 and vh.items[5] == 901002, "also a set with a piece of its own for the slot")
+DmorphOcto.BirthdaySuit()
+check(vh.items[1] == 2955 and vh.items[5] == 0, "Birthday suit leaves a locked piece on")
+DmorphOcto.SetItem(1, 19019)
+check(vh.items[1] == 19019 and DmorphOcto.IsLocked(1), "your own pick still changes a locked slot, and it stays locked")
+DmorphOcto.LockSlot(1)
+check(not DmorphOcto.IsLocked(1) and DmorphOcto.IsLocked(7), "unlocking one slot")
+DmorphOcto.UnlockSlots()
+check(not next(DmorphOctoDB.locks), "unlocking every slot")
+wore = DmorphOcto.WearSet(ps)
+check(vh.items[1] == 901001 and vh.items[7] == 0, "unlocked: the set takes every slot again")
 -- Clicking the set again changes nothing (each change reloads the model; pieces
 -- seemed to toggle at random: user), but one rebuild puts back what the game redrew.
 local callsBefore, rebuildsBefore = vh.calls, game.rebuilds
@@ -4200,6 +4255,193 @@ end)()
 	check(fits, "the Sets source menu offers Fits my race")
 	DmorphOcto_PortedRaceSkin = nil
 	DmorphOcto_PortedSkinBase = nil
+end)()
+
+-- 25 Dec: favourites for sets, items and extras; a star on every row.
+;(function()
+	local M = DmorphOcto
+	M.ResetAll()
+	if not (DmorphOctoFrame and DmorphOctoFrame:IsVisible()) then
+		DmorphOcto_ToggleUI()
+	end
+	Mock.Tick(0.5)
+	local before = table.getn(M.GetFavourites())
+	Mock.Click(DmorphOctoTabSets)
+	Mock.Tick(0.5)
+	local first, second = DmorphOctoSetListRow1.text.text, DmorphOctoSetListRow2.text.text
+	check(DmorphOctoSetListRow1.starButton:IsVisible() and not DmorphOctoSetListRow1.star.shown, "a set row has a faint star")
+	Mock.Click(DmorphOctoSetListRow1.starButton)
+	check(M.IsFav("set", first) and DmorphOctoSetListRow1.star.shown and contains(DmorphOctoFrameStatus.text, "favourites"),
+		"one click on the star keeps the set")
+	Mock.Click(DmorphOctoSetListRow2, "RightButton")
+	check(M.IsFav("set", second) and next(DmorphOctoDB.items) == nil, "right-click does it too, without wearing the set")
+	Mock.Click(DmorphOctoSetFavOnly)
+	check(DmorphOctoSetCount.text == "2 sets" and DmorphOctoSetFavOnly.locked, "Favourites: only the starred sets")
+	Mock.Click(DmorphOctoSetListRow2, "RightButton")
+	check(DmorphOctoSetCount.text == "1 set" and DmorphOctoSetListRow1.text.text == first, "taken off: gone from the list at once")
+	Mock.Click(DmorphOctoSetFavOnly)
+	check(DmorphOctoSetCount.text ~= "1 set" and not DmorphOctoSetFavOnly.locked, "and every set again")
+	Mock.Click(DmorphOctoSlot1)
+	Mock.Tick(0.5)
+	local item = tonumber(DmorphOctoItemListRow1.info.text)
+	Mock.Click(DmorphOctoItemListRow1.starButton)
+	check(M.IsFav("item", item) and M.GetAccount().favGear.item[item] == 1, "an item keeps its slot")
+	Mock.Click(DmorphOctoItemFavOnly)
+	check(not DmorphOctoItemListRow2:IsVisible() and tonumber(DmorphOctoItemListRow1.info.text) == item, "only your favourite helmets")
+	Mock.Click(DmorphOctoItemFavOnly)
+	press(DmorphOctoItemListRow1)
+	Mock.Click(DmorphOctoSlot1, "RightButton")
+	pickMenu("Favourite this piece")
+	check(not M.IsFav("item", item), "the slot menu takes the piece you wear off")
+	Mock.Click(DmorphOctoSlot1, "RightButton")
+	pickMenu("Favourite this piece")
+	check(M.IsFav("item", item), "and puts it on")
+	local extra = M.GetExtraWearCatalog().ids[1]
+	M.ToggleFav("extra", extra)
+	Mock.Click(DmorphOctoTabFavourites)
+	Mock.Tick(0.3)
+	check(DmorphOctoFavCount.text == (before + 3) .. " favourites", "the Favourites tab holds every kind: " .. DmorphOctoFavCount.text)
+	Mock.Click(DmorphOctoFavFilter)
+	pickMenu("Sets")
+	check(DmorphOctoFavCount.text == "1 favourite" and DmorphOctoFavListRow1.info.text == "Set", "only sets")
+	Mock.RunScript(DmorphOctoFavListRow1, "OnEnter")
+	check(DmorphOctoFavouriteGearBox:IsVisible() and not DmorphOctoFavouritesBox:IsVisible(), "a set is tried on, not shown as a model")
+	press(DmorphOctoFavListRow1)
+	check(next(DmorphOctoDB.items) ~= nil and DmorphOctoFavListRow1.tick.shown, "click wears it")
+	Mock.Click(DmorphOctoFavFilter)
+	pickMenu("Items")
+	press(DmorphOctoFavListRow1)
+	check(vh.items[1] == item, "a favourite item goes on in its slot")
+	Mock.Click(DmorphOctoFavFilter)
+	pickMenu("Extras")
+	press(DmorphOctoFavListRow1)
+	check(M.IsWearingExtra(extra), "a favourite extra goes on")
+	press(DmorphOctoFavListRow1)
+	Mock.Click(DmorphOctoFavListRow1.starButton)
+	check(not M.IsFav("extra", extra) and DmorphOctoFavCount.text == "0 favourites", "the star takes it off here too")
+	Mock.Click(DmorphOctoFavFilter)
+	pickMenu("All favourites")
+	M.ToggleFav("item", item)
+	M.ToggleFav("set", first)
+	M.ResetAll()
+	Mock.Tick(0.5)
+end)()
+
+-- 25 Dec: own gear / look toggle, looks that come off with the item, quick hide per slot.
+;(function()
+	local M = DmorphOcto
+	local function all(slot) return vh.items[slot] end
+	local function gear(slot, id)
+		Mock.gear[slot] = id and { id } or nil
+		Mock.Fire("UNIT_INVENTORY_CHANGED", "player")
+		Mock.Tick(0.3)
+	end
+	local kept = { Mock.gear[1], Mock.gear[5] }
+	M.ResetAll()
+	check(not M.SetOwnGear(true), "no look yet: nothing to switch")
+	gear(1, 2955)
+	gear(5, 2955)
+	M.SetItem(1, 19019) M.SetItem(5, 18832) M.SetItem(16, 19019)
+	M.SetOwnGear(true)
+	check(all(1) == nil and all(5) == nil and all(16) == nil, "own gear: no slot shows the look")
+	check(M.GetState().items[1] == 19019 and M.GetState().items[16] == 19019, "own gear: the look is kept")
+	check(M.ShownItem(1) == nil and next(M.ShownItems()) == nil, "own gear: nothing of the look is shown or shared")
+	M.CheckItems()
+	check(all(1) == nil, "own gear: the item check leaves it")
+	M.SetOwnGear(false)
+	check(all(1) == 19019 and all(5) == 18832 and all(16) == 19019, "back to the look in one go")
+	local snap
+	M.SetOwnGear(true)
+	snap = M.SnapshotLook()
+	M.SetItem(5, 2955)
+	check(not M.GetOwnGear() and all(1) == 19019 and all(5) == 2955, "picking a piece brings the look back on")
+	M.WearOutfitTable(snap)
+	check(M.GetOwnGear() and all(5) == nil and M.GetState().items[5] == 18832, "a party trick puts back own gear as it was")
+	M.SetItem(16, 2955, true)
+	check(M.GetOwnGear() and all(16) == nil, "a weapon trigger leaves your own gear on")
+	M.SetOwnGear(false)
+	-- Off (as before): the look stays on an empty slot.
+	gear(1, nil)
+	check(all(1) == 19019, "bare slots off: the look stays without a helmet")
+	M.SetBareSlots(true)
+	check(all(1) == nil and all(5) == 18832, "bare slots on: the empty head shows bare, the chest keeps its look")
+	gear(1, 2955)
+	check(all(1) == 19019, "helmet on: its look comes back")
+	gear(1, nil)
+	check(all(1) == nil and all(16) == 2955, "helmet off: bare again, weapons are left alone")
+	gear(1, 2955)
+	local worn = Mock.gear
+	Mock.gear = {}
+	check(M.ShownItem(5) == 18832, "just after login (no gear known yet) the look stays")
+	Mock.gear = worn
+	M.SetBareSlots(false)
+	-- Quick hide and own gear per slot.
+	M.HideSlot(1, true)
+	check(all(1) == 0 and M.SlotLook(1) == 19019, "quick hide keeps the piece")
+	M.HideSlot(1, true)
+	check(all(1) == 19019, "quick hide again: the piece is back")
+	M.OwnSlot(1, true)
+	check(all(1) == nil and M.SlotLook(1) == 19019, "own gear in one slot keeps the piece")
+	M.HideSlot(1, true)
+	M.OwnSlot(1, true)
+	M.OwnSlot(1, true)
+	check(all(1) == 19019, "hidden, own gear, then the piece again")
+	check(not M.HideSlot(16, true) and all(16) == 2955, "weapons can't be hidden")
+	gear(3, 2955)
+	M.HideSlot(3, true)
+	check(all(3) == 0, "a slot without a look hides your own gear")
+	M.HideSlot(3, true)
+	check(all(3) == nil, "and shows it again")
+	M.BirthdaySuit()
+	check(all(1) == 0 and all(5) == 0, "hide all armour")
+	M.SetOwnGear(false)
+	check(all(1) == 19019 and all(5) == 18832 and next(M.GetState().aside) == nil, "Your DMorph look brings every piece back")
+	M.HideSlot(1, true)
+	M.SetItem(1, 2955)
+	check(M.GetState().aside[1] == nil, "a new piece takes the old one's place")
+	-- The window: shift, ctrl, the menu and the two squares.
+	if not (DmorphOctoFrame and DmorphOctoFrame:IsVisible()) then
+		DmorphOcto_ToggleUI()
+		Mock.Tick(0.5)
+	end
+	IsShiftKeyDown = function() return 1 end
+	press(DmorphOctoSlot1)
+	check(all(1) == 0, "shift-click hides a slot")
+	press(DmorphOctoSlot1)
+	check(all(1) == 2955, "shift-click shows it again")
+	IsShiftKeyDown = function() return nil end
+	IsAltKeyDown = function() return 1 end
+	press(DmorphOctoSlot1)
+	check(M.IsLocked(1) and DmorphOctoSlot1.lock.shown and all(1) == 2955, "alt-click locks a slot and shows the padlock")
+	press(DmorphOctoSlot1)
+	check(not M.IsLocked(1) and not DmorphOctoSlot1.lock.shown, "alt-click again unlocks it")
+	IsAltKeyDown = function() return nil end
+	IsControlKeyDown = function() return 1 end
+	press(DmorphOctoSlot1)
+	check(all(1) == nil, "ctrl-click: your own gear")
+	press(DmorphOctoSlot1)
+	check(all(1) == 2955, "ctrl-click again: your piece")
+	IsControlKeyDown = function() return nil end
+	press(DmorphOctoSlot5, "RightButton")
+	pickMenu("Hidden")
+	Mock.Tick(0.6)
+	check(all(5) == 0, "the slot menu hides")
+	press(DmorphOctoGearToggle)
+	check(M.GetOwnGear() and DmorphOctoGearToggle.glow.shown and all(1) == nil, "the square under the slots: own gear, lit")
+	Mock.RunScript(DmorphOctoSlot1, "OnEnter")
+	check(contains(table.concat(GameTooltip.lines, "\n"), "Put aside"), "the tooltip says the piece is put aside")
+	press(DmorphOctoGearToggle)
+	check(not M.GetOwnGear() and all(1) == 2955 and all(5) == 0, "and back, the hidden chest still hidden")
+	press(DmorphOctoBareToggle)
+	check(M.GetBareSlots(), "the other square: looks come off with the item")
+	press(DmorphOctoBareToggle)
+	DmorphOcto_ToggleGear()
+	check(M.GetOwnGear(), "the key switches too")
+	M.ResetAll()
+	check(not M.GetOwnGear() and next(M.GetState().aside) == nil, "Reset everything clears it all")
+	Mock.gear[1], Mock.gear[5], Mock.gear[3] = kept[1], kept[2], nil
+	Mock.Fire("UNIT_INVENTORY_CHANGED", "player")
+	Mock.Tick(0.6)
 end)()
 
 -- 3.2.0, weapons follow your gear (Khijazi: presets for two-hand / one-hand + shield /
@@ -5288,7 +5530,7 @@ end)()
 	Mock.units.target = { name = "Ragnaros", guid = boss, npc = true, enemy = true, display = 11121 }
 	local ok, message = TM.SetByText("856")
 	check(not ok and strfind(message, "v39", 1, true), "an older helper: says target morphs need v39")
-	DmorphHelper_Version = function() return 49 end
+	DmorphHelper_Version = function() return 50 end
 	ok = TM.SetByText("856")
 	check(ok and held[boss] == 856, "a boss (enemy NPC) gets the model you typed, by display ID")
 	local name = DmorphOcto.GetDisplayName(856)

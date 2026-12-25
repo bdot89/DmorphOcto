@@ -583,6 +583,9 @@ function Mock.ResetUI()
 	function GetInventorySlotInfo(key) return 0, "Interface\\Paperdoll\\UI-PaperDoll-Slot-" .. key end
 	-- Your real gear (Mock.gear = { [slot] = { itemID, count } }; slot 0 = ammo).
 	Mock.gear = Mock.gear or {}
+	function IsShiftKeyDown() return nil end
+	function IsControlKeyDown() return nil end
+	function IsAltKeyDown() return nil end
 	function GetInventoryItemLink(unit, slot)
 		local g = unit == "player" and Mock.gear[slot]
 		if g then

@@ -11,7 +11,7 @@
 -- The client runs Lua 5.0: no #, no %, no string.match, no select(), and
 -- table.getn() counts element by element, so long lists keep their own count.
 
-local VERSION = "4.8.0"
+local VERSION = "4.9.0"
 local PREFIX = "|cff33ff99DMorph|r: "
 -- VANILLAHELPERS_VERSION is major * 10000 + minor * 100 + patch; morphing
 -- came in v1.1.0. Older versions load and set it, but can't morph.
@@ -1638,6 +1638,27 @@ function InitDB()
 		end
 	end
 	db.weaponSheath = weaponSheath
+	-- Pieces put aside by hiding a slot or showing your own gear in it (M.HideSlot, M.OwnSlot).
+	local aside = {}
+	if type(db.aside) == "table" then
+		for slot, id in pairs(db.aside) do
+			id = ParseID(id)
+			if SLOT_NAMES[slot] and id and id > 0 then
+				aside[slot] = id
+			end
+		end
+	end
+	db.aside = aside
+	-- Slots you locked: sets leave them alone (M.LockSlot).
+	local locks = {}
+	if type(db.locks) == "table" then
+		for slot, on in pairs(db.locks) do
+			if SLOT_NAMES[slot] and on then
+				locks[slot] = true
+			end
+		end
+	end
+	db.locks = locks
 	-- Weapons follow your gear (M.FollowWeapons): each remembered look is { i = item, g = glow }.
 	local memory = { items = {}, kinds = {} }
 	local function CleanLook(look)
@@ -1718,6 +1739,22 @@ function InitDB()
 		end
 	end
 	account.favourites = favourites
+	-- Favourite sets (by name: their numbers change with the packs), items (ID -> slot) and extras (spell).
+	local gear = { set = {}, item = {}, extra = {} }
+	if type(account.favGear) == "table" then
+		for kind, keep in pairs(gear) do
+			for key, value in pairs(type(account.favGear[kind]) == "table" and account.favGear[kind] or {}) do
+				if kind == "set" and type(key) == "string" then
+					keep[key] = true
+				elseif kind == "extra" and type(key) == "number" then
+					keep[key] = true
+				elseif kind == "item" and type(key) == "number" and SLOT_NAMES[value] then
+					keep[key] = value
+				end
+			end
+		end
+	end
+	account.favGear = gear
 	-- Sharing with other DMorph users (Share.lua): on unless switched off.
 	account.shareOff = account.shareOff == true or nil
 	account.setsKeepOwnGear = account.setsKeepOwnGear == true or nil
@@ -2515,11 +2552,63 @@ function M.SetSlotQuietly(slot, worn)
 	return ok, err
 end
 
+-- 25 Dec (Khijazi): waist cloth hanging in front of the legs and a tabard go through each other, so your own
+-- tabard is hidden under such a waist piece (a tabard you picked in DMorph stays).
+do
+local overTabard
+function M.CoversTabard(waist)
+	if not overTabard then
+		overTabard = {}
+		for id in string.gfind(DmorphOcto_PortedOverTabard or "", "(%d+)") do
+			overTabard[tonumber(id)] = true
+		end
+		DmorphOcto_PortedOverTabard = nil
+	end
+	return waist and overTabard[M.MapAlias(waist)] or false
+end
+end
+
+-- 25 Dec (user: "when i remove my helmet my mog stays on", then "a toggle to go back to our dmorph/set look and to
+-- our own gear"): db.items is the look you picked, M.ShownItem what of it shows now. db.ownGear (per character) puts
+-- the whole look aside: your own gear and glows show; picking any piece brings the look back. account.bareSlots:
+-- an armour slot with nothing worn in it shows nothing of the look either, until you put something on.
+M.BARE_SLOTS = { [1] = true, [3] = true, [4] = true, [5] = true, [6] = true, [7] = true, [8] = true, [9] = true, [10] = true,
+	[15] = true, [19] = true }
+M.itemShown = {} -- slot -> whether its look was on when last applied
+-- Just after logging in the game may not know your gear yet: nothing worn anywhere = not known.
+function M.GearKnown()
+	for slot = 1, 19 do
+		if GetInventoryItemLink("player", slot) then
+			return true
+		end
+	end
+	return false
+end
+function M.ShownItem(slot)
+	local id = db.items[slot]
+	if not id or db.ownGear then
+		return nil
+	end
+	if account.bareSlots and M.BARE_SLOTS[slot] and not M.RealItem(slot) and M.GearKnown() then
+		return nil
+	end
+	return id
+end
+-- Every slot of the look that shows now.
+function M.ShownItems()
+	local out = {}
+	for slot in pairs(db.items) do
+		out[slot] = M.ShownItem(slot)
+	end
+	return out
+end
+
 local function ApplyItem(slot)
 	if db.items[slot] then
 		db.items[slot] = M.MapAlias(db.items[slot])
 	end
-	local id = db.items[slot]
+	local id = M.ShownItem(slot)
+	M.itemShown[slot] = id ~= nil
 	if id and M.IsPortedItem(id) then
 		-- A ported armour piece goes in its own slot only. Outfits saved before
 		-- the pack renumbered its pieces (13 Oct) put a belt on the head, gloves
@@ -2554,6 +2643,10 @@ local function ApplyItem(slot)
 	if slot == 16 or slot == 17 then
 		worn, why = StyledID(slot, id)
 	end
+	if slot == 19 and not id then
+		M.tabardUnder = M.CoversTabard(M.ShownItem(6))
+		worn = M.tabardUnder and 0 or nil
+	end
 	styleData.worn[slot] = worn
 	if worn ~= nil and styleData.pending then
 		styleData.pending[slot] = nil
@@ -2562,6 +2655,10 @@ local function ApplyItem(slot)
 	-- "pops the whole model"): VanillaHelpers rebuilds the whole model for an item morph; the
 	-- helper holds that back and redraws just this slot, the way the game shows a real equip.
 	local ok, err = M.SetSlotQuietly(slot, worn)
+	if slot == 6 and not M.ShownItem(19) and M.CoversTabard(id) ~= (M.tabardUnder or false) then
+		M.tabardUnder = M.CoversTabard(id)
+		M.SetSlotQuietly(19, M.tabardUnder and 0 or nil)
+	end
 	if ok and why then
 		return true, (SLOT_NAMES[slot] or "Weapon") .. ": this weapon " .. why .. ", so it's held as it is."
 	end
@@ -2750,7 +2847,7 @@ function M.GetSharedLook()
 		mount = nil
 	end
 	local items = {}
-	for slot, id in pairs(db.items) do
+	for slot, id in pairs(M.ShownItems()) do
 		if not M.IsPortedItem(id) then
 			items[slot] = id
 		end
@@ -2765,7 +2862,7 @@ function M.GetSharedGlows()
 	InitDB()
 	local glowsOut = {}
 	for slot in pairs(GLOW_SLOT) do
-		if db.glows[slot] then
+		if db.glows[slot] and not db.ownGear then
 			glowsOut[slot] = db.glows[slot]
 		end
 	end
@@ -2803,7 +2900,7 @@ function M.GetSharedPorted()
 		mount = nil
 	end
 	local items = {}
-	for slot, id in pairs(db.items) do
+	for slot, id in pairs(M.ShownItems()) do
 		if M.IsPortedItem(id) then
 			items[slot] = id
 		end
@@ -2833,7 +2930,7 @@ M.MISSING_HELPER = MISSING_HELPER
 -- 41 (16 Dec 2026): missile impacts from our own weapons (RagsRumBottle smash).
 -- 43 (17 Dec 2026): WotLK missile motions (DmorphHelper_SetMissileMotion; 42 is a parked, unreleased build).
 -- 46 (17 Dec 2026): MoP 5.4.8's 538 missile motions (functions, loops, math library in the runner).
-local HELPER_VERSION = 49
+local HELPER_VERSION = 50
 -- Rows 1-5 of the Races tab, in DmorphHelper_GetLook's order.
 local OWN_LOOK_NPC = { "npcSkin", "npcFace", "npcHairStyle", "npcHairColour" }
 
@@ -2925,6 +3022,15 @@ function M.GetExtraWearCatalog()
 		end
 	end
 	DmorphOcto_ExtraWearData, DmorphOcto_PortedExtraWear = nil, nil
+	-- 25 Dec: every look has a copy placed for each of the 46 bodies ("<first spell><TAB><spell>:<bodies>;..."); read when a look is worn.
+	c.races, c.raceRange = {}, DmorphOcto_PortedExtraRange or { 0, -1 }
+	for id, list in string.gfind(DmorphOcto_PortedExtraRaces or "", "(%d+)\t([^\n]+)") do
+		local row = c.byID[tonumber(id)]
+		if row then
+			c.races[row] = list
+		end
+	end
+	DmorphOcto_PortedExtraRaces = nil
 	extraData.catalog = c
 	return c
 end
@@ -2954,12 +3060,27 @@ function M.DescribeExtra(spell)
 	return i and c.names[i] or ("Spell " .. tostring(spell))
 end
 
+-- A look's copy for one body (not in the list itself).
+function M.IsExtraCopy(spell)
+	local range = M.GetExtraWearCatalog().raceRange
+	return spell >= range[1] and spell <= range[2]
+end
+
 -- The spell to wear for a look on a body: a per-race cloak's copy for that
 -- race and gender (Human's if it has none), else the look itself.
-local EXTRA_RACE_CODES = { "hu", "or", "dw", "ni", "sc", "ta", "gn", "tr", "go", "be" }
+local EXTRA_RACE_CODES = { "hu", "or", "dw", "ni", "sc", "ta", "gn", "tr", "go", "be", "dr", "wo", "pa", "nb", "ht", "ve", "ld", "za", "kt", "di", "vu", "mo", "mg" }
 function M.ExtraForBody(spell, race, gender)
 	local c = M.GetExtraWearCatalog()
 	local row = c.byID[spell]
+	if row and c.races[row] then
+		local v = c.variants[row] or { ["hu m"] = c.ids[row] }
+		for id, bodies in string.gfind(c.races[row], "(%d+):([^;]+)") do
+			for code, g in string.gfind(bodies, "(%a%a)([mf])") do
+				v[code .. " " .. g] = tonumber(id)
+			end
+		end
+		c.variants[row], c.races[row] = v, nil
+	end
 	local v = row and c.variants[row]
 	if not v then
 		return spell
@@ -3093,7 +3214,7 @@ local function WatchExtra()
 	end
 	-- Skin pieces of the ported items you wear (not on a creature morph).
 	if not (db.display and not db.race) then
-		local skins = M.SkinSpells(db.items, race, gender)
+		local skins = M.SkinSpells(M.ShownItems(), race, gender)
 		for i = 1, table.getn(skins) do
 			table.insert(worn, skins[i])
 			want[skins[i]] = true
@@ -3104,7 +3225,7 @@ local function WatchExtra()
 		extraData.adopted = true
 		for index = extraData.top, extraData.top - 2 * M.EXTRA_MAX, -1 do
 			local ok, now = pcall(DmorphHelper_GetAura, "player", index)
-			if ok and now and now > 0 and (M.GetExtraWearCatalog().byID[now] or IsSkinSpell(now)) then
+			if ok and now and now > 0 and (M.GetExtraWearCatalog().byID[now] or M.IsExtraCopy(now) or IsSkinSpell(now)) then
 				extraData.slots[index] = now
 			end
 		end
@@ -3498,7 +3619,7 @@ end
 
 -- The weapon your slot shows: its morph, else the real one.
 function M.ShownWeapon(slot)
-	local item = db and db.items and db.items[slot]
+	local item = db and db.items and M.ShownItem(slot)
 	if type(item) == "number" and item > 0 then
 		return item
 	end
@@ -3754,7 +3875,7 @@ local function CheckItems()
 		return
 	end
 	local now = itemCheck.clock
-	for slot, item in pairs(db.items) do
+	for slot, item in pairs(M.ShownItems()) do
 		local ok, _, _, shown = pcall(DmorphHelper_GetItemEnchants, "player", slot)
 		if ok and type(shown) == "number" and not (styleData.pending and styleData.pending[slot])
 			and shown ~= (styleData.worn[slot] or item) and (itemCheck.pausedUntil[slot] or -1) <= now then
@@ -4018,7 +4139,7 @@ local function WatchHelper()
 	-- and nothing is rebuilt. Older helpers: written back as before.
 	local canHold = type(DmorphHelper_HoldItemEnchants) == "function" and type(DmorphHelper_GetRealItemEnchants) == "function"
 	for slot in pairs(GLOW_SLOT) do
-		local pick = glowPreview[slot] or db.glows[slot]
+		local pick = glowPreview[slot] or (not db.ownGear and db.glows[slot]) or nil
 		if pick and pick ~= 0 then
 			pick = M.GlowForWeapon(pick, M.ShownWeapon(slot))
 		end
@@ -4314,7 +4435,7 @@ end
 
 -- enchantID: an enchant whose glow the slot shows, 0 for no glow, nil for
 -- your own.
-function M.SetGlow(slot, enchantID)
+function M.SetGlow(slot, enchantID, quiet)
 	local ok, err = HelperBegin()
 	if not ok then
 		return false, err
@@ -4327,6 +4448,9 @@ function M.SetGlow(slot, enchantID)
 		if not enchantID or enchantID > 1000000 then
 			return false, "Enchant IDs are whole numbers."
 		end
+	end
+	if enchantID and not quiet then
+		M.LeaveOwnGear()
 	end
 	db.glows[slot] = enchantID
 	glowPreview[slot] = nil -- picked now: the hover look is over
@@ -4525,7 +4649,9 @@ local function ApplySaved()
 		ApplyBody()
 	end
 	for slot in pairs(db.items) do
-		ApplyItem(slot)
+		if M.ShownItem(slot) then -- (a slot whose look is put aside shows your own gear already)
+			ApplyItem(slot)
+		end
 	end
 	WatchHelper()
 	ApplyWeather()
@@ -4539,6 +4665,147 @@ local function Result(ok, err, message)
 		return true, message
 	end
 	return false, "|cffff5555" .. tostring(err) .. "|r"
+end
+
+-- Slots whose look should show now but doesn't, or the other way round (M.ShownItem). -> how many changed.
+function M.SyncSlots()
+	local changed = 0
+	for i = 1, table.getn(SLOT_ORDER) do
+		local slot = SLOT_ORDER[i]
+		if (M.ShownItem(slot) ~= nil) ~= (M.itemShown[slot] or false) then
+			ApplyItem(slot)
+			changed = changed + 1
+		end
+	end
+	return changed
+end
+-- Your own gear and glows (on), or the look you picked (off), in one click. Race, model, size and extras stay.
+function M.GetOwnGear()
+	InitDB()
+	return db.ownGear or false
+end
+function M.SetOwnGear(on)
+	if not Begin() then
+		return false, MissingAPI()
+	end
+	if on and not next(db.items) and not next(db.glows) then
+		return false, "You have no DMorph look on yet: pick a set or a piece first."
+	end
+	-- Already the look: every piece put aside slot by slot comes back too.
+	if not on and not db.ownGear then
+		for slot, id in pairs(db.aside) do
+			db.items[slot] = id
+			ApplyItem(slot)
+		end
+		db.aside = {}
+	end
+	db.ownGear = on and true or nil
+	M.SyncSlots()
+	WatchHelper()
+	return Result(true, nil, on and "Your own gear. Your DMorph look is kept: click again to put it back on."
+		or "Your DMorph look is back on.")
+end
+-- Picking something new while your own gear shows: the look comes back on with it.
+function M.LeaveOwnGear()
+	if db.ownGear then
+		db.ownGear = nil
+		M.SyncSlots()
+	end
+end
+-- One slot at a time (user, 25 Dec: "needs a quick hide option here we should have full control in this menu"). The
+-- piece you had there waits in db.aside, so hiding a slot or showing your own gear in it never loses it.
+function M.PutSlot(slot, id, message)
+	M.LeaveOwnGear()
+	if (db.items[slot] or 0) > 0 then
+		db.aside[slot] = db.items[slot]
+	end
+	db.items[slot] = id
+	if id and id > 0 then
+		db.aside[slot] = nil
+	end
+	local ok, err = ApplyItem(slot)
+	return Result(ok, err, message)
+end
+-- The DMorph piece of a slot: worn now, or put aside (nil = none).
+function M.SlotLook(slot)
+	InitDB()
+	local id = db.items[slot]
+	return id and id > 0 and id or db.aside[slot]
+end
+function M.LookSlot(slot)
+	if not Begin() then
+		return false, MissingAPI()
+	end
+	local id = M.SlotLook(slot)
+	if not id then
+		return false, "No DMorph piece picked for this slot yet."
+	end
+	return M.PutSlot(slot, id, SLOT_NAMES[slot] .. ": your DMorph look.")
+end
+-- toggle: a hidden slot goes back to what it showed (your piece, else your own gear).
+function M.HideSlot(slot, toggle)
+	if not Begin() then
+		return false, MissingAPI()
+	end
+	if not M.BARE_SLOTS[slot] then
+		return false, "Only armour slots can be made invisible."
+	end
+	if toggle and db.items[slot] == 0 and not db.ownGear then
+		if db.aside[slot] then
+			return M.LookSlot(slot)
+		end
+		return M.PutSlot(slot, nil, SLOT_NAMES[slot] .. ": your own gear.")
+	end
+	return M.PutSlot(slot, 0, SLOT_NAMES[slot] .. ": hidden.")
+end
+function M.OwnSlot(slot, toggle)
+	if not Begin() then
+		return false, MissingAPI()
+	end
+	if toggle and db.items[slot] == nil and db.aside[slot] then
+		return M.LookSlot(slot)
+	end
+	return M.PutSlot(slot, nil, SLOT_NAMES[slot] .. ": your own gear.")
+end
+
+-- Locked slots (user, 25 Dec: "lock in a item when going through sets so it doesnt toggle anymore"): sets, random sets
+-- and Birthday suit leave what the slot shows alone. Your own pick for the slot, a loadout and Reset still change it.
+function M.IsLocked(slot)
+	InitDB()
+	return db.locks[slot] or false
+end
+function M.LockSlot(slot)
+	InitDB()
+	if not SLOT_NAMES[slot] then
+		return false, "Pick a slot first."
+	end
+	db.locks[slot] = not db.locks[slot] or nil
+	Notify()
+	if db.locks[slot] then
+		return true, SLOT_NAMES[slot] .. ": locked. Sets leave it alone now."
+	end
+	return true, SLOT_NAMES[slot] .. ": unlocked. Sets can change it again."
+end
+function M.UnlockSlots()
+	InitDB()
+	db.locks = {}
+	Notify()
+	return true, "Every slot is unlocked."
+end
+
+-- Whether an empty armour slot stays bare (on) or shows the look anyway (off, as before).
+function M.GetBareSlots()
+	InitDB()
+	return account.bareSlots or false
+end
+function M.SetBareSlots(on)
+	if not Begin() then
+		return false, MissingAPI()
+	end
+	account.bareSlots = on and true or nil
+	M.SyncSlots()
+	return Result(true, nil, on and "Looks come off with the item: an empty armour slot shows bare until you put something on."
+		or "Looks stay on: an empty armour slot still shows its look.")
 end
 
 -- Actions: each returns ok, message -----------------------------------------
@@ -4564,6 +4831,7 @@ function M.ResetAll()
 	WatchHelper()
 	db.mount, db.mountSkins = nil, {}
 	StopSkin()
+	db.ownGear, db.aside, db.locks = nil, {}, {}
 	for i = 1, table.getn(SLOT_ORDER) do
 		local slot = SLOT_ORDER[i]
 		db.items[slot] = nil
@@ -4644,8 +4912,8 @@ function M.ToggleGender()
 	return M.SetRace(race, 1 - gender)
 end
 
--- itemID 0 resets the slot.
-function M.SetItem(slot, itemID)
+-- itemID 0 resets the slot. quiet (a trigger changing weapons): your own gear stays on if it is.
+function M.SetItem(slot, itemID, quiet)
 	if not Begin() then
 		return false, MissingAPI()
 	end
@@ -4659,6 +4927,11 @@ function M.SetItem(slot, itemID)
 	if itemID == 0 then
 		itemID = nil
 	end
+	if itemID and not quiet then
+		M.LeaveOwnGear()
+	end
+	-- Back to your own gear: the piece waits in db.aside; a new piece takes its place.
+	db.aside[slot] = not itemID and (db.items[slot] or 0) > 0 and db.items[slot] or (not itemID and db.aside[slot]) or nil
 	db.items[slot] = itemID
 	local ok, err = ApplyItem(slot)
 	if itemID then
@@ -4676,6 +4949,8 @@ function M.HideItem(slot)
 	if not SLOT_NAMES[slot] or slot == 16 or slot == 17 or slot == 18 then
 		return false, "Only armour slots can be made invisible."
 	end
+	M.LeaveOwnGear()
+	db.aside[slot] = (db.items[slot] or 0) > 0 and db.items[slot] or db.aside[slot]
 	db.items[slot] = 0
 	local ok, err = ApplyItem(slot)
 	return Result(ok, err, SLOT_NAMES[slot] .. ": invisible.")
@@ -4753,7 +5028,7 @@ function M.GetSharedWeapons()
 	InitDB()
 	local out = {}
 	for _, slot in ipairs({ 16, 17 }) do
-		local item = db.items[slot]
+		local item = M.ShownItem(slot)
 		local style, sheath = db.weaponStyle[slot], db.weaponSheath[slot]
 		if item and item > 0 and (style or sheath) then
 			out[slot] = { style, sheath }
@@ -4768,10 +5043,12 @@ function M.BirthdaySuit()
 	if not Begin() then
 		return false, MissingAPI()
 	end
+	M.LeaveOwnGear()
 	local ok, err = true, nil
 	for i = 1, table.getn(M.SLUTMOG_SLOTS) do
 		local slot = M.SLUTMOG_SLOTS[i]
-		if db.items[slot] ~= 0 then
+		if db.items[slot] ~= 0 and not db.locks[slot] then
+			db.aside[slot] = db.items[slot] or db.aside[slot]
 			db.items[slot] = 0
 			local slotOK, slotErr = ApplyItem(slot)
 			if ok and not slotOK then
@@ -4899,7 +5176,9 @@ function M.WearSet(index)
 	for i = 1, table.getn(pieces) do
 		if slotOf[i] then
 			worn = worn + 1
-			target[slotOf[i]] = pieces[i]
+			if not db.locks[slotOf[i]] then
+				target[slotOf[i]] = pieces[i]
+			end
 		end
 	end
 	local hide, hidden = not account.setsKeepOwnGear, 0
@@ -4911,7 +5190,7 @@ function M.WearSet(index)
 		for i = 1, table.getn(SLOT_ORDER) do
 			local slot = SLOT_ORDER[i]
 			local current = db.items[slot]
-			if not used[slot] then
+			if not used[slot] and not db.locks[slot] then
 				if hide and armour[slot] then
 					target[slot] = 0
 					hidden = hidden + 1
@@ -4923,10 +5202,11 @@ function M.WearSet(index)
 	end
 	local ok, err, changed = true, nil, 0
 	if worn > 0 then
+		M.LeaveOwnGear()
 		for i = 1, table.getn(SLOT_ORDER) do
 			local slot = SLOT_ORDER[i]
 			if target[slot] ~= db.items[slot] then
-				db.items[slot] = target[slot]
+				db.items[slot], db.aside[slot] = target[slot], nil
 				changed = changed + 1
 				local slotOK, slotErr = ApplyItem(slot)
 				if ok and not slotOK then
@@ -4953,6 +5233,13 @@ function M.WearSet(index)
 	end
 	if hidden > 0 then
 		count = count .. ", your own gear hidden in " .. hidden .. " slots"
+	end
+	local kept = 0
+	for _ in pairs(db.locks) do
+		kept = kept + 1
+	end
+	if kept > 0 then
+		later = " Locked slots kept: " .. kept .. "." .. later
 	end
 	return Result(ok, err, "Wearing " .. catalog.names[index] .. " (" .. count .. ")." .. later)
 end
@@ -5000,6 +5287,54 @@ function M.ToggleFavourite(displayID, mount)
 	end
 	table.insert(account.favourites, { id = displayID, mount = mount })
 	return true, "Added " .. M.DescribeDisplay(displayID) .. " to your " .. what .. "."
+end
+
+-- 25 Dec (user: "fast options to add to favorite lists!"): one call for every kind. kind "model" / "mount" (display ID),
+-- "set" (name), "item" (ID, with its slot), "extra" (spell).
+function M.IsFav(kind, key)
+	InitDB()
+	if kind == "model" or kind == "mount" then
+		return M.IsFavourite(key, kind == "mount")
+	end
+	return account.favGear[kind][key] ~= nil
+end
+function M.ToggleFav(kind, key, slot)
+	InitDB()
+	if kind == "model" or kind == "mount" then
+		return M.ToggleFavourite(key, kind == "mount")
+	end
+	local list = account.favGear[kind]
+	local name = kind == "set" and key or kind == "item" and M.DescribeItem(key, slot) or M.DescribeExtra(key)
+	if list[key] then
+		list[key] = nil
+		return true, "Removed " .. name .. " from your favourites."
+	end
+	list[key] = kind == "item" and slot or true
+	return true, "Added " .. name .. " to your favourites."
+end
+-- Every favourite set, item and extra this PC has: { kind, id, name, index (set) or slot (item) }.
+function M.GetFavGear()
+	InitDB()
+	local out = {}
+	if next(account.favGear.set) then
+		local catalog, seen = M.GetSetCatalog(), {}
+		for i = 1, catalog.count do
+			local name = catalog.names[i]
+			if account.favGear.set[name] and not seen[name] then
+				seen[name] = true
+				table.insert(out, { kind = "set", id = name, name = name, index = i })
+			end
+		end
+	end
+	for id, slot in pairs(account.favGear.item) do
+		local catalog = M.GetItemCatalog(slot)
+		local index = catalog.byID and catalog.byID[id]
+		table.insert(out, { kind = "item", id = id, slot = slot, name = index and catalog.names[index] or ("Item " .. id) })
+	end
+	for spell in pairs(account.favGear.extra) do
+		table.insert(out, { kind = "extra", id = spell, name = M.DescribeExtra(spell) })
+	end
+	return out
 end
 
 -- Wardrobe ------------------------------------------------------------------
@@ -5065,7 +5400,9 @@ end
 -- back afterwards with WearOutfitTable).
 function M.SnapshotLook()
 	InitDB()
-	return CopyOutfit(db)
+	local copy = CopyOutfit(db)
+	copy.ownGear = db.ownGear -- put back as it was: with your own gear showing, if it did
+	return copy
 end
 
 -- Puts on an outfit table (a saved outfit or a snapshot).
@@ -5073,6 +5410,7 @@ function M.WearOutfitTable(outfit, message)
 	if not Begin() then
 		return false, MissingAPI()
 	end
+	db.ownGear = outfit.ownGear and true or nil
 	db.display, db.race, db.gender = outfit.display, outfit.race, outfit.gender
 	if db.race == nativeRace and db.gender == nativeGender then
 		db.race, db.gender = nil, 0
@@ -5080,7 +5418,7 @@ function M.WearOutfitTable(outfit, message)
 	local ok, err = ApplyBody()
 	for i = 1, table.getn(SLOT_ORDER) do
 		local slot = SLOT_ORDER[i]
-		db.items[slot] = outfit.items[slot]
+		db.items[slot], db.aside[slot] = outfit.items[slot], nil
 		local slotOK, slotErr = ApplyItem(slot)
 		if ok and not slotOK then
 			ok, err = slotOK, slotErr
@@ -5356,6 +5694,9 @@ local function ShowStatus()
 		Print("Model: " .. M.DescribeBody(db.race, db.gender) .. ".")
 	else
 		Print("Model: not morphed.")
+	end
+	if db.ownGear then
+		Print("Your own gear shows; the look below is put aside (/dmorph gear puts it back on).")
 	end
 	local list = ""
 	for i = 1, table.getn(SLOT_ORDER) do
@@ -5638,6 +5979,17 @@ function commands.dmorph(args)
 		return M.ShakeCommand(args)
 	elseif action == "layer" then
 		return M.LayerCommand(args)
+	elseif action == "gear" then
+		local what = strlower(args[2] or "")
+		local _, message
+		if what == "bare" then
+			_, message = M.SetBareSlots(not M.GetBareSlots())
+		elseif what == "" or what == "own" or what == "look" then
+			_, message = M.SetOwnGear(what == "own" or (what == "" and not M.GetOwnGear()))
+		else
+			message = "Usage: /dmorph gear (your own gear or your look) | own | look | bare (empty slots show bare: on or off)"
+		end
+		return Print(message)
 	elseif action == "itemcheck" then
 		local what = strlower(args[2] or "")
 		if what == "off" then
@@ -5808,6 +6160,12 @@ BINDING_HEADER_DMORPHOCTO = "DMorph"
 BINDING_NAME_DMORPHOCTO_TOGGLE = "Open or close the DMorph window"
 BINDING_NAME_DMORPHOCTO_RESET = "Reset model (DMorph F5)"
 BINDING_NAME_DMORPHOCTO_RESETALL = "Reset model and items (DMorph F10)"
+
+BINDING_NAME_DMORPHOCTO_GEAR = "Own gear / DMorph look"
+
+function DmorphOcto_ToggleGear()
+	RunCommand("dmorph gear")
+end
 
 function DmorphOcto_ToggleUI()
 	RunCommand("dmorph")
@@ -6049,6 +6407,12 @@ local function GearCheck(force)
 	end
 end
 M.GearCheck = GearCheck
+-- An item taken off or put on: with bare slots on, that slot's look goes or comes back.
+function M.SyncGear()
+	if sessionReady and account and account.bareSlots and M.SyncSlots() > 0 then
+		Notify()
+	end
+end
 
 -- Weapons follow your gear (3.2.0). Khijazi (17 Nov): "a preset for two-handed weapons
 -- only, one-handed + shield, one-handed + one-handed"; the user: "fishing rods etc
@@ -6135,7 +6499,7 @@ function M.LoadWeaponLooks(kind)
 		end
 		if look then
 			if db.items[slot] ~= look.i then
-				db.items[slot] = look.i
+				db.items[slot], db.aside[slot] = look.i, nil
 				ApplyItem(slot)
 				changed = changed + 1
 			end
@@ -6248,6 +6612,7 @@ itemFrame:SetScript("OnUpdate", function()
 	if itemCheck.gearDue then
 		itemCheck.gearDue = nil
 		GearCheck()
+		M.SyncGear()
 	end
 	if itemCheck.checkDue then
 		itemCheck.checkDue = nil
@@ -6258,6 +6623,7 @@ itemFrame:SetScript("OnUpdate", function()
 	this.poll = (this.poll or 0) + arg1
 	if this.poll >= GEAR_POLL then
 		this.poll = 0
+		M.SyncGear()
 		-- A weapon held another way whose copy waited for the game (StyledID).
 		if sessionReady and styleData.pending then
 			for slot in pairs(styleData.pending) do

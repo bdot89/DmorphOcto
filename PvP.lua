@@ -1151,7 +1151,7 @@ function PV.CaptureMe()
 	local items = {}
 	for k = 1, table.getn(SLOTS) do
 		local slot = SLOTS[k]
-		local id = state.items and state.items[slot]
+		local id = state.items and M.ShownItem(slot)
 		if type(id) ~= "number" or id < 0 then
 			local link = GetInventoryItemLink("player", slot)
 			local _, _, real = strfind(link or "", "item:(%d+)")

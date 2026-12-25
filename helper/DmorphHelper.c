@@ -85,7 +85,7 @@
 #define GAME_FASTCALL __attribute__((fastcall))
 #define GAME_THISCALL __attribute__((thiscall))
 
-#define HELPER_VERSION 49
+#define HELPER_VERSION 50
 static int GAME_FASTCALL Script_SetGlowShader(void *L); // shader glows, near the skin hooks
 static int GAME_FASTCALL Script_GlowShaders(void *L);
 
@@ -4084,18 +4084,23 @@ static void PatchChainBones(void) {
     g_chainMidPatched = WriteCall(CHAIN_BONES_DONE_AT, stock, sizeof stock, (void *)&ChainBonesStub) ? 1 : 0;
 }
 #include "VariantModel.h"
+#include "ModelPlace.h"
+#include "SpellPoints.h"
 // CM2Cache's "get model" (0x706A50, only on the game's own thread): open the file (0x706AFD), take the file's name for the cache
 // (0x706B35, kept at shared+0x20); the pictures are made when the file has arrived (0x71DA72: ecx = name, ebx = shared).
 #define VARIANT_OPEN_AT 0x706AFD
 #define VARIANT_NAME_AT 0x706B35
 #define VARIANT_PICTURE_AT 0x71DA72
+// v50: the one call (0x71D663) of the step that picks the view and builds its batches (0x71D6C0, thiscall shared; +0x130 the file, pointers done).
+#define VARIANT_PARTS_AT 0x71D663
 static char g_variantName[260];
 static int g_variantOn = 0;
-static uint32_t g_variantModels = 0, g_variantPictures = 0;
+static uint32_t g_variantModels = 0, g_variantPictures = 0, g_variantParts = 0, g_variantPlaced = 0;
 static int __stdcall VariantOpen(void *archive, const char *name, uint32_t flags, void **file) {
     char plain[260], mark[2];
+    float place[8];
     g_variantName[0] = 0;
-    if (name && VariantStrip(name, plain, sizeof plain, mark)) {
+    if (name && (PlaceStrip(name, plain, sizeof plain, place) || VariantStrip(name, plain, sizeof plain, mark))) {
         int ok = ((int(__stdcall *)(void *, const char *, uint32_t, void **))0x6477C0)(archive, plain, flags, file);
         if (ok) {
             strcpy(g_variantName, name);
@@ -4135,27 +4140,102 @@ __attribute__((naked)) static void VariantPictureStub(void) {
         "mov $0x449D90, %eax\n\t"
         "jmp *%eax\n\t");
 }
+// Creature and character models without spell hands or chest point get them (SpellPoints.h). One room per file name, used again when the game
+// loads the file again.
+static uint32_t g_spellPointed = 0;
+static void GiveSpellPoints(const char *name, uint8_t *data, uint32_t size) {
+    typedef struct Kept {
+        struct Kept *next;
+        char name[260];
+        SpellPointsRoom room;
+    } Kept;
+    static Kept *kept[256];
+    if (_strnicmp(name, "creature\\", 9) != 0 && _strnicmp(name, "character\\", 10) != 0) {
+        return;
+    }
+    if (strlen(name) >= 260 || !SpellPointsLack(data, size, (uint32_t)(uintptr_t)data)) {
+        return;
+    }
+    uint32_t h = 0;
+    for (const char *c = name; *c; c++) {
+        h = h * 31 + (uint8_t)(*c | 32);
+    }
+    Kept *k = kept[h & 255];
+    while (k && _stricmp(k->name, name) != 0) {
+        k = k->next;
+    }
+    if (!k) {
+        k = (Kept *)HeapAlloc(GetProcessHeap(), HEAP_ZERO_MEMORY, sizeof(Kept));
+        if (!k) {
+            return;
+        }
+        strcpy(k->name, name);
+        k->next = kept[h & 255];
+        kept[h & 255] = k;
+    }
+    uint32_t list = 0, points = SpellPointsMake(data, size, (uint32_t)(uintptr_t)data, &k->room, &list);
+    if (points) {
+        uint32_t to[4] = { points, (uint32_t)(uintptr_t)k->room.points, list, (uint32_t)(uintptr_t)k->room.list };
+        memcpy(data + 0x104, to, 16);
+        g_spellPointed++;
+    }
+}
+static int GAME_FASTCALL VariantBuild(char *shared) {
+    char mark[2];
+    float place[8];
+    const uint8_t *data = shared ? *(const uint8_t **)(shared + 0x130) : NULL;
+    if (data && PlaceStrip(shared + 0x20, NULL, 260, place)) {
+        PlaceModel((uint8_t *)data, *(const uint32_t *)(shared + 0x134), (uint32_t)(uintptr_t)data, place); // v50, worn looks placed per body
+        g_variantPlaced++;
+    }
+    if (data) {
+        GiveSpellPoints(shared + 0x20, (uint8_t *)data, *(const uint32_t *)(shared + 0x134));
+    }
+    if (data && VariantStrip(shared + 0x20, NULL, 260, mark)) {
+        uint32_t views = *(const uint32_t *)(data + 0x4C);
+        uint8_t *view = *(uint8_t **)(data + 0x50);
+        for (uint32_t i = 0; view && i < views && i < 8; i++, view += 44) {
+            uint32_t subs = *(uint32_t *)(view + 0x18), count = *(uint32_t *)(view + 0x20);
+            uint8_t *sub = *(uint8_t **)(view + 0x1C), *batches = *(uint8_t **)(view + 0x24);
+            if (!sub || !batches || count > 4096 || subs > 4096) {
+                continue;
+            }
+            uint32_t left = VariantBatches(mark, batches, count, sub, subs);
+            if (left != count) {
+                *(uint32_t *)(view + 0x20) = left;
+                g_variantParts += count - left;
+            }
+        }
+    }
+    return ((int(GAME_FASTCALL *)(char *))0x71D6C0)(shared);
+}
 static void PatchVariantModels(void) {
     static BOOL tried = FALSE;
     if (tried) {
         return;
     }
     tried = TRUE;
-    static const uint8_t open[5] = { 0xE8, 0xBE, 0x0C, 0xF4, 0xFF }, name[5] = { 0xE8, 0x76, 0x1C, 0xF4, 0xFF }, picture[5] = { 0xE8, 0x19, 0xC3, 0xD2, 0xFF };
+    static const uint8_t open[5] = { 0xE8, 0xBE, 0x0C, 0xF4, 0xFF }, name[5] = { 0xE8, 0x76, 0x1C, 0xF4, 0xFF }, picture[5] = { 0xE8, 0x19, 0xC3, 0xD2, 0xFF },
+                         parts[5] = { 0xE8, 0x58, 0x00, 0x00, 0x00 };
     if (memcmp((const void *)VARIANT_OPEN_AT, open, 5) != 0 || memcmp((const void *)VARIANT_NAME_AT, name, 5) != 0 ||
-        memcmp((const void *)VARIANT_PICTURE_AT, picture, 5) != 0) {
-        return; // all three or none
+        memcmp((const void *)VARIANT_PICTURE_AT, picture, 5) != 0 || memcmp((const void *)VARIANT_PARTS_AT, parts, 5) != 0) {
+        return; // all four or none
     }
     g_variantOn = WriteCall(VARIANT_PICTURE_AT, picture, 5, (void *)&VariantPictureStub) &&
                   WriteCall(VARIANT_NAME_AT, name, 5, (void *)&VariantFileName) &&
+                  WriteCall(VARIANT_PARTS_AT, parts, 5, (void *)&VariantBuild) &&
                   WriteCall(VARIANT_OPEN_AT, open, 5, (void *)&VariantOpen);
 }
-// DmorphHelper_GlowVariants() -> on (1/0), models opened for another colour, glow pictures swapped.
+// DmorphHelper_GlowVariants() -> on (1/0), models opened for another colour, glow pictures swapped, layers of hidden parts left out,
+// looks placed for a body, models given spell points.
 static int GAME_FASTCALL Script_GlowVariants(void *L) {
     LuaPushNumber(L, (double)g_variantOn);
     LuaPushNumber(L, (double)g_variantModels);
     LuaPushNumber(L, (double)g_variantPictures);
-    return 3;
+    LuaPushNumber(L, (double)g_variantParts);
+    LuaPushNumber(L, (double)g_variantPlaced);
+    LuaPushNumber(L, (double)g_spellPointed);
+    return 6;
 }
 
 // v49 (24 Dec 2026, user: "build the swinging cloth trial"): buckles whose cloth, chains and pouches hang. The piece has

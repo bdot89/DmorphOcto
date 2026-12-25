@@ -59,6 +59,11 @@ Weather: %s. Only you see it, outdoors.
 %s (an NPC-only one)
 %s The %s changed too: this one doesn't come with the old one.
 A random %s look.
+%s: your DMorph look.
+%s: your own gear.
+%s: hidden.
+%s: locked. Sets leave it alone now.
+%s: unlocked. Sets can change it again.
 Look %s crashes the game (broken model), so DMorph won't wear it.
 Morphed into %s.
 Unknown race. Races: %s
@@ -80,9 +85,13 @@ Skin for %s: %s.%s
 None of %s's pieces are known yet.%s
 %s pieces
 %s, your own gear hidden in %s slots
+ Locked slots kept: %s.%s
 Wearing %s (%s).%s
 Removed %s from your %s.
 Added %s to your %s.
+Removed %s from your favourites.
+Added %s to your favourites.
+Item %s
 Updated outfit "%s".
 Saved outfit "%s".
 There is no outfit called "%s".
@@ -265,6 +274,7 @@ your own model
 , mount
 , 1 item
  items
+native display repaired
 left ported race
 ported race
 Frame
@@ -289,8 +299,8 @@ are unavailable.
 Orb: Scythe of Elune (trinket)
  (classic)
 Spell 
-hu 
 hu m
+hu 
 That isn't a look DMorph knows.
 Extra wear needs DmorphHelper v17. 
 Took off 
@@ -409,6 +419,20 @@ A random
  look.
 Your own face, skin and hair.
 |cffff5555
+You have no DMorph look on yet: pick a set or a piece first.
+Your own gear. Your DMorph look is kept: click again to put it back on.
+Your DMorph look is back on.
+No DMorph piece picked for this slot yet.
+: your DMorph look.
+Only armour slots can be made invisible.
+: your own gear.
+: hidden.
+Pick a slot first.
+: locked. Sets leave it alone now.
+: unlocked. Sets can change it again.
+Every slot is unlocked.
+Looks come off with the item: an empty armour slot shows bare until you put something on.
+Looks stay on: an empty armour slot still shows its look.
 Model reset.
 Model and items reset.
 Display IDs are whole numbers.
@@ -421,7 +445,6 @@ Race:
 Neck, rings and trinkets don't show on your model. Slots: 
 Item IDs are whole numbers.
  reset.
-Only armour slots can be made invisible.
 : invisible.
 Hold: as it is
 Hold: one-hand
@@ -461,6 +484,7 @@ None of
 1 piece
 , your own gear hidden in 
  slots
+ Locked slots kept: 
 Pick a model first.
 favourite models
 favourite mounts
@@ -468,6 +492,9 @@ Removed
  from your 
 Added 
  to your 
+ from your favourites.
+ to your favourites.
+Item 
 Type a name for the outfit first.
 Updated outfit "
 Saved outfit "
@@ -509,6 +536,7 @@ New icon for "
 Your character: 
 Model: 
 Model: not morphed.
+Your own gear shows; the look below is put aside (/dmorph gear puts it back on).
 Items: not morphed.
 Items: 
 Glow, 
@@ -540,6 +568,7 @@ Tricks:
 |cffaaaaaa
 NOT WORKING
 not running
+Usage: /dmorph gear (your own gear or your look) | own | look | bare (empty slots show bare: on or off)
 Item check off: DMorph no longer puts item morphs back that the game switched back (until /reload or /dmorph itemcheck on).
 Item check on.
 Item check on, and every item morph it puts back is named in chat.
@@ -557,6 +586,8 @@ DMorph
 Open or close the DMorph window
 Reset model (DMorph F5)
 Reset model and items (DMorph F10)
+Own gear / DMorph look
+dmorph gear
 demorph all
 Open the window (/dmorph) and click Setup, or type /dmorph check, to see what's running.
 two-hander
@@ -666,14 +697,13 @@ Display ID %s
 %s - mount skin
 %s - size %s%%
 Morphed into %s
+Put aside: %s
 Page %s/%s  (%s)
 %s didn't load.
 Display ID %s - you have it on
 Display ID %s - click to morph
 Display %s
 %s - you have it on
-Mount %s
-Model %s
 %s - click to wear it
 Your character: %s
 %s: NPC look %s of %s (display %s)
@@ -689,6 +719,7 @@ Every %s NPC has the same %s.
 %s %s of %s.
 %s No NPC has it with your other choices, so the %s changed too.
 Then the < > rows go through the game's %s NPC looks.
+Mount %s
 You're riding |cffffffff%s|r, shown as |cffffd100%s|r.
 You're riding |cffffffff%s|r, with no skin on it.
 Display ID %s - for %s
@@ -702,7 +733,6 @@ on your %s - see it on the left
 Shows only the %s glows.
 %s, NPC weapons included
 %s shows nothing
-Item %s
 Item %s - click to wear it
 %s, item %s
 %s - what your wand, bow or gun fires
@@ -771,6 +801,12 @@ Party tricks
 Tricks
 All favourites
 Button
+Favourite
+Click the star, or right-click the row: add it to your favourites or take it off.
+All of them: Models > Favourites.
+Only your favourites
+Click: only the starred ones, or everything again.
+Star more: click the star on a row, or right-click the row.
 Row
 Sort: ID
 Sort: A-Z
@@ -785,9 +821,27 @@ Not morphed
  - 1 item
  - mount skin
  - size 
+Put aside: 
+Your own gear shows: the square under the slots puts your look back on.
+Nothing worn here, so it shows bare until you put something on.
 Showing your own gear.
 Left-click: browse items for this slot
-Right-click: back to your own gear
+Right-click: every choice for this slot
+Shift-click: hide this slot, or show it again
+Ctrl-click: your own gear, or your DMorph piece again
+Alt-click: unlock. Sets leave this slot alone now.
+Alt-click: lock it, so going through sets leaves it alone
+Browse items
+Your DMorph piece
+Your own gear
+Hidden
+Favourite this piece
+Locked: sets leave it alone
+Every slot
+Unlock every slot
+Your DMorph look
+Hide all armour
+Looks come off with the item
 Page 
 Grid view
 List view
@@ -833,6 +887,8 @@ Type a display ID first.
 Morph
 < and > step through every ID.
 Display 
+Set
+Extra
 Mount 
 Model 
 No favourite on
@@ -840,9 +896,9 @@ Hover one to see it here.
 No favourites in the list.
 Click a row to wear it
  - click to wear it
-No favourites yet. Right-click a model in the Models tab to star it.
+No favourites yet. Click the star on any set, item, extra, model or mount.
 Click to wear it. Right-click to take it off the list.
-Star more: right-click a model (Models tab) or a mount skin (Mounts tab).
+Star more: click the star on a row, or right-click it, in any list.
 _Female
 _Male
 Female
@@ -879,7 +935,6 @@ Any skin colour, face and hair this race can have, on your model.
 Any NPC face, skin, hair and outfit of this race.
 My own look
 Swap gender
-Favourite
 Favourite this look
 Keeps this race with its skin, face and hair under Saved looks. Click again to take it off.
 An NPC look goes to the Favourites tab.
@@ -958,9 +1013,7 @@ Any type
 , NPC weapons included
 Invisible
  shows nothing
-Item 
 Shows nothing
-Your own gear
 Hover an item to try it on.
 No items in the list: clear the search or pick other filters.
 Slot
@@ -1056,6 +1109,7 @@ Own gear: shown
 Hover a set to try it on.
 : still being looked up
 Click to wear every piece.
+Right-click, or click the star: favourite
  - click to wear them
 No sets in the list: clear the search or pick other filters.
 Cloth, leather, mail or plate: what most of the set's armour is made of.
@@ -1228,6 +1282,14 @@ This race has no skin list here.
 Skin
 Click: pick a skin colour for the race you show, shop skins included.
 Only your skin changes: race, face and hair stay. Gear goes on over it.
+Showing: your own gear
+Showing: your DMorph look
+Click: switch between your own gear and your DMorph look. The look is kept.
+Also: /dmorph gear, or a key (Key Bindings, DMorph).
+Looks come off with the item: on
+Looks come off with the item: off
+On: take a piece of armour off and its look goes too, until you put something on.
+Off: the look stays on an empty slot. Click to switch.
 Reset Model
 Reset Everything
 Window size

@@ -34,6 +34,43 @@ static int VariantStrip(const char *name, char *plain, size_t size, char mark[2]
     mark[1] = name[at + 2];
     return 1;
 }
+// v50 (25 Dec 2026, light rays on every version): Retail draws a model's part xx02 (group 26 shoulders, 27 helmets, 52 weapons) only on the Mythic
+// and Elite versions, and part xx01 only on the others; 1.12 drew both on all. The mark says which version it is: its first character a digit =
+// the plain one, a letter = the one with the effects. Without a mark every part shows, as before.
+static int VariantHides(const char mark[2], unsigned part) {
+    unsigned group = part / 100, n = part % 100;
+    if (group != 26 && group != 27 && group != 52) {
+        return 0;
+    }
+    return n == ((mark[0] >= '0' && mark[0] <= '9') ? 2u : 1u);
+}
+// Takes the hidden parts' batches (24 bytes, part index at +4) out of a view's list; subs = the view's parts (32 bytes, number at +0).
+// Returns the new count. A model that would be left with nothing keeps everything.
+static unsigned VariantBatches(const char mark[2], unsigned char *batches, unsigned count, const unsigned char *subs, unsigned nsubs) {
+    unsigned keep = 0;
+    for (int pass = 0; pass < 2; pass++) {
+        unsigned to = 0;
+        for (unsigned i = 0; i < count; i++) {
+            unsigned short s, part = 0;
+            memcpy(&s, batches + i * 24 + 4, 2);
+            if (s < nsubs) {
+                memcpy(&part, subs + s * 32, 2);
+            }
+            if (VariantHides(mark, part)) {
+                continue;
+            }
+            if (pass == 1 && to != i) {
+                memcpy(batches + to * 24, batches + i * 24, 24);
+            }
+            to++;
+        }
+        keep = to;
+        if (keep == 0 || keep == count) {
+            return count;
+        }
+    }
+    return keep;
+}
 // "...\glow_T6888327.blp" + "bc" -> "...\glow_T6888~bc.blp"; 0 when the name has no room for it.
 static int VariantPicture(const char *name, const char mark[2], char *out, size_t size) {
     size_t n = strlen(name), dot = n;

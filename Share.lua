@@ -663,10 +663,7 @@ local function KeepExtra(token, want, done)
 		return
 	end
 	local list = {}
-	for i = 1, table.getn(want.extra or {}) do
-		table.insert(list, M.ExtraForBody and M.ExtraForBody(want.extra[i]) or want.extra[i])
-	end
-	-- Skin pieces of their ported items, for the body their unit shows.
+	-- Looks and skin pieces for the body their unit shows (25 Dec: the looks were always the Human man's copies).
 	local _, raceFile = UnitRace(token)
 	local race, gender = SKIN_RACES[raceFile or ""], UnitSex(token) == 3 and 1 or 0
 	local morphRace, morphGender
@@ -675,6 +672,9 @@ local function KeepExtra(token, want, done)
 	end
 	if morphRace then
 		race, gender = morphRace, morphGender -- (4.1.0) the race model they wear, ported races too
+	end
+	for i = 1, table.getn(want.extra or {}) do
+		table.insert(list, M.ExtraForBody and M.ExtraForBody(want.extra[i], race, gender) or want.extra[i])
 	end
 	if race and M.SkinSpells and want.items then
 		local skins = M.SkinSpells(want.items, race, gender)
@@ -1091,6 +1091,9 @@ local function ApplyTo(name, token)
 		end
 		if item and M.MapAlias then
 			item = M.MapAlias(item)
+		end
+		if slot == 19 and not item and M.CoversTabard and M.CoversTabard(want.items[6]) then
+			item = 0 -- their waist cloth hangs where the tabard is
 		end
 		if item ~= done.items[slot] or (force and item) then
 			if SetGear(token, slot, item, done) then

@@ -16,15 +16,18 @@ side
 shield
 dual
 model
+set
+extra
+item
 player
 female
 male
+native
 gender
 race
 slot
 asked
 other
-item
 arrow
 shot
 quiver
@@ -59,6 +62,9 @@ motion
 chains
 shake
 layer
+gear
+bare
+look
 itemcheck
 log
 pops
@@ -125,7 +131,6 @@ home
 sets
 items
 slutmog
-extra
 glows
 models
 specials
@@ -143,6 +148,7 @@ platform
 platform_glow
 rune_glow
 favourite
+dress
 yours
 piece
 fire
@@ -237,11 +243,8 @@ red
 crimson
 bleed
 glow
-dress
 arrows
-look
 missile
-set
 key
 always
 aura
