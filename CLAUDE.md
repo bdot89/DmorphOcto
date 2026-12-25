@@ -415,3 +415,9 @@ below and Read history.md at that line (offset) instead of guessing. Line number
   What a slot shows now is `M.ShownItem(slot)`, not `db.items[slot]`.
 - Locked: M.WearSet (also random sets) and M.BirthdaySuit skip the slot; your own pick for it, a loadout and Reset still change it.
 - `account.favGear` = { set = {name}, item = {id = slot}, extra = {spell} }: star or right-click on any list row; Favourites button on Sets and Items.
+
+## Missing skill row = crash at 0x004D38AE (helper v51, 25 Dec 2026, not reported seen in game)
+
+- User on Void Elf (race 16), hovering a beast: the skill list (GetSkillLineInfo) reads a SkillRaceClassInfo row unchecked; the table knows races 1-11 only.
+  The helper answers with your own race, but only if it knows it. Why it did not know it then is NOT proven. `helper/SkillRow.h` now never gives the
+  skill list nothing (`test_skillrow.c <SkillRaceClassInfo.dbc>`), and the addon tells the helper your race again after every loading screen.

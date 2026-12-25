@@ -85,7 +85,7 @@
 #define GAME_FASTCALL __attribute__((fastcall))
 #define GAME_THISCALL __attribute__((thiscall))
 
-#define HELPER_VERSION 50
+#define HELPER_VERSION 51
 static int GAME_FASTCALL Script_SetGlowShader(void *L); // shader glows, near the skin hooks
 static int GAME_FASTCALL Script_GlowShaders(void *L);
 
@@ -1358,7 +1358,11 @@ static void WriteRace(void *unit, uint32_t race) {
 // Your own race, if the addon has said it for the character you're on now
 // (after logging on to another one it says it again).
 static uint32_t OwnRace(void) {
-    return g_ownRace && GetActivePlayer() == g_ownGuid ? g_ownRace : 0;
+    uint64_t me = g_ownRace ? GetActivePlayer() : 0;
+    if (me && !g_ownGuid) {
+        g_ownGuid = me; // v51: it was said before the character was in the world
+    }
+    return me && me == g_ownGuid ? g_ownRace : 0;
 }
 
 // Your own race in the byte for one call of the game's. HoldOwnRace writes it
@@ -1459,8 +1463,14 @@ static uint32_t LookupRace(uint32_t race) {
     return race;
 }
 
+#include "SkillRow.h"
+#define RET_SKILL_LIST 0x4D37A8 // GetSkillLineInfo's lookup returns here; it reads the row unchecked
+static void *SkillRowStock(uint32_t race, uint32_t cls, uint32_t skill) {
+    return SkillRaceClass_o(race, cls, skill);
+}
 static void *GAME_FASTCALL SkillRaceClass_h(uint32_t race, uint32_t cls, uint32_t skill) {
-    return SkillRaceClass_o(LookupRace(race), cls, skill);
+    return SkillRowFor(SkillRowStock, LookupRace(race), cls, skill,
+                       (uintptr_t)__builtin_return_address(0) == RET_SKILL_LIST);
 }
 
 // Chat languages (v15): whether you understand a message is your skill in its

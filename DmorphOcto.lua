@@ -2930,7 +2930,7 @@ M.MISSING_HELPER = MISSING_HELPER
 -- 41 (16 Dec 2026): missile impacts from our own weapons (RagsRumBottle smash).
 -- 43 (17 Dec 2026): WotLK missile motions (DmorphHelper_SetMissileMotion; 42 is a parked, unreleased build).
 -- 46 (17 Dec 2026): MoP 5.4.8's 538 missile motions (functions, loops, math library in the runner).
-local HELPER_VERSION = 50
+local HELPER_VERSION = 51
 -- Rows 1-5 of the Races tab, in DmorphHelper_GetLook's order.
 local OWN_LOOK_NPC = { "npcSkin", "npcFace", "npcHairStyle", "npcHairColour" }
 
@@ -6321,6 +6321,7 @@ mountFrame:RegisterEvent("PLAYER_CONTROL_GAINED")
 mountFrame:RegisterEvent("PLAYER_ENTERING_WORLD")
 mountFrame:SetScript("OnEvent", function()
 	if event == "PLAYER_ENTERING_WORLD" then
+		raceKept = 0 -- the helper is told your own race again after every loading screen (crash 25 Dec 2026, 0x004D38AE)
 		watch.last = nil
 		if HasMountAPI() and (watch.active or (db and (db.mount or (db.mountSkins and next(db.mountSkins))))) then
 			Morph(SetUnitMountDisplayID, "player", nil)

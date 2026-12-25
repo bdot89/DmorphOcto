@@ -2213,7 +2213,7 @@ local function installHelper(look)
 		return type(v) == "number" and v >= 0 and v <= max and v == math.floor(v)
 	end
 	function DmorphHelper_Version()
-		return 50
+		return 51
 	end
 	-- v35: a model on another player (game.unitDisplay[guid])
 	game.unitDisplay = {}
@@ -2525,16 +2525,16 @@ DmorphOctoDB, DmorphOctoAccount = nil, nil
 loadWithHelper()
 Mock.Tick(1.1)
 slash("dmorph status")
-check(contains(allChat(), "DmorphHelper v50 is loaded"), "status shows the helper's version")
+check(contains(allChat(), "DmorphHelper v51 is loaded"), "status shows the helper's version")
 slash("dmorph check")
 check(contains(allChat(), "DmorphHelper: |cff33ff99OK"), "the check says the helper runs")
-check(contains(allChat(), "Running v50 (this DMorph comes with v50)"), "and which version runs")
+check(contains(allChat(), "Running v51 (this DMorph comes with v51)"), "and which version runs")
 local openedForSetup = not (DmorphOctoFrame and DmorphOctoFrame:IsVisible())
 if openedForSetup then
 	slash("")
 end
 Mock.Click(DmorphOctoSetupButton)
-check(contains(DmorphOctoSetupButton.text, "Helper v50") and contains(DmorphOctoSetupText2.text, "Running v50"),
+check(contains(DmorphOctoSetupButton.text, "Helper v51") and contains(DmorphOctoSetupText2.text, "Running v51"),
 	"the Setup button and panel show the helper version")
 Mock.Click(DmorphOctoSetupClose)
 local currentVersion = DmorphHelper_Version
@@ -3683,6 +3683,11 @@ do
 	DmorphHelper_GetPops, DmorphHelper_GetPop = nil, nil
 end
 check(game.ownRace == 1, "the helper keeps your own race without a race morph too (loading screens)")
+-- crash 25 Dec 2026 (0x004D38AE): the helper forgot it, a loading screen went by, the skill list read a missing row
+game.ownRace = 0
+Mock.Fire("PLAYER_ENTERING_WORLD")
+Mock.Tick(0.2)
+check(game.ownRace == 1, "after a loading screen the helper is told your own race again")
 game.race = 2 -- the morph's race left behind with your own model showing
 Mock.Tick(1.1)
 check(game.race == 1 and vh.display == vh.serverDisplay, "a morph's race left in the byte after a reset goes back to your own")
@@ -5530,7 +5535,7 @@ end)()
 	Mock.units.target = { name = "Ragnaros", guid = boss, npc = true, enemy = true, display = 11121 }
 	local ok, message = TM.SetByText("856")
 	check(not ok and strfind(message, "v39", 1, true), "an older helper: says target morphs need v39")
-	DmorphHelper_Version = function() return 50 end
+	DmorphHelper_Version = function() return 51 end
 	ok = TM.SetByText("856")
 	check(ok and held[boss] == 856, "a boss (enemy NPC) gets the model you typed, by display ID")
 	local name = DmorphOcto.GetDisplayName(856)
