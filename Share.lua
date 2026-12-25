@@ -723,6 +723,24 @@ end
 -- (4.1.0) A ported race on another player (Draenei, Worgen...): VanillaHelpers only knows its ten races, so the
 -- helper writes their native display, race and gender bytes and rebuilds them, as for your own ported race.
 -- Their real bytes are kept (read the first time) and go back when they leave the race. -> whether it changed.
+-- Called before their new body goes on: VanillaHelpers then makes the new race's display the native one and keeps the
+-- real one to return (25 Dec 2026: going back afterwards undid that, and they stood there without gear).
+local function LeaveBody(token, done)
+	local r = done.realBytes
+	if not r then
+		return
+	end
+	if r[1] and r[1] > 0 then
+		pcall(DmorphHelper_SetNativeDisplay, token, r[1])
+	end
+	if r[2] and r[2] > 0 then
+		pcall(DmorphHelper_SetRace, token, r[2])
+	end
+	if type(DmorphHelper_SetGender) == "function" then
+		pcall(DmorphHelper_SetGender, token, r[3])
+	end
+	done.realBytes = nil
+end
 local function KeepBody(token, want, done, force)
 	if type(DmorphHelper_SetNativeDisplay) ~= "function" or type(DmorphHelper_SetRace) ~= "function" then
 		return
@@ -755,18 +773,8 @@ local function KeepBody(token, want, done, force)
 		if type(DmorphHelper_SetGender) == "function" then
 			pcall(DmorphHelper_SetGender, token, gender)
 		end
-	elseif done.realBytes then
-		local r = done.realBytes
-		if r[1] and r[1] > 0 then
-			pcall(DmorphHelper_SetNativeDisplay, token, r[1])
-		end
-		if r[2] and r[2] > 0 then
-			pcall(DmorphHelper_SetRace, token, r[2])
-		end
-		if type(DmorphHelper_SetGender) == "function" then
-			pcall(DmorphHelper_SetGender, token, r[3])
-		end
-		done.realBytes = nil
+	else
+		LeaveBody(token, done)
 	end
 	done.pRace = race
 	if type(DmorphHelper_Rebuild) == "function" then
@@ -1051,6 +1059,13 @@ local function ApplyTo(name, token)
 	end
 	done = done or { items = {} }
 	if force or want.display ~= done.display then
+		local toRace, _, toPorted = nil, nil, nil
+		if want.display and M.DisplayRaceOf then
+			toRace, _, toPorted = M.DisplayRaceOf(want.display)
+		end
+		if not (toRace and toPorted) then
+			LeaveBody(token, done)
+		end
 		local worked = SetBody(token, want.display, done)
 		if IsGUID(token) then
 			guidWorks = worked

@@ -11,7 +11,7 @@
 -- The client runs Lua 5.0: no #, no %, no string.match, no select(), and
 -- table.getn() counts element by element, so long lists keep their own count.
 
-local VERSION = "4.7.2"
+local VERSION = "4.8.0"
 local PREFIX = "|cff33ff99DMorph|r: "
 -- VANILLAHELPERS_VERSION is major * 10000 + minor * 100 + patch; morphing
 -- came in v1.1.0. Older versions load and set it, but can't morph.
@@ -1927,24 +1927,45 @@ end
 local PortedRaceBytes
 do
 local realNative -- your native display while a ported race is on
+-- 25 Dec 2026 (user, Lightforged -> Goblin: "no armour set is full for them ?"): the native display went back AFTER
+-- VanillaHelpers had made the new race's display the native one, so every one of the ten races picked after a ported
+-- race stood there without gear. It goes back BEFORE the new body now (M.ReturnNative, no morphRace), so VanillaHelpers
+-- also keeps the right one to return; after it (morphRace set), the shown race's display must be the native one.
+function M.ReturnNative(morphRace)
+	if type(DmorphHelper_SetNativeDisplay) ~= "function" then
+		return
+	end
+	local ok, native = pcall(DmorphHelper_GetNativeDisplay, "player")
+	native = ok and type(native) == "number" and native > 0 and native or nil
+	local held = native and DisplayRace(native)
+	local own = nativeRace and RACES[nativeRace] and RACES[nativeRace][nativeGender == 1 and "female" or "male"]
+	-- (a /reload during a ported race forgets realNative: your race's own display then)
+	local kept = realNative and DisplayRace(realNative)
+	local back = (realNative and not (kept and RACES[kept].ported) and realNative) or (held and RACES[held].ported and own) or nil
+	if not morphRace then
+		if back and pcall(DmorphHelper_SetNativeDisplay, "player", back) then
+			realNative = nil
+		end
+		return
+	end
+	local display = BodyDisplayID()
+	if display and native and native ~= display and pcall(DmorphHelper_SetNativeDisplay, "player", display) then
+		realNative = back or native
+		if type(DmorphHelper_Rebuild) == "function" then
+			pcall(DmorphHelper_Rebuild, "player", "native display repaired")
+		end
+		return true
+	end
+end
 function PortedRaceBytes()
 	local display = BodyDisplayID() or 0
 	local race = DisplayRace(display)
 	if not (race and RACES[race].ported and type(DmorphHelper_SetNativeDisplay) == "function") then
-		if realNative and pcall(DmorphHelper_SetNativeDisplay, "player", realNative) then
-			realNative = nil
-		end
+		M.ReturnNative(race)
 		-- Leaving a ported race: VanillaHelpers never wrote its race and gender bytes, so they stayed (user,
 		-- 15 Dec 2026: own face blocky and hair striped after stepping through ported races, /reload didn't
 		-- help: the game painted the Undead model from the last ported race's CharSections). Checked on every
 		-- body change, so a /reload during a ported race is mended too.
-		if realNative == nil and nativeRace and RACES[nativeRace] then
-			local own = RACES[nativeRace][nativeGender == 1 and "female" or "male"]
-			local okNative, native = pcall(DmorphHelper_GetNativeDisplay, "player")
-			if own and okNative and DisplayRace(native or 0) and RACES[DisplayRace(native)].ported then
-				pcall(DmorphHelper_SetNativeDisplay, "player", own)
-			end
-		end
 		local okRace, byte = pcall(DmorphHelper_GetRace, "player")
 		if okRace and type(byte) == "number" and RACES[byte] and RACES[byte].ported and nativeRace then
 			local back, gender = race, display == (race and RACES[race].female) and 1 or 0
@@ -2004,6 +2025,10 @@ local function ApplyBody()
 		bodyFrame.rushed = true
 	end
 	bodyFrame.since = 0
+	local toRace = DisplayRace(BodyDisplayID() or 0)
+	if not (toRace and RACES[toRace].ported) then
+		M.ReturnNative()
+	end
 	local ok, err = Morph(SetUnitDisplayID, "player", BodyDisplayID())
 	PortedRaceBytes()
 	KeepRace()
@@ -2081,6 +2106,12 @@ local function RepairRace()
 	end
 	if race == want and RACES[want] and not RACES[want].ported and type(DmorphHelper_SetGender) == "function"
 		and DisplayRace(display) then
+		if display == BodyDisplayID() and type(DmorphHelper_GetNativeDisplay) == "function" then
+			local okNative, native = pcall(DmorphHelper_GetNativeDisplay, "player")
+			if okNative and native ~= display and M.RepairAllowed("native" .. display) and M.ReturnNative(want) then
+				raceRepairs = raceRepairs + 1
+			end
+		end
 		-- Only a plain race model: an NPC look (no race of its own) is dressed with ITS gender by VanillaHelpers.
 		local gender = display == RACES[want].female and 1 or display == RACES[want].male and 0
 		local sex = UnitSex("player")
@@ -2802,7 +2833,7 @@ M.MISSING_HELPER = MISSING_HELPER
 -- 41 (16 Dec 2026): missile impacts from our own weapons (RagsRumBottle smash).
 -- 43 (17 Dec 2026): WotLK missile motions (DmorphHelper_SetMissileMotion; 42 is a parked, unreleased build).
 -- 46 (17 Dec 2026): MoP 5.4.8's 538 missile motions (functions, loops, math library in the runner).
-local HELPER_VERSION = 48
+local HELPER_VERSION = 49
 -- Rows 1-5 of the Races tab, in DmorphHelper_GetLook's order.
 local OWN_LOOK_NPC = { "npcSkin", "npcFace", "npcHairStyle", "npcHairColour" }
 

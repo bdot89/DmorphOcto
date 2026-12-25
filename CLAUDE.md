@@ -371,3 +371,27 @@ below and Read history.md at that line (offset) instead of guessing. Line number
   random valid mix in `db.looks` (no NPC-only or shop values). "My own look" still gives the closest-fit own look.
 - `RaceLooks.lua` (after UI.lua): saved looks in `DmorphOctoAccount.raceLooks` ({ race, gender, look = {5}, n }). On the Races page
   Favourite saves / removes the race look you wear (an NPC look still goes to the Favourites tab); the bar under it steps and lists them.
+
+## Coffee button (25 Dec 2026, untested in game)
+
+- Title bar, left of the X: `P.Coffee` in UI.lua (before Build). Icon media/coffee.tga, words, link, hours the same in DMorph, UpsiUI and
+  OctoBG (modules/Coffee.lua is the reference): change them together. Mouse-over = own big panel, click = box with the link.
+- Nothing opens or prints by itself. Active hours: 20-24 UTC in the player's own clock, worked out at every mouse-over.
+
+## Classic race after an added race = no gear (fixed 25 Dec 2026, untested in game)
+
+- User, Lightforged -> Goblin: "no armour set is full for them ?" (only the 3D pieces showed: no helmet, shoulders, painted cloth). The game
+  draws gear only when the unit's NATIVE display is the shown one. The old one was put back AFTER VanillaHelpers had set the new race's.
+- `M.ReturnNative()` now puts it back BEFORE the new body; RepairRace mends a wrong one within a second. Share.lua `LeaveBody`: same for others.
+- The test mock keeps ONE native display (`vh.native`) for VanillaHelpers and the helper: two separate ones hid this since 14 Dec.
+
+## Group roulette wears off (25 Dec 2026, untested in game)
+
+- User: "why does keenhoof look like this to me and others when he has his own mog on". A landed group spin was a saved Fun rule (`trick = true`),
+  live again at every login and shared as "R" rules. Now `T.GROUP_KEEP` (300 s) after the landing, and at the first PLAYER_ENTERING_WORLD, T.ClearGroup runs.
+
+## 4.8.0 + helper v49 (released 25 Dec 2026)
+
+- Armour, helmets and shoulders swing (`helper/ChainPose.h`, `test_cloth.c`); glows follow the item's colour (`helper/VariantModel.h`: a model named
+  `<file>~xy.mdx` is `<file>` with the glow pictures `...~xy.blp`). The core pack's ItemDisplayInfo names need helper v49: ship both together.
+- `test_chain.c` needs `-msse2 -mfpmath=sse`: without it three number comparisons fail on 32-bit rounding only.

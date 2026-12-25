@@ -478,7 +478,8 @@ end
 -- Group spins (user, 15 Dec 2026: "can our roulette be raid and party only also?"). Other players
 -- only change through the Fun engine (PvP.lua: DmorphHelper + SuperWoW, friendly players), so a
 -- group spin makes one Fun rule per member (by name, marked trick = true) and re-rolls it every beat.
--- They stay after the landing (editable on the Fun page) until Undo or the next group spin.
+-- They stay after the landing until Undo, the next group spin, or T.GROUP_KEEP seconds later; never past a login or
+-- /reload (25 Dec 2026: an old spin was saved, shared, and made a guild mate a wraith for everyone, days later).
 -- (4.3.0, user: "add in roulette to Everyone option no group needed!") Everyone = you and every player in
 -- view (DmorphHelper v38's list), each with a pick of their own.
 T.WHO = { { "me", "Me" }, { "group", "My group" }, { "both", "Me + group" }, { "everyone", "Everyone" } }
@@ -616,6 +617,20 @@ function T.ClearGroup()
 	return removed
 end
 
+-- The group's own looks come back by themselves (runs while a landed group spin is on show).
+T.GROUP_KEEP = 300
+local wearOff = CreateFrame("Frame")
+wearOff:Hide()
+wearOff:SetScript("OnUpdate", function()
+	wearOff.left = wearOff.left - arg1
+	if wearOff.left <= 0 then
+		wearOff:Hide()
+		if T.ClearGroup() then
+			Changed()
+		end
+	end
+end)
+
 local function StartGroup(s)
 	local PV = M.PvP
 	local ok, problem = PV.CanRun()
@@ -638,6 +653,7 @@ local function StartGroup(s)
 		end
 	end
 	T.ClearGroup()
+	wearOff:Hide()
 	if not PV.IsFunOn() then
 		PV.SetFunOn(true)
 	end
@@ -679,6 +695,10 @@ local function Land()
 	local s = T.spin
 	runner:Hide()
 	s.done = true
+	if s.rules then
+		wearOff.left = T.GROUP_KEEP
+		wearOff:Show()
+	end
 	if s.trick.finish then
 		s.trick.finish(s)
 	end
@@ -1180,6 +1200,10 @@ watcher:SetScript("OnEvent", function()
 	if event == "PLAYER_ENTERING_WORLD" then
 		-- A loading screen puts the saved look back; whatever fired before starts over.
 		T.active, T.activeBefore = nil, nil
+		if not T.oldSpinsGone then
+			T.oldSpinsGone = true
+			T.ClearGroup() -- group spins never outlive a login or /reload
+		end
 		T.pending = 1.5
 	elseif not T.pending or T.pending < CHECK_DELAY then
 		T.pending = CHECK_DELAY

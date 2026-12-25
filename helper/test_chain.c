@@ -1,5 +1,5 @@
 // Chain physics checks (v44): runs ChainSim.h, the code DmorphHelper uses, on made-up weapons.
-//   PATH=/c/Users/bdot1/tools/winlibs/mingw32/bin:$PATH gcc -O2 -o test_chain.exe helper/test_chain.c && ./test_chain.exe
+//   PATH=/c/Users/bdot1/tools/winlibs/mingw32/bin:$PATH gcc -O2 -msse2 -mfpmath=sse -o test_chain.exe helper/test_chain.c && ./test_chain.exe
 #include <stdio.h>
 #include "ChainSim.h"
 
@@ -140,6 +140,21 @@ int main(void) {
     Start(&c, 2, 0.05f, "/w,30,30,15,0.5,1,1,1,1");
     Run(&c, 2, 0.05f, 3, 25, 0, 0, root);
     Check(Finite(&c, 2) && Droop(&c, 1) < 5, "15 Hz weld at 25 fps stable");
+
+    // v49: links without weight float, a chain with the spring on its first joint only keeps that one up and hangs from it
+    root[0] = root[1] = root[2] = 0;
+    Start(&c, 2, 0.1f, "/s,45,45,0,0,1,1,0,1,0");
+    Run(&c, 2, 0.1f, 5, 60, 0, 0, root);
+    snprintf(buf, sizeof buf, "no weight: stays where it is (%.2f / %.2f deg)", Droop(&c, 0), Droop(&c, 1));
+    Check(Droop(&c, 0) < 0.5f && Droop(&c, 1) < 0.5f && Finite(&c, 2), buf);
+    Start(&c, 2, 0.1f, "/s,45,45,0,0,1,1,1,1");
+    Run(&c, 2, 0.1f, 5, 60, 0, 0, root);
+    snprintf(buf, sizeof buf, "no spring, made level: falls to both its limits (%.1f / %.1f deg)", Droop(&c, 0), Droop(&c, 1));
+    Check(fabsf(Droop(&c, 0) - 45) < 2 && Droop(&c, 1) > 80 && Finite(&c, 2), buf);
+    Start(&c, 2, 0.1f, "/w,60,60,8,1,1,1,1,1,1,1");
+    Run(&c, 2, 0.1f, 5, 60, 0, 0, root);
+    snprintf(buf, sizeof buf, "spring on the first joint only (%.1f / %.1f deg)", Droop(&c, 0), Droop(&c, 1));
+    Check(Droop(&c, 0) < 12 && Droop(&c, 1) > 50 && Finite(&c, 2), buf);
 
     // 4. old marker (v42 rope): hangs nearly straight down past 110 deg? no: first link within 110 of level = hangs down
     root[0] = root[1] = root[2] = 0;

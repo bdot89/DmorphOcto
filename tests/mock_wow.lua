@@ -489,6 +489,7 @@ function Mock.ResetUI()
 	function GetRealmName() return "OctoWoW" end
 	Mock.now = Mock.now or 1700000000
 	Mock.clock = Mock.clock or 1000
+	date = os.date -- the game has it; no os table there
 	function GetTime() return Mock.clock end
 	function time() return Mock.now end
 	ChatFrame1 = { channelList = { "General" }, zoneChannelList = {} }

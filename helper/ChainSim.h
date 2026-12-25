@@ -15,7 +15,14 @@ typedef struct {
     // weld = springs back to its shape; cones in radians (first joint, the others); spring Hz + damping ratio;
     // linear damping per second of the links and of the head; head gravity scale; head mass / link mass.
     int weld;
-    float c1, c2, hz, dr, ld, hd, hg, hm;
+    float c1, c2, hz, dr, ld, hd, hg, hm, lg; // lg (v49, a ninth number): weight of the links; 0 or less = floats
+    int sprung; // v49, a tenth: which joints have the spring (bit 0 = the first); without it all of them
+    // v49: the body's own loincloth behind this chain, per link end (ChainFlapParse); flapN = 0: none
+    int flapN;
+    struct {
+        int16_t b[3]; // the bones that carry it there, -1 = no cloth behind this point
+        float w[3], room; // their shares; how much closer than made the link may come before it touches
+    } flap[CHAIN_LEN];
 } Chain;
 static const char *ChainNum(const char *s, float *out) { // plain decimal, no locale
     float sign = 1, v = 0, scale = 0;
@@ -44,15 +51,17 @@ static const char *ChainParams(const char *s, Chain *c) {
     c->c2 = 1.22f;
     c->hz = c->dr = 0;
     c->ld = c->hd = 1.6f;
-    c->hg = c->hm = 1;
+    c->hg = c->hm = c->lg = 1;
+    c->sprung = -1;
+    c->flapN = 0;
     if (*s == '/' && (s[1] == 'w' || s[1] == 's') && s[2] == ',') {
-        float v[8];
+        float v[10];
         int k = 0, weld = s[1] == 'w';
         s += 2;
-        while (k < 8 && *s == ',') {
+        while (k < 10 && *s == ',') {
             s = ChainNum(s + 1, &v[k++]);
         }
-        if (k == 8) {
+        if (k >= 8) {
             float deg = 3.14159265f / 180.0f;
             c->weld = weld;
             c->c1 = (v[0] < 1 ? 1 : v[0] > 180 ? 180 : v[0]) * deg;
@@ -61,12 +70,14 @@ static const char *ChainParams(const char *s, Chain *c) {
             c->dr = v[3] < 0 ? 0 : v[3] > 5 ? 5 : v[3];
             c->ld = v[4] < 0 ? 0 : v[4] > 20 ? 20 : v[4];
             c->hd = v[5] < 0 ? 0 : v[5] > 20 ? 20 : v[5];
-            c->hg = v[6] < 0 ? 0 : v[6] > 3 ? 3 : v[6];
+            c->hg = v[6] < -1 ? -1 : v[6] > 3 ? 3 : v[6];
+            c->lg = k < 9 ? 1 : v[8] < -1 ? -1 : v[8] > 3 ? 3 : v[8];
+            c->sprung = k < 10 ? -1 : (int)v[9];
             c->hm = v[7] < 0.2f ? 0.2f : v[7] > 20 ? 20 : v[7];
         }
     }
     if (*s == '/') { // what is left of a block this helper does not know (newer markers)
-        while (*s && *s != ' ' && *s != ';') {
+        while (*s && *s != ' ' && *s != ';' && *s != '^' && *s != '!') {
             s++;
         }
     }
@@ -101,7 +112,7 @@ static void ChainSim(Chain *c, int n, float a[][3], const float *len, float rest
     float keepL = 1.0f - c->ld * h, keepH = 1.0f - c->hd * h;
     keepL = keepL < 0 ? 0 : keepL;
     keepH = keepH < 0 ? 0 : keepH;
-    float om = 6.2831853f * c->hz, spr = c->weld ? om * om : 0, den = 1.0f + h * h * spr + (c->weld ? 2.0f * c->dr * om * h : 0);
+    float om = 6.2831853f * c->hz, sprAll = c->weld ? om * om : 0, denAll = 1.0f + h * h * sprAll + (c->weld ? 2.0f * c->dr * om * h : 0);
     float invW[CHAIN_LEN + 1];
     for (int k = 0; k < np; k++) {
         invW[k] = k == 0 ? 0 : k == np - 1 ? 1.0f / c->hm : 1.0f;
@@ -112,8 +123,9 @@ static void ChainSim(Chain *c, int n, float a[][3], const float *len, float rest
             c->x[0][i] = c->px[0][i] = c->anchor[i] + (a[0][i] - c->anchor[i]) * w;
         }
         for (int k = 1; k < np; k++) {
-            int head = k == np - 1;
-            float keep = head ? keepH : keepL, gs = (head ? c->hg : 1.0f) * 10.0f;
+            int head = k == np - 1, on = c->sprung >> (k - 1) & 1;
+            float spr = on ? sprAll : 0, den = on ? denAll : 1.0f;
+            float keep = head ? keepH : keepL, gs = (head ? c->hg : c->lg) * 10.0f;
             float ld = len[k - 1] > 1e-6f ? len[k - 1] : 1e-6f, rd[3], la = 0;
             for (int i = 0; i < 3; i++) {
                 rd[i] = a[k][i] - a[k - 1][i];
@@ -144,7 +156,7 @@ static void ChainSim(Chain *c, int n, float a[][3], const float *len, float rest
                 }
             }
         }
-        // bend limits, lengths exact: first link within c1 of its rest line, the others c2 of the last (v42: 110/70 deg)
+        // bend limits, lengths exact: first link within c1 of its rest line, the others c2 of their made bend
         for (int k = 0; k < n; k++) {
             float d[3] = { c->x[k + 1][0] - c->x[k][0], c->x[k + 1][1] - c->x[k][1], c->x[k + 1][2] - c->x[k][2] };
             float ref[3];
@@ -153,8 +165,26 @@ static void ChainSim(Chain *c, int n, float a[][3], const float *len, float rest
                     ref[i] = rest[1][i] - rest[0][i];
                 }
             } else {
+                // v49: the shape as made, turned along with the link before it (v44 measured against a straight line,
+                // which forced a curled part open)
+                float p0[3], p1[3], v[3];
                 for (int i = 0; i < 3; i++) {
-                    ref[i] = c->x[k][i] - c->x[k - 1][i];
+                    p0[i] = rest[k][i] - rest[k - 1][i];
+                    p1[i] = c->x[k][i] - c->x[k - 1][i];
+                    v[i] = rest[k + 1][i] - rest[k][i];
+                }
+                float l0 = V3Len(p0), l1 = V3Len(p1);
+                if (l0 < 1e-6f || l1 < 1e-6f) {
+                    memcpy(ref, p1, sizeof ref);
+                } else {
+                    for (int i = 0; i < 3; i++) {
+                        p0[i] /= l0;
+                        p1[i] /= l1;
+                    }
+                    float m = 1 + V3Dot(p0, p1), av = V3Dot(p0, v), sv = av + V3Dot(p1, v);
+                    for (int i = 0; i < 3; i++) {
+                        ref[i] = m < 1e-3f ? p1[i] : v[i] - (p0[i] + p1[i]) * sv / m + 2 * av * p1[i];
+                    }
                 }
             }
             float l = V3Len(d), lr = V3Len(ref);

@@ -7216,6 +7216,7 @@ end
 
 -- The window closes. (Outside Build: Lua 5.0 allows 32 upvalues a function.)
 function P.OnWindowHide()
+	P.Coffee.box:Hide()
 	PlaySound("igCharacterInfoClose")
 	P.EndGlowPreview()
 	-- The try-on boxes load your character afresh next time.
@@ -7229,6 +7230,200 @@ function P.OnWindowHide()
 	if nextCall then
 		Morph(nextCall[1], nextCall[2], nextCall[3])
 	end
+end
+
+-- The coffee button (25 Dec 2026) -----------------------------------------------
+
+-- In the title bar, left of the X. Icon (media\coffee.tga), place, words and link are the same in DMorph, UpsiUI and
+-- OctoBG (modules\Coffee.lua): change them together. The mouse-over is an own big panel (the game's tooltip has one
+-- small size); a click opens a small box with the link. Nothing opens or prints by itself: the game can't open a
+-- browser, so the link is copied (ClassicAPI's CopyToClipboard) or marked for Ctrl+C.
+P.Coffee = {
+	LINK = "https://buymeacoffee.com/bdot89",
+	ICON = "Interface\\AddOns\\DmorphOcto\\media\\coffee",
+	-- The maker's busiest hours in UTC (winter; an hour earlier in summer), shown in the player's own clock. Worked out
+	-- on this PC, nothing is asked or sent.
+	FROM = 20, TO = 24,
+}
+
+-- The active hours as text, and true while it is that time now.
+function P.Coffee.Active()
+	local here, utc, month = date("%H:%M"), date("!%H:%M"), tonumber(date("!%m"))
+	local _, _, h, m = strfind(here or "", "^(%d+):(%d+)")
+	local _, _, uh, um = strfind(utc or "", "^(%d+):(%d+)")
+	if not (h and uh and month) then
+		return "Active and replying all day"
+	end
+	local now = h * 60 + m
+	local off = now - (uh * 60 + um) - ((month > 3 and month < 11) and 60 or 0)
+	local from = math.mod(P.Coffee.FROM * 60 + off + 2880, 1440)
+	local to = math.mod(P.Coffee.TO * 60 + off + 2880, 1440)
+	local hours = format("%02d:%02d - %02d:%02d", math.floor(from / 60), math.mod(from, 60), math.floor(to / 60), math.mod(to, 60))
+	return "Active and replying all day, most of all " .. hours,
+		math.mod(now - from + 1440, 1440) < math.mod(to - from + 1440, 1440)
+end
+
+-- What the mouse-over says: text (or a function giving it, green while its second answer is true), size, colour, room above.
+P.Coffee.HOVER = {
+	{ "Support our projects!", 22, { 1, 0.87, 0 } },
+	{ "Support your future!", 18, { 1, 1, 1 } },
+	{ "Highly active!", 15, { 0.55, 0.9, 0.55 }, 8 },
+	{ "Fast response to requests!", 15, { 0.55, 0.9, 0.55 } },
+	{ "Even faster bug fixing!", 15, { 0.55, 0.9, 0.55 } },
+	{ "About 530 hours of work on all my add-ons", 15, { 1, 1, 1 }, 8 },
+	{ P.Coffee.Active, 15, { 1, 1, 1 } },
+	{ "Look at our page for future projects!", 15, { 1, 0.87, 0 }, 8 },
+	{ "DMorph is free and stays free.", 12, { 0.75, 0.77, 0.82 }, 8 },
+	{ "Click if you would like to support it.", 12, { 0.75, 0.77, 0.82 } },
+}
+
+-- An untinted coffee icon.
+function P.Coffee.Icon(parent, size, layer)
+	local t = parent:CreateTexture(nil, layer or "ARTWORK")
+	t:SetTexture(P.Coffee.ICON)
+	t:SetWidth(size)
+	t:SetHeight(size)
+	return t
+end
+
+-- Laid out at every mouse-over: the hours change with the clock, and the panel is as wide as its longest line.
+function P.Coffee.ShowHover()
+	local hover = P.Coffee.hover
+	local y, wide = 14, 0
+	for i = 1, table.getn(P.Coffee.HOVER) do
+		local line, fs = P.Coffee.HOVER[i], hover.lines[i]
+		local x = i <= 2 and 82 or 14
+		local text, on = line[1], nil
+		if type(text) == "function" then
+			text, on = text()
+		end
+		local col = on and P.Coffee.HOVER[3][3] or line[3]
+		fs:SetText(text)
+		fs:SetTextColor(col[1], col[2], col[3])
+		y = y + (line[4] or 0)
+		fs:ClearAllPoints()
+		fs:SetPoint("TOPLEFT", hover, "TOPLEFT", x, -y)
+		wide = math.max(wide, x + (fs:GetStringWidth() or 0))
+		y = y + line[2] + 7
+		if i == 2 then
+			y = math.max(y, 76) -- below the icon
+		end
+	end
+	hover:SetWidth(math.max(330, math.ceil(wide) + 14))
+	hover:SetHeight(y + 7)
+	hover:Show()
+end
+
+-- The link on the clipboard, or marked for Ctrl+C.
+function P.Coffee.Copy()
+	local box = P.Coffee.box
+	local ok, n
+	if CopyToClipboard then
+		ok, n = pcall(CopyToClipboard, P.Coffee.LINK)
+	end
+	box.link:SetFocus()
+	box.link:HighlightText()
+	if ok and n and n ~= 0 then
+		box.said:SetText("Copied. Paste it in your browser with Ctrl+V.")
+		box.said:SetTextColor(0.55, 0.9, 0.55)
+	else
+		box.said:SetText("Press Ctrl+C, then paste it in your browser.")
+		box.said:SetTextColor(C.text[1], C.text[2], C.text[3])
+	end
+end
+
+function P.Coffee.Build(close)
+	local button = CreateFrame("Button", "DmorphOctoCoffee", frame)
+	button:SetWidth(22)
+	button:SetHeight(22)
+	button:SetFrameLevel(close:GetFrameLevel() + 1)
+	button:SetPoint("RIGHT", close, "LEFT", -8, 0)
+	P.Coffee.Icon(button, 22):SetAllPoints(button)
+	local glow = P.Coffee.Icon(button, 22, "HIGHLIGHT")
+	glow:SetAllPoints(button)
+	glow:SetBlendMode("ADD")
+	glow:SetAlpha(0.35)
+
+	-- the mouse-over
+	local hover = CreateFrame("Frame", "DmorphOctoCoffeeHover", frame)
+	hover:Hide()
+	hover:SetFrameStrata("TOOLTIP")
+	hover:SetPoint("TOPRIGHT", button, "BOTTOMRIGHT", 0, -6)
+	Flat(hover, C.panel, C.accent)
+	P.Coffee.Icon(hover, 56):SetPoint("TOPLEFT", hover, "TOPLEFT", 14, -14)
+	hover.lines = {}
+	for i = 1, table.getn(P.Coffee.HOVER) do
+		local line = P.Coffee.HOVER[i]
+		-- (Font draws one point larger than asked)
+		hover.lines[i] = Font(hover:CreateFontString(nil, "OVERLAY", "GameFontNormal"), line[2] - 1, line[3], i <= 2)
+	end
+	P.Coffee.hover = hover
+
+	-- the box a click opens
+	local box = CreateFrame("Frame", "DmorphOctoCoffeeBox", frame)
+	box:Hide()
+	box:SetFrameStrata("FULLSCREEN_DIALOG")
+	box:SetWidth(440)
+	box:SetHeight(210)
+	box:SetPoint("TOPRIGHT", button, "BOTTOMRIGHT", 0, -6)
+	box:EnableMouse(true)
+	Flat(box, C.panel, C.accent)
+	P.Coffee.Icon(box, 40):SetPoint("TOPLEFT", box, "TOPLEFT", 12, -10)
+	local title = Font(box:CreateFontString(nil, "OVERLAY", "GameFontNormal"), 19, C.cream, true)
+	title:SetPoint("TOPLEFT", box, "TOPLEFT", 60, -21)
+	title:SetText("Enjoying DMorph?")
+	local text = Font(box:CreateFontString(nil, "OVERLAY", "GameFontNormal"), 13)
+	text:SetPoint("TOPLEFT", box, "TOPLEFT", 14, -60)
+	text:SetWidth(412)
+	text:SetJustifyH("LEFT")
+	text:SetText("I make my add-ons in my free time, and they are free and will stay free. If they make your game better, "
+		.. "a coffee helps me keep building and fixing them. Thank you for your support!")
+	local link = EditBox(box, "DmorphOctoCoffeeLink", 312, 14, -152, 80)
+	link:SetHeight(24)
+	link:SetFont(UIFont(), 13, "")
+	link:SetText(P.Coffee.LINK)
+	link:SetScript("OnTextChanged", function() -- to copy from, not to type in
+		if this:GetText() ~= P.Coffee.LINK then
+			this:SetText(P.Coffee.LINK)
+			this:HighlightText()
+		end
+	end)
+	link:SetScript("OnEscapePressed", function()
+		P.Coffee.box:Hide()
+	end)
+	box.link = link
+	local copy = Button(box, "Copy link", 92, 334, -152, P.Coffee.Copy, "DmorphOctoCoffeeCopy")
+	copy:SetHeight(24)
+	copy.label:SetFont(FONTS.bold or FONTS.friz, 13, "")
+	box.said = Font(box:CreateFontString("DmorphOctoCoffeeSaid", "OVERLAY", "GameFontNormal"), 12, C.dim)
+	box.said:SetPoint("BOTTOMLEFT", box, "BOTTOMLEFT", 14, 12)
+	box:SetScript("OnHide", function()
+		P.Coffee.box.link:ClearFocus()
+		this:Hide() -- closed with the window: not open again with it
+	end)
+	P.Coffee.box = box
+
+	button:SetScript("OnEnter", function()
+		if not P.Coffee.box:IsShown() then
+			P.Coffee.ShowHover()
+		end
+	end)
+	button:SetScript("OnLeave", function()
+		P.Coffee.hover:Hide()
+	end)
+	button:SetScript("OnHide", function()
+		P.Coffee.hover:Hide()
+	end)
+	button:SetScript("OnClick", function()
+		if P.Coffee.box:IsShown() then
+			P.Coffee.box:Hide()
+			return
+		end
+		P.Coffee.hover:Hide()
+		P.Coffee.box.said:SetText("Copy the link and open it in your browser.")
+		P.Coffee.box.said:SetTextColor(C.dim[1], C.dim[2], C.dim[3])
+		P.Coffee.box:Show()
+	end)
 end
 
 local function Build()
@@ -7297,6 +7492,7 @@ local function Build()
 	close:SetScript("OnClick", function()
 		frame:Hide()
 	end)
+	P.Coffee.Build(close)
 
 	ui.searchTimer = NewTimer()
 	ui.previewTimer = NewTimer()

@@ -65,13 +65,18 @@ local function installMorphAPI()
 		if type(displayID) == "number" then
 			vh.display = displayID
 			-- A racial model also replaces the native display ID.
+			-- It keeps the native display it found then, and puts that one back.
 			if RACIAL[displayID] then
+				vh.found = vh.found or vh.native
 				vh.native = displayID
-			else
-				vh.native = vh.serverNative
+			elseif vh.found then
+				vh.native, vh.found = vh.found, nil
 			end
 		else
-			vh.display, vh.native = vh.serverDisplay, vh.serverNative
+			vh.display = vh.serverDisplay
+			if vh.found then
+				vh.native, vh.found = vh.found, nil
+			end
 		end
 	end
 
@@ -2189,7 +2194,7 @@ local function installHelper(look)
 		return type(v) == "number" and v >= 0 and v <= max and v == math.floor(v)
 	end
 	function DmorphHelper_Version()
-		return 48
+		return 49
 	end
 	-- v35: a model on another player (game.unitDisplay[guid])
 	game.unitDisplay = {}
@@ -2252,10 +2257,10 @@ local function installHelper(look)
 		game.race = race
 	end
 	function DmorphHelper_GetNativeDisplay(unit)
-		return game.native or 1478
+		return vh.native
 	end
 	function DmorphHelper_SetNativeDisplay(unit, display)
-		game.native = display
+		vh.native = display
 	end
 	function DmorphHelper_SetGender(unit, gender)
 		if unit ~= "player" or (gender ~= 0 and gender ~= 1) then
@@ -2501,16 +2506,16 @@ DmorphOctoDB, DmorphOctoAccount = nil, nil
 loadWithHelper()
 Mock.Tick(1.1)
 slash("dmorph status")
-check(contains(allChat(), "DmorphHelper v48 is loaded"), "status shows the helper's version")
+check(contains(allChat(), "DmorphHelper v49 is loaded"), "status shows the helper's version")
 slash("dmorph check")
 check(contains(allChat(), "DmorphHelper: |cff33ff99OK"), "the check says the helper runs")
-check(contains(allChat(), "Running v48 (this DMorph comes with v48)"), "and which version runs")
+check(contains(allChat(), "Running v49 (this DMorph comes with v49)"), "and which version runs")
 local openedForSetup = not (DmorphOctoFrame and DmorphOctoFrame:IsVisible())
 if openedForSetup then
 	slash("")
 end
 Mock.Click(DmorphOctoSetupButton)
-check(contains(DmorphOctoSetupButton.text, "Helper v48") and contains(DmorphOctoSetupText2.text, "Running v48"),
+check(contains(DmorphOctoSetupButton.text, "Helper v49") and contains(DmorphOctoSetupText2.text, "Running v49"),
 	"the Setup button and panel show the helper version")
 Mock.Click(DmorphOctoSetupClose)
 local currentVersion = DmorphHelper_Version
@@ -3642,7 +3647,7 @@ do
 	Mock.Click(DmorphOctoSetupPopCopy)
 	DmorphHelper_GetQuietItems = nil
 	local report = DmorphOctoSetupPopReport:GetText() or ""
-	check(DmorphOctoSetupPopReport:IsShown() and DmorphOctoSetupPopReport.focus and contains(report, "DMorph 4.7.2")
+	check(DmorphOctoSetupPopReport:IsShown() and DmorphOctoSetupPopReport.focus and contains(report, "DMorph 4.8.0")
 		and contains(report, "race byte repaired") and contains(report, "VanillaHelpers"),
 		"Copy pop report shows the versions and the latest pops, selected to copy")
 	Mock.Click(DmorphOctoSetupPopWatch)
@@ -4393,14 +4398,26 @@ end)()
 	Mock.Tick(0.2)
 	check(vh.display == 68159 and game.race == 11 and game.gender == 1 and game.rebuilds > 0,
 		"a Draenei female: her display, race 11 and the female byte, then a rebuild")
-	check(game.native == 68159, "and she is the native display, so the game dresses her")
+	check(vh.native == 68159, "and she is the native display, so the game dresses her")
 	game.race = 1 -- something put the native race back
 	Mock.Tick(1.1)
 	check(game.race == 11, "the race byte is repaired to the ported race")
 	press(DmorphOctoRacesGender0)
 	press(DmorphOctoRace1Male)
 	Mock.Tick(0.2)
-	check(vh.display ~= 68159 and game.native == 1478, "back to another race: your own native display returns")
+	check(vh.display == 49 and vh.native == 49, "back to one of the ten races: its display is the native one, so the game dresses it")
+	press(DmorphOctoRacesGender1)
+	press(DmorphOctoRace11Female)
+	Mock.Tick(0.2)
+	DmorphOcto.SetRace(9, 0)
+	Mock.Tick(0.2)
+	check(vh.display == 6894 and vh.native == 6894 and game.race == 9 and game.gender == 0,
+		"Draenei to Goblin (user, 25 Dec 2026: no gear showed): the Goblin is the native display")
+	vh.native = 1478 -- left behind by an older version
+	Mock.Tick(1.1)
+	check(vh.native == 6894, "a race left without gear is mended within a second")
+	DmorphOcto.SetRace(1, 0)
+	Mock.Tick(1.1)
 	check(game.race == 1 and game.gender == 0, "and the ported race's bytes go: Human male bytes for a Human")
 	-- 15 Dec 2026 (user): own face blocky + hair striped after the ported races, /reload didn't help.
 	press(DmorphOctoRacesGender1)
@@ -4409,14 +4426,14 @@ end)()
 	DmorphOcto.ResetModel()
 	Mock.Tick(0.2)
 	local ownRace, ownGender = DmorphOcto.GetBodyRace()
-	check(game.race == ownRace and game.gender == ownGender and game.native == 1478,
+	check(game.race == ownRace and game.gender == ownGender and vh.native == vh.serverNative,
 		"back to your own model: your own race, gender and native display")
 	-- A /reload while the ported bytes were left behind mends them too.
-	game.race, game.gender, game.native = 11, 1, 68159
+	game.race, game.gender, vh.native = 11, 1, 68159
 	Mock.ResetUI()
 	loadWithHelper()
 	Mock.Tick(1.1)
-	check(game.race == ownRace and game.native == DmorphOcto.RACES[ownRace][ownGender == 1 and "female" or "male"],
+	check(game.race == ownRace and vh.native == DmorphOcto.RACES[ownRace][ownGender == 1 and "female" or "male"],
 		"a /reload puts your own race and native display back")
 	check(DmorphOcto.GetBodyRace() == ownRace, "and a ported native display is never taken for your own race")
 	local realSex = UnitSex
@@ -4878,6 +4895,23 @@ end)()
 	check(PV.GetRules()[rulesBefore + 1].mount ~= nil, "mount roulette gives them mounts")
 	T.Undo()
 	check(table.getn(PV.GetRules()) == rulesBefore, "Undo takes the group's rules away")
+	-- 25 Dec: an old roulette rule was saved and shared, and a guild mate stayed a wraith for everyone.
+	T.Start("model")
+	T.Stop()
+	Mock.Tick(T.GROUP_KEEP - 5)
+	check(table.getn(PV.GetRules()) == rulesBefore + 2, "a landed group spin stays a while")
+	Mock.party = 0
+	check(not (T.Start("model") and T.GetState().rules), "a group spin with nobody left doesn't start")
+	T.Stop()
+	Mock.Tick(10)
+	check(table.getn(PV.GetRules()) == rulesBefore, "then everyone gets their own look back by themselves")
+	Mock.party = 2
+	T.Start("model")
+	T.Stop()
+	T.oldSpinsGone = nil -- as after a login: the saved rules are there, the timer isn't
+	Mock.Fire("PLAYER_ENTERING_WORLD")
+	check(table.getn(PV.GetRules()) == rulesBefore, "a saved roulette is gone after a login")
+	T.Undo()
 	Mock.party = 0
 	check(T.Start("model") and T.GetState().rules == nil and T.GetState().me, "Me + group, not in a group: still spins you")
 	T.Stop()
@@ -5116,6 +5150,19 @@ end)()
 	check(calls.native == 68158 and calls.race == 11 and calls.gender == 0,
 		"and their native display, race and gender bytes are written, so the game dresses them")
 	check(palLook[1] == 1 and palLook[2] == 2 and palLook[4] == 4, "their skin, face and hair go on too")
+	-- 6894 = 5BI: from the Draenei to a Goblin. Their real native display goes back before the Goblin goes on.
+	local nativeBefore, realSet = nil, SetUnitDisplayID
+	SetUnitDisplayID = function(unit, display)
+		if display == 6894 then nativeBefore = calls.native end
+		return realSet(unit, display)
+	end
+	hearAddon("Pal", "L 5BI 0 - -", "PARTY")
+	Mock.Tick(0.5)
+	SetUnitDisplayID = realSet
+	check(morphOf(pal).display == 6894 and nativeBefore and nativeBefore ~= 68158 and calls.native == nativeBefore,
+		"a party member from a ported race to a Goblin: nothing takes the Goblin's native display away afterwards")
+	hearAddon("Pal", "L 1GLA 0 - - kB.0.1-2-3-4-0", "PARTY")
+	Mock.Tick(0.5)
 	hearAddon("Pal", "L 0 0 - -", "PARTY")
 	Mock.Tick(0.5)
 	check(calls.race ~= 11 and palLook[1] == 0, "back to their own: real race bytes and look return")
@@ -5241,7 +5288,7 @@ end)()
 	Mock.units.target = { name = "Ragnaros", guid = boss, npc = true, enemy = true, display = 11121 }
 	local ok, message = TM.SetByText("856")
 	check(not ok and strfind(message, "v39", 1, true), "an older helper: says target morphs need v39")
-	DmorphHelper_Version = function() return 48 end
+	DmorphHelper_Version = function() return 49 end
 	ok = TM.SetByText("856")
 	check(ok and held[boss] == 856, "a boss (enemy NPC) gets the model you typed, by display ID")
 	local name = DmorphOcto.GetDisplayName(856)
@@ -5486,6 +5533,83 @@ end)()
 	Mock.Tick(1.1)
 	DmorphOcto_CharOptions["11:0"], DmorphOcto_CharOptions["11:1"] = saved[1], saved[2]
 	Mock.portedRaces = nil
+end)()
+
+print("The coffee button (25 Dec 2026)")
+;(function()
+	if not DmorphOctoFrame:IsVisible() then
+		DmorphOcto.ToggleUI()
+	end
+	local realCopy, realDate = CopyToClipboard, date
+	local button, hover, box = DmorphOctoCoffee, DmorphOctoCoffeeHover, DmorphOctoCoffeeBox
+	local link = "https://buymeacoffee.com/bdot89"
+	check(button:IsVisible() and not hover:IsShown() and not box:IsShown(), "it's in the title bar, nothing open by itself")
+	local function Run(widget, script)
+		this = widget
+		widget:GetScript(script)()
+	end
+	Run(button, "OnEnter")
+	check(hover:IsShown() and table.getn(hover.lines) == 10 and hover.lines[1]:GetText() == "Support our projects!"
+		and hover.lines[9]:GetText() == "DMorph is free and stays free.", "the mouse-over: the big panel, ten lines")
+	Run(button, "OnLeave")
+	check(not hover:IsShown(), "gone with the mouse")
+	Run(button, "OnEnter")
+	Mock.Click(button)
+	check(box:IsShown() and not hover:IsShown() and DmorphOctoCoffeeLink:GetText() == link, "a click swaps it for the box with the link")
+	Run(button, "OnEnter")
+	check(not hover:IsShown(), "no mouse-over while the box is open")
+	local got
+	CopyToClipboard = function(text)
+		got = text
+		return strlen(text)
+	end
+	Mock.Click(DmorphOctoCoffeeCopy)
+	check(got == link and strfind(DmorphOctoCoffeeSaid:GetText(), "Copied", 1, true), "Copy link: on the clipboard")
+	CopyToClipboard = nil
+	Mock.Click(DmorphOctoCoffeeCopy)
+	check(strfind(DmorphOctoCoffeeSaid:GetText(), "Ctrl+C", 1, true) and DmorphOctoCoffeeLink.focus, "no ClassicAPI: marked, says Ctrl+C")
+	CopyToClipboard = function() error("broken") end
+	Mock.Click(DmorphOctoCoffeeCopy)
+	check(strfind(DmorphOctoCoffeeSaid:GetText(), "Ctrl+C", 1, true), "a failing copy says Ctrl+C too")
+	CopyToClipboard = realCopy
+	Mock.Click(button)
+	check(not box:IsShown() and not DmorphOctoCoffeeLink.focus, "a second click closes it")
+	Mock.Click(button)
+	Run(DmorphOctoCoffeeLink, "OnEscapePressed")
+	check(not box:IsShown(), "so does Escape")
+	Mock.Click(button)
+	DmorphOcto.ToggleUI()
+	DmorphOcto.ToggleUI()
+	check(not box:IsShown(), "closed with the window, it stays closed")
+	-- the busiest hours in the player's own clock
+	local here, utc, month
+	date = function(f)
+		if f == "%H:%M" then
+			return here
+		elseif f == "!%H:%M" then
+			return utc
+		elseif f == "!%m" then
+			return month
+		end
+		return realDate(f)
+	end
+	local function Hours(h, u, m, hours, green, what)
+		here, utc, month = h, u, m
+		Run(button, "OnEnter")
+		local line = hover.lines[7]
+		local isGreen = line.color and line.color[1] == 0.55 or false
+		check(line:GetText() == "Active and replying all day" .. hours and isGreen == green, what .. ": " .. line:GetText())
+		Run(button, "OnLeave")
+	end
+	Hours("12:00", "12:00", "12", ", most of all 20:00 - 00:00", false, "UK winter noon")
+	Hours("21:00", "21:00", "12", ", most of all 20:00 - 00:00", true, "UK winter evening")
+	Hours("21:00", "20:00", "07", ", most of all 20:00 - 00:00", true, "UK summer evening")
+	Hours("16:30", "21:30", "01", ", most of all 15:00 - 19:00", true, "New York")
+	Hours("02:15", "20:45", "12", ", most of all 01:30 - 05:30", true, "India, half an hour off")
+	Hours("00:00", "00:00", "12", ", most of all 20:00 - 00:00", false, "midnight: just over")
+	Hours(nil, nil, nil, "", false, "no clock")
+	date = realDate
+	DmorphOcto.ToggleUI()
 end)()
 
 print(format("%d checks, %d failures", checks, failures))

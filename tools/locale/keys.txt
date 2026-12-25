@@ -62,6 +62,7 @@ A random %s look.
 Look %s crashes the game (broken model), so DMorph won't wear it.
 Morphed into %s.
 Unknown race. Races: %s
+Race: %s. Your own look doesn't fit it, so a random one is on.
 Race: %s.
 Neck, rings and trinkets don't show on your model. Slots: %s
 %s reset.
@@ -119,6 +120,38 @@ dmorph %s
 Weapons follow your gear: each weapon you equip keeps its own morph and glow, and one you never had on gets the last look of its kind (two-hander, one-hand + shield, two one-handers).
 DMorph weapon surface glows: %s, %s loaded, drawing %s, %s passes drawn, %s marks seen, %s found on weapons, %s passes skipped, %s see-through parts left out. (/dmorph shaderglows on|off)
 DMorph surface check: %s markers seen, %s not on a weapon, %s weapon parts drawn.
+Missile motions need DmorphHelper v43. %s
+Missiles of "%s" fly straight again.
+Missiles of "%s" fly "%s" and come back to you ("%s").
+Missiles of "%s" fly "%s".
+DMorph: missile motions need DmorphHelper v43. %s
+DMorph missile motions: %s known, %s, %s on, %s missiles moved, %s came back, %s in flight.
+, back %s %s
+ (%s missiles in MoP, 1 here)
+%s motions%s
+Camera shakes need DmorphHelper v45. %s
+No shake called "%s" (/dmorph shake list).
+Shake %s didn't play (no such set, or no camera yet).
+Shake: %s.
+set %s
+DMorph camera shakes %s.
+DMorph camera shakes: %s. Or a MoP set ID%s.
+ (%s sets)
+/dmorph shake <name|ID> [strength 0-5] [length 0.1-5] | on | off%s
+Animation layers need DmorphHelper v47. %s
+No move called "%s" (/dmorph layer list).
+No part called "%s" (/dmorph layer list).
+No %s.
+Layer didn't play: %s
+That model has no %s for its %s.
+animation %s
+Layer: %s on the %s.
+Layers off: %s.
+Couldn't: %s
+DMorph layer moves: %s. Or an animation ID.
+Parts: %s.
+DMorph: live weapon chains need DmorphHelper v44. %s
+DMorph weapon chains: %s, %s chained weapons seen, %s physics steps. (/dmorph chains on|off)
 |cff33ff99DMorph|r: 
 VanillaHelpers v
  is running, but morphing needs v1.1.0 or newer. 
@@ -384,6 +417,7 @@ Look
 Morphed into 
 Unknown race. Races: 
 Race: 
+. Your own look doesn't fit it, so a random one is on.
 Neck, rings and trinkets don't show on your model. Slots: 
 Item IDs are whole numbers.
  reset.
@@ -466,6 +500,7 @@ New icon for "
 .time <hh:mm or dawn/noon/dusk/night> - the time of day on your screen (.time off: the real one; needs DmorphHelper)
 .glow <mainhand/offhand/ranged> <enchantID> - a weapon's enchant glow (0 none, own your own); needs DmorphHelper.dll
 /dmorph follow on|off|forget - weapons follow your gear: each real weapon keeps its own morph and glow
+/dmorph motion - WotLK missile flight (arcs, spirals, boomerangs) for a missile model: /dmorph motion list
 .share on/off - whether other DMorph users see your morph; .share others on/off - whether you see theirs
 .dmorph status - show what is morphed; .dmorph check - is everything DMorph needs running, and how to fix it. Keys: Key Bindings > DMorph.
  is loaded.
@@ -546,6 +581,85 @@ DMorph surface check:
  markers seen, 
  not on a weapon, 
  weapon parts drawn.
+Missile motions need DmorphHelper v43. 
+Give 3 to 63 letters of the missile's model file name.
+Missiles of "
+" fly straight again.
+" fly "
+" and come back to you ("
+DMorph: missile motions need DmorphHelper v43. 
+DMorph missile motions: 
+ known, 
+ on, 
+ missiles moved, 
+ came back, 
+ in flight.
+, back 
+/dmorph motion list [word] | /dmorph motion <model file text> <ID>|off [return ID]
+ missiles in MoP, 1 here)
+ - can't run
+ motions
+, first 40 shown: add a word to narrow it.
+Usage: /dmorph motion <model file text> <ID>|off [return ID]
+a faint shiver
+a tiny tap
+a small bump
+a quick hit
+a short tremor
+a hard jolt
+a heavy slam
+an explosion
+a big blast
+a fast buzz
+a slow sway
+a rumble
+an earthquake (4 s)
+an earthquake (10 s)
+a giant's steps (8 s)
+rolling like a ship (20 s)
+Camera shakes need DmorphHelper v45. 
+Camera shakes are off (/dmorph shake on).
+No shake called "
+" (/dmorph shake list).
+Shake 
+ didn't play (no such set, or no camera yet).
+Shake: 
+set 
+DMorph camera shakes 
+DMorph camera shakes: 
+. Or a MoP set ID
+ sets)
+/dmorph shake <name|ID> [strength 0-5] [length 0.1-5] | on | off
+ - now OFF
+upper body
+right shoulder
+left shoulder
+right arm
+left arm
+right hand
+left hand
+Animation layers need DmorphHelper v47. 
+No move called "
+" (/dmorph layer list).
+No part called "
+No 
+Layer didn't play: 
+That model has no 
+animation 
+ for its 
+Layer: 
+ on the 
+ (looping, /dmorph layer off)
+Layers off: 
+Couldn't: 
+DMorph layer moves: 
+. Or an animation ID.
+Parts: 
+/dmorph layer <move|ID> [part] [loop] [speed] [target] | off [target]
+DMorph: live weapon chains need DmorphHelper v44. 
+DMorph weapon chains: 
+ chained weapons seen, 
+ physics steps. (/dmorph chains on|off)
 Display ID %s
 %s - 1 item
 %s - %s items
@@ -624,6 +738,8 @@ Looking up %s...
 %s skins
 |cffffcc00Old helper v%s: fix|r
 |cff33ff99Setup OK|r |cffccccccHelper v%s|r
+Active and replying all day, most of all %s
+I make my add-ons in my free time, and they are free and will stay free. If they make your game better, a coffee helps me keep building and fixing them. Thank you for your support!
 DMorph users seen: %s (%s morphed).
 DMorph frame test: display %s (%s)
 Scourge
@@ -641,6 +757,8 @@ Extras
 Extrawear
 Glows
 Models
+Upsi's Specials
+Specials
 Races
 Favourites
 Loadouts
@@ -762,9 +880,9 @@ Any NPC face, skin, hair and outfit of this race.
 My own look
 Swap gender
 Favourite
-Pick an NPC look first: your own look is always one portrait away.
 Favourite this look
-Adds the NPC look you wear to the Favourites tab.
+Keeps this race with its skin, face and hair under Saved looks. Click again to take it off.
+An NPC look goes to the Favourites tab.
 Portraits keep your own face, skin and hair, and your item morphs show.
 Mount models
 OctoWoW's new mounts
@@ -1147,6 +1265,7 @@ Weapon enchant effects.
 Any race, with your own face or an NPC's.
 Any item, in any slot.
 Become any creature in the game.
+Our own hand-made models. Click one to become it.
 A new look for whatever you ride.
 Your saved looks, on all your characters.
 Weather and time of day, on your screen only.
@@ -1179,6 +1298,25 @@ Check again
 |cff999999Pop watch: needs v26|r
 |cff33ff99Pop watch: on|r
 Pop watch: off
+https://buymeacoffee.com/bdot89
+Active and replying all day
+Active and replying all day, most of all 
+Support our projects!
+Support your future!
+Highly active!
+Fast response to requests!
+Even faster bug fixing!
+About 530 hours of work on all my add-ons
+Look at our page for future projects!
+DMorph is free and stays free.
+Click if you would like to support it.
+Copied. Paste it in your browser with Ctrl+V.
+Press Ctrl+C, then paste it in your browser.
+Enjoying DMorph?
+I make my add-ons in my free time, and they are free and will stay free. If they make your game better, 
+a coffee helps me keep building and fixing them. Thank you for your support!
+Copy link
+Copy the link and open it in your browser.
 DMorph for OctoWoW
 Still being bug tested and tweaked. Extras mainly. Report broken textures to Upsilon
  running, v
@@ -1327,6 +1465,12 @@ Become whatever you have targeted: an NPC, a boss, a critter.
 Target something first.
 Couldn't read your target's model.
 your target
+Warglaive throw
+Your ranged shots fly as a spinning warglaive that curves out and comes back to you, like Illidan's.
+This trick needs DmorphHelper v43: close the game and run "Install DmorphHelper.bat".
+This trick needs DmorphHelper v18 or newer.
+Warglaive
+Boomerang
 Morph my target
 Your target becomes what you pick: your look, a favourite, any name.
 Target roulette
