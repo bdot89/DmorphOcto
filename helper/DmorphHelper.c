@@ -85,7 +85,7 @@
 #define GAME_FASTCALL __attribute__((fastcall))
 #define GAME_THISCALL __attribute__((thiscall))
 
-#define HELPER_VERSION 51
+#define HELPER_VERSION 52
 static int GAME_FASTCALL Script_SetGlowShader(void *L); // shader glows, near the skin hooks
 static int GAME_FASTCALL Script_GlowShaders(void *L);
 

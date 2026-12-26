@@ -421,3 +421,11 @@ below and Read history.md at that line (offset) instead of guessing. Line number
 - User on Void Elf (race 16), hovering a beast: the skill list (GetSkillLineInfo) reads a SkillRaceClassInfo row unchecked; the table knows races 1-11 only.
   The helper answers with your own race, but only if it knows it. Why it did not know it then is NOT proven. `helper/SkillRow.h` now never gives the
   skill list nothing (`test_skillrow.c <SkillRaceClassInfo.dbc>`), and the addon tells the helper your race again after every loading screen.
+
+## Riders missing on mounts (helper v52, 4.9.1, 26 Dec 2026)
+
+- User: "people are missing on mounts also", seen on the armoured talbuk and the felsteed, while the user's own mount was fine. Cause: `SpellPoints.h` (v50 / v51)
+  emptied the visibility track of every point on the models it helped. WoW.exe 0x718602 skips a point without keys, and 0x718684 then hides
+  whatever sits on it: about 400 models with a rider point, ordinary horses included. v52 copies the tracks whole.
+- `test_spellpoints.c <list of .m2>` (gcc -m32) now plays the game's own rule on real files: the old code gives 0 riders, the new 400, 0 wrong.
+  Any helper code that rebuilds a model's points must keep all 48 bytes of each.
