@@ -11,7 +11,7 @@
 -- The client runs Lua 5.0: no #, no %, no string.match, no select(), and
 -- table.getn() counts element by element, so long lists keep their own count.
 
-local VERSION = "4.9.1"
+local VERSION = "4.9.2"
 local PREFIX = "|cff33ff99DMorph|r: "
 -- VANILLAHELPERS_VERSION is major * 10000 + minor * 100 + patch; morphing
 -- came in v1.1.0. Older versions load and set it, but can't morph.
@@ -2930,7 +2930,8 @@ M.MISSING_HELPER = MISSING_HELPER
 -- 41 (16 Dec 2026): missile impacts from our own weapons (RagsRumBottle smash).
 -- 43 (17 Dec 2026): WotLK missile motions (DmorphHelper_SetMissileMotion; 42 is a parked, unreleased build).
 -- 46 (17 Dec 2026): MoP 5.4.8's 538 missile motions (functions, loops, math library in the runner).
-local HELPER_VERSION = 52
+-- 53 (29 Dec 2026): DmorphHelper_HideHorns, Tauren horns off under helmets.
+local HELPER_VERSION = 53
 -- Rows 1-5 of the Races tab, in DmorphHelper_GetLook's order.
 local OWN_LOOK_NPC = { "npcSkin", "npcFace", "npcHairStyle", "npcHairColour" }
 
@@ -5973,6 +5974,8 @@ function commands.dmorph(args)
 		return M.ShaderGlowsCommand(strlower(args[2] or ""))
 	elseif action == "motion" then
 		return M.MotionCommand(args)
+	elseif action == "horns" then
+		return M.HornsCommand(strlower(args[2] or ""))
 	elseif action == "chains" then
 		return M.ChainsCommand(strlower(args[2] or ""))
 	elseif action == "shake" then
@@ -7076,6 +7079,59 @@ function M.LayerCommand(args)
 	local _, message = M.PlayLayer(what, part, loop, speed, unit)
 	return M.MotionSay(message)
 end
+end
+
+-- Tauren horns under helmets (DmorphHelper 53, Khijazi 29 Dec 2026): off as in the game until you tick it (the head
+-- slot's right-click menu, /dmorph horns hide|show). DmorphOctoAccount.hideHorns remembers it. It works for every
+-- Tauren and Highmountain Tauren you see, on your screen only; circlets and glasses leave the horns.
+do
+function M.CanHideHorns()
+	return type(DmorphHelper_HideHorns) == "function"
+end
+function M.IsHorned()
+	local race = M.GetBodyRace()
+	return race == 6 or race == 15
+end
+function M.GetHideHorns()
+	return DmorphOctoAccount and DmorphOctoAccount.hideHorns and true or false
+end
+function M.SetHideHorns(on)
+	if not M.CanHideHorns() then
+		return "Hiding horns needs DmorphHelper v53. " .. INSTALL_HELPER
+	end
+	local ok, now = pcall(DmorphHelper_HideHorns, on and 1 or 0, M.IsHorned() and 1 or 0)
+	if not ok or now == -1 then
+		return "The game's helmet table isn't there, so the horns stay."
+	end
+	DmorphOctoAccount = DmorphOctoAccount or {}
+	DmorphOctoAccount.hideHorns = on and true or nil
+	return on and "Tauren horns are hidden under helmets (on your screen; other Tauren change when they next load)."
+		or "Tauren horns show with helmets again."
+end
+function M.HornsCommand(what)
+	if what == "hide" or what == "on" then
+		return M.MotionSay("DMorph: " .. M.SetHideHorns(true))
+	elseif what == "show" or what == "off" then
+		return M.MotionSay("DMorph: " .. M.SetHideHorns(false))
+	end
+	M.MotionSay("DMorph: Tauren horns under helmets are " .. (M.GetHideHorns() and "hidden" or "shown")
+		.. ". (/dmorph horns hide|show)")
+end
+-- Before your character is drawn; if it already was, only the helmet goes on again.
+M.hornFrame = CreateFrame("Frame")
+M.hornFrame:RegisterEvent("VARIABLES_LOADED")
+M.hornFrame:RegisterEvent("PLAYER_ENTERING_WORLD")
+M.hornFrame:SetScript("OnEvent", function()
+	this:UnregisterEvent(event)
+	if not (M.GetHideHorns() and M.CanHideHorns()) then
+		return
+	end
+	if event == "VARIABLES_LOADED" then
+		pcall(DmorphHelper_HideHorns, 1, 0)
+	elseif M.IsHorned() and type(DmorphHelper_RedrawSlot) == "function" then
+		pcall(DmorphHelper_RedrawSlot, 1)
+	end
+end)
 end
 
 -- Weapon chain physics (DmorphHelper 44): flails, chains and dangling pieces on ported weapons swing live, each

@@ -85,7 +85,7 @@
 #define GAME_FASTCALL __attribute__((fastcall))
 #define GAME_THISCALL __attribute__((thiscall))
 
-#define HELPER_VERSION 52
+#define HELPER_VERSION 53
 static int GAME_FASTCALL Script_SetGlowShader(void *L); // shader glows, near the skin hooks
 static int GAME_FASTCALL Script_GlowShaders(void *L);
 
@@ -1193,6 +1193,67 @@ static int GAME_FASTCALL Script_SetLook(void *L) {
         ReloadFor(unit, "skin, face or hair changed");
     }
     return 0;
+}
+
+// v53: DmorphHelper_HideHorns(1/0[, redraw]) (Khijazi, 29 Dec 2026: "hide Tauren horns when wearing a helmet") ->
+// table rows it holds. When a helmet goes on, the game (0x479AB8..0x479B33) reads the helmet's HelmetGeosetVisData
+// row (rows 0xC0DC4C, highest ID 0xC0DC50): +4 hides the hair (part 1 shows), +16 hides group 3 (301 shows), one bit
+// per race. The horns ARE the hair on Tauren (race 6); Highmountain (15) wears its antlers in group 3 (320), so 1.12
+// never hides either. On: every row that hides a Human's hair gets those bits too; off: the rows as they were.
+// Circlets and glasses hide no Human hair, so horns stay with them. The table is in memory only, no file changes.
+#define HORN_ROWS 4096
+static int g_horns;
+static int g_hornCount;
+static struct { int id; uint32_t hair, third; } g_hornOld[HORN_ROWS];
+static int HornRows(int on) {
+    int32_t highest = *(int32_t *)0xC0DC50;
+    uint32_t **rows = *(uint32_t ***)0xC0DC4C;
+    if (!rows || highest <= 0 || highest > 1000000) {
+        return -1;
+    }
+    if (on && !g_horns) {
+        g_hornCount = 0;
+        for (int32_t id = 1; id <= highest && g_hornCount < HORN_ROWS; id++) {
+            uint32_t *r = rows[id];
+            if (r && (r[1] & (1u << 1))) {
+                g_hornOld[g_hornCount].id = id;
+                g_hornOld[g_hornCount].hair = r[1];
+                g_hornOld[g_hornCount].third = r[4];
+                g_hornCount++;
+                r[1] |= (1u << 6) | (1u << 15);
+                r[4] |= 1u << 15;
+            }
+        }
+        g_horns = 1;
+    } else if (!on && g_horns) {
+        for (int i = 0; i < g_hornCount; i++) {
+            uint32_t *r = g_hornOld[i].id <= highest ? rows[g_hornOld[i].id] : NULL;
+            if (r) {
+                r[1] = g_hornOld[i].hair;
+                r[4] = g_hornOld[i].third;
+            }
+        }
+        g_hornCount = 0;
+        g_horns = 0;
+    }
+    return g_hornCount;
+}
+static int GAME_FASTCALL Script_HideHorns(void *L) {
+    if (LuaIsNumber(L, 1)) {
+        int was = g_horns;
+        int rows = HornRows(LuaToNumber(L, 1) != 0);
+        if (rows < 0) {
+            LuaPushNumber(L, -1); // the table isn't there: nothing changed
+            return 1;
+        }
+        void *me = Me();
+        if (me && was != g_horns && LuaIsNumber(L, 2) && LuaToNumber(L, 2) != 0) {
+            ReloadFor(me, "horns under helmets");
+        }
+    }
+    LuaPushNumber(L, g_horns);
+    LuaPushNumber(L, g_hornCount);
+    return 2;
 }
 
 // v26: DmorphHelper_HoldLook(skin, face, hairStyle, hairColour, facialHair[, the real five])
@@ -3115,6 +3176,7 @@ static void GAME_FASTCALL LoadScriptFunctions_h(void) {
     RegisterFunction("DmorphHelper_BatchBegin", (uintptr_t)&Script_BatchBegin);
     RegisterFunction("DmorphHelper_BatchEnd", (uintptr_t)&Script_BatchEnd);
     RegisterFunction("DmorphHelper_QuietGlows", (uintptr_t)&Script_QuietGlows);
+    RegisterFunction("DmorphHelper_HideHorns", (uintptr_t)&Script_HideHorns);
     RegisterFunction("DmorphHelper_HoldLook", (uintptr_t)&Script_HoldLook);
     RegisterFunction("DmorphHelper_GetRealLook", (uintptr_t)&Script_GetRealLook);
     RegisterFunction("DmorphHelper_RedrawSlot", (uintptr_t)&Script_RedrawSlot);

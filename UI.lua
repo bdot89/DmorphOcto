@@ -1340,6 +1340,9 @@ function P.SlotMenu(button, browse)
 			ui.itemList.Refresh()
 		end, plain = true, checked = M.IsFav("item", look) })
 	end
+	if slot == 1 and M.CanHideHorns() and M.IsHorned() then
+		table.insert(options, { text = "Hide horns under helmets", run = M.SetHideHorns, value = not M.GetHideHorns(), checked = M.GetHideHorns() })
+	end
 	table.insert(options, { text = "Locked: sets leave it alone", run = function()
 		SetStatus(M.LockSlot(slot))
 	end, plain = true, checked = M.IsLocked(slot) })
@@ -6990,20 +6993,22 @@ function P.BuildBanner()
 	right:SetHeight(154)
 	right:SetTexCoord(0, 116 / 128, 0, 154 / 256)
 	ui.bannerArt = { left, right }
-	-- (the mockup's winged logo and plaque are in the banner picture; these stay hidden)
+	-- The user's HD logo (tools\build_logo.ps1, twice as sharp as it is shown), over the small one drawn in the picture; not on Sets.
+	local logoA = banner:CreateTexture("DmorphOctoBannerLogo", "ARTWORK")
+	logoA:SetTexture(P.OWN_ART .. "logo_hd_a")
+	logoA:SetPoint("TOPLEFT", banner, "TOPLEFT", 289, -1)
+	logoA:SetWidth(256)
+	logoA:SetHeight(154)
+	logoA:SetTexCoord(0, 1, 0, 308 / 512)
+	local logoB = banner:CreateTexture("DmorphOctoBannerLogo2", "ARTWORK")
+	logoB:SetTexture(P.OWN_ART .. "logo_hd_b")
+	logoB:SetPoint("TOPLEFT", logoA, "TOPRIGHT", 0, 0)
+	logoB:SetWidth(84)
+	logoB:SetHeight(154)
+	logoB:SetTexCoord(0, 168 / 256, 0, 308 / 512)
+	ui.bannerLogo = { logoA, logoB }
 	local logoFrame = CreateFrame("Frame", nil, banner)
 	logoFrame:SetAllPoints(banner)
-	ui.bannerLogo = logoFrame:CreateTexture("DmorphOctoBannerLogo", "OVERLAY")
-	ui.bannerLogo:SetWidth(236)
-	ui.bannerLogo:SetHeight(78)
-	ui.bannerLogo:SetPoint("TOPRIGHT", banner, "TOPRIGHT", -10, -3)
-	ui.bannerLogo:SetTexture(P.OWN_ART .. "logo")
-	ui.bannerLogo:SetTexCoord(0, 1, 0, 170 / 256)
-	ui.bannerLogo:Hide()
-	ui.bannerCredit = Font(logoFrame:CreateFontString("DmorphOctoBannerCredit", "OVERLAY", "GameFontNormalSmall"), 12, nil, true)
-	ui.bannerCredit:SetPoint("TOP", ui.bannerLogo, "BOTTOM", 0, -2)
-	ui.bannerCredit:SetText("DMorph - Created by Upsilon-Keenhoof-Rag")
-	ui.bannerCredit:Hide()
 	-- The heading where the mockup's "MY LOOK" is, its gold swirl after it, the hint under it in two lines.
 	ui.bannerTitle = Font(logoFrame:CreateFontString("DmorphOctoBannerTitle", "OVERLAY", "GameFontNormal"), 16)
 	ui.bannerTitle:SetFont(FONTS.title, 30, "")
@@ -7110,6 +7115,13 @@ function P.ShowBanner(open, anySub)
 	local version = open == "home" and "banner_home" or (open == "sets" and "banner_sets" or "banner_page")
 	ui.bannerArt[1]:SetTexture(P.OWN_ART .. version .. "_a")
 	ui.bannerArt[2]:SetTexture(P.OWN_ART .. version .. "_b")
+	for i = 1, 2 do
+		if open == "sets" then
+			ui.bannerLogo[i]:Hide()
+		else
+			ui.bannerLogo[i]:Show()
+		end
+	end
 	ui.bannerTitle:ClearAllPoints()
 	if open == "home" then
 		ui.bannerTitle:Hide()

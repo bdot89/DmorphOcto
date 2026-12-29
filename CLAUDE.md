@@ -429,3 +429,12 @@ below and Read history.md at that line (offset) instead of guessing. Line number
   whatever sits on it: about 400 models with a rider point, ordinary horses included. v52 copies the tracks whole.
 - `test_spellpoints.c <list of .m2>` (gcc -m32) now plays the game's own rule on real files: the old code gives 0 riders, the new 400, 0 wrong.
   Any helper code that rebuilds a model's points must keep all 48 bytes of each.
+
+## Tauren horns under helmets + slimmer boots + HD banner (29 Dec 2026, helper v53, 4.9.2)
+
+- Khijazi: hide Tauren horns when a helmet is on. `DmorphHelper_HideHorns(1/0[, redraw])` changes HelmetGeosetVisData in memory (rows 0xC0DC4C, one bit per
+  race): horns are the hair on Tauren (6), group 3 (320) on Highmountain (15). Only rows that hide a Human's hair, so circlets keep the horns.
+  Off by default; head slot's right-click menu or `/dmorph horns hide|show`; `DmorphOctoAccount.hideHorns`. It covers every Tauren on the user's own screen.
+  `helper/test_horns.c <HelmetGeosetVisData.dbc>` runs the real function on the real table.
+- Boots: wowport `HB_SLIM=0.5,0.65,0.8 hoofboots` (HoofSlim.cs) pulls Tauren boots in to the leg; `piecesize` measures pieces against Highmountain's.
+- Banner: `tools/build_logo.ps1` makes `media/art/logo_hd_a/b.blp` from `docs/src/logo-hd.png` (two pieces: the game draws at most 512).

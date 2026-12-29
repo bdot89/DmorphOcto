@@ -2213,7 +2213,7 @@ local function installHelper(look)
 		return type(v) == "number" and v >= 0 and v <= max and v == math.floor(v)
 	end
 	function DmorphHelper_Version()
-		return 52
+		return 53
 	end
 	-- v35: a model on another player (game.unitDisplay[guid])
 	game.unitDisplay = {}
@@ -2525,16 +2525,16 @@ DmorphOctoDB, DmorphOctoAccount = nil, nil
 loadWithHelper()
 Mock.Tick(1.1)
 slash("dmorph status")
-check(contains(allChat(), "DmorphHelper v52 is loaded"), "status shows the helper's version")
+check(contains(allChat(), "DmorphHelper v53 is loaded"), "status shows the helper's version")
 slash("dmorph check")
 check(contains(allChat(), "DmorphHelper: |cff33ff99OK"), "the check says the helper runs")
-check(contains(allChat(), "Running v52 (this DMorph comes with v52)"), "and which version runs")
+check(contains(allChat(), "Running v53 (this DMorph comes with v53)"), "and which version runs")
 local openedForSetup = not (DmorphOctoFrame and DmorphOctoFrame:IsVisible())
 if openedForSetup then
 	slash("")
 end
 Mock.Click(DmorphOctoSetupButton)
-check(contains(DmorphOctoSetupButton.text, "Helper v52") and contains(DmorphOctoSetupText2.text, "Running v52"),
+check(contains(DmorphOctoSetupButton.text, "Helper v53") and contains(DmorphOctoSetupText2.text, "Running v53"),
 	"the Setup button and panel show the helper version")
 Mock.Click(DmorphOctoSetupClose)
 local currentVersion = DmorphHelper_Version
@@ -2576,6 +2576,46 @@ do
 	check(game.chainsOn == 1 and not DmorphOctoAccount.chainsOff and contains(lastChat(), "weapon chains: on"),
 		"/dmorph chains on")
 	DmorphHelper_ChainPhysics = saved
+end
+
+-- Tauren horns under helmets (DmorphHelper v53): off until ticked, kept per account, redraws only a horned body.
+do
+	local M = DmorphOcto
+	local saved, bodyRace, redraw = DmorphHelper_HideHorns, M.GetBodyRace, DmorphHelper_RedrawSlot
+	DmorphHelper_HideHorns = nil
+	slash("dmorph horns hide")
+	check(contains(lastChat(), "needs DmorphHelper v53") and not M.GetHideHorns(), "/dmorph horns without the helper says what it needs")
+	local on, drawn = 0, nil
+	DmorphHelper_HideHorns = function(want, again)
+		if want ~= nil then
+			on, drawn = want, again
+		end
+		return on, 500
+	end
+	slash("dmorph horns")
+	check(contains(lastChat(), "are shown"), "horns show until you ask")
+	M.GetBodyRace = function() return 1, 0 end
+	slash("dmorph horns hide")
+	check(on == 1 and drawn == 0 and DmorphOctoAccount.hideHorns == true, "/dmorph horns hide remembers it; a Human body isn't redrawn")
+	M.GetBodyRace = function() return 15, 0 end
+	slash("dmorph horns show")
+	check(on == 0 and drawn == 1 and DmorphOctoAccount.hideHorns == nil, "/dmorph horns show, a Highmountain Tauren is redrawn")
+	-- A new session: the switch goes on before you are drawn, then the helmet once more.
+	DmorphOctoAccount.hideHorns = true
+	local slots = 0
+	DmorphHelper_RedrawSlot = function(slot) slots = slots + slot end
+	local oldThis, oldEvent = this, event
+	this, event = M.hornFrame, "VARIABLES_LOADED"
+	M.hornFrame:GetScript("OnEvent")()
+	check(on == 1 and drawn == 0 and slots == 0, "a new session hides them before you are drawn")
+	event = "PLAYER_ENTERING_WORLD"
+	M.hornFrame:GetScript("OnEvent")()
+	check(slots == 1, "and puts the helmet on again")
+	this, event = oldThis, oldEvent
+	DmorphHelper_HideHorns = function() return -1 end
+	check(contains(M.SetHideHorns(false), "horns stay") and DmorphOctoAccount.hideHorns, "no table: nothing changes")
+	DmorphOctoAccount.hideHorns = nil
+	DmorphHelper_HideHorns, M.GetBodyRace, DmorphHelper_RedrawSlot = saved, bodyRace, redraw
 end
 
 -- Animation layers (DmorphHelper v47): a move on one part of the body.
@@ -3674,7 +3714,7 @@ do
 	Mock.Click(DmorphOctoSetupPopCopy)
 	DmorphHelper_GetQuietItems = nil
 	local report = DmorphOctoSetupPopReport:GetText() or ""
-	check(DmorphOctoSetupPopReport:IsShown() and DmorphOctoSetupPopReport.focus and contains(report, "DMorph 4.9.1")
+	check(DmorphOctoSetupPopReport:IsShown() and DmorphOctoSetupPopReport.focus and contains(report, "DMorph 4.9.2")
 		and contains(report, "race byte repaired") and contains(report, "VanillaHelpers"),
 		"Copy pop report shows the versions and the latest pops, selected to copy")
 	Mock.Click(DmorphOctoSetupPopWatch)
@@ -5535,7 +5575,7 @@ end)()
 	Mock.units.target = { name = "Ragnaros", guid = boss, npc = true, enemy = true, display = 11121 }
 	local ok, message = TM.SetByText("856")
 	check(not ok and strfind(message, "v39", 1, true), "an older helper: says target morphs need v39")
-	DmorphHelper_Version = function() return 52 end
+	DmorphHelper_Version = function() return 53 end
 	ok = TM.SetByText("856")
 	check(ok and held[boss] == 856, "a boss (enemy NPC) gets the model you typed, by display ID")
 	local name = DmorphOcto.GetDisplayName(856)
