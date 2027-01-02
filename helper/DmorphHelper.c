@@ -85,7 +85,7 @@
 #define GAME_FASTCALL __attribute__((fastcall))
 #define GAME_THISCALL __attribute__((thiscall))
 
-#define HELPER_VERSION 53
+#define HELPER_VERSION 54
 static int GAME_FASTCALL Script_SetGlowShader(void *L); // shader glows, near the skin hooks
 static int GAME_FASTCALL Script_GlowShaders(void *L);
 
@@ -2872,6 +2872,7 @@ static int GAME_FASTCALL Script_SetUnitShotVisual(void *L) {
     return 0;
 }
 // -> the picked visual (0 = the weapon's own), whether the patch is in (1/0).
+static int GAME_FASTCALL Script_GetHdSwitch(void *L); // below, with the HD switch
 static int GAME_FASTCALL Script_GetShotVisual(void *L) {
     LuaPushNumber(L, g_shotVisual);
     LuaPushNumber(L, g_shotPatched ? 1 : 0);
@@ -3208,6 +3209,7 @@ static void GAME_FASTCALL LoadScriptFunctions_h(void) {
     RegisterFunction("DmorphHelper_SetRiderPose", (uintptr_t)&Script_SetRiderPose);
     RegisterFunction("DmorphHelper_SetShotVisual", (uintptr_t)&Script_SetShotVisual);
     RegisterFunction("DmorphHelper_GetShotVisual", (uintptr_t)&Script_GetShotVisual);
+    RegisterFunction("DmorphHelper_GetHdSwitch", (uintptr_t)&Script_GetHdSwitch);
     RegisterFunction("DmorphHelper_GetHDSkin", (uintptr_t)&Script_GetHDSkin);
     RegisterFunction("DmorphHelper_GetSkinCopies", (uintptr_t)&Script_GetSkinCopies);
     RegisterFunction("DmorphHelper_ChainPhysics", (uintptr_t)&Script_ChainPhysics);
@@ -3795,6 +3797,7 @@ static uint32_t g_skinHooked = 0, g_skinCalls = 0, g_skinNamed = 0, g_skinParent
 // rope. Swings, runs, jumps and turns drag the chain behind and it swings back under gravity.
 #define CHAIN_SLOTS 256 // v49: was 64; a raid of swinging shoulders, buckles and weapons is more
 #include "ChainSim.h"
+#include "HdBody.h"
 #include "ChainPose.h"
 typedef struct {
     void *model;
@@ -4357,6 +4360,7 @@ static void SkinChain(void *model, const uint8_t *data, void *parent, uint32_t p
     st->live = 1;
     g_clothPieces++;
 }
+static uint32_t g_hdBodies = 0; // pieces that followed an HD body
 static void SkinAfter(void *model) {
     const uint8_t *data = M2Data(model);
     if (data) {
@@ -4384,7 +4388,14 @@ static void SkinAfter(void *model) {
     if (!dst || !src || n == 0 || pn == 0) {
         return;
     }
-    memcpy(dst, src, 64 * (n < pn ? n : pn));
+    const HdBody *hd = HdBodyFind(*(const uint32_t *)(pdata + 0x44), pn); // v54: the HD pack's bodies have other bones
+    if (hd && ChainLayout((const float *)src)) {
+        HdBodyFollow(hd, (float *)dst, n, (const float *)src, g_chainRowVec);
+        pn = hd->own;
+        g_hdBodies++;
+    } else {
+        memcpy(dst, src, 64 * (n < pn ? n : pn));
+    }
     SkinChain(model, data, parent, pn);
     g_skinCopies++;
 }
@@ -4494,6 +4505,40 @@ static void InstallHook(void) {
 #endif
 }
 
+// HD switch (1 Jan 2027, TEST): turns the HD packs on and off while you play (hdswitch/HdSwitch.c, from OctoWoW HD Switch,
+// MIT). Only with DmorphHelper_HDSwitch.txt next to WoW.exe, and never beside HD Switch's own HDToggle.dll.
+#include "RowGuard.h"
+#include "MissingMips.h"
+int HdSwitchStart(HMODULE self, int minScale);
+static int g_rowGuards = 0, g_hdSwitch = 0; // 0 off, 1 on, 2 HDToggle.dll is there, 3 its hooks didn't fit
+static void HdSwitchMaybe(HMODULE self) {
+    char path[MAX_PATH];
+    DWORD n = GetModuleFileNameA(NULL, path, MAX_PATH);
+    char *slash = n && n < MAX_PATH ? strrchr(path, '\\') : NULL;
+    if (!slash || (size_t)(slash - path) + 30 >= MAX_PATH) {
+        return;
+    }
+    strcpy(slash + 1, "DmorphHelper_HDSwitch.txt");
+    if (GetFileAttributesA(path) == INVALID_FILE_ATTRIBUTES) {
+        return;
+    }
+    if (GetModuleHandleA("HDToggle.dll")) {
+        g_hdSwitch = 2;
+        return;
+    }
+    g_hdSwitch = HdSwitchStart(self, g_hdSkin ? 1 : 0) ? 1 : 3;
+}
+// DmorphHelper_GetHdSwitch() -> state, guarded places, rows missing, then site/race/sex/colour of the first one
+static int GAME_FASTCALL Script_GetHdSwitch(void *L) {
+    LuaPushNumber(L, g_hdSwitch);
+    LuaPushNumber(L, g_rowGuards);
+    LuaPushNumber(L, g_rowMissing);
+    for (int i = 0; i < 4; i++) {
+        LuaPushNumber(L, g_rowWho[0][i]);
+    }
+    return 7;
+}
+
 static BOOL Ready(void) {
     return GetModuleHandleA("VanillaHelpers.dll") && VanillaHelpersHooked();
 }
@@ -4529,6 +4574,9 @@ BOOL WINAPI DllMain(HINSTANCE instance, DWORD reason, LPVOID reserved) {
         } else {
             NoVanillaHelpersLog();
         }
+        g_rowGuards = RowGuardStart();
+        MissingMipsStart(); // pictures without their smaller copies stay whole after a graphics restart
+        HdSwitchMaybe(instance);
         if (Ready()) {
             InstallHook();
         } else {

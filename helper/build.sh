@@ -7,7 +7,7 @@
 set -e
 cd "$(dirname "$0")"
 i686-w64-mingw32-gcc -std=c11 -O2 -s -shared -Wall -Wextra -Wno-cast-function-type -Wno-unused-parameter \
-  -Iminhook/include -o DmorphHelper.dll \
-  DmorphHelper.c minhook/src/buffer.c minhook/src/hook.c minhook/src/trampoline.c minhook/src/hde/hde32.c \
+  -DHDS_IN_HELPER -Iminhook/include -o DmorphHelper.dll \
+  DmorphHelper.c hdswitch/HdSwitch.c minhook/src/buffer.c minhook/src/hook.c minhook/src/trampoline.c minhook/src/hde/hde32.c \
   -static-libgcc
 echo "built $(pwd)/DmorphHelper.dll"

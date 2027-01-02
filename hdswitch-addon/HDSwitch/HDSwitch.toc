@@ -1,0 +1,9 @@
+## Interface: 11200
+## Title: |cff66ccffHD Switch|r
+## Notes: Turns the OctoWoW HD graphics packs (Project Reforged) on and off without leaving the game. Requires HDToggle.dll. Works on OctoWoW only.
+## Author: Mustafa Yaman
+## Version: 1.2.7
+## SavedVariables: HDSwitchDB
+
+PackRefs.lua
+HDSwitch.lua

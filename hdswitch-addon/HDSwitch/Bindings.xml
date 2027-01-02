@@ -1,0 +1,8 @@
+<Bindings>
+	<Binding name="HDSWITCH_TOGGLE" header="HDSWITCH">
+		HDSwitch_ToggleAll()
+	</Binding>
+	<Binding name="HDSWITCH_PANEL">
+		HDSwitch_Panel()
+	</Binding>
+</Bindings>
