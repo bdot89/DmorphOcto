@@ -1,0 +1,75 @@
+// The small parts of the HD switch: skin parts made larger, all on / all off, memory numbers, the pack check.
+//   test_hdsmall.exe <WoW.exe> <Data folder>      (both only read; own files go to the folder of this program)
+#include <math.h>
+#include "test_wowexe.h"
+#include "hdswitch/HdSwitch.c"
+// --- a little Lua: what the functions take and give back ---
+typedef struct { int type; double n; char s[80]; } Val; static Val g_in[8], g_out[16]; static int g_nin, g_nout; // type 0 nil, 1 boolean, 3 number, 4 text
+static int __fastcall l_top(void *L) { return g_nin; }
+static double __fastcall l_num(void *L, int i) { return i <= g_nin ? g_in[i - 1].n : 0; }
+static const char *__fastcall l_str(void *L, int i) { return i <= g_nin && g_in[i - 1].type == 4 ? g_in[i - 1].s : NULL; }
+static void __fastcall l_nil(void *L) { g_out[g_nout++].type = 0; }
+static void __fastcall l_pnum(void *L, void *e, double n) { g_out[g_nout].type = 3; g_out[g_nout++].n = n; }
+static void __fastcall l_pstr(void *L, const char *s) { g_out[g_nout].type = 4; snprintf(g_out[g_nout++].s, 80, "%s", s); }
+static void __fastcall l_bool(void *L, int b) { g_out[g_nout].type = 1; g_out[g_nout++].n = b; }
+static int call(int (__fastcall *f)(void *), int n, const char *a, const char *b) { g_nin = n; if (a) g_in[0].type = 4, snprintf(g_in[0].s, 80, "%s", a); if (b) g_in[1].type = 4, snprintf(g_in[1].s, 80, "%s", b); g_nout = 0; memset(g_out, 0, sizeof g_out); return f(NULL); }
+static void upscale_before(const uint8_t *src, uint32_t sw, uint32_t sh, int withMask, uint8_t *out, int shift) {
+    uint32_t w = sw << shift, h = sh << shift; const uint16_t *sp = (const uint16_t *)src; uint16_t *op = (uint16_t *)out;
+    for (uint32_t y = 0; y < h; y++) for (uint32_t x = 0; x < w; x++) op[y * w + x] = sp[(y >> shift) * sw + (x >> shift)];
+    if (!withMask) return; const uint8_t *sm = src + sw * sh * 2; uint8_t *om = out + w * h * 2; memset(om, 0, (w * h + 3) / 4);
+    for (uint32_t y = 0; y < h; y++) for (uint32_t x = 0; x < w; x++) { uint32_t si = (y >> shift) * sw + (x >> shift), oi = y * w + x; om[oi >> 2] |= (uint8_t)(((sm[si >> 2] >> ((si & 3) * 2)) & 3) << ((oi & 3) * 2)); } }
+// --- buildings in the game's two lists: a link is { the link before, the next object (or the head's link with bit 0) } ---
+static uint8_t *g_dead[16]; static int g_ndead; static void __fastcall dead(void *o) { g_dead[g_ndead++] = o; }
+static void lists(uint8_t o[6][0x200], uint32_t *head, int off) { uint32_t *before = head + 1; head[0] = off; for (int i = 0; i < 6; i++) { uint32_t *l = (uint32_t *)(o[i] + off); l[0] = (uint32_t)(uintptr_t)before; before[1] = (uint32_t)(uintptr_t)o[i]; before = l; } before[1] = (uint32_t)(uintptr_t)(head + 1) | 1; head[1] = (uint32_t)(uintptr_t)before; }
+static int walk(uint8_t o[6][0x200], const uint32_t *head, int off) { int s = 0, n = 0; const uint32_t *before = head + 1; uint32_t p = head[2]; for (; !(p & 1) && p && n < 9; n++) { s = s * 7 + 1 + (int)((p - (uint32_t)(uintptr_t)o) / 0x200); uint32_t *l = (uint32_t *)(uintptr_t)(p + off); if (l[0] != (uint32_t)(uintptr_t)before) return -1; before = l; p = l[1]; } return head[1] == (uint32_t)(uintptr_t)before && (p & ~1u) == (uint32_t)(uintptr_t)(head + 1) ? s : -2; }
+static int lines(const char *what) { char p[MAX_PATH + 32], l[600]; int n = 0; snprintf(p, sizeof p, "%s" HDS_FILE ".log", g_dir); FILE *f = fopen(p, "r"); while (f && fgets(l, sizeof l, f)) n += strstr(l, what) != NULL; if (f) fclose(f); return n; }
+static void put(const char *dir, const char *name, int n) { char p[MAX_PATH + 64]; snprintf(p, sizeof p, "%s\\%s", dir, name); FILE *f = fopen(p, "wb"); while (n--) fputc('x', f); fclose(f); }
+int main(int c, char **v) {
+    setvbuf(stdout, NULL, _IONBF, 0); if (c < 3 || !WowMap(v[1])) return 2; GetModuleFileNameA(NULL, g_dir, sizeof g_dir); strrchr(g_dir, '\\')[1] = 0; InitializeCriticalSection(&g_logLock); InitializeCriticalSection((LPCRITICAL_SECTION)ADDR_ARCHIVE_LOCK); *(uintptr_t *)ADDR_ARCHIVE_HEAD = 1;
+    WowHook(ADDR_LUA_GETTOP, l_top); WowHook(ADDR_LUA_TONUMBER, l_num); WowHook(ADDR_LUA_TOSTRING, l_str); WowHook(ADDR_LUA_PUSHNIL, l_nil); WowHook(ADDR_LUA_PUSHSTRING, l_pstr); WowHook(ADDR_LUA_PUSHBOOLEAN, l_bool);
+    { uint8_t *p = (uint8_t *)ADDR_LUA_PUSHNUMBER; static void (__fastcall *to)(void *, void *, double) = l_pnum; WowHook((uint32_t)(uintptr_t)p, to); }
+    // 1. skin parts
+    static uint8_t src[256 * 256 * 3], a[1024 * 1024 * 3], b[1024 * 1024 * 3]; for (size_t i = 0; i < sizeof src; i++) src[i] = (uint8_t)(rand() >> 3); int n = 0, bad = 0;
+    static const int W[] = { 1, 2, 3, 4, 6, 8, 16, 32, 64, 96, 128, 256 }; for (int i = 0; i < 12; i++) for (int j = 0; j < 12; j++) for (int s = 1; s < 3; s++) for (int m = 0; m < 2; m++) { memset(a, 7, sizeof a / 4); memset(b, 7, sizeof b / 4); upscale_before(src, W[i], W[j], m, a, s); upscale_level(src, W[i], W[j], m, b, s); size_t px = (size_t)(W[i] << s) * (W[j] << s); n++; bad += memcmp(a, b, px * 2 + (px + 3) / 4 + 64) != 0; }
+    printf("      %d sizes\n", n); SAY(!bad, "skin parts made larger: every pixel and every mask bit as before, nothing written beyond");
+    double t0 = WowNow(); for (int i = 0; i < 200; i++) { uint8_t *m = malloc(590000); upscale_before(src, 128, 128, 1, m, 2); upscale_before(src, 128, 128, 1, m, 1); free(m); } double t1 = WowNow(); for (int i = 0; i < 200; i++) { uint8_t *m = paste_room(590000); upscale_level(src, 128, 128, 1, m, 2); upscale_level(src, 128, 128, 1, m, 1); } double t2 = WowNow();
+    printf("      one part 128x128 -> 512x512: before %.0f us, now %.0f us\n", (t1 - t0) / 200, (t2 - t1) / 200); uint8_t *r1 = paste_room(1000); SAY(r1 == paste_room(590000) && paste_room(700000) && g_pasteRoomSize == 700000, "the same room for the next part, more only when needed");
+    // buildings nobody uses: taken out of both lists exactly like the game's own 0x6A3160 does
+    { WowHook(ADDR_MAPOBJ_DESTROY, dead); int bad = 0; for (int use = 0; use < 64; use++) { static uint8_t o[2][6][0x200]; memset(o, 0, sizeof o); uint32_t *all = (uint32_t *)0xCA803C, mine[3], hash[2][3]; int r[2][2], d[2] = {0, 0};
+        for (int w = 0; w < 2; w++) { uint32_t *h = w ? mine : all; lists(o[w], h, 0x10); lists(o[w], hash[w], 8); for (int i = 0; i < 6; i++) *(uint32_t *)(o[w][i] + MAPOBJ_REFS) = use >> i & 1; g_ndead = 0;
+          if (!w) ((void (__fastcall *)(int))0x6A3160)(0); else { g_evictedCount = 6; for (int i = 0; i < 6; i++) g_evicted[i] = o[w][5 - i]; bad += free_evicted_mapobjs() != g_ndead; }
+          for (int i = 0; i < g_ndead; i++) d[w] |= 1 << (int)((g_dead[i] - o[w][0]) / 0x200); r[w][0] = walk(o[w], h, 0x10), r[w][1] = walk(o[w], hash[w], 8); }
+        bad += d[0] != (~use & 63) || d[1] != d[0] || r[0][0] < 0 || r[0][0] != r[1][0] || r[0][1] != r[1][1] || r[0][0] != r[0][1]; }
+      SAY(!bad, "changed buildings nobody uses: taken out of the game's lists exactly as the game does it (64 cases)"); }
+    // who uses a model whose file changed: decides what a switch rebuilds
+    { static uint8_t scene[64], mgr[0x100], obj[0x200], desc[16], m[2][0x400], sh[2][0x200]; static const struct { const char *name, *what; int inScene, doodad, chest, unused, want; } C[] = {
+        {"World\\Generic\\Tree", "a tree that stands there", 1, 1, 0, 0, USED_BY_WORLD}, {"Creature\\Wolf\\Wolf", "a wolf", 1, 0, 0, 0, USED_BY_BODIES}, {"Item\\ObjectComponents\\Weapon\\Axe", "an axe in a hand", 0, 0, 0, 0, USED_BY_BODIES},
+        {"World\\Chest", "a chest (rebuilt on its own)", 1, 0, 1, 0, 0}, {"World\\Lamp", "a World model of a character", 1, 0, 0, 0, USED_BY_WORLD | USED_BY_BODIES}, {"World/NoDXT/Detail/Grass", "grass", 0, 0, 0, 0, USED_BY_WORLD}, {"World\\Generic\\Rock", "a rock nobody uses any more", 0, 0, 0, 1, 0} };
+      int bad = 0; *(uint8_t **)ADDR_WORLD_SCENE = scene; *(void **)(scene + SCENE_CACHE) = scene; *(uint8_t **)ADDR_OBJMGR = mgr; *(uint32_t *)(mgr + OBJMGR_LINK) = 0x3C; *(uint8_t **)(mgr + OBJMGR_FIRST) = obj; *(uint32_t *)(obj + 0x40) = 1; *(uint8_t **)(obj + OBJ_DESC) = desc; *(uint32_t *)(desc + 8) = TYPEMASK_GAMEOBJECT; *(uint8_t **)(obj + OBJ_MODEL) = m[0];
+      for (int i = 0; i < 7; i++) for (int stale = 0; stale < 2; stale++) { memset(m, 0, sizeof m); memset(sh, 0, sizeof sh); snprintf((char *)sh[0] + M2S_NAME, 200, "%s%s", stale ? "\1" : "", C[i].name); strcpy((char *)sh[1] + M2S_NAME, "World\\Same"); *(uint8_t **)(sh[0] + M2S_NEXT) = sh[1]; *(uint8_t **)(ADDR_M2CACHE_BUCKETS + 20) = sh[0]; if (C[i].unused) *(void **)(sh[0] + M2S_LRU_SLOT) = m;
+        *(uint8_t **)(m[0] + MODEL_SHARED) = sh[0]; *(uint8_t **)(m[1] + MODEL_SHARED) = sh[1]; *(uint8_t **)(m[1] + MODEL_NEXT) = C[i].inScene ? m[0] : NULL; *(uint8_t **)(scene + SCENE_MODELS) = m[1]; if (C[i].doodad) *(uint32_t *)(m[0] + MODEL_CB) = ADDR_DOODAD_CB; *(uint32_t *)(m[1] + MODEL_CB) = ADDR_DOODAD_CB; *(uint8_t **)(obj + OBJ_MODEL) = C[i].chest ? m[0] : NULL;
+        int u = stale_users(); if (u != (stale ? C[i].want : 0)) bad++, printf("      %s: %d\n", C[i].what, u); }
+      *(uint8_t **)(ADDR_M2CACHE_BUCKETS + 20) = NULL; *(uint8_t **)ADDR_WORLD_SCENE = NULL; *(uint8_t **)ADDR_OBJMGR = NULL; SAY(!bad, "tree, wolf, axe, chest, grass, unused rock: the right things are rebuilt for each"); }
+    // 2. many packs at once
+    g_hooksOk = 1; int ok = enforce_server(); SAY(ok, "switching allowed here"); call(lua_HDPack_SetMany, 2, "", "BCD"); SAY(g_nout == 1 && g_out[0].type == 3 && g_out[0].n == 3 && g_wantMask == 0xE, "three off: three changed"); call(lua_HDPack_SetMany, 2, "B", "CDEX"); SAY(g_out[0].n == 3 && g_wantMask == (0x1C | 1 << 23), "one on, two more off, two were off already: three changed");
+    char ini[MAX_PATH + 32], off[64]; ini_path(ini, sizeof ini, HDS_FILE ".ini"); GetPrivateProfileStringA("HDToggle", "off", "?", off, sizeof off, ini); SAY(!strcmp(off, "CDEX"), "the choice is in the ini"); DeleteFileA(ini); call(lua_HDPack_SetMany, 2, "B", "CD"); SAY(g_out[0].n == 0 && GetFileAttributesA(ini) == INVALID_FILE_ATTRIBUTES, "nothing changed: nothing written");
+    call(lua_HDPack_SetMany, 1, "CDEX", NULL); SAY(g_out[0].n == 4 && !g_wantMask && lines("packs on: CDEX, off: -") == 1, "all on with one argument, one line in the log"); call(lua_HDPack_SetMany, 2, "b1?", "zZ9"); SAY(g_out[0].n == 0 && !g_wantMask, "letters that are no switch are ignored");
+    t0 = WowNow(); for (int i = 0; i < 12; i++) { char l[2] = { 'A' + i, 0 }; g_in[1].n = 0; call(lua_HDPack_Set, 2, l, NULL); } t1 = WowNow(); call(lua_HDPack_SetMany, 2, "ABCDEFGHIJKL", ""); t2 = WowNow(); printf("      12 packs: one by one %.1f ms, together %.1f ms\n", (t1 - t0) / 1000, (t2 - t1) / 1000);
+    g_hooksOk = 0; call(lua_HDPack_SetMany, 2, "", "B"); SAY(g_nout == 1 && g_out[0].type == 0 && !g_wantMask, "not available: nil"); g_hooksOk = 1;
+    // 3. the last switching
+    call(lua_HDPack_LastRefresh, 0, NULL, NULL); SAY(g_nout == 3 && g_out[0].type == 3 && g_out[0].n == 0 && g_out[1].n == 0 && g_out[2].n == 0, "nothing switched yet: 0, 0, 0");
+    // 4. memory, in an address space cut up like the game's: 20,000 pieces
+    for (int i = 0; i < 10000; i++) { uint8_t *p = VirtualAlloc(NULL, 0x20000, MEM_RESERVE, PAGE_NOACCESS); if (p) VirtualAlloc(p, 0x1000, MEM_COMMIT, PAGE_READWRITE); }
+    int regions = 0; for (uintptr_t x = 0x10000; x < 0xFFFF0000u;) { MEMORY_BASIC_INFORMATION m; if (!VirtualQuery((void *)x, &m, sizeof m)) break; regions++; uintptr_t nx = (uintptr_t)m.BaseAddress + m.RegionSize; if (nx <= x) break; x = nx; }
+    t0 = WowNow(); MemUsage u = mem_usage(); t1 = WowNow(); call(lua_HDPack_Memory, 0, NULL, NULL); double first = WowNow() - t1; printf("      %d pieces: the whole walk %.1f ms (%.2f us a piece)\n", regions, (t1 - t0) / 1000, (t1 - t0) / regions);
+    printf("      used %.0f, free %.0f, largest free block %.0f, limit %.0f; the walk says used %u, largest %u, limit %u\n", g_out[0].n, g_out[1].n, g_out[2].n, g_out[3].n, u.used, u.largest, u.total);
+    SAY(g_nout == 4 && fabs(g_out[0].n - u.used) <= 4 && g_out[2].n == u.largest && g_out[3].n == u.total && fabs(g_out[0].n + g_out[1].n - g_out[3].n) <= 2, "the numbers of the whole walk");
+    double most = 0, sum = 0; for (int i = 0; i < 30; i++) { if (i % 10 == 0) Sleep(1050); t0 = WowNow(); call(lua_HDPack_Memory, 0, NULL, NULL); t1 = WowNow() - t0; sum += t1; if (t1 > most) most = t1; } printf("      HDPack_Memory: first call %.1f ms, later %.3f ms, at most %.3f ms\n", first / 1000, sum / 30000, most / 1000); SAY(most < first / 4, "later calls do not wait for the walk");
+    void *big = VirtualAlloc(NULL, (SIZE_T)u.largest << 20 > 0x40000000 ? 0x40000000 : (SIZE_T)u.largest << 19, MEM_RESERVE | MEM_TOP_DOWN, PAGE_NOACCESS); Sleep(1100); call(lua_HDPack_Memory, 0, NULL, NULL); Sleep(200); call(lua_HDPack_Memory, 0, NULL, NULL); u = mem_usage(); SAY(big && g_out[2].n == u.largest && fabs(g_out[0].n - u.used) <= 4, "a big piece taken: the answer follows"); VirtualFree(big, 0, MEM_RELEASE);
+    // 5. the pack check
+    ScanEntry *real = calloc(SCAN_MAX, sizeof *real); char dir[MAX_PATH + 2]; snprintf(dir, sizeof dir, "%s\\", v[2]); int nr = scan_list(dir, real); printf("      in the real Data folder:"); for (int i = 0; i < nr; i++) printf(" %c=%s", real[i].letter, real[i].name); puts(""); int clean = nr > 5; for (int i = 0; i < nr; i++) clean &= !_strnicmp(real[i].name, "patch-hd-", 9) || !_strnicmp(real[i].name, "patch-Z-z", 9); SAY(clean, "only the HD packs, no login screen, no lava, no DMorph pack");
+    snprintf(dir, sizeof dir, "%sdata", g_dir); CreateDirectoryA(dir, NULL); static const char *F[] = { "patch-hd-B.mpq", "patch-Z-zhd-A2.mpq", "patch-c.mpq", "patch-l.mpq", "patch-W.mpq", "patch-Z-octo-core.mpq", "patch-5.mpq", "patch-hd-C2.MPQ", "patch-hdx.mpq", "patch-hd-much-too-long-a-name.mpq" }; for (int i = 0; i < 10; i++) put(dir, F[i], 3 + i);
+    WritePrivateProfileStringA("Test", "datadir", dir, ini); uint8_t arc[0x2A0] = {0}; snprintf((char *)arc + ARC_NAME, 60, "Data\\patch-hd-b.mpq"); *(uintptr_t *)(arc + ARC_NEXT) = 1; *(uintptr_t *)ADDR_ARCHIVE_HEAD = (uintptr_t)arc;
+    for (int i = 0; i < 200; i++) { call(lua_HDPack_Scan, 0, NULL, NULL); if (!strcmp(g_out[0].s, "done")) break; Sleep(20); } SAY(!strcmp(g_out[0].s, "done") && g_out[3].n == 3, "the check finds the three HD packs of ten files"); static const char *E[] = { "patch-hd-B.mpq", "patch-hd-C2.MPQ", "patch-Z-zhd-A2.mpq" }; int seen = 0;
+    for (int i = 1; i <= 3; i++) { g_in[0].type = 3; g_in[0].n = i; call(lua_HDPack_ScanEntry, 1, NULL, NULL); printf("      %s %.0f %.12s %s %s\n", g_out[0].s, g_out[1].n, g_out[2].s, g_out[3].s, g_out[4].n ? "in use" : "not in use"); for (int k = 0; k < 3; k++) if (!_stricmp(E[k], g_out[0].s)) { char want[2] = { E[k][k == 2 ? 12 : 9], 0 }; seen += g_nout == 5 && strlen(g_out[2].s) == 64 && !strcmp(g_out[3].s, want) && (g_out[4].n != 0) == (k == 0); } } SAY(seen == 3, "name, letter of the switch, and whether the game uses it");
+    Sleep(100); printf("%d of %d passed\n", g_checks - g_bad, g_checks); return g_bad != 0; }

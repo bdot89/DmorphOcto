@@ -36,6 +36,20 @@ int main(int argc, char **argv) {
     HornRows(0);
     HornRows(1); HornRows(0);
     if (memcmp(data, was, n * cols * 4)) fails++;
+    // An HD switch while the horns are hidden: the switch must see clean rows, and what it lays there is what comes back.
+    HornRows(1); HornsAroundSwitch(0);
+    if (memcmp(data, was, n * cols * 4)) { fails++; puts("FAIL: the switch must see clean rows"); }
+    for (uint32_t i = 0; i < n; i++) { data[i * cols + 1] ^= 0x104; data[i * cols + 4] ^= 0x22; }
+    memcpy(was, data, n * cols * 4);
+    HornsAroundSwitch(1);
+    for (uint32_t i = 0; i < n; i++) {
+        uint32_t *w = was + i * cols, *d = data + i * cols, h = (w[1] >> 1) & 1;
+        if (d[1] != (w[1] | (h ? 0x8040u : 0)) || d[4] != (w[4] | (h ? 0x8000u : 0))) fails++;
+    }
+    HornRows(0);
+    if (memcmp(data, was, n * cols * 4)) { fails++; puts("FAIL: the new pack's rows must come back"); }
+    HornsAroundSwitch(0); HornsAroundSwitch(1);
+    if (memcmp(data, was, n * cols * 4)) { fails++; puts("FAIL: shown horns must stay shown"); }
     printf("%u rows, %d hide a Human's hair, %d changed, fails %d\n", n, human, on, fails);
     return fails != 0;
 }

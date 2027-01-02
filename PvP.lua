@@ -33,6 +33,12 @@ local NEED_HELPER = 35
 local WEAR_PER_FRAME = 3
 local OCTOBG_SCAN = 1
 
+local LOOK_KEYS = { "l1", "l2", "l3", "l4", "l5" } -- skin, face, hair style, hair colour, beard in a look
+-- Your group's unit tokens: the party's four, then the raid's.
+local GROUP_TOKENS = {}
+for i = 1, 44 do
+	GROUP_TOKENS[i] = i <= 4 and ("party" .. i) or ("raid" .. (i - 4))
+end
 -- Visible gear slots a look may hold.
 local SLOTS = { 1, 3, 4, 5, 6, 7, 8, 9, 10, 15, 16, 17, 18, 19 }
 -- Shows nothing in a slot on another player (the helper's 0 means "their own"): the Hearthstone has no
@@ -112,13 +118,55 @@ end
 -- (4.1.0) Rules other DMorph users share (user: "ALL RUN ALL SHARE IF CHOSEN"): sender name -> rules, set by
 -- Share.lua. The engine runs your own rules first, then theirs (same indexes for yours); the window only shows yours.
 PV.sharedRules = {}
+
+-- Who wears what is noted by a rule's place in the list: when the list changes, the notes follow the rules
+-- themselves. What a rule that is gone put on comes off on the next pass (PV.Update), everyone else keeps theirs.
+local function Follow(old, new)
+	local place = {}
+	for i = 1, table.getn(new) do
+		place[new[i]] = i
+	end
+	for guid, list in pairs(PV.active) do
+		local moved = {}
+		for index, ends in pairs(list) do
+			local to = old[index] and place[old[index]]
+			if to then
+				moved[to] = ends
+			end
+		end
+		PV.active[guid] = moved
+	end
+	for i = 1, table.getn(PV.pending or {}) do
+		local p = PV.pending[i]
+		p.index = old[p.index] and place[old[p.index]] or 0
+	end
+	if PV.test then
+		PV.test.index = old[PV.test.index] and place[old[PV.test.index]] or 0
+	end
+end
+
+-- The joined list is kept while your own rules are the same ones (asked on every cast and several times a second).
 function PV.EngineRules()
 	local own = Settings().rules
+	local all, n = PV.allRules, table.getn(own)
 	if not next(PV.sharedRules) then
 		return own
 	end
-	local all = {}
-	for i = 1, table.getn(own) do
+	if all and PV.allOwn == n then
+		local same = true
+		for i = 1, n do
+			if all[i] ~= own[i] then
+				same = false
+				break
+			end
+		end
+		if same then
+			return all
+		end
+	end
+	local old = all
+	all = {}
+	for i = 1, n do
 		all[i] = own[i]
 	end
 	for _, list in pairs(PV.sharedRules) do
@@ -126,16 +174,22 @@ function PV.EngineRules()
 			table.insert(all, list[i])
 		end
 	end
+	PV.allRules, PV.allOwn = all, n
+	if old then
+		Follow(old, all)
+	end
 	return all
 end
 
--- Shared rules of one player (nil: none). Their looks come off and the engine starts again.
+-- Shared rules of one player (nil: none). Only what their old rules put on comes off.
 function PV.SetShared(name, list)
 	if PV.sharedRules[name] == nil and list == nil then
 		return
 	end
+	local old = PV.EngineRules()
 	PV.sharedRules[name] = list
-	PV.ClearAll()
+	PV.allRules = nil
+	Follow(old, PV.EngineRules())
 end
 
 function PV.IsOn()
@@ -429,11 +483,15 @@ function PV.RuleItems(rule)
 end
 
 -- The whole look in one table: [slot] = itemID, and [0] = the model (none: their own).
-function PV.RuleLook(rule)
+-- look: a table to fill instead of a new one.
+function PV.RuleLook(rule, look)
 	if rule.lookName == "me" then
 		rule = PV.MeLook(GetTime())
 	end
-	local look = {}
+	look = look or {}
+	for key in pairs(look) do
+		look[key] = nil
+	end
 	for slot, id in pairs(PV.RuleItems(rule)) do
 		if type(id) == "number" and id > 0 then
 			look[slot] = id
@@ -448,7 +506,7 @@ function PV.RuleLook(rule)
 	if me and me.race then
 		look.race, look.gender = me.race, me.gender
 		for k = 1, 5 do
-			look["l" .. k] = me.look and me.look[k]
+			look[LOOK_KEYS[k]] = me.look and me.look[k]
 		end
 	end
 	return look
@@ -659,8 +717,12 @@ function PV.ScanOctoBG(now)
 end
 
 -- Auras: every AURA_SCAN seconds, each player seen lately, through SuperWoW's GUID tokens.
+local auraIDs = {} -- filled afresh for each player
 local function AuraIDs(guid)
-	local ids = {}
+	local ids = auraIDs
+	for id in pairs(ids) do
+		ids[id] = nil
+	end
 	for i = 1, 32 do
 		local ok, texture, _, id = pcall(UnitBuff, guid, i)
 		if not ok or not texture then
@@ -694,9 +756,12 @@ local function ScanAuras(now)
 		return
 	end
 	-- Your group counts as seen too (Always rules on a friend by name), and is the Fun page's "My group".
-	PV.group = {}
+	PV.group = PV.group or {}
+	for guid in pairs(PV.group) do
+		PV.group[guid] = nil
+	end
 	for i = 1, 44 do
-		local _, guid = UnitExists(i <= 4 and ("party" .. i) or ("raid" .. (i - 4)))
+		local _, guid = UnitExists(GROUP_TOKENS[i])
 		if guid then
 			PV.seen[guid] = now
 			PV.group[guid] = true
@@ -704,13 +769,12 @@ local function ScanAuras(now)
 	end
 	-- (4.3.0) every player in view counts as seen (DmorphHelper v38), so Always rules and the roulette's
 	-- "Everyone" reach players you never targeted.
-	if type(DmorphHelper_GetPlayers) == "function" then
-		local ok, list = pcall(DmorphHelper_GetPlayers)
-		if ok and type(list) == "string" then
-			for guid in string.gfind(list, "0x%x+") do
-				PV.seen[guid] = now
-			end
-		end
+	local guids, count
+	if M.PlayersInView then
+		guids, count = M.PlayersInView() -- (Share.lua: the list its own scan reads)
+	end
+	for i = 1, count or 0 do
+		PV.seen[guids[i]] = now
 	end
 	for guid in pairs(PV.seen) do
 		if UnitExists(guid) then
@@ -757,7 +821,7 @@ end
 -- else their name.
 local function TokenFor(guid)
 	for i = 1, 44 do
-		local token = i <= 4 and ("party" .. i) or ("raid" .. (i - 4))
+		local token = GROUP_TOKENS[i]
 		local _, g = UnitExists(token)
 		if g == guid then
 			return token
@@ -873,7 +937,11 @@ local function Wear(guid, items)
 	return okAll
 end
 
+-- Everything PvP and Fun rules put on comes off; looks other parts put on players (sharing, target morphs) stay.
 function PV.ClearAll()
+	for guid in pairs(PV.shown) do
+		Wear(guid, nil)
+	end
 	-- Friends wearing "Me" get their own race, gender and looks back.
 	for guid in pairs(PV.realBody or {}) do
 		PV.WearBody(guid, nil, { race = true })
@@ -885,8 +953,17 @@ function PV.ClearAll()
 	end
 	PV.rides = nil
 	PV.active, PV.shown, PV.pending, PV.test = {}, {}, nil, nil
-	if DmorphHelper_ClearUnit then
+	-- Once after a /reload: looks from before it are still on and nobody here knows them. That takes everybody's
+	-- off, so the other parts put theirs on again.
+	if not PV.cleaned and DmorphHelper_ClearUnit then
+		PV.cleaned = true
 		pcall(DmorphHelper_ClearUnit)
+		if M.ShowSharedAgain then
+			M.ShowSharedAgain()
+		end
+		if M.Target and M.Target.ShowAgain then
+			M.Target.ShowAgain()
+		end
 	end
 end
 
@@ -943,10 +1020,25 @@ frame:SetScript("OnUpdate", function()
 	PV.Update(now)
 end)
 
+-- A rule's look for this pass: worked out once however many players wear it, in the same table every pass.
+local looks, looksMade, pass = {}, {}, 0
+local function LookOf(rules, index)
+	if looksMade[index] ~= pass then
+		looksMade[index] = pass
+		looks[index] = PV.RuleLook(rules[index], looks[index])
+	end
+	return looks[index]
+end
+
 -- Which look each player should wear now; changed ones are redrawn.
+local wantLooks, wantRides = {}, {} -- guid -> look / mount: filled afresh each pass
 function PV.Update(now)
 	local rules = PV.EngineRules()
-	local want = {}
+	local want = wantLooks
+	for guid in pairs(want) do
+		want[guid] = nil
+	end
+	pass = pass + 1
 	for guid, list in pairs(PV.active) do
 		local best
 		for index, ends in pairs(list) do
@@ -957,7 +1049,7 @@ function PV.Update(now)
 			end
 		end
 		if best then
-			want[guid] = PV.RuleLook(rules[best])
+			want[guid] = LookOf(rules, best)
 		else
 			PV.active[guid] = nil
 		end
@@ -967,7 +1059,7 @@ function PV.Update(now)
 		if test.ends < now or not rules[test.index] then
 			PV.test = nil
 		else
-			want[test.guid] = PV.RuleLook(rules[test.index])
+			want[test.guid] = LookOf(rules, test.index)
 		end
 	end
 	local budget = WEAR_PER_FRAME
@@ -1000,18 +1092,28 @@ function PV.Update(now)
 	end
 end
 
--- A player's buffs as one string: a change while riding = a dismount (or a buff ending, which
--- just re-checks on the next scan).
-local function BuffKey(guid)
-	local key = ""
+-- A player's buff pictures, and whether they still have the same ones: a change while riding = a dismount
+-- (or a buff ending, which just re-checks on the next scan).
+local function Buffs(guid)
+	local list = {}
 	for i = 1, 32 do
-		local texture = UnitBuff(guid, i)
-		if not texture then
+		list[i] = UnitBuff(guid, i)
+		if not list[i] then
 			break
 		end
-		key = key .. texture .. ";"
 	end
-	return key
+	return list
+end
+local function SameBuffs(guid, list)
+	for i = 1, 32 do
+		local texture = UnitBuff(guid, i)
+		if texture ~= list[i] then
+			return false
+		elseif not texture then
+			break
+		end
+	end
+	return true
 end
 
 -- Mount skins of Fun rules, through VanillaHelpers' SetUnitMountDisplayID (friendly players only:
@@ -1023,7 +1125,10 @@ function PV.Ride()
 	end
 	local rules = PV.EngineRules()
 	PV.rides = PV.rides or {}
-	local want = {}
+	local want = wantRides
+	for guid in pairs(want) do
+		want[guid] = nil
+	end
 	for guid, list in pairs(PV.active) do
 		local best
 		for index in pairs(list) do
@@ -1037,7 +1142,7 @@ function PV.Ride()
 		end
 	end
 	for guid, ride in pairs(PV.rides) do
-		if want[guid] ~= ride.mount or not UnitExists(guid) or BuffKey(guid) ~= ride.buffs then
+		if want[guid] ~= ride.mount or not UnitExists(guid) or not SameBuffs(guid, ride.buffs) then
 			pcall(SetUnitMountDisplayID, guid, nil)
 			PV.rides[guid] = nil
 		end
@@ -1046,7 +1151,7 @@ function PV.Ride()
 		if not PV.rides[guid] and UnitExists(guid) and not UnitCanAttack("player", guid) then
 			local ok, _, _, field = pcall(UnitDisplayInfo, guid)
 			if ok and type(field) == "number" and field > 0 and pcall(SetUnitMountDisplayID, guid, mount) then
-				PV.rides[guid] = { mount = mount, buffs = BuffKey(guid) }
+				PV.rides[guid] = { mount = mount, buffs = Buffs(guid) }
 			end
 		end
 	end

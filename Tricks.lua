@@ -1021,30 +1021,67 @@ local function TipName(debuff, i)
 	return text
 end
 
+-- Your i-th buff or debuff: its picture (nil: no more) and its name (nil: unknown).
+local function MyAura(debuff, i)
+	local texture, spellID, _
+	if debuff then
+		texture, _, _, spellID = UnitDebuff("player", i)
+	else
+		texture, _, spellID = UnitBuff("player", i)
+	end
+	if not texture then
+		return nil
+	end
+	local name
+	if spellID and SpellInfo then
+		local ok, n = pcall(SpellInfo, spellID)
+		if ok then
+			name = n
+		end
+	end
+	return texture, name or TipName(debuff, i)
+end
+
 -- Your auras now: { { name, texture }, ... }
 function T.GetMyAuras(debuff)
 	local auras = {}
 	for i = 1, 32 do
-		local texture, spellID, _
-		if debuff then
-			texture, _, _, spellID = UnitDebuff("player", i)
-		else
-			texture, _, spellID = UnitBuff("player", i)
-		end
+		local texture, name = MyAura(debuff, i)
 		if not texture then
 			break
 		end
-		local name
-		if spellID and SpellInfo then
-			local ok, n = pcall(SpellInfo, spellID)
-			if ok then
-				name = n
-			end
-		end
-		name = name or TipName(debuff, i)
 		table.insert(auras, { name = name, texture = texture })
 	end
 	return auras
+end
+
+-- The same for the triggers: lower-case names, and the pictures of the unnamed ones. Read once a check
+-- (T.Check counts them) however many triggers ask, into the same tables.
+local checks = 0
+local myBuffs, myDebuffs = { names = {}, icons = {} }, { names = {}, icons = {} }
+local function AurasNow(debuff)
+	local mine = debuff and myDebuffs or myBuffs
+	if mine.check ~= checks then
+		mine.check = checks
+		for name in pairs(mine.names) do
+			mine.names[name] = nil
+		end
+		for texture in pairs(mine.icons) do
+			mine.icons[texture] = nil
+		end
+		for i = 1, 32 do
+			local texture, name = MyAura(debuff, i)
+			if not texture then
+				break
+			end
+			if name then
+				mine.names[strlower(name)] = true
+			else
+				mine.icons[texture] = true
+			end
+		end
+	end
+	return mine
 end
 
 local function HasAura(trigger, debuff)
@@ -1052,14 +1089,8 @@ local function HasAura(trigger, debuff)
 	if want == "" then
 		return false
 	end
-	local auras = T.GetMyAuras(debuff)
-	for i = 1, table.getn(auras) do
-		local a = auras[i]
-		if (a.name and strlower(a.name) == want) or (not a.name and trigger.icon and a.texture == trigger.icon) then
-			return true
-		end
-	end
-	return false
+	local mine = AurasNow(debuff)
+	return mine.names[want] or (trigger.icon and mine.icons[trigger.icon]) or false
 end
 
 local function Fires(trigger)
@@ -1077,13 +1108,8 @@ local function Fires(trigger)
 		local max = UnitHealthMax("player") or 0
 		return max > 0 and not UnitIsDeadOrGhost("player") and UnitHealth("player") / max < 0.35
 	elseif when == "stealth" then
-		local auras = T.GetMyAuras(false)
-		for i = 1, table.getn(auras) do
-			local n = strlower(auras[i].name or "")
-			if n == "stealth" or n == "prowl" or n == "shadowmeld" or n == "vanish" then
-				return true
-			end
-		end
+		local names = AurasNow(false).names
+		return names.stealth or names.prowl or names.shadowmeld or names.vanish or false
 	end
 	return false
 end
@@ -1131,6 +1157,7 @@ function T.Check()
 		return
 	end
 	T.checking = true
+	checks = checks + 1
 	local winner
 	if T.IsTriggersOn() then
 		local list = Data().list

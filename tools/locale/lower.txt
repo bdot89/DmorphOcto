@@ -59,6 +59,7 @@ status
 check
 shaderglows
 motion
+horns
 chains
 shake
 layer
@@ -127,6 +128,10 @@ cast
 pray
 puff
 loop
+hide
+show
+hidden
+shown
 home
 sets
 items
@@ -245,6 +250,7 @@ bleed
 glow
 arrows
 missile
+spells
 key
 always
 aura
@@ -254,6 +260,7 @@ target
 group
 friend
 any
+corner
 classic
 tbc
 wrath
@@ -264,7 +271,8 @@ legion
 bfa
 tww
 mid
-logo
+logo_hd_a
+logo_hd_b
 banner_swirl
 exp_tiles
 banner_home
@@ -277,7 +285,6 @@ rules
 targets
 close
 auto
-show
 now
 buff
 debuff
@@ -307,9 +314,6 @@ combat
 health
 stealth
 weapons
-prowl
-shadowmeld
-vanish
 enemy
 bubble
 mouseover
@@ -321,3 +325,12 @@ skin
 serverskin
 you
 type
+world
+figures
+battle
+arena
+ultra
+running
+done
+failed
+toggle

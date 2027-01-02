@@ -159,6 +159,8 @@ Layers off: %s.
 Couldn't: %s
 DMorph layer moves: %s. Or an animation ID.
 Parts: %s.
+Hiding horns needs DmorphHelper v53. %s
+DMorph: Tauren horns under helmets are %s. (/dmorph horns hide|show)
 DMorph: live weapon chains need DmorphHelper v44. %s
 DMorph weapon chains: %s, %s chained weapons seen, %s physics steps. (/dmorph chains on|off)
 |cff33ff99DMorph|r: 
@@ -257,13 +259,13 @@ Legendary
 dragonwrath, tarecgosa's rest
 golad, twilight of aspects
 tiriosh, nightmare of ages
+unseen fashion
 Skin colour
 Face
 Hair style
 Hair colour
 Facial hair
 Outfit
-unseen fashion
 display 
 nothing (your own gear hidden)
 item 
@@ -687,6 +689,12 @@ DMorph layer moves:
 . Or an animation ID.
 Parts: 
 /dmorph layer <move|ID> [part] [loop] [speed] [target] | off [target]
+Hiding horns needs DmorphHelper v53. 
+The game's helmet table isn't there, so the horns stay.
+Tauren horns are hidden under helmets (on your screen; other Tauren change when they next load).
+Tauren horns show with helmets again.
+DMorph: Tauren horns under helmets are 
+. (/dmorph horns hide|show)
 DMorph: live weapon chains need DmorphHelper v44. 
 DMorph weapon chains: 
  chained weapons seen, 
@@ -796,6 +804,7 @@ Wardrobe
 Triggers
 World
 Weather
+HD packs
 Fun
 Party tricks
 Tricks
@@ -836,6 +845,7 @@ Your DMorph piece
 Your own gear
 Hidden
 Favourite this piece
+Hide horns under helmets
 Locked: sets leave it alone
 Every slot
 Unlock every slot
@@ -1318,7 +1328,6 @@ Dragonflight
 The War Within
 Mid
 Armour sets
-DMorph - Created by Upsilon-Keenhoof-Rag
 All expansions
 What you have on. Click anything to change it.
 Whole armour sets, one click to wear.
@@ -1331,6 +1340,7 @@ Our own hand-made models. Click one to become it.
 A new look for whatever you ride.
 Your saved looks, on all your characters.
 Weather and time of day, on your screen only.
+The whole game in HD, switched with one click.
 Turn other players, enemies too, into sets or models while a spell or aura lasts.
 Turn your whole group, friends or anyone into you, a dildo or any model, and change their mounts.
 Others see my morph
@@ -1926,3 +1936,100 @@ Español
 Languages: auto, enUS, deDE, frFR, esES, ruRU, koKR, zhCN, zhTW.
 . Type /reload to redraw the window.
  Chinese and Korean letters only show on a Chinese or Korean game client.
+|cff66ccffHD Switch:|r %s
+the HD part is not working: %s
+%s until you leave.
+github.com/bdot89/OctoInstaller/releases
+Characters and NPCs
+Buildings and dungeons
+Trees and objects
+Ground, water and sky
+Little Extra Less
+Gear and weapons
+Repairs
+Maps and loading screens
+Raid visuals
+Spell effects
+Ships and city objects
+Sound and music
+Character skins
+Ultra HD skins
+Ultra HD repairs
+Bikini armor
+Little Extra
+Nude skins (18+)
+Slimmer bodies for Night Elf, Human, Troll and High Elf women.
+Our repairs for the HD packs. Each one goes off with its pack.
+Icons, portraits and the login screen.
+Newer pictures and models for spells.
+Zeppelins, ships, camps, city objects, birds and silithid.
+Project Reforged's 4x skins and armour.
+Our repairs for Ultra HD.
+Revealing versions of many chest and leg pieces.
+Fuller bodies for Night Elf, Human, Troll and High Elf women.
+Nude skins for player characters.
+World and interface
+Characters and spells
+Everything
+All your HD packs on.
+World only
+HD world. Characters, creatures and spells as in the original game.
+Characters only
+HD characters, creatures and spells. World as in the original game.
+Original game
+All HD packs off.
+In raids
+In battlegrounds
+leave as it is
+original characters
+original game
+|cff66ccffHD Switch:|r 
+HDSwitch
+the HD part of DmorphHelper.dll (or HDToggle.dll) is not loaded
+HD packs can only be switched on OctoWoW
+the HD part is not working: 
+patch-
+HD packs off.
+HD packs on.
+Raid: 
+Battleground: 
+ until you leave.
+HD packs are back on.
+Only %d MB of memory left. Restart the game soon.
+%.1f of %d GB used
+%.1f seconds
+z-zhd
+%s only belongs next to DMorph's packs
+%s could not be read
+%s is another version or damaged
+%s has to be called %s next to DMorph's packs
+patch-Z-zhd-
+.mpq
+there twice: %s and %s
+%s is missing
+patch-hd-
+%s: new, restart WoW to use it
+%d HD packs are complete (%s).
+Get the packs marked red again: %s
+The pack check could not start.
+This DLL cannot check packs.
+Checking your packs, this takes up to a minute.
+Checking: %s%%
+Memory: %s
+Last switch: %s
+No HD packs yet. Get them in the Octo Installer:
+Memory warning: on
+Memory warning: off
+Checking: 
+Check my packs
+Memory: 
+Your packs
+Lighter where it is busy
+Switches by itself after the loading screen, and back when you leave.
+Memory warning
+WoW can use 4 GB at most, whatever your PC has. When it's full, the game closes.
+WoW's memory
+Last switch: 
+Looks for missing or damaged packs. The answer comes in the chat.
+/hd
+/hdswitch

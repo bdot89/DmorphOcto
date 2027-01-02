@@ -159,6 +159,7 @@ for (const name in TABLES) {
       console.log(`${arc}: ${back.length} looks stay the server's, HD's picture isn't in the packs: ${back.join(' ')}`);
     }
     if (name === 'CreatureDisplayInfo') repairLooks(arc, rows, base, server);
+    if (name === 'SoundEntries') console.log(`${arc}: sounds repaired:\n  ` + require('./hdnames.js').sounds(rows, n => game.has(n), server).join('\n  '));
     for (const id of base.keys()) if (!rows.has(id)) throw new Error('row lost');
     if (arc === 'patch-Z-zhd-C2.mpq' && name === 'CreatureModelData') ownNames(rows, fromHd);
     const save = (pack, x) => write(path.join(dirs[packOf(arc, pack)], 'DBFilesClient', name + '.dbc'), x, t);

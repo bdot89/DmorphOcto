@@ -11,6 +11,20 @@ SetUnitVisibleItemID = function() end
 SetUnitMountDisplayID = function() end
 UnitDisplayInfo = function() return 49, 49, 0 end
 VANILLAHELPERS_VERSION = 10102
+-- Every HD pack there is, for the HD packs page (World).
+function IsAddOnLoaded() end
+function IsInInstance() end
+function HDPack_List()
+	local t = {}
+	for l in string.gfind("ABCDEFGHIMORSTUVWX", "%a") do
+		table.insert(t, l)
+		table.insert(t, l ~= "S")
+	end
+	return unpack(t)
+end
+function HDPack_Info() return "1.2.7", true, "ok" end
+function HDPack_Memory() return 2940, 1155, 700, 4095 end
+function HDPack_LastRefresh() return 1.44, 812, 96 end
 Mock.LoadAddon("DmorphOcto.toc")
 Mock.Fire("VARIABLES_LOADED")
 Mock.Fire("PLAYER_ENTERING_WORLD")
@@ -135,9 +149,30 @@ local function Draw(name)
 	f:close()
 end
 
-local tabs = { "Home", "Sets", "Extrawear", "Models", "Specials", "Mounts", "Favourites", "Races", "Glows", "Items", "Slutmog", "Sets", "Wardrobe", "Weather" }
+-- a column of two boxes that overlap, or one that runs off the page: the HD windows must have none
+local function Overlaps(list, l, t, r, b, name)
+	for i = 1, table.getn(list) do
+		local a = Rect(list[i])
+		assert(a.l >= l and a.r <= r and a.t <= t and a.b >= b, name .. ": off the page: " .. tostring(list[i].text or (list[i].label and list[i].label.text)))
+		for k = i + 1, table.getn(list) do
+			local c = Rect(list[k])
+			assert(a.r <= c.l or c.r <= a.l or a.b >= c.t or c.b >= a.t, name .. ": on top of each other: " .. tostring(list[i].text) .. " / " .. tostring(list[k].text))
+		end
+	end
+end
+local function Boxes(w, list)
+	for _, child in ipairs(w.children) do
+		if child.shown and child.kind ~= "Texture" and child.kind ~= "FontString" then
+			table.insert(list, child)
+		end
+	end
+	return list
+end
+
+local tabs = { "Home", "Sets", "Extrawear", "Models", "Specials", "Mounts", "Favourites", "Races", "Glows", "Items", "Slutmog", "Sets", "Wardrobe", "Weather", "HD" }
 for _, t in ipairs(tabs) do
-	if t == "Races" or t == "Favourites" then Mock.Click(DmorphOctoTabModels) elseif t == "Slutmog" then Mock.Click(DmorphOctoTabItems) end
+	if t == "Races" or t == "Favourites" then Mock.Click(DmorphOctoTabModels) elseif t == "Slutmog" then Mock.Click(DmorphOctoTabItems)
+	elseif t == "HD" then Mock.Click(DmorphOctoTabWeather) end
 	Mock.Click(getglobal("DmorphOctoTab" .. t))
 	Draw(t)
 end
@@ -145,4 +180,49 @@ end
 Mock.Click(DmorphOctoTabModels)
 Mock.Click(DmorphOctoModelView)
 Draw("ModelsList")
+-- The HD page with the packs of this release, then the HD Switch addon's own window: with DMorph and alone.
+local all = HDPack_List
+function HDPack_List()
+	local t = {}
+	for l in string.gfind("ABCDEGHIMPRST", "%a") do
+		table.insert(t, l)
+		table.insert(t, l ~= "S")
+	end
+	return unpack(t)
+end
+for _, set in ipairs({ { "HD", all }, { "HD13", HDPack_List }, { "HD0", function() end } }) do
+	HDPack_List = set[2]
+	DmorphOcto.OpenHd()
+	DmorphOcto.UIP.RefreshHd()
+	Draw(set[1])
+	local p = Rect(DmorphOctoPageHD)
+	Overlaps(Boxes(DmorphOctoPageHD, {}), p.l + 8, p.t, p.r - 8, p.b + 8, set[1])
+	local edge = 0
+	for _, b in ipairs(Boxes(DmorphOctoPageHD, {})) do
+		local r = Rect(b)
+		edge = math.max(edge, r.r)
+	end
+	assert(set[1] == "HD0" or edge == p.r - 8, set[1] .. ": the right edge")
+	for _, name in ipairs({ "Preset4", "Warn", "Check" }) do
+		local b = getglobal("DmorphOctoHd" .. name)
+		assert(not b:IsShown() or Rect(b).r == edge, name .. " doesn't end where the others do")
+	end
+end
+HDPack_List = all
+local dir, dmorph = "hdswitch-addon/HDSwitch/", DmorphOcto
+for _, set in ipairs({ { "HDSwitch", true, all }, { "HDSwitchAlone", false } }) do
+	if set[3] then HDPack_List = set[3] else
+		function HDPack_List() return "A", true, "B", true, "C", true, "D", true, "E", true, "G", true, "H", true, "I", true, "M", true, "P", true, "R", true, "S", false, "T", true end
+	end
+	HDSwitchPanel, HDSwitchDB = nil, nil
+	DmorphOcto = set[2] and dmorph or nil
+	dofile(dir .. "HDSwitch.lua")
+	HDSwitchDB = {}
+	HDSwitch_Panel()
+	root = HDSwitchPanel
+	cache = {}
+	Draw(set[1])
+	Overlaps(Boxes(root, {}), 0, 0, root.width, -root.height, set[1])
+end
+DmorphOcto = dmorph
 print("layout written to tests/layout/")

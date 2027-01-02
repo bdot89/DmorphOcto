@@ -97,6 +97,7 @@ local TABS = {
 	{ key = "wardrobe", text = "Loadouts", name = "Wardrobe" },
 	{ key = "triggers", text = "Triggers", group = "wardrobe" },
 	{ key = "weather", text = "World", name = "Weather" },
+	{ key = "hd", text = "HD packs", name = "HD", group = "weather" },
 	{ key = "pvp", text = "PvP", name = "PvP" },
 	{ key = "fun", text = "Fun", name = "Fun" },
 	{ key = "tricks", text = "Party tricks", name = "Tricks", group = "fun" },
@@ -1457,7 +1458,7 @@ local function FilterModels()
 	local prefs = Prefs()
 	local count
 	ui.modelResult, count = M.FilterCatalog(M.GetCreatureCatalog(), ui.modelSearch:GetText(),
-		M.MODEL_FILTERS[prefs.filter], nil, prefs.sortModels)
+		M.MODEL_FILTERS[prefs.filter], nil, prefs.sortModels, nil, ui.modelResult)
 	ui.modelTotal = count
 	ui.page = 1
 	ui.modelList.SetCount(count)
@@ -2170,8 +2171,10 @@ local function FilterFavourites(keep)
 	end
 end
 
-local function RefreshFavourites()
-	FilterFavourites(true)
+local function RefreshFavourites(filtered)
+	if not filtered then
+		FilterFavourites(true)
+	end
 	P.RefreshFavBox()
 end
 
@@ -2870,7 +2873,7 @@ local function FilterMounts(keep)
 	local prefs = Prefs()
 	local count
 	ui.mountResult, count = M.FilterCatalog(M.GetCreatureCatalog(), ui.mountSearch:GetText(),
-		MOUNT_FILTERS[prefs.mountFilter or 1], nil, prefs.sortMounts)
+		MOUNT_FILTERS[prefs.mountFilter or 1], nil, prefs.sortMounts, nil, ui.mountResult)
 	ui.mountTotal = count
 	ui.mountCount:SetText(Count(count, "model"))
 	ui.mountList.SetCount(count, keep)
@@ -3588,7 +3591,8 @@ local function FilterItems(keep)
 	local count
 	local kind = prefs.itemTypes[itemSlot]
 	ui.itemResult, count = M.FilterCatalog(M.GetItemCatalog(itemSlot), ui.itemSearch:GetText(),
-		M.ITEM_FILTERS[prefs.itemFilter], M.QUALITY_FILTERS[prefs.itemQuality].quality, prefs.sortItems, kind)
+		M.ITEM_FILTERS[prefs.itemFilter], M.QUALITY_FILTERS[prefs.itemQuality].quality, prefs.sortItems, kind,
+		ui.itemResult)
 	local ids = M.GetItemCatalog(itemSlot).ids
 	ui.itemResult, count = P.KeepFavs(ui.itemFavOnly, prefs.favItems, ui.itemResult, count, function(i)
 		return M.IsFav("item", ids[i])
@@ -4080,18 +4084,29 @@ function P.FilterExtra(keep)
 		end
 	end
 	ui.extraResult = result
-	ui.extraCount:SetText(Count(m, "look") .. ", " .. table.getn(M.GetExtraWear()) .. " of " .. M.EXTRA_MAX .. " worn")
+	P.ExtraTexts()
 	ui.extraList.SetCount(m, keep)
+end
+
+-- How many looks are listed and which ones you wear.
+function P.ExtraTexts()
 	local worn, names = M.GetExtraWear(), {}
+	ui.extraCount:SetText(Count(table.getn(ui.extraResult), "look") .. ", " .. table.getn(worn) .. " of " .. M.EXTRA_MAX .. " worn")
 	for k = 1, table.getn(worn) do
 		names[k] = M.DescribeExtra(worn[k])
 	end
 	ui.extraWorn:SetText(names[1] and ("Wearing: " .. table.concat(names, ", ")) or "Click a look to put it on, click again to take it off.")
 end
 
+-- A look change only moves the ticks and the texts; the shop's and the favourites' lists may change too.
 function P.RefreshExtra()
+	local cat = P.EXTRA_CATS[P.extraCat]
 	if ui.extraResult then
-		P.FilterExtra(true)
+		if cat.shop or cat.fav then
+			P.FilterExtra(true)
+		elseif not cat.ammo then
+			P.ExtraTexts()
+		end
 	end
 	ui.extraList.Refresh()
 end
@@ -4110,8 +4125,11 @@ function P.BuildExtraPage(page)
 	end
 	-- The shop's list arrives a moment after login: redraw when it does.
 	M.Shop.onChange = function()
+		if not ui.extraResult then
+			return -- never opened: ShowTab fills it
+		end
 		P.PaintExtraCats()
-		if ui.extraShop and ui.extraResult then
+		if ui.extraShop then
 			P.FilterExtra(true)
 		end
 	end
@@ -4169,7 +4187,7 @@ function P.BuildExtraPage(page)
 		end
 		local catalog = M.GetExtraWearCatalog()
 		Morph(M.ToggleExtraWear, catalog.ids[ui.extraResult[index]])
-		P.FilterExtra(true)
+		P.RefreshExtra()
 	end, nil, PAGE_W - 144, 16)
 	ui.extraList.fav = function(index)
 		local id = not ui.extraShop and not ui.extraAmmo and M.GetExtraWearCatalog().ids[ui.extraResult[index]]
@@ -4183,17 +4201,37 @@ function P.BuildExtraPage(page)
 	end
 	Button(page, "Take all off", 112, 8, -346, function()
 		Morph(M.ClearExtraWear)
-		P.FilterExtra(true)
+		P.RefreshExtra()
 	end, "DmorphOctoExtraClear")
 	ui.extraWorn = Label(page, "", "GameFontDisableSmall", 130, -352, "DmorphOctoExtraWorn")
 	ui.extraWorn:SetWidth(PAGE_W - 140)
 	ui.extraWorn:SetHeight(14)
-	P.PaintExtraCats()
+end
+
+-- How many looks each category holds (by its prefix; "spells", "all"), counted in one walk.
+function P.ExtraCatCounts(catalog)
+	local counts = catalog.catCounts
+	if not counts then
+		counts = { all = catalog.count, spells = 0 }
+		for i = 1, catalog.count do
+			local _, e = strfind(catalog.names[i], ": ", 1, true)
+			if e then
+				local prefix = strsub(catalog.names[i], 1, e)
+				counts[prefix] = (counts[prefix] or 0) + 1
+			end
+			if not catalog.ported[i] then
+				counts.spells = counts.spells + 1
+			end
+		end
+		catalog.catCounts = counts
+	end
+	return counts
 end
 
 -- The open category lit, each with how many it holds.
 function P.PaintExtraCats()
 	local catalog = M.GetExtraWearCatalog()
+	local counts = P.ExtraCatCounts(catalog)
 	for k = 1, table.getn(ui.extraCats) do
 		local cat, n = P.EXTRA_CATS[k], 0
 		if cat.shop then
@@ -4205,12 +4243,14 @@ function P.PaintExtraCats()
 					n = n + 1
 				end
 			end
-		else
+		elseif cat.fav then
 			for i = 1, catalog.count do
 				if P.InExtraCat(cat, catalog, i) then
 					n = n + 1
 				end
 			end
+		else
+			n = counts[cat.prefix or cat.spells and "spells" or "all"] or 0
 		end
 		ui.extraCats[k]:SetText(cat.text .. "  " .. n)
 		if k == P.extraCat then
@@ -4415,7 +4455,8 @@ local function FilterSets(keep)
 	local count
 	local catalog = M.GetSetCatalog()
 	ui.setResult, count = M.FilterCatalog(catalog, ui.setSearch:GetText(),
-		M.SET_FILTERS[prefs.setFilter], M.QUALITY_FILTERS[prefs.setQuality].quality, prefs.sortSets, prefs.setType)
+		M.SET_FILTERS[prefs.setFilter], M.QUALITY_FILTERS[prefs.setQuality].quality, prefs.sortSets, prefs.setType,
+		ui.setResult)
 	ui.setResult, count = P.KeepFavs(ui.setFavOnly, prefs.favSets, ui.setResult, count, function(i)
 		return M.IsFav("set", catalog.names[i])
 	end)
@@ -6198,6 +6239,7 @@ local REFRESH = {
 	pvp = function() P.RefreshPvP() end,
 	fun = function() P.RefreshFun() end,
 	weather = RefreshWeather,
+	hd = function() P.RefreshHd() end,
 	models = RefreshModels,
 	specials = function() P.RefreshSpecials() end,
 	mounts = RefreshMounts,
@@ -6309,12 +6351,15 @@ ShowTab = function(key)
 			button:Hide()
 		end
 	end
-	P.ShowBanner(open, anySub)
+	P.ShowBanner(P.TAB_TITLES[key] and key or open, anySub) -- (a small tab with its own heading shows it: HD packs)
 	if key == "models" and not ui.modelResult then
 		FilterModels()
 	elseif key == "items" then
 		FilterItems()
 	elseif key == "extra" then
+		if not ui.extraResult then
+			P.PaintExtraCats()
+		end
 		P.FilterExtra(ui.extraResult ~= nil)
 	elseif key == "slutmog" then
 		FilterSlutmog(ui.slutResult ~= nil)
@@ -6328,7 +6373,7 @@ ShowTab = function(key)
 		FilterMounts()
 	end
 	UpdateSlots()
-	REFRESH[key]()
+	REFRESH[key](key == "favourites") -- (filtered just now)
 end
 
 -- Window ------------------------------------------------------------------------------
@@ -6734,31 +6779,24 @@ local function BuildGrip()
 	local grip = CreateFrame("Button", "DmorphOctoResize", frame)
 	grip:SetWidth(18)
 	grip:SetHeight(18)
-	grip:SetPoint("BOTTOMRIGHT", frame, "BOTTOMRIGHT", -8, 8)
+	grip:SetPoint("BOTTOMRIGHT", frame, "BOTTOMRIGHT", -3, 3) -- on the corner's gem, which is the handle
 	grip:SetFrameLevel(frame:GetFrameLevel() + 10)
 	grip:EnableMouse(true)
-	grip.dots = {}
-	local spots = { { 2, 2 }, { 7, 2 }, { 12, 2 }, { 2, 7 }, { 7, 7 }, { 2, 12 } }
-	for i = 1, table.getn(spots) do
-		local dot = grip:CreateTexture(nil, "OVERLAY")
-		dot:SetTexture(WHITE)
-		dot:SetWidth(3)
-		dot:SetHeight(3)
-		dot:SetPoint("BOTTOMRIGHT", grip, "BOTTOMRIGHT", -spots[i][1], spots[i][2])
-		dot:SetVertexColor(C.lineHi[1], C.lineHi[2], C.lineHi[3])
-		grip.dots[i] = dot
-	end
-	local function Tint(r, g, b)
-		for i = 1, table.getn(grip.dots) do
-			grip.dots[i]:SetVertexColor(r, g, b)
-		end
-	end
+	-- Lit while the mouse is on it: the corner once more, added to itself.
+	local lit = frame:CreateTexture(nil, "OVERLAY")
+	lit:SetTexture(P.OWN_ART .. "corner")
+	lit:SetTexCoord(1, 0, 1, 0)
+	lit:SetBlendMode("ADD")
+	lit:SetAlpha(0.45)
+	lit:SetAllPoints(ui.corners.BOTTOMRIGHT)
+	lit:Hide()
+	grip.lit = lit
 	grip:SetScript("OnEnter", function()
-		Tint(C.accent[1], C.accent[2], C.accent[3])
+		this.lit:Show()
 		Tooltip(this, "Window size", "Drag to make the window bigger or smaller.")
 	end)
 	grip:SetScript("OnLeave", function()
-		Tint(C.lineHi[1], C.lineHi[2], C.lineHi[3])
+		this.lit:Hide()
 		GameTooltip:Hide()
 	end)
 	grip:SetScript("OnMouseDown", function()
@@ -6970,7 +7008,7 @@ P.EXPANSIONS = {
 	{ id = 8, text = "Shadowlands", art = "sl", short = "SL" }, { id = 9, text = "Dragonflight", art = "df", short = "DF" },
 	{ id = 10, text = "The War Within", art = "tww", short = "TWW" }, { id = 11, text = "Midnight", art = "mid", short = "Mid" },
 }
-P.TAB_TITLES = { home = "My look", sets = "Armour sets", items = "Items", extra = "Extras", glows = "Weapon glows", models = "Models", specials = "Upsi's Specials", races = "Races", mounts = "Mounts", wardrobe = "Loadouts", weather = "World", pvp = "PvP morphs", fun = "Fun" }
+P.TAB_TITLES = { home = "My look", sets = "Armour sets", items = "Items", extra = "Extras", glows = "Weapon glows", models = "Models", specials = "Upsi's Specials", races = "Races", mounts = "Mounts", wardrobe = "Loadouts", weather = "World", hd = "HD packs", pvp = "PvP morphs", fun = "Fun" }
 
 function P.BuildBanner()
 	local banner = CreateFrame("Frame", "DmorphOctoBanner", frame)
@@ -7165,6 +7203,7 @@ P.TAB_HINTS = {
 	mounts = "A new look for whatever you ride.",
 	wardrobe = "Your saved looks, on all your characters.",
 	weather = "Weather and time of day, on your screen only.",
+	hd = "The whole game in HD, switched with one click.",
 	pvp = "Turn other players, enemies too, into sets or models while a spell or aura lasts.",
 	fun = "Turn your whole group, friends or anyone into you, a dildo or any model, and change their mounts.",
 }
@@ -7245,7 +7284,7 @@ function P.ShowNine(parts, on)
 	end
 end
 
--- The window: background, title bar (38 high), borders, corner filigree, the emblem over the top-left corner and
+-- The window: background, title bar (38 high), borders, the ornate corners, the emblem over the top-left corner and
 -- the ribbon the notice sits on. Returns the notice's font string. Places are the mockup's, measured from its
 -- window corner (x 24, y 112; the title bar's rows 132-145 are left out, so lower pieces move up 14).
 function P.SkinWindow(f)
@@ -7278,17 +7317,39 @@ function P.SkinWindow(f)
 	eb:SetPoint("BOTTOMLEFT", f, "BOTTOMLEFT", 0, 0)
 	eb:SetPoint("BOTTOMRIGHT", f, "BOTTOMRIGHT", 0, 0)
 	eb:SetHeight(14)
-	-- the corner filigree over the borders
-	Put(P.Part(f, "filTL", "ARTWORK"), "TOPLEFT", 0, -46, 15, 29)
-	Put(P.Part(f, "filTR", "ARTWORK"), "TOPRIGHT", 0, -38, 15, 37)
-	Put(P.Part(f, "filBL", "ARTWORK"), "BOTTOMLEFT", 0, 0, 20, 80)
-	Put(P.Part(f, "filBLb", "ARTWORK"), "BOTTOMLEFT", 20, 0, 52, 18)
-	Put(P.Part(f, "filBR", "ARTWORK"), "BOTTOMRIGHT", 0, 0, 25, 80)
-	Put(P.Part(f, "filBRb", "ARTWORK"), "BOTTOMRIGHT", -25, 0, 45, 18)
+	-- the frame (1 Jan 2027, the user's art, tools\build_corners.ps1): one corner picture turned four ways, and its
+	-- even last columns stretched between the corners, so it runs round the window without a seam. 6 px outside the
+	-- window; the corners reach 18 px in over their first 79 px, so everything keeps clear of them.
+	local OUT, SIZE, BAR = 6, 116, 32 / 256
+	local function Piece(u0, u1, v0, v1)
+		local t = f:CreateTexture(nil, "ARTWORK")
+		t:SetTexture(P.OWN_ART .. "corner")
+		t:SetTexCoord(u0, u1, v0, v1)
+		return t
+	end
+	local tc = Put(Piece(0, 1, 0, 1), "TOPLEFT", -OUT, OUT, SIZE, SIZE)
+	local tr2 = Put(Piece(1, 0, 0, 1), "TOPRIGHT", OUT, OUT, SIZE, SIZE)
+	local bc = Put(Piece(0, 1, 1, 0), "BOTTOMLEFT", -OUT, -OUT, SIZE, SIZE)
+	local br = Put(Piece(1, 0, 1, 0), "BOTTOMRIGHT", OUT, -OUT, SIZE, SIZE)
+	ui.corners = { TOPLEFT = tc, TOPRIGHT = tr2, BOTTOMLEFT = bc, BOTTOMRIGHT = br }
+	local function Bar(t, p1, c1, r1, p2, c2, r2, across)
+		t:SetPoint(p1, c1, r1, 0, 0)
+		t:SetPoint(p2, c2, r2, 0, 0)
+		if across then
+			t:SetHeight(SIZE * BAR)
+		else
+			t:SetWidth(SIZE * BAR)
+		end
+	end
+	local a, z = 249 / 256, 253 / 256
+	Bar(Piece(a, z, 0, BAR), "TOPLEFT", tc, "TOPRIGHT", "TOPRIGHT", tr2, "TOPLEFT", true)
+	Bar(Piece(a, z, BAR, 0), "BOTTOMLEFT", bc, "BOTTOMRIGHT", "BOTTOMRIGHT", br, "BOTTOMLEFT", true)
+	Bar(Piece(0, BAR, a, z), "TOPLEFT", tc, "BOTTOMLEFT", "BOTTOMLEFT", bc, "TOPLEFT")
+	Bar(Piece(BAR, 0, a, z), "TOPRIGHT", tr2, "BOTTOMRIGHT", "BOTTOMRIGHT", br, "TOPRIGHT")
 	-- the ribbon (its own frame so it sits over the title bar), sized to the notice by P.FitRibbon
 	local ribbon = CreateFrame("Frame", "DmorphOctoRibbon", f)
 	ribbon:SetHeight(28)
-	ribbon:SetPoint("TOP", f, "TOP", 0, -5)
+	ribbon:SetPoint("TOP", f, "TOP", 10, -5)
 	local rl = P.Part(ribbon, "ribbonL", "BORDER")
 	rl:SetWidth(41)
 	rl:SetHeight(28)
@@ -7304,13 +7365,15 @@ function P.SkinWindow(f)
 	notice:SetPoint("CENTER", ribbon, "CENTER", 1, 0)
 	ui.ribbon = ribbon
 	ui.notice = notice
-	-- the emblem: over everything at the top-left corner, as in the mockup (centre 25, -19)
+	-- the emblem: over everything at the top-left corner (the user's star, tools\build_corners.ps1)
 	local holder = CreateFrame("Frame", "DmorphOctoEmblem", f)
 	holder:SetFrameLevel(f:GetFrameLevel() + 30)
-	holder:SetWidth(67)
-	holder:SetHeight(67)
-	holder:SetPoint("CENTER", f, "TOPLEFT", 25, -19)
-	P.Part(holder, "emblem", "ARTWORK"):SetAllPoints(holder)
+	holder:SetWidth(70)
+	holder:SetHeight(70)
+	holder:SetPoint("CENTER", f, "TOPLEFT", 13, -13)
+	local star = holder:CreateTexture(nil, "ARTWORK")
+	star:SetTexture(P.OWN_ART .. "emblem")
+	star:SetAllPoints(holder)
 	return notice
 end
 
@@ -7337,6 +7400,10 @@ end
 -- The ribbon as wide as its notice: the ends hold the ornaments, the words sit on the middle.
 function P.FitRibbon()
 	ui.ribbon:SetWidth(math.floor(ui.notice:GetStringWidth() + 0.5) + 82 + 14)
+	-- in the middle of what's free between the title and the coffee button
+	local left, right = 78 + DmorphOctoTitle:GetStringWidth(), W - 82 - 25 - 30
+	ui.ribbon:ClearAllPoints()
+	ui.ribbon:SetPoint("TOP", frame, "TOPLEFT", math.floor((left + right) / 2), -5)
 end
 
 function P.TabButton(name, text, size, key, parent)
@@ -7435,6 +7502,7 @@ local function BuildTabs()
 	BuildSetsPage(ui.pages.sets)
 	BuildWardrobePage(ui.pages.wardrobe)
 	BuildWeatherPage(ui.pages.weather)
+	P.BuildHdPage(ui.pages.hd)
 	P.BuildPvPPage(ui.pages.pvp)
 	P.BuildFunPage(ui.pages.fun)
 	P.BuildTricksPage(ui.pages.tricks)
@@ -7860,14 +7928,14 @@ local function Build()
 	-- The frame, title bar, emblem, ribbon and close button: the skin (P.SkinWindow).
 	local testing = P.SkinWindow(frame)
 	local title = Font(frame:CreateFontString("DmorphOctoTitle", "OVERLAY", "GameFontNormal"), 16, C.cream, true)
-	title:SetPoint("LEFT", frame, "TOPLEFT", 62, -19)
+	title:SetPoint("LEFT", frame, "TOPLEFT", 78, -20)
 	title:SetText("DMorph for OctoWoW")
 	testing:SetText("Still being bug tested and tweaked. Extras mainly. Report broken textures to Upsilon")
 	P.FitRibbon()
 	local close = CreateFrame("Button", "DmorphOctoFrameClose", frame)
 	close:SetWidth(25)
 	close:SetHeight(26)
-	close:SetPoint("TOPRIGHT", frame, "TOPRIGHT", -13, -6)
+	close:SetPoint("TOPRIGHT", frame, "TOPRIGHT", -82, -7) -- left of the corner ornament
 	P.Part(close, "close", "ARTWORK"):SetAllPoints(close)
 	Hover(close, 0.3)
 	close:SetScript("OnClick", function()
@@ -7903,7 +7971,7 @@ local function Build()
 	foot:SetPoint("TOPLEFT", frame, "TOPLEFT", 13, -618)
 	foot:SetPoint("TOPRIGHT", frame, "TOPRIGHT", -13, -618)
 	foot:SetHeight(1)
-	ui.setupButton = Button(frame, "", 160, 18, -626, ShowSetupPanel, "DmorphOctoSetupButton")
+	ui.setupButton = Button(frame, "", 156, 84, -626, ShowSetupPanel, "DmorphOctoSetupButton")
 	ui.setupButton:SetScript("OnEnter", function()
 		local helper, wanted = M.GetHelperVersion()
 		local line = "DmorphHelper: not running (optional)."
@@ -7916,9 +7984,9 @@ local function Build()
 	ui.setupButton:SetScript("OnLeave", HideTooltip)
 	UpdateSetupButton()
 	Label(frame, "DMorph users see each other's morphs. /dmorph help: commands.",
-		"GameFontDisableSmall", 190, -632)
+		"GameFontDisableSmall", 250, -632)
 	BuildSetupPanel()
-	local share = Button(frame, "Sharing", 80, W - 200, -626, ShareMenu, "DmorphOctoShare")
+	local share = Button(frame, "Sharing", 80, W - 212, -626, ShareMenu, "DmorphOctoShare")
 	share:SetScript("OnEnter", function()
 		local _, _, known, morphed = M.GetShareStatus()
 		Tooltip(this, "Sharing with DMorph users", "Who sees whose morph. Only friendly players can be morphed.",
@@ -7926,7 +7994,7 @@ local function Build()
 	end)
 	share:SetScript("OnLeave", HideTooltip)
 	-- (4.5.0) Language (Locale.lua): the game's or a picked one; the window redraws after /reload.
-	local lang = Button(frame, "Language", 80, W - 286, -626, function()
+	local lang = Button(frame, "Language", 80, W - 298, -626, function()
 		local L = DmorphOcto_L
 		local options = {}
 		for i = 1, table.getn(L.NAMES) do
@@ -7944,7 +8012,7 @@ local function Build()
 	end)
 	lang:SetScript("OnLeave", HideTooltip)
 	local version = Font(frame:CreateFontString(nil, "OVERLAY", "GameFontDisableSmall"), 10, C.dim)
-	version:SetPoint("TOPRIGHT", frame, "TOPRIGHT", -34, -632)
+	version:SetPoint("TOPRIGHT", frame, "TOPRIGHT", -84, -632)
 	version:SetText("v" .. M.VERSION)
 end
 
@@ -7956,6 +8024,22 @@ function M.ToggleUI()
 		frame:Hide()
 	else
 		frame:Show()
+	end
+end
+
+-- Opens the window on one tab (its key in TABS).
+function M.OpenPage(key)
+	if not frame then
+		Build()
+	end
+	if not ui.pages[key] then
+		return
+	end
+	if frame:IsVisible() then
+		ShowTab(key)
+	else
+		currentTab = key
+		frame:Show() -- its OnShow opens currentTab
 	end
 end
 

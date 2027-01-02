@@ -1,7 +1,7 @@
 -- HD Switch on the character select and character create screens.
 -- Runs in the glue (login screens) Lua state, where addons are not loaded:
 -- HDToggle.dll executes this chunk right after it registers HDPack_List /
--- HDPack_Set / HDPack_Info / HDPack_RefreshGlue there, before GlueXML is loaded,
+-- HDPack_SetMany / HDPack_Info / HDPack_RefreshGlue there, before GlueXML is loaded,
 -- so it waits for the screens to exist and then adds one button to each.
 -- The button turns every pack off (remembering the selection) or back on, and
 -- the character on screen is rebuilt with the new files.
@@ -88,21 +88,24 @@ local function Toggle()
 	for _, p in ipairs(packs) do
 		if p.on then anyOn = true end
 	end
+	local letters = ""
 	if anyOn then
 		last = {}
 		for _, p in ipairs(packs) do
 			if p.on then
 				last[p.letter] = true
-				HDPack_Set(p.letter, 0)
+				letters = letters .. p.letter
 			end
 		end
+		HDPack_SetMany("", letters)
 	else
 		local all = not last or next(last) == nil
 		for _, p in ipairs(packs) do
 			if all or last[p.letter] then
-				HDPack_Set(p.letter, 1)
+				letters = letters .. p.letter
 			end
 		end
+		HDPack_SetMany(letters, "")
 	end
 	Update()
 	pending, delay = true, 0.3 -- quick clicks are batched into one refresh

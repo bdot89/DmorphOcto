@@ -3,13 +3,13 @@
 <b>Free, and staying free.</b> If it makes your game better, a coffee keeps the updates coming ❤️
 </p>
 
-# 🦄 DMorph 4.0 for OctoWoW
+# 🦄 DMorph 5.0 for OctoWoW
 
 ![DMorph 4.0: become anything](docs/art/00-banner.jpg)
 
 ### Become anything. Ride anything. Wear anything. ✨
 
-**DMorph** is a free morph addon for WoW 1.12 (OctoWoW), **version 4.0**: the big re-release. 🎉 Turn into any of **24,000+ creatures** 🐉, play any of **23 races** 🧝, wear **3,520 Retail armour sets** 🛡️ and **11,683 weapons** ⚔️ (guns too! 🔫), light them up with **150 glows** ✨, ride **3,100+ mounts** 🐎, put on wings, hats and auras 🪽, turn your enemies into sheep in PvP 🐑 and spin the party-trick wheel with your friends 🎡. Everything from **Classic to Midnight**, in one window.
+**DMorph** is a free morph addon for WoW 1.12 (OctoWoW), **version 5.0**. 🎉 Turn into any of **24,000+ creatures** 🐉, play any of **23 races** 🧝, wear **3,520 Retail armour sets** 🛡️ and **11,683 weapons** ⚔️ (guns too! 🔫), light them up with **150 glows** ✨, ride **3,100+ mounts** 🐎, put on wings, hats and auras 🪽, turn your enemies into sheep in PvP 🐑 and spin the party-trick wheel with your friends 🎡. Everything from **Classic to Midnight**, in one window.
 
 > 🔒 **100% client-side and safe:** morphs only change what *you* and other DMorph users see. Everyone else, and the server, sees your real character.
 
@@ -27,6 +27,15 @@ Only want the addon? [**Download DmorphOcto.zip**](https://github.com/bdot89/Dmo
 
 ![Install in one click](docs/art/11-installer.jpg)
 
+
+## 🌄 New in 5.0: a lighter DMorph, and the HD packs
+
+- 🪶 **About 330 MB less memory**, and you see exactly the same.
+- ⚡ Loads faster, and does less work in fights and cities.
+- 🌄 **HD packs:** the world, characters, gear, creatures, spells and sounds in HD, switched on and off **while you play**. Alone, or together with DMorph's packs.
+- 🎛️ **World > HD packs**, or **/hd**: each pack on or off, one-click choices, and a lighter game in raids and battlegrounds if you like.
+- 🩹 **Fixed:** white pictures and white armour after changing the video settings, PvP rules that took other looks with them, and a rare crash.
+- Needs **DmorphHelper v55** and the new core pack; the Octo Installer puts in both.
 
 ## ⭐ New in 4.5: Upsi's Specials + 8 languages
 
@@ -277,7 +286,7 @@ Want a LOT more models? The ported packs add later-expansion looks to DMorph: **
 
 Run the installer again any time to update the packs or add more. **Remove all DMorph packs** takes them all out again.
 
-The packs are named patch-Z-octo-<pack>.mpq, so they leave every patch letter free: HD texture packs (Project Reforged) fit beside them.
+The packs are named patch-Z-octo-<pack>.mpq, so they leave every patch letter free. The HD packs (Octo Installer, tab **HD packs**) go beside them as patch-hd-<letter>.mpq.
 
 DMorph users with the same packs see each other's ported models, mounts and items; everyone else sees your normal look.
 
@@ -298,6 +307,8 @@ DMorph users with the same packs see each other's ported models, mounts and item
 - DMorph by DDS (darksectordds), for the original commands.
 - VanillaHelpers by isfir, which does the morphing.
 - ClassicAPI by brues-code, for the 3D previews.
+- OctoWoW HD Switch by Mustafa Yaman (fmustafayaman): switching HD packs while you play. Its DLL source is MIT (helper/hdswitch/LICENSE).
+- Project Reforged by Stormhand81 and contributors, who made the HD packs.
 - MinHook by Tsuda Kageyu, used by DmorphHelper.
 - Creature and item names from the cmangos classic-db; Turtle WoW data from ShellLab by oplancelot; loot-table item IDs from Atlas-CFM.
 

@@ -27,10 +27,10 @@ local FONTS = {
 	GameFontDisable = 1, GameFontDisableSmall = 1, GameFontGreenSmall = 1, GameFontRedSmall = 1,
 }
 local FRAME_TYPES = { Frame = 1, Button = 1, EditBox = 1, ScrollFrame = 1, Model = 1, PlayerModel = 1, DressUpModel = 1, Slider = 1,
-	GameTooltip = 1 }
+	GameTooltip = 1, CheckButton = 1 }
 local TEMPLATES = {
 	UIPanelButtonTemplate = 1, InputBoxTemplate = 1, FauxScrollFrameTemplate = 1, UIPanelCloseButton = 1,
-	GameTooltipTemplate = 1,
+	GameTooltipTemplate = 1, UICheckButtonTemplate = 1,
 }
 local SCRIPTS = {
 	OnClick = 1, OnEnter = 1, OnLeave = 1, OnMouseWheel = 1, OnVerticalScroll = 1,
@@ -224,6 +224,9 @@ function methods:GetThumbTexture()
 end
 function methods:SetJustifyH(j) assert(j == "LEFT" or j == "RIGHT" or j == "CENTER") end
 function methods:SetJustifyV(j) assert(j == "TOP" or j == "MIDDLE" or j == "BOTTOM") end
+function methods:SetChecked(on) assert(self.kind == "CheckButton", "SetChecked is a CheckButton method") self.checked = on and 1 or nil end
+function methods:GetChecked() return self.checked end
+function methods:SetDesaturated(on) assert(self.kind == "Texture") self.grey = on and true or false end
 function methods:LockHighlight() self.locked = true end
 function methods:UnlockHighlight() self.locked = false end
 function methods:Enable() self.disabled = false end
@@ -694,6 +697,11 @@ end
 function Mock.Tick(elapsed)
 	Mock.clock = (Mock.clock or 1000) + (elapsed or 0)
 	local frames = Mock.frames
+	-- New buffs on you: the game says so before the next frame.
+	if Mock.buffs ~= Mock.buffsSaid then
+		Mock.buffsSaid = Mock.buffs
+		Mock.Fire("PLAYER_AURAS_CHANGED")
+	end
 	for i = 1, table.getn(frames) do
 		local frame = frames[i]
 		if frame:IsVisible() then

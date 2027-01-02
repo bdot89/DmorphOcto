@@ -6,6 +6,7 @@
 #ifndef HDBODY_H
 #define HDBODY_H
 #include <stdint.h>
+#include <emmintrin.h>
 typedef struct {
     uint32_t points, bones; // the HD body
     uint16_t own;           // bones of DMorph's body
@@ -36,9 +37,28 @@ static void HdBodyTurn(float *out, const float *t, const float *m, int rowVec) {
         }
     }
 }
+// The same four numbers at a time (2 Jan 2027: a raid in 3D armour asks for 20,000 of these a frame).
+__attribute__((target("sse2"), force_align_arg_pointer, noinline))
+static void HdBodyTurns(const HdBody *b, float *dst, uint32_t n, const float *src) {
+    for (uint32_t i = 0; i < n; i++) {
+        const float *t = b->turn + i * 12, *m = src + b->map[i] * 16;
+        float *out = dst + i * 16;
+        __m128 x = _mm_loadu_ps(m), y = _mm_loadu_ps(m + 4), z = _mm_loadu_ps(m + 8), p = _mm_loadu_ps(m + 12);
+        for (int r = 0; r < 4; r++) {
+            __m128 s = _mm_add_ps(_mm_add_ps(_mm_mul_ps(_mm_set1_ps(t[r * 3]), x), _mm_mul_ps(_mm_set1_ps(t[r * 3 + 1]), y)),
+                                  _mm_mul_ps(_mm_set1_ps(t[r * 3 + 2]), z));
+            _mm_storeu_ps(out + r * 4, r == 3 ? _mm_add_ps(s, p) : s);
+        }
+    }
+}
 // The first bones of a piece follow the body it hangs on. -> how many were set.
 static uint32_t HdBodyFollow(const HdBody *b, float *dst, uint32_t n, const float *src, int rowVec) {
     uint32_t i;
+    if (rowVec == 1) {
+        i = n < b->own ? n : b->own;
+        HdBodyTurns(b, dst, i, src);
+        return i;
+    }
     for (i = 0; i < n && i < b->own; i++) {
         HdBodyTurn(dst + i * 16, b->turn + i * 12, src + b->map[i] * 16, rowVec);
     }

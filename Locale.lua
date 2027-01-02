@@ -42,6 +42,7 @@ L.CJK = { koKR = true, zhCN = true, zhTW = true }
 
 local exact -- the language's table, nil = English (nothing to do)
 local templates, byFirst, wild
+local built -- the language they were made for
 local cache, cacheCount = {}, 0
 
 -- The language the client was started in, en for enGB too.
@@ -113,8 +114,9 @@ end
 
 local function Build(lang)
 	local list = DmorphOcto_Locales[lang]
+	built = lang
 	if not list or lang == "enUS" then
-		exact = nil
+		exact, templates, byFirst, wild = nil, nil, nil, nil
 		return
 	end
 	-- the language's own table is the lookup (no copy)
@@ -393,7 +395,9 @@ loader:RegisterEvent("ADDON_LOADED")
 loader:RegisterEvent("PLAYER_LOGIN")
 loader:SetScript("OnEvent", function()
 	if event == "ADDON_LOADED" and arg1 == "DmorphOcto" then
-		Build(L.Current())
+		if L.Current() ~= built then
+			Build(L.Current()) -- the saved choice isn't the client's language
+		end
 		-- Only the language in use stays in memory (the others are ~110 KB of text each);
 		-- another one picked later loads with the /reload it needs anyway.
 		for code in pairs(DmorphOcto_Locales) do

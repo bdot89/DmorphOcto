@@ -85,7 +85,7 @@
 #define GAME_FASTCALL __attribute__((fastcall))
 #define GAME_THISCALL __attribute__((thiscall))
 
-#define HELPER_VERSION 54
+#define HELPER_VERSION 55
 static int GAME_FASTCALL Script_SetGlowShader(void *L); // shader glows, near the skin hooks
 static int GAME_FASTCALL Script_GlowShaders(void *L);
 
@@ -1238,6 +1238,17 @@ static int HornRows(int on) {
     }
     return g_hornCount;
 }
+// The HD switch lays other rows over this table (pack A has one): our bits come off before and go on again after, or a
+// switch would bring the horns back, or keep them hidden for good.
+static void HornsAroundSwitch(int done) {
+    static int had;
+    if (!done) {
+        had = g_horns;
+        HornRows(0);
+    } else if (had) {
+        HornRows(1);
+    }
+}
 static int GAME_FASTCALL Script_HideHorns(void *L) {
     if (LuaIsNumber(L, 1)) {
         int was = g_horns;
@@ -1630,6 +1641,8 @@ typedef void(GAME_THISCALL *AuraVisual_t)(void *unit, uint32_t index);
 #define AuraVisual ((AuraVisual_t)FUN_AURA_VISUAL)
 #define FUN_AURA_STOP_VISUAL 0x5FF290 // thiscall: unit, aura index; ret 4
 #define AuraStopVisual ((AuraVisual_t)FUN_AURA_STOP_VISUAL)
+#include "LookRows.h"
+static uint32_t g_lookMissing = 0; // the last look nobody knows
 static const char *AURA_USAGE = "Usage: DmorphHelper_SetAura(unit, index 0-47, spellID or 0)";
 static int GAME_FASTCALL Script_SetAura(void *L) {
     void *unit = PlayerArg(L, 1, AURA_USAGE);
@@ -1637,6 +1650,9 @@ static int GAME_FASTCALL Script_SetAura(void *L) {
     uint32_t spell = NumberArg(L, 3, 0, 2147483647.0, AURA_USAGE);
     if (!unit) {
         return 0;
+    }
+    if (spell && !LookMake(spell)) { // v55: looks are made when they are put on
+        g_lookMissing = spell;
     }
     uint32_t *aura = &Fields(unit)[UNIT_FIELD_AURA + index];
     // The game's aura code (seen in the update-block code 0x604Dxx):
@@ -1660,6 +1676,13 @@ static int GAME_FASTCALL Script_SetAura(void *L) {
         AuraVisual(unit, index);
     }
     return 0;
+}
+// DmorphHelper_GetLooks() -> looks made since the start, KB they took, the last look that isn't in the game's files (0 none).
+static int GAME_FASTCALL Script_GetLooks(void *L) {
+    LuaPushNumber(L, g_lookMade);
+    LuaPushNumber(L, g_lookBytes / 1024);
+    LuaPushNumber(L, g_lookMissing);
+    return 3;
 }
 static int GAME_FASTCALL Script_GetAura(void *L) {
     void *unit = PlayerArg(L, 1, "Usage: DmorphHelper_GetAura(unit, index 0-47)");
@@ -1844,19 +1867,23 @@ static int GAME_FASTCALL Script_GetTime(void *L) {
 typedef void *(GAME_THISCALL *GetItemRecord_t)(void *cache, uint32_t id, const uint64_t *guid, void *callback,
                                                void *userData, uint32_t askServer);
 static GetItemRecord_t GetItemRecord_o = NULL;
-#define MAX_VIRTUAL_ITEMS 131072
-#define VIRTUAL_HASH_SIZE 262144               // a power of two, twice the most items
+#define MAX_VIRTUAL_ITEMS 131072 // v55: the lists start empty and double when full (3.5 MB for everybody before)
 typedef struct {
     uint32_t id, templateId, displayId, sheath; // displayId / sheath 0: the template's
     uint8_t *record;                      // our copy, made when the game first asks; kept
 } VirtualItem;
-static VirtualItem g_virtual[MAX_VIRTUAL_ITEMS];
-static int g_virtualCount = 0;
+static VirtualItem *g_virtual = NULL;
+static int g_virtualCount = 0, g_virtualRoom = 0; // room: a power of two
 static uint32_t g_virtualMin = 0xFFFFFFFF, g_virtualMax = 0; // quick test before looking up
-static uint32_t g_virtualHash[VIRTUAL_HASH_SIZE];            // item index + 1, 0 = empty
+static uint32_t *g_virtualHash = NULL;                       // twice the room; item index + 1, 0 = empty
+#define VIRTUAL_HASH(id) (((id) * 2654435761u) & ((uint32_t)g_virtualRoom * 2 - 1))
+#define VIRTUAL_NEXT(h) (((h) + 1) & ((uint32_t)g_virtualRoom * 2 - 1))
 
 static VirtualItem *FindVirtual(uint32_t id) {
-    for (uint32_t h = (id * 2654435761u) & (VIRTUAL_HASH_SIZE - 1);; h = (h + 1) & (VIRTUAL_HASH_SIZE - 1)) {
+    if (!g_virtualRoom) {
+        return NULL;
+    }
+    for (uint32_t h = VIRTUAL_HASH(id);; h = VIRTUAL_NEXT(h)) {
         uint32_t slot = g_virtualHash[h];
         if (slot == 0) {
             return NULL;
@@ -1867,13 +1894,43 @@ static VirtualItem *FindVirtual(uint32_t id) {
     }
 }
 
+// Makes room for more. Only the game thread adds or looks up items, and nobody keeps a VirtualItem pointer.
+static BOOL VirtualGrow(void) {
+    int room = g_virtualRoom ? g_virtualRoom * 2 : 4096;
+    if (room > MAX_VIRTUAL_ITEMS) {
+        return FALSE;
+    }
+    VirtualItem *items = (VirtualItem *)HeapAlloc(GetProcessHeap(), HEAP_ZERO_MEMORY, (size_t)room * sizeof(VirtualItem));
+    uint32_t *hash = (uint32_t *)HeapAlloc(GetProcessHeap(), HEAP_ZERO_MEMORY, (size_t)room * 2 * sizeof(uint32_t));
+    if (!items || !hash) {
+        HeapFree(GetProcessHeap(), 0, items);
+        HeapFree(GetProcessHeap(), 0, hash);
+        return FALSE;
+    }
+    if (g_virtual) {
+        memcpy(items, g_virtual, (size_t)g_virtualCount * sizeof(VirtualItem));
+        HeapFree(GetProcessHeap(), 0, g_virtual);
+        HeapFree(GetProcessHeap(), 0, g_virtualHash);
+    }
+    g_virtual = items;
+    g_virtualHash = hash;
+    g_virtualRoom = room;
+    for (int i = 0; i < g_virtualCount; i++) {
+        uint32_t h = VIRTUAL_HASH(items[i].id);
+        while (hash[h] != 0) {
+            h = VIRTUAL_NEXT(h);
+        }
+        hash[h] = (uint32_t)i + 1;
+    }
+    return TRUE;
+}
 static VirtualItem *AddVirtual(uint32_t id) {
-    if (g_virtualCount >= MAX_VIRTUAL_ITEMS) {
+    if (g_virtualCount >= g_virtualRoom && !VirtualGrow()) {
         return NULL;
     }
-    uint32_t h = (id * 2654435761u) & (VIRTUAL_HASH_SIZE - 1);
+    uint32_t h = VIRTUAL_HASH(id);
     while (g_virtualHash[h] != 0) {
-        h = (h + 1) & (VIRTUAL_HASH_SIZE - 1);
+        h = VIRTUAL_NEXT(h);
     }
     VirtualItem *v = &g_virtual[g_virtualCount];
     v->id = id;
@@ -1887,11 +1944,22 @@ static VirtualItem *AddVirtual(uint32_t id) {
 // in edx, then userData and success on the stack, callee pops) - read from
 // the dispatch sites at 0x55BD2A / 0x55BEA8 / 0x55BF39.
 typedef void(GAME_FASTCALL *ItemCallback_t)(uint32_t id, const uint64_t *guid, void *userData, uint32_t success);
-typedef struct {
+typedef struct VirtualWait {
+    struct VirtualWait *next;
     uint32_t virtualId;
     ItemCallback_t callback;
     void *userData;
 } VirtualWait;
+static VirtualWait *g_virtualWaits = NULL; // the questions that wait for an answer, each one once
+static void VirtualWaitDone(VirtualWait *w) {
+    for (VirtualWait **at = &g_virtualWaits; *at; at = &(*at)->next) {
+        if (*at == w) {
+            *at = w->next;
+            break;
+        }
+    }
+    HeapFree(GetProcessHeap(), 0, w);
+}
 
 static void GAME_FASTCALL VirtualArrived(uint32_t id, const uint64_t *guid, void *userData, uint32_t success) {
     (void)id;
@@ -1902,7 +1970,7 @@ static void GAME_FASTCALL VirtualArrived(uint32_t id, const uint64_t *guid, void
     ItemCallback_t cb = w->callback;
     void *ud = w->userData;
     uint32_t vid = w->virtualId;
-    HeapFree(GetProcessHeap(), 0, w);
+    VirtualWaitDone(w);
     if (cb) {
         cb(vid, guid, ud, success);
     }
@@ -1915,27 +1983,35 @@ static void *GAME_FASTCALL GetItemRecord_h(void *cache, void *edx, uint32_t id, 
     if (!v) {
         return GetItemRecord_o(cache, id, guid, callback, userData, askServer);
     }
-    // The template's record. The game only asks the server for an uncached
-    // record when a callback is given, so always pass ours: it tells the
+    // The template's record, nearly always there already (v55: asked without a
+    // callback first, that takes no memory). The game only asks the server for an
+    // uncached record when a callback is given, so then pass ours: it tells the
     // caller (if it gave a callback) under the virtual ID once it arrives.
-    VirtualWait *w = (VirtualWait *)HeapAlloc(GetProcessHeap(), 0, sizeof(VirtualWait));
-    uint8_t *t;
+    uint8_t *t = (uint8_t *)GetItemRecord_o(cache, v->templateId, guid, NULL, NULL, 0);
+    if (!t && askServer) { // the same question again: the game doesn't keep it twice either (0x55BBBD)
+        for (VirtualWait *k = g_virtualWaits; k; k = k->next) {
+            if (k->virtualId == id && k->callback == (ItemCallback_t)callback && k->userData == userData) {
+                return NULL;
+            }
+        }
+    }
+    VirtualWait *w = t ? NULL : (VirtualWait *)HeapAlloc(GetProcessHeap(), 0, sizeof(VirtualWait));
     if (w) {
+        w->next = g_virtualWaits;
+        g_virtualWaits = w;
         w->virtualId = id;
         w->callback = (ItemCallback_t)callback;
         w->userData = userData;
         t = (uint8_t *)GetItemRecord_o(cache, v->templateId, guid, (void *)&VirtualArrived, w, askServer);
         if (t) {
-            HeapFree(GetProcessHeap(), 0, w); // cached: the callback isn't kept
+            VirtualWaitDone(w); // there after all: the callback isn't kept
         }
-    } else {
-        t = (uint8_t *)GetItemRecord_o(cache, v->templateId, guid, NULL, NULL, askServer);
     }
     if (!t) {
         return NULL;
     }
     if (!v->record) {
-        v->record = (uint8_t *)HeapAlloc(GetProcessHeap(), HEAP_ZERO_MEMORY, 1024);
+        v->record = (uint8_t *)HeapAlloc(GetProcessHeap(), HEAP_ZERO_MEMORY, ITEM_STATS_SIZE + 12);
         if (!v->record) {
             return NULL;
         }
@@ -1974,6 +2050,78 @@ static int GAME_FASTCALL Script_SetVirtualItem(void *L) {
     v->displayId = displayId;
     v->sheath = sheath;
     return 0;
+}
+
+// DmorphHelper_SetVirtualItems(text) -> lines registered, their different template items ("37,25,..."). The ported pack's whole
+// list at once (v55: 48,565 separate calls and as many tables before), one a line: item, display, kind, template, name
+// [, slot[, quality[, sheath]]], with tabs between.
+static uint32_t ListNumber(const char **s) {
+    uint32_t v = 0;
+    while (**s >= '0' && **s <= '9') {
+        v = v * 10 + (uint32_t)(*(*s)++ - '0');
+    }
+    return v;
+}
+static int GAME_FASTCALL Script_SetVirtualItems(void *L) {
+    if (!LuaIsString(L, 1)) {
+        LuaError(L, "Usage: DmorphHelper_SetVirtualItems(text)");
+        return 0;
+    }
+    if (!GetItemRecord_o) {
+        LuaError(L, "DmorphHelper couldn't hook the game's item cache.");
+        return 0;
+    }
+    enum { TEMPLATES = 4096 }; // about 300 different ones
+    uint32_t *seen = (uint32_t *)HeapAlloc(GetProcessHeap(), HEAP_ZERO_MEMORY, TEMPLATES * 4 + TEMPLATES * 12);
+    if (!seen) {
+        return 0;
+    }
+    char *names = (char *)(seen + TEMPLATES);
+    uint32_t used = 0, lines = 0, different = 0;
+    for (const char *s = LuaToString(L, 1); *s;) {
+        uint32_t v[8] = { 0 }; // 4: the name
+        int k = 0;
+        for (;; k++) {
+            if (k < 8 && k != 4) {
+                v[k] = ListNumber(&s);
+            }
+            while (*s && *s != '\t' && *s != '\n' && *s != '\r') {
+                s++;
+            }
+            if (*s != '\t') {
+                break;
+            }
+            s++;
+        }
+        while (*s == '\n' || *s == '\r') {
+            s++;
+        }
+        if (k < 4 || !v[0] || !v[3]) {
+            continue;
+        }
+        VirtualItem *item = FindVirtual(v[0]);
+        if (!item && !(item = AddVirtual(v[0]))) {
+            break; // full
+        }
+        item->templateId = v[3];
+        item->displayId = v[1];
+        item->sheath = v[7] <= 6 ? v[7] : 0;
+        lines++;
+        uint32_t h = (v[3] * 2654435761u) >> 20;
+        while (seen[h] && seen[h] != v[3]) {
+            h = (h + 1) & (TEMPLATES - 1);
+        }
+        if (!seen[h] && different < TEMPLATES / 2) {
+            seen[h] = v[3];
+            different++;
+            used += (uint32_t)sprintf(names + used, used ? ",%u" : "%u", (unsigned)v[3]);
+        }
+    }
+    names[used] = 0;
+    LuaPushNumber(L, lines);
+    LuaPushString(L, names);
+    HeapFree(GetProcessHeap(), 0, seen);
+    return 2;
 }
 
 // The display ID a virtual item shows, or nothing.
@@ -2139,9 +2287,11 @@ static BOOL ShotVisualExists(uint32_t visual) {
 // spell cast instead of the bow draw. Now the shot is the weapon's own visual (kits,
 // sounds) with only the picked one's missile (SpellVisual 64-byte rows: 6 has missile,
 // 7 missile model, 8 path type, 9 destination attachment), as a copy put in a free row
-// of the table (from the highest ID down), one per weapon visual + missile.
+// of the table, one per weapon visual + missile. v55: from 60000 down, not from the highest: the numbers from 65389 on
+// belong to DMorph looks, which are only put in when somebody wears them (LookRows.h).
 #define SHOT_ROW_SIZE 64
 #define MAX_SHOT_MIXES 64
+#define SHOT_FREE_BELOW 60000
 static struct { uint32_t base, picked, id; } g_shotMixes[MAX_SHOT_MIXES];
 static uint32_t ShotMix(uint32_t base, uint32_t picked) {
     if (!ShotVisualExists(base)) {
@@ -2166,7 +2316,7 @@ static uint32_t ShotMix(uint32_t base, uint32_t picked) {
     }
     int32_t highest = *(int32_t *)0xC0D73C;
     void **rows = *(void ***)0xC0D738;
-    int32_t id = highest;
+    int32_t id = highest < SHOT_FREE_BELOW ? highest : SHOT_FREE_BELOW;
     while (id > 1 && rows[id]) {
         id--;
     }
@@ -2985,6 +3135,18 @@ static void HdSkinStart(void) {
 // (any name after "patch-" loads: patch-Z-octo-armour.mpq) and the list is sized 256 (push 1 / push 0x100 in place
 // of mov edx,ebx / push 1 / sub edx,eax / push edx). Writes DmorphHelper_Archives.log: what it did, then how many
 // archives the game opened (0x882740) once it has.
+// 2 Jan 2027: HD packs WITHOUT DMorph's packs. Archives.txt comes with DMorph's packs only, so nothing opened patch-hd-B.mpq
+// for a player who has just the HD packs. DmorphHelper_HDSwitch.txt now widens the pattern as well, but then only two kinds
+// of names go on the list (ArchiveFound): the ones the game always took (patch-X.mpq) and patch-hd-*. So packs of a DMorph
+// install that stopped halfway (patch-Z-octo-*, which need the HD skin) and old copies (patch-3-old.mpq) stay out as before.
+static int (GAME_FASTCALL *ArchiveFound_o)(const uint8_t *, void *) = (void *)0x4039B0; // (what was found: name at +8, the list)
+static int GAME_FASTCALL ArchiveFound(const uint8_t *found, void *list) {
+    const char *name = (const char *)found + 8;
+    if (strlen(name) != 11 && _strnicmp(name, "patch-hd-", 9) != 0) {
+        return 0;
+    }
+    return ArchiveFound_o(found, list);
+}
 static char g_archLog[MAX_PATH];
 static void ArchiveLog(const char *text) {
     FILE *f = fopen(g_archLog, "a");
@@ -3019,6 +3181,15 @@ static DWORD WINAPI ArchiveWatch(LPVOID arg) {
     ArchiveLog("no archive count after 2 minutes");
     return 0;
 }
+// 0 neither file is there, 1 DMorph's packs, 2 the HD packs alone. path: the game folder, slash: its last backslash.
+static int ArchivesWanted(char *path, char *slash) {
+    strcpy(slash + 1, "DmorphHelper_Archives.txt");
+    if (GetFileAttributesA(path) != INVALID_FILE_ATTRIBUTES) {
+        return 1;
+    }
+    strcpy(slash + 1, "DmorphHelper_HDSwitch.txt");
+    return GetFileAttributesA(path) != INVALID_FILE_ATTRIBUTES ? 2 : 0;
+}
 static void ArchiveStart(void) {
     char path[MAX_PATH];
     DWORD n = GetModuleFileNameA(NULL, path, MAX_PATH);
@@ -3026,8 +3197,8 @@ static void ArchiveStart(void) {
     if (!slash || (size_t)(slash - path) + 30 >= MAX_PATH) {
         return;
     }
-    strcpy(slash + 1, "DmorphHelper_Archives.txt");
-    if (GetFileAttributesA(path) == INVALID_FILE_ATTRIBUTES) {
+    int wanted = ArchivesWanted(path, slash);
+    if (!wanted) {
         return;
     }
     strcpy(slash + 1, "DmorphHelper_Archives.log");
@@ -3037,7 +3208,8 @@ static void ArchiveStart(void) {
     static const uint8_t cap2[7] = { 0x6A, 0x01, 0x68, 0x00, 0x01, 0x00, 0x00 };
     char *pattern = (char *)0x82EDBC;
     if (memcmp(pattern, "patch-?.MPQ", 12) != 0 || memcmp((const void *)0x4037BD, cap, sizeof cap) != 0
-        || *(const uint32_t *)0x40376A != 0x82EDBC) {
+        || *(const uint32_t *)0x40376A != 0x82EDBC || *(const uint8_t *)0x403764 != 0x68
+        || *(const uint32_t *)0x403765 != 0x4039B0) {
         ArchiveLog("NOT DONE: WoW.exe is not the one this was made for");
         return;
     }
@@ -3046,6 +3218,15 @@ static void ArchiveStart(void) {
         return;
     }
     DWORD old;
+    if (wanted == 2) { // the first search's "what to do with each file"; without this nothing is widened
+        if (!VirtualProtect((LPVOID)0x403765, 4, PAGE_EXECUTE_READWRITE, &old)) {
+            ArchiveLog("NOT DONE: could not choose the names");
+            return;
+        }
+        *(uint32_t *)0x403765 = (uint32_t)(uintptr_t)&ArchiveFound;
+        VirtualProtect((LPVOID)0x403765, 4, old, &old);
+        FlushInstructionCache(GetCurrentProcess(), (LPCVOID)0x403765, 4);
+    }
     if (!VirtualProtect((LPVOID)0x4037BD, sizeof cap2, PAGE_EXECUTE_READWRITE, &old)) {
         ArchiveLog("NOT DONE: could not write the list size");
         return;
@@ -3058,7 +3239,7 @@ static void ArchiveStart(void) {
     } else {
         pattern[6] = '*';
         VirtualProtect(pattern, 12, old, &old);
-        ArchiveLog("ON: patch-*.MPQ, list room 256");
+        ArchiveLog(wanted == 2 ? "ON for the HD packs alone: patch-?.MPQ and patch-hd-*.MPQ, list room 256" : "ON: patch-*.MPQ, list room 256");
     }
     HANDLE thread = CreateThread(NULL, 0, ArchiveWatch, NULL, 0, NULL);
     if (thread) {
@@ -3073,8 +3254,8 @@ static void NoVanillaHelpersLog(void) {
     if (!slash || (size_t)(slash - path) + 30 >= MAX_PATH) {
         return;
     }
-    strcpy(slash + 1, "DmorphHelper_Archives.txt");
-    if (GetFileAttributesA(path) == INVALID_FILE_ATTRIBUTES) {
+    int wanted = ArchivesWanted(path, slash);
+    if (!wanted) {
         return;
     }
     strcpy(slash + 1, "DmorphHelper_Archives.log");
@@ -3148,6 +3329,8 @@ static void GrowWorldLineCells(void) {
 }
 
 static void PatchChainBones(void); // v45, with the chain code
+static void PatchPieceBones(void); // v55, with the 3D armour code
+static void GameThreadIs(void);
 static void PatchVariantModels(void); // v49, glow colours
 static int GAME_FASTCALL Script_GlowVariants(void *L);
 static int GAME_FASTCALL Script_AnimLayer(void *L); // v46, with the chain code
@@ -3159,6 +3342,8 @@ static void GAME_FASTCALL LoadScriptFunctions_h(void) {
     PatchMissileImpact();
     PatchMissileMotions();
     PatchChainBones();
+    PatchPieceBones();
+    GameThreadIs();
     PatchVariantModels();
     RegisterFunction("DmorphHelper_Version", (uintptr_t)&Script_Version);
     RegisterFunction("DmorphHelper_GetItemEnchants", (uintptr_t)&Script_GetItemEnchants);
@@ -3196,6 +3381,8 @@ static void GAME_FASTCALL LoadScriptFunctions_h(void) {
     RegisterFunction("DmorphHelper_SetOwnRace", (uintptr_t)&Script_SetOwnRace);
     RegisterFunction("DmorphHelper_Rebuild", (uintptr_t)&Script_Rebuild);
     RegisterFunction("DmorphHelper_SetAura", (uintptr_t)&Script_SetAura);
+    RegisterFunction("DmorphHelper_GetLooks", (uintptr_t)&Script_GetLooks);
+    RegisterFunction("DmorphHelper_SetVirtualItems", (uintptr_t)&Script_SetVirtualItems);
     RegisterFunction("DmorphHelper_GetAura", (uintptr_t)&Script_GetAura);
     RegisterFunction("DmorphHelper_SetWeather", (uintptr_t)&Script_SetWeather);
     RegisterFunction("DmorphHelper_ClearWeather", (uintptr_t)&Script_ClearWeather);
@@ -3324,22 +3511,10 @@ static void DiagInstall(void) {
 typedef void(GAME_THISCALL *M2UpdateBones_t)(void *model);
 static M2UpdateBones_t M2UpdateBones_o = NULL;
 static uint32_t g_skinCopies = 0;
+#include "ModelClass.h" // v55: what a model is, kept per file
 static const uint8_t *M2Data(void *model) {
     const uint8_t *shared = *(const uint8_t **)((const char *)model + 0x30);
     return shared ? *(const uint8_t *const *)(shared + 0x130) : NULL;
-}
-static BOOL IsSkinPiece(const uint8_t *data) {
-    uint32_t len = *(const uint32_t *)(data + 0x8);
-    uint32_t at = *(const uint32_t *)(data + 0xC);
-    if (len < 6 || len > 2048 || at == 0) {
-        return FALSE;
-    }
-    // The game may leave the name as a file offset (not every array is turned into a pointer).
-    const char *as_ptr = (const char *)(uintptr_t)at, *as_ofs = (const char *)data + at;
-    if (!IsBadReadPtr(as_ptr, 6) && memcmp(as_ptr, "DMSKIN", 6) == 0) {
-        return TRUE;
-    }
-    return at < 0x4000000 && !IsBadReadPtr(as_ofs, 6) && memcmp(as_ofs, "DMSKIN", 6) == 0;
 }
 
 // Shader glows (v37, user 15 Dec: "do the shader do all"). Retail's newer weapon glows also paint the
@@ -3392,7 +3567,6 @@ typedef int(__stdcall *SFileExists_t)(const char *name);
 #define GameTextureCreate ((TextureCreate_t)FUN_TEXTURE_CREATE)
 #define TextureDevice ((TextureDevice_t)FUN_TEXTURE_DEVICE_OBJECT)
 #define GameSFileExists ((SFileExists_t)FUN_SFILE_EXISTS)
-#define GLOW_SHADERS 512
 #define GLOW_PASSES 4
 #define GLOW_MARKS 32
 #define GLOW_MARK_MS 400
@@ -3424,90 +3598,8 @@ static uint8_t *g_glowState = NULL;
 static const GlowShader *g_glowNow = NULL;
 static int g_glowInPass = 0;
 
-// The marker number from a model's internal name "DMGLOW<n>", else 0. Every model passes here every
-// frame, so answers are kept per model data (with its name's place and length as a check).
-typedef struct {
-    const uint8_t *data;
-    uint32_t at, len;
-    int n;
-} GlowNameSeen;
-static GlowNameSeen g_glowNames[256];
-static int GlowMarkerNumberRead(const uint8_t *data, uint32_t len, uint32_t at);
-static int GlowMarkerNumber(const uint8_t *data) {
-    uint32_t len = *(const uint32_t *)(data + 0x8);
-    uint32_t at = *(const uint32_t *)(data + 0xC);
-    if (len < 7 || len > 16 || at == 0) {
-        return 0;
-    }
-    GlowNameSeen *seen = &g_glowNames[((uintptr_t)data >> 4) & 255];
-    if (seen->data != data || seen->at != at || seen->len != len) {
-        seen->data = data;
-        seen->at = at;
-        seen->len = len;
-        seen->n = GlowMarkerNumberRead(data, len, at);
-    }
-    return seen->n;
-}
-static int GlowMarkerNumberRead(const uint8_t *data, uint32_t len, uint32_t at) {
-    const char *name = (const char *)(uintptr_t)at;
-    if (IsBadReadPtr(name, len) || memcmp(name, "DMGLOW", 6) != 0) {
-        name = (const char *)data + at;
-        if (at >= 0x4000000 || IsBadReadPtr(name, len) || memcmp(name, "DMGLOW", 6) != 0) {
-            return 0;
-        }
-    }
-    int n = 0;
-    for (uint32_t i = 6; i < len && name[i] >= '0' && name[i] <= '9'; i++) {
-        n = n * 10 + (name[i] - '0');
-    }
-    return n > 0 && n <= GLOW_SHADERS ? n : 0;
-}
-// v37c: the marker number from the model's FILE name (shared +0x20, "spells\dmglow_<n>.m2"), cached per
-// shared model; the internal name "DMGLOW<n>" is only the fallback.
-typedef struct {
-    const void *shared;
-    int n;
-} GlowFileSeen;
-static GlowFileSeen g_glowFiles[256];
-static int GlowMarkerOf(void *model) {
-    const char *shared = *(const char **)((char *)model + 0x30);
-    if (!shared) {
-        return 0;
-    }
-    GlowFileSeen *seen = &g_glowFiles[((uintptr_t)shared >> 4) & 255];
-    if (seen->shared != shared) {
-        int n = 0;
-        const char *name = shared + 0x20;
-        if (!IsBadReadPtr(name, 0x104)) {
-            for (const char *p = name; *p && p < name + 0x104; p++) {
-                if (_strnicmp(p, "dmglow_", 7) == 0 && p[7] >= '0' && p[7] <= '9') {
-                    for (p += 7; *p >= '0' && *p <= '9'; p++) {
-                        n = n * 10 + (*p - '0');
-                    }
-                    break;
-                }
-            }
-        }
-        if (n <= 0 || n > GLOW_SHADERS) {
-            const uint8_t *data = M2Data(model);
-            n = data ? GlowMarkerNumber(data) : 0;
-        }
-        seen->shared = shared;
-        seen->n = n;
-    }
-    return seen->n;
-}
-static BOOL IsItemModel(void *model) {
-    const char *file = model ? *(const char **)((char *)model + 0x30) : NULL;
-    return file && !IsBadReadPtr(file + 0x20, 5) && _strnicmp(file + 0x20, "item", 4) == 0;
-}
 // From the bone hooks: a marker's parent wears shader n (for the next GLOW_MARK_MS).
-static void GlowMarkAfter(void *model, const uint8_t *data) {
-    (void)data;
-    int n = GlowMarkerOf(model);
-    if (!n) {
-        return;
-    }
+static void GlowMarkAfter(void *model, int n) {
     g_glowMarkerFiles++;
     void *weapon = *(void **)((char *)model + 0x1CC);
     // Only an item's model (shared +0x20 = its file name): never a whole character.
@@ -3532,7 +3624,7 @@ static void GlowMarkAfter(void *model, const uint8_t *data) {
     g_glowMarked++;
 }
 static const GlowShader *GlowShaderFor(void *instance) {
-    if (!instance) {
+    if (!g_glowShaderCount || !IsItemModel(instance)) { // v55: first, every drawn batch asks
         return NULL;
     }
     DWORD now = GetTickCount();
@@ -3545,12 +3637,10 @@ static const GlowShader *GlowShaderFor(void *instance) {
     // v37b: the models attached to this one (first child +0x1DC, next +0x1E4): a marker without
     // batches may never get a bone update, so it is looked for here too.
     void *child = *(void **)((char *)instance + 0x1DC);
-    if (!IsItemModel(instance)) {
-        return NULL;
-    }
     g_glowItemBatches++;
     for (int i = 0; child && i < 24; i++) {
-        int n = GlowMarkerOf(child);
+        const ModelClass *c = ModelClassOf(child);
+        int n = c ? c->glow : 0;
         if (n) {
             g_glowChildFound++;
             const GlowShader *s = &g_glowShaders[n];
@@ -3665,7 +3755,12 @@ static void GAME_FASTCALL PrimRenderOne_h(const void *desc, uint32_t indexed) {
         g_glowNow = NULL; // once per batch
     }
 }
+static void LayerUnits(void);
+static int g_layerCount;
 static void GAME_THISCALL DrawBatch_h(void *state) {
+    if (g_layerCount) {
+        LayerUnits();
+    }
     const GlowShader *s = g_glowOn && g_glowPrimHooked ? GlowShaderFor(*(void **)((char *)state + 0x3310)) : NULL;
     if (!s) {
         DrawBatch_o(state);
@@ -3814,47 +3909,7 @@ static ChainState g_chainStates[CHAIN_SLOTS];
 static void *g_chainKeys[CHAIN_SLOTS]; // the models again, side by side, so finding one stays quick
 static uint32_t g_chainModels = 0, g_chainSteps = 0, g_chainOff = 0, g_chainMidPatched = 0;
 static float g_chainLastG[3], g_chainLastT[3];
-static const char *ChainName(const uint8_t *data) {
-    uint32_t len = *(const uint32_t *)(data + 0x8), at = *(const uint32_t *)(data + 0xC);
-    if (len < 8 || len > 2048 || at == 0) {
-        return NULL;
-    }
-    const char *as_ptr = (const char *)(uintptr_t)at, *as_ofs = (const char *)data + at;
-    if (!IsBadReadPtr(as_ptr, len) && memcmp(as_ptr, "DMCHAIN", 7) == 0) {
-        return as_ptr;
-    }
-    if (at < 0x4000000 && !IsBadReadPtr(as_ofs, len) && memcmp(as_ofs, "DMCHAIN", 7) == 0) {
-        return as_ofs;
-    }
-    return NULL;
-}
-// v49: an armour piece that swings, "DMSKIN_... DMCHAIN ...;": the marker inside its name.
-static const char *SkinChainName(const uint8_t *data) {
-    uint32_t len = *(const uint32_t *)(data + 0x8), at = *(const uint32_t *)(data + 0xC);
-    if (len < 16 || len > 2048 || at == 0) {
-        return NULL;
-    }
-    const char *s = (const char *)(uintptr_t)at;
-    if (IsBadReadPtr(s, len) || memcmp(s, "DMSKIN", 6) != 0) {
-        s = (const char *)data + at;
-        if (at >= 0x4000000 || IsBadReadPtr(s, len) || memcmp(s, "DMSKIN", 6) != 0) {
-            return NULL;
-        }
-    }
-    for (uint32_t i = 6; i + 8 < len && s[i]; i++) {
-        if (memcmp(s + i, "DMCHAIN", 7) == 0) {
-            return s[len - 1] == 0 ? s + i : NULL;
-        }
-    }
-    return NULL;
-}
-static const uint8_t *M2Array(const uint8_t *data, uint32_t field) {
-    uint32_t v = *(const uint32_t *)(data + field);
-    if (v == 0) {
-        return NULL;
-    }
-    return v >= (uint32_t)(uintptr_t)data ? (const uint8_t *)(uintptr_t)v : data + v;
-}
+static volatile LONG g_chainClaim = 0; // v55: ducielperf moves models on three threads at once
 static ChainState *ChainStateFor(void *model, const uint8_t *data, uint32_t nb, const char *name) {
     DWORD now = GetTickCount();
     ChainState *free = NULL;
@@ -3863,6 +3918,9 @@ static ChainState *ChainStateFor(void *model, const uint8_t *data, uint32_t nb, 
             g_chainStates[i].used = now;
             return &g_chainStates[i];
         }
+    }
+    while (InterlockedCompareExchange(&g_chainClaim, 1, 0) != 0) {
+        Sleep(0);
     }
     for (int i = 0; i < CHAIN_SLOTS; i++) {
         ChainState *s = &g_chainStates[i];
@@ -3879,23 +3937,20 @@ static ChainState *ChainStateFor(void *model, const uint8_t *data, uint32_t nb, 
         free->count = 0;
     }
     g_chainModels++;
+    InterlockedExchange(&g_chainClaim, 0);
     return free;
 }
-static void ChainAfter(void *model, const uint8_t *data) {
-    if (g_chainOff || !IsItemModel(model)) {
+static void ChainAfter(void *model, const ModelClass *cls) {
+    if (g_chainOff || (cls->flags & (MODEL_ITEM | MODEL_CHAIN)) != (MODEL_ITEM | MODEL_CHAIN)) {
         return;
     }
-    const char *name = ChainName(data);
-    if (!name) {
-        return;
-    }
-    uint32_t nb = *(const uint32_t *)(data + 0x34);
-    const uint8_t *bones = M2Array(data, 0x38);
+    const uint8_t *data = cls->data, *bones = cls->bones;
+    uint32_t nb = cls->boneCount;
     float *mats = *(float **)((char *)model + 0x94);
-    if (!bones || !mats || nb == 0 || nb > 512 || IsBadReadPtr(bones, nb * 108)) {
+    if (!bones || !mats) {
         return;
     }
-    ChainState *st = ChainStateFor(model, data, nb, name);
+    ChainState *st = ChainStateFor(model, data, nb, cls->chain);
     if (st->count == 0) {
         return;
     }
@@ -3977,13 +4032,17 @@ typedef struct {
     int seq, n;
     uint32_t start, end;
     uint16_t set[AL_MAX_BONES];
+    int over;              // played out: taken off by the game's own thread
 } AnimLayerState;
 static AnimLayerState g_layers[LAYER_MAX];
 static int g_layerCount = 0;
 static uint32_t g_layerFrames = 0;
-static DWORD g_layerLookup = 0;
+static DWORD g_layerLookup = 0, g_gameThread = 0; // v55: the game's list of units is only safe to read on its own thread
 // AnimKitBoneSet 1-9 (MoP) -> 1.12 key bone: Upper Body, Right/Left Shoulder, Head, Right/Left Arm, Right/Left Hand, Jaw
 static const int LAYER_KEY_BONE[10] = { -1, 4, 3, 2, 6, 1, 0, 8, 13, 7 };
+static void GameThreadIs(void) { // the one that loads the game's Lua functions
+    g_gameThread = GetCurrentThreadId();
+}
 static void *LayerModelOf(const uint32_t *guid) {
     void *unit = ObjectPtr(TYPEMASK_UNIT, NULL, ((uint64_t)guid[1] << 32) | guid[0], 0);
     if (!unit || IsBadReadPtr((char *)unit + UNIT_MODEL, 4)) {
@@ -4015,20 +4074,30 @@ static int LayerPrepare(AnimLayerState *ly, void *model, const uint8_t *data) {
     ly->n = AL_BoneSet(data, root, ly->set, AL_MAX_BONES);
     return ly->n > 0;
 }
+static void LayerUnits(void) { // at most ten times a second
+    DWORD now = GetTickCount();
+    if (now - g_layerLookup > 100 && GetCurrentThreadId() == g_gameThread) {
+        g_layerLookup = now;
+        for (int i = 0; i < g_layerCount; i++) {
+            if (g_layers[i].over) {
+                LayerRemove(i--);
+                continue;
+            }
+            g_layers[i].model = LayerModelOf(g_layers[i].guid);
+        }
+    }
+}
 static void AnimLayerAfter(void *model, const uint8_t *data) {
     if (g_layerCount == 0) {
         return;
     }
-    DWORD now = GetTickCount();
-    if (now - g_layerLookup > 100) {
-        g_layerLookup = now;
-        for (int i = 0; i < g_layerCount; i++) {
-            g_layers[i].model = LayerModelOf(g_layers[i].guid);
-        }
+    if (!g_glowBatchHooked) {
+        LayerUnits(); // else the drawing does it
     }
+    DWORD now = GetTickCount();
     for (int i = 0; i < g_layerCount; i++) {
         AnimLayerState *ly = &g_layers[i];
-        if (ly->model != model) {
+        if (ly->model != model || ly->over) {
             continue;
         }
         if (ly->data != data && !LayerPrepare(ly, model, data)) {
@@ -4044,7 +4113,7 @@ static void AnimLayerAfter(void *model, const uint8_t *data) {
         } else if (ms >= (float)len) {
             float out = (ms - (float)len) / ly->speed;
             if (out >= LAYER_FADE_MS) {
-                LayerRemove(i--);
+                ly->over = 1;
                 continue;
             }
             weight *= 1.0f - out / LAYER_FADE_MS;
@@ -4059,10 +4128,10 @@ static void AnimLayerAfter(void *model, const uint8_t *data) {
 
 __attribute__((used)) static void ChainBonesDone(void *model) __asm__("DmorphHelper_ChainBonesDone");
 static void ChainBonesDone(void *model) {
-    const uint8_t *data = M2Data(model);
-    if (data) {
-        AnimLayerAfter(model, data);
-        ChainAfter(model, data);
+    const ModelClass *c = ModelClassOf(model);
+    if (c && c->data) {
+        AnimLayerAfter(model, c->data);
+        ChainAfter(model, c);
     }
 }
 
@@ -4140,6 +4209,9 @@ __attribute__((naked)) static void ChainBonesStub(void) {
     __asm__ volatile(
         "pushal\n\t"
         "pushfl\n\t"
+        "mov 0x30(%ebx), %eax\n\t" // v55: the file's own head again (PieceHead)
+        "mov 0x130(%eax), %eax\n\t"
+        "mov %eax, -0x14(%ebp)\n\t"
         "push %ebx\n\t"
         "call DmorphHelper_ChainBonesDone\n\t"
         "add $4, %esp\n\t"
@@ -4317,21 +4389,14 @@ static int GAME_FASTCALL Script_GlowVariants(void *L) {
 // the body's bones, then its own (parents first): those start where their parent is, then swing like a weapon's chain,
 // in front of the wearer's legs. Both hooks come here in one frame; the second only puts the same swing back.
 static uint32_t g_clothPieces = 0;
-static void SkinChain(void *model, const uint8_t *data, void *parent, uint32_t pn) {
-    uint32_t nb = *(const uint32_t *)(data + 0x34);
-    if (nb == 0 || nb > 512) {
-        return;
-    }
-    const uint8_t *bones = M2Array(data, 0x38);
+static void SkinChain(void *model, const ModelClass *cls, void *parent, uint32_t pn) {
+    const uint8_t *data = cls->data, *bones = cls->bones;
+    uint32_t nb = cls->boneCount;
     float *mats = *(float **)((char *)model + 0x94), *pm = *(float **)((char *)parent + 0x94);
-    if (!bones || !mats || !pm || IsBadReadPtr(bones, nb * 108)) {
+    if (!bones || !mats || !pm) {
         return;
     }
-    const char *name = SkinChainName(data);
-    if (!name) {
-        return;
-    }
-    ChainState *st = ChainStateFor(model, data, nb, name);
+    ChainState *st = ChainStateFor(model, data, nb, cls->chain);
     uint32_t own = pn; // its own bones start at the lowest chain bone, also on a body that has more bones
     for (int i = 0; i < st->count; i++) {
         for (int k = 0; k < st->c[i].n; k++) {
@@ -4361,47 +4426,113 @@ static void SkinChain(void *model, const uint8_t *data, void *parent, uint32_t p
     g_clothPieces++;
 }
 static uint32_t g_hdBodies = 0; // pieces that followed an HD body
-static void SkinAfter(void *model) {
-    const uint8_t *data = M2Data(model);
-    if (data) {
-        GlowMarkAfter(model, data);
-        if (!g_chainMidPatched) {
-            AnimLayerAfter(model, data); // no bone-loop patch: at least the body moves
-        }
-        ChainAfter(model, data);
+static uint32_t g_animHooked = 0, g_animCalls = 0, g_pieceShort = 0, g_piecePatched = 0;
+// The bones a piece takes over from its wearer. -> their number (0: it takes none), *hd the HD body they are turned from.
+static uint32_t PieceWearer(void *model, const ModelClass *c, void **parent, const HdBody **hd) {
+    *parent = *(void **)((char *)model + 0x1CC);
+    const ModelClass *p = ModelClassOf(*parent);
+    *hd = NULL;
+    if (!p || !p->data) {
+        return 0;
     }
-    if (!data || !IsSkinPiece(data)) {
+    uint32_t pn = *(const uint32_t *)(p->data + 0x34);
+    void *dst = *(void **)((char *)model + 0x94), *src = *(void **)((char *)*parent + 0x94);
+    if (!dst || !src || c->boneCount == 0 || pn == 0) {
+        return 0;
+    }
+    if (p->body && ChainLayout((const float *)src)) { // v54: the HD pack's bodies have other bones
+        *hd = p->body;
+        return p->body->own;
+    }
+    return pn;
+}
+static void SkinAfter(void *model) {
+    const ModelClass *c = ModelClassOf(model);
+    if (!c) {
+        return;
+    }
+    if (c->glow) {
+        GlowMarkAfter(model, c->glow);
+    }
+    if (!c->data) {
+        return;
+    }
+    if (!g_chainMidPatched) { // no bone-loop patch: at least the body and the chains move
+        AnimLayerAfter(model, c->data);
+        ChainAfter(model, c);
+    }
+    if (!(c->flags & MODEL_PIECE)) {
         return;
     }
     g_skinNamed++;
-    void *parent = *(void **)((char *)model + 0x1CC);
-    if (!parent) {
+    void *parent;
+    const HdBody *hd;
+    uint32_t pn = PieceWearer(model, c, &parent, &hd);
+    g_skinParented += parent != NULL;
+    if (!pn) {
         return;
     }
-    g_skinParented++;
-    const uint8_t *pdata = M2Data(parent);
-    if (!pdata) {
-        return;
-    }
-    uint32_t n = *(const uint32_t *)(data + 0x34), pn = *(const uint32_t *)(pdata + 0x34);
     void *dst = *(void **)((char *)model + 0x94), *src = *(void **)((char *)parent + 0x94);
-    if (!dst || !src || n == 0 || pn == 0) {
-        return;
-    }
-    const HdBody *hd = HdBodyFind(*(const uint32_t *)(pdata + 0x44), pn); // v54: the HD pack's bodies have other bones
-    if (hd && ChainLayout((const float *)src)) {
-        HdBodyFollow(hd, (float *)dst, n, (const float *)src, g_chainRowVec);
-        pn = hd->own;
+    if (hd) {
+        HdBodyFollow(hd, (float *)dst, c->boneCount, (const float *)src, g_chainRowVec);
         g_hdBodies++;
     } else {
-        memcpy(dst, src, 64 * (n < pn ? n : pn));
+        memcpy(dst, src, 64 * (c->boneCount < pn ? c->boneCount : pn));
     }
-    SkinChain(model, data, parent, pn);
+    if (c->flags & MODEL_SWING) {
+        SkinChain(model, c, parent, pn);
+    }
     g_skinCopies++;
+}
+// v55 (user: "make this fast as possible"): a 3D armour piece has all bones of its wearer's body, 120 to 250, and the game worked
+// out every one of them each frame only for SkinAfter to put the wearer's over them. Its bone loop (0x714530-0x715960)
+// reads three fields of the file's head: 0x20 the sequences, 0x34 how many bones, 0x38 the bones. A piece whose bones
+// are all replaced and that carries nothing on them gets a head that says one bone (ModelClass.one); bone 0 is still
+// worked out, its clock also runs the colours and moving pictures. ChainBonesStub gives the real head back at the end.
+#define PIECE_BONES_AT 0x71451C // mov edi,[edi+0x34]; cmp edi,esi
+__attribute__((used)) static const void *PieceHead(void *model, const uint8_t *data) __asm__("DmorphHelper_PieceHead");
+static const void *PieceHead(void *model, const uint8_t *data) {
+    const ModelClass *c = ModelClassOf(model);
+    if (!c || (c->flags & (MODEL_PIECE | MODEL_PLAIN)) != (MODEL_PIECE | MODEL_PLAIN) || c->data != data ||
+        *(void **)((char *)model + 0x1DC)) { // something hangs on it
+        return data;
+    }
+    void *parent;
+    const HdBody *hd;
+    uint32_t pn = PieceWearer(model, c, &parent, &hd);
+    // (a swinging piece's own bones start from the wearer's: SkinChain)
+    if (!pn || (c->boneCount > pn && !((c->flags & MODEL_SWING) && c->rootsTo <= pn))) {
+        return data;
+    }
+    g_pieceShort++;
+    return c->one;
+}
+__attribute__((naked)) static void PieceHeadStub(void) {
+    __asm__ volatile(
+        "push %edi\n\t"
+        "push %ebx\n\t"
+        "call DmorphHelper_PieceHead\n\t"
+        "add $8, %esp\n\t"
+        "mov %eax, -0x14(%ebp)\n\t"
+        "mov 0x34(%eax), %edi\n\t"
+        "cmp %esi, %edi\n\t"
+        "ret\n\t");
+}
+static void PatchPieceBones(void) {
+    static BOOL tried = FALSE;
+    static const uint8_t stock[5] = { 0x8B, 0x7F, 0x34, 0x3B, 0xFE };
+    if (tried || !g_animHooked || !g_chainMidPatched) { // the head is given back by the one, the bones are filled by the other
+        return;
+    }
+    tried = TRUE;
+    g_piecePatched = WriteCall(PIECE_BONES_AT, stock, sizeof stock, (void *)&PieceHeadStub) ? 1 : 0;
 }
 static void GAME_THISCALL M2UpdateBones_h(void *model) {
     M2UpdateBones_o(model);
     g_skinCalls++;
+    if (g_animCalls && g_chainMidPatched) {
+        return; // v55: it goes through 0x714260 itself, where all is done already; here it was done a second time
+    }
     SkinAfter(model);
 }
 // 0x714260 animates one model (thiscall: placement matrix, scale, position, alpha; ret 0x10);
@@ -4409,7 +4540,6 @@ static void GAME_THISCALL M2UpdateBones_h(void *model) {
 #define FUN_M2_ANIMATE 0x714260
 typedef void(GAME_THISCALL *M2Animate_t)(void *model, void *a, void *b, void *c, uint32_t d);
 static M2Animate_t M2Animate_o = NULL;
-static uint32_t g_animHooked = 0, g_animCalls = 0;
 static void GAME_THISCALL M2Animate_h(void *model, void *a, void *b, void *c, uint32_t d) {
     M2Animate_o(model, a, b, c, d);
     g_animCalls++;
@@ -4425,7 +4555,9 @@ static int GAME_FASTCALL Script_GetSkinCopies(void *L) {
     LuaPushNumber(L, g_skinParented);
     LuaPushNumber(L, g_animHooked);
     LuaPushNumber(L, g_animCalls);
-    return 7;
+    LuaPushNumber(L, g_piecePatched); // v55
+    LuaPushNumber(L, g_pieceShort);
+    return 9;
 }
 
 static void InstallHook(void) {
@@ -4510,6 +4642,7 @@ static void InstallHook(void) {
 #include "RowGuard.h"
 #include "MissingMips.h"
 int HdSwitchStart(HMODULE self, int minScale);
+extern void (*HdTablesHook)(int done);
 static int g_rowGuards = 0, g_hdSwitch = 0; // 0 off, 1 on, 2 HDToggle.dll is there, 3 its hooks didn't fit
 static void HdSwitchMaybe(HMODULE self) {
     char path[MAX_PATH];
@@ -4526,6 +4659,7 @@ static void HdSwitchMaybe(HMODULE self) {
         g_hdSwitch = 2;
         return;
     }
+    HdTablesHook = HornsAroundSwitch;
     g_hdSwitch = HdSwitchStart(self, g_hdSkin ? 1 : 0) ? 1 : 3;
 }
 // DmorphHelper_GetHdSwitch() -> state, guarded places, rows missing, then site/race/sex/colour of the first one

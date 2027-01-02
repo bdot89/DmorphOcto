@@ -225,6 +225,16 @@ function TM.ResetAll()
 	return true, n .. " back to their own look."
 end
 
+-- Every target morph again, yours and those of others (PvP.lua took everybody's looks off).
+function TM.ShowAgain()
+	for guid, m in pairs(TM.active) do
+		TM.Apply(guid, m.display, m.items)
+	end
+	for guid, m in pairs(TM.remote) do
+		TM.Apply(guid, m.display, m.items)
+	end
+end
+
 -- From another DMorph user (Share.lua): display 0 = theirs again.
 function TM.ApplyRemote(guid, display, items)
 	if not TM.Ready() then

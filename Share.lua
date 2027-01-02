@@ -67,6 +67,7 @@ local CHANNEL, PASSWORD = "DmorphShare", "dmo2"
 local OLD_CHANNEL = "DmorphOcto" -- 1.7's channel: left after login
 local TAG = "DMO2"
 local TICK, SCAN_GAP = 0.1, 0.2
+local LIST_GAP = 1 -- everyone around is looked at this often (known looks: every scan)
 local SETTLE, MAX_WAIT = 1, 3 -- send a changed look once it stands still this long, at most this late
 local CHANNEL_GAP, ADDON_GAP = 0.6, 0.2 -- between our messages
 local JOIN_DELAY, READY_DELAY = 3, 2 -- after login: join the channel, then talk
@@ -337,24 +338,34 @@ local function ReadGuild()
 	end
 end
 
--- Rebuilds the group's names; a newcomer hears our look.
+-- The group's unit tokens and who they are (as ReadGroup last saw it).
+local PARTY, PARTY_TARGETS, RAID = {}, {}, {}
+for i = 1, 40 do
+	RAID[i] = "raid" .. i
+	if i <= 4 then
+		PARTY[i] = "party" .. i
+		PARTY_TARGETS[i] = "party" .. i .. "target"
+	end
+end
+local group = { names = {}, tokens = PARTY, size = 4, spare = {} }
+
+-- Rebuilds the group's names (when it changes, and once a second); a newcomer hears our look.
 local function ReadGroup()
 	local before = inGroup
-	inGroup = {}
-	local raid = GetNumRaidMembers()
-	if raid > 0 then
-		for i = 1, 40 do
-			local name = UnitName("raid" .. i)
-			if name then
-				inGroup[name] = true
-			end
-		end
+	inGroup, group.spare = group.spare, before
+	for name in pairs(inGroup) do
+		inGroup[name] = nil
+	end
+	if GetNumRaidMembers() > 0 then
+		group.tokens, group.size = RAID, 40
 	else
-		for i = 1, 4 do
-			local name = UnitName("party" .. i)
-			if name then
-				inGroup[name] = true
-			end
+		group.tokens, group.size = PARTY, 4
+	end
+	for i = 1, group.size do
+		local name = UnitName(group.tokens[i])
+		group.names[i] = name
+		if name then
+			inGroup[name] = true
 		end
 	end
 	if timers.introduced then
@@ -365,6 +376,57 @@ local function ReadGroup()
 			end
 		end
 	end
+end
+
+-- Everyone in view -------------------------------------------------------------------
+
+-- Every other player in view (DmorphHelper v38): their GUIDs, and how many. Read at most every 0.15 seconds, for this
+-- scan and PvP.lua's together, and only taken apart when it changed. nil without the helper's list.
+local VIEW_FULL = 195 -- the helper lists 200 at most: this many may not be everyone
+local view = { at = -1, count = 0, guids = {}, names = {}, spare = {} }
+function M.PlayersInView()
+	if type(DmorphHelper_GetPlayers) ~= "function" then
+		return nil
+	end
+	local now = GetTime()
+	if now - view.at >= 0.15 or now < view.at then
+		view.at = now
+		local ok, list = pcall(DmorphHelper_GetPlayers)
+		if not ok or type(list) ~= "string" then
+			list = ""
+		end
+		if list ~= view.list then
+			view.list = list
+			local guids, names, n = view.guids, view.spare, 0
+			for guid in string.gfind(list, "0x%x+") do
+				n = n + 1
+				guids[n] = guid
+				names[guid] = view.names[guid]
+			end
+			for i = n + 1, view.count do
+				guids[i] = nil
+			end
+			view.count = n
+			view.names, view.spare = names, view.names
+			for guid in pairs(view.spare) do
+				view.spare[guid] = nil
+			end
+		end
+	end
+	return view.guids, view.count
+end
+
+-- The name of a player in that list (asked once while they stay in view), or nil.
+local function NameInView(guid)
+	local name = view.names[guid]
+	if not name then
+		local ok, unitName = pcall(UnitName, guid)
+		if ok and unitName and unitName ~= UNKNOWNOBJECT then
+			name = unitName
+			view.names[guid] = name
+		end
+	end
+	return name
 end
 
 -- Remembered looks -----------------------------------------------------------------
@@ -608,7 +670,7 @@ local function KeepGlows(token, want, done)
 	if type(DmorphHelper_SetItemEnchants) ~= "function" or type(DmorphHelper_GetItemEnchants) ~= "function" then
 		return
 	end
-	local wantGlows = want.glows or {}
+	local wantGlows = want.glows or NONE.items
 	done.glows, done.glowReal = done.glows or {}, done.glowReal or {}
 	for slot = 16, 18 do
 		local glow = wantGlows[slot]
@@ -657,12 +719,12 @@ end
 -- empty fields from the top down, skipping ones the server uses). Checked on
 -- every scan: the server rewrites their fields when their buffs change.
 local EXTRA_TOP = 31
+local extraWanted = {} -- KeepExtra's: filled afresh each time
 local SKIN_RACES = { Human = 1, Orc = 2, Dwarf = 3, NightElf = 4, Scourge = 5, Tauren = 6, Gnome = 7, Troll = 8, Goblin = 9, BloodElf = 10 }
 local function KeepExtra(token, want, done)
 	if type(DmorphHelper_SetAura) ~= "function" or type(DmorphHelper_GetAura) ~= "function" then
 		return
 	end
-	local list = {}
 	-- Looks and skin pieces for the body their unit shows (25 Dec: the looks were always the Human man's copies).
 	local _, raceFile = UnitRace(token)
 	local race, gender = SKIN_RACES[raceFile or ""], UnitSex(token) == 3 and 1 or 0
@@ -673,16 +735,25 @@ local function KeepExtra(token, want, done)
 	if morphRace then
 		race, gender = morphRace, morphGender -- (4.1.0) the race model they wear, ported races too
 	end
-	for i = 1, table.getn(want.extra or {}) do
-		table.insert(list, M.ExtraForBody and M.ExtraForBody(want.extra[i], race, gender) or want.extra[i])
-	end
-	if race and M.SkinSpells and want.items then
-		local skins = M.SkinSpells(want.items, race, gender)
-		for i = 1, table.getn(skins) do
-			table.insert(list, skins[i])
+	-- The list is worked out once per look and body.
+	local list = done.extraList
+	if not list or done.extraVersion ~= want.version or done.extraRace ~= race or done.extraGender ~= gender then
+		list = {}
+		for i = 1, table.getn(want.extra or NONE.items) do
+			table.insert(list, M.ExtraForBody and M.ExtraForBody(want.extra[i], race, gender) or want.extra[i])
 		end
+		if race and M.SkinSpells and want.items then
+			local skins = M.SkinSpells(want.items, race, gender)
+			for i = 1, table.getn(skins) do
+				table.insert(list, skins[i])
+			end
+		end
+		done.extraList, done.extraVersion, done.extraRace, done.extraGender = list, want.version, race, gender
 	end
-	local wanted = {}
+	local wanted = extraWanted
+	for spell in pairs(wanted) do
+		wanted[spell] = nil
+	end
 	for i = 1, table.getn(list) do
 		wanted[list[i]] = true
 	end
@@ -1034,7 +1105,7 @@ local function WithFx(peer)
 end
 
 -- Puts a player's look on them. `force` sets every part again, for a player
--- the game has just built afresh (their morph is gone on our screen).
+-- the game has just built afresh (their morph is gone on our screen). -> false when this token didn't work.
 local function ApplyTo(name, token)
 	local peer = peers[name]
 	local want = NONE
@@ -1051,6 +1122,8 @@ local function ApplyTo(name, token)
 	local force = not done or done.away or flip or (ok and want.display and shown ~= want.display and not done.viaHelper)
 	if not force and done.version == want.version and not done.weaponWait then
 		done.scan = scanID
+		-- What the server may have written over: every scan, else 3D armour and glows would be gone for a moment
+		-- whenever their buffs or weapons change.
 		KeepBody(token, want, done, false)
 		KeepFace(token, want, done)
 		KeepGlows(token, want, done)
@@ -1071,7 +1144,7 @@ local function ApplyTo(name, token)
 			guidWorks = worked
 		end
 		if not worked then
-			return
+			return false
 		end
 		done.display = want.display
 	end
@@ -1212,7 +1285,10 @@ local function Remembered(name)
 	end
 end
 
--- A unit token: put a known player's look on, or ask about a new face.
+-- A unit token: put a known player's look on, or ask about a new face. Several tokens may be the same player: a scan
+-- does each player once (their look first, and once more if only a later token shows they are in range).
+local visits = {} -- name -> the scan that had them, + 0.5 when they were in range
+local scanning, scanAll = false, false -- (a target or mouseover event isn't a scan: that player is done at once)
 local function Visit(token, inView)
 	local ok, isPlayer = pcall(UnitIsPlayer, token)
 	if not (ok and isPlayer) then
@@ -1227,19 +1303,40 @@ local function Visit(token, inView)
 	if not name or name == UnitName("player") then
 		return
 	end
+	local at = scanning and visits[name]
+	if at == scanID + 0.5 then
+		return
+	end
+	local first = at ~= scanID
+	if scanning then
+		visits[name] = scanID
+	end
 	local peer = peers[name]
 	if not peer and Seeing() and UnitIsPlayer(token) then
 		peer = Remembered(name)
+	end
+	local back = not applied[name] or applied[name].away
+	if scanning and not scanAll and peer and peer.confirmed and not back then
+		-- Nothing to ask or tell them: that waits for the second's full look.
+		visits[name] = ApplyTo(name, token) ~= false and scanID + 0.5 or nil
+		return
 	end
 	-- Looks go on whatever the distance; messages only go to players in range.
 	-- (4.1.0) a player the helper lists is in view: near enough to hear from and tell (user: "morphs dont need
 	-- hover ... out of group ... shares as much as poss").
 	local near = inView or Near(token)
+	if near and scanning then
+		visits[name] = scanID + 0.5
+	end
 	if peer or applied[name] then
-		local back = not applied[name] or applied[name].away
-		ApplyTo(name, token)
+		if first and ApplyTo(name, token) == false and scanning then
+			visits[name] = nil -- the next token may work
+		end
 		if peer and near then
 			audience[name] = clock -- they can see us too
+			if inView and back and peer.guid and not Near(token) then
+				back = false -- in view but not close: not asked for having been away
+			end
 			if (back or not peer.confirmed) and clock - peer.heard > RECHECK
 				and clock - (asked[name] or -1000) > RECHECK then
 				Ask(name, peer.print) -- in case they changed while away
@@ -1252,48 +1349,68 @@ local function Visit(token, inView)
 	end
 end
 
+-- Whether a player wears a look of ours or may get one (known now or from an earlier session).
+local function HasLook(name)
+	return peers[name] or applied[name] or Cache()[name]
+end
+
+-- Every shared look goes on again in full at the next scan (PvP.lua took everybody's off).
+function M.ShowSharedAgain()
+	for _, done in pairs(applied) do
+		done.away = true
+	end
+end
+
 local function Scan()
 	if type(SetUnitDisplayID) ~= "function" then
 		return
 	end
 	scanID = scanID + 1
-	ReadGroup()
-	Visit("target")
-	Visit("mouseover")
-	Visit("targettarget")
-	if GetNumRaidMembers() > 0 then
-		for i = 1, 40 do
-			Visit("raid" .. i)
-		end
-	else
-		for i = 1, 4 do
-			Visit("party" .. i)
-			Visit("party" .. i .. "target")
+	scanning, scanAll = true, clock >= (timers.list or 0)
+	if scanAll then
+		timers.list = clock + LIST_GAP
+		ReadGroup()
+	end
+	-- Tokens that stay with their player first (mount skins only go on through those).
+	for i = 1, group.size do
+		local name = group.names[i]
+		if name and (scanAll or HasLook(name)) then
+			Visit(group.tokens[i])
 		end
 	end
-	-- Without SuperWoW a GUID isn't a unit token, and UnitName finds nothing.
-	for name, peer in pairs(peers) do
-		if peer.guid then
-			local found, unitName = pcall(UnitName, peer.guid)
-			if found and unitName == name then
-				Visit(peer.guid)
-			end
+	-- (4.1.0) every other player in view, from DmorphHelper v38 (no target or mouseover needed).
+	local guids, count = M.PlayersInView()
+	for i = 1, count or 0 do
+		local name = NameInView(guids[i])
+		if name and scanAll then
+			inView[name] = clock
+			Visit(guids[i], true)
+		elseif name and HasLook(name) then
+			Visit(guids[i])
 		end
 	end
-	-- (4.1.0) every other player in view, from DmorphHelper v38 (no target or mouseover needed): once a second.
-	if type(DmorphHelper_GetPlayers) == "function" and clock >= (timers.list or 0) then
-		timers.list = clock + 1
-		local ok, list = pcall(DmorphHelper_GetPlayers)
-		if ok and type(list) == "string" then
-			for guid in string.gfind(list, "0x%x+") do
-				local found, unitName = pcall(UnitName, guid)
-				if found and unitName then
-					inView[unitName] = clock
-					Visit(guid, true)
+	if not guids or count >= VIEW_FULL then
+		-- Without that list: the GUIDs we know. Without SuperWoW a GUID isn't a unit token, and UnitName finds nothing.
+		for name, peer in pairs(peers) do
+			if peer.guid and visits[name] ~= scanID + 0.5 then
+				local found, unitName = pcall(UnitName, peer.guid)
+				if found and unitName == name then
+					Visit(peer.guid)
 				end
 			end
 		end
 	end
+	Visit("target")
+	Visit("mouseover")
+	Visit("targettarget")
+	if group.tokens == PARTY then
+		for i = 1, 4 do
+			if group.names[i] then
+				Visit(PARTY_TARGETS[i])
+			end
+		end
+	end
+	scanning = false
 	-- Anyone we didn't see this time may be rebuilt without their look when
 	-- we next do, so it goes on again in full then.
 	for _, done in pairs(applied) do
@@ -1736,15 +1853,84 @@ local function RuleText(rule)
 	return table.concat(parts, " ")
 end
 
+-- Whether two tables hold the same, and a copy of one (tables inside too).
+local function Same(a, b)
+	if a == b then
+		return true
+	elseif type(a) ~= "table" or type(b) ~= "table" then
+		return false
+	end
+	for k, v in pairs(a) do
+		if not Same(v, b[k]) then
+			return false
+		end
+	end
+	for k in pairs(b) do
+		if a[k] == nil then
+			return false
+		end
+	end
+	return true
+end
+local function Copy(t)
+	if type(t) ~= "table" then
+		return t
+	end
+	local copy = {}
+	for k, v in pairs(t) do
+		copy[k] = Copy(v)
+	end
+	return copy
+end
+
+-- What a rule's text is made from besides the rule: the saved outfit's items, or you for a "Me" rule.
+local function RuleSource(rule)
+	if rule.lookName == "me" then
+		return M.PvP.MeLook(GetTime())
+	end
+	local outfit = rule.outfit and M.GetOutfit(rule.outfit)
+	return outfit and outfit.items
+end
+
+-- Whether our live rules are still the ones the texts were written from (rules are edited in place, so nothing
+-- tells us; asked every second).
+local function RulesUnchanged(rules)
+	local seen, n = rulesOut.seen, 0
+	if not seen then
+		return false
+	end
+	for i = 1, table.getn(rules) do
+		if M.PvP.Live(rules[i]) then
+			n = n + 1
+			if not seen[n] or not Same(rules[i], seen[n].rule) or not Same(RuleSource(rules[i]), seen[n].source) then
+				return false
+			end
+		end
+	end
+	return not seen[n + 1]
+end
+
 -- Our live rules as texts, and their fingerprint ("" with none or sharing off).
 local function OwnRules()
 	local PV = M.PvP
 	if not (RulesShared() and PV and PV.GetRules) then
-		rulesOut.list, rulesOut.print = {}, ""
+		if rulesOut.print ~= "" then
+			rulesOut.list, rulesOut.print = {}, ""
+		end
+		rulesOut.seen = nil
 		return ""
 	end
-	local list = {}
 	local rules = PV.GetRules()
+	if RulesUnchanged(rules) then
+		return rulesOut.print
+	end
+	local list = {}
+	rulesOut.seen = {}
+	for i = 1, table.getn(rules) do
+		if PV.Live(rules[i]) then
+			table.insert(rulesOut.seen, { rule = Copy(rules[i]), source = Copy(RuleSource(rules[i])) })
+		end
+	end
 	for i = 1, table.getn(rules) do
 		local rule = rules[i]
 		if PV.Live(rule) and table.getn(list) < RULES_MAX then
@@ -1879,6 +2065,9 @@ end
 local function Receive(sender, text, way)
 	if not sender or sender == "" or sender == UnitName("player") then
 		return
+	end
+	if (way == "PARTY" or way == "RAID" or way == "BATTLEGROUND") and not inGroup[sender] then
+		ReadGroup() -- they joined a moment ago
 	end
 	local _, _, kind, rest = strfind(text or "", "^(%u) (.*)$")
 	if kind == "L" then
@@ -2040,6 +2229,7 @@ end
 
 -- (4.1.0) Your skin, face and hair as a token (user: "SHARE EVERYTHING"): "k<race>.<gender>.<five values>",
 -- the body race they are for. Only with DmorphHelper (it reads them).
+local ownFace = {} -- the numbers it was last written from, and the text
 local function OwnFace()
 	if not (Sharing() and type(DmorphHelper_GetLook) == "function" and M.GetBodyRace) then
 		return ""
@@ -2049,7 +2239,13 @@ local function OwnFace()
 	if not (ok and type(a) == "number" and race and (gender == 0 or gender == 1)) then
 		return ""
 	end
-	return "k" .. Encode(race) .. "." .. gender .. "." .. Encode(a) .. "-" .. Encode(b) .. "-" .. Encode(c) .. "-" .. Encode(d) .. "-" .. Encode(e)
+	-- Asked every second: written again only when a number changed.
+	local o = ownFace
+	if o.race ~= race or o.gender ~= gender or o[1] ~= a or o[2] ~= b or o[3] ~= c or o[4] ~= d or o[5] ~= e then
+		o.race, o.gender, o[1], o[2], o[3], o[4], o[5] = race, gender, a, b, c, d, e
+		o.text = "k" .. Encode(race) .. "." .. gender .. "." .. Encode(a) .. "-" .. Encode(b) .. "-" .. Encode(c) .. "-" .. Encode(d) .. "-" .. Encode(e)
+	end
+	return o.text
 end
 
 local function OnChange()
@@ -2264,6 +2460,25 @@ local function SendNext()
 	end
 end
 
+-- What is only needed for a while goes, so these lists don't grow all evening.
+local function Tidy()
+	for name, at in pairs(visits) do
+		if at < scanID then
+			visits[name] = nil
+		end
+	end
+	for name, at in pairs(inView) do
+		if clock - at > 5 then
+			inView[name] = nil
+		end
+	end
+	for name, at in pairs(asked) do
+		if clock - at > ASK_AGAIN then
+			asked[name] = nil
+		end
+	end
+end
+
 -- Remembered players who don't answer have stopped using DMorph, and new
 -- faces who don't answer have none: neither is asked again for a day.
 local function ForgetSilent()
@@ -2335,7 +2550,14 @@ local function Tick()
 		end
 	end
 	SendNext()
-	ForgetSilent()
+	if clock >= (timers.silent or 0) then
+		timers.silent = clock + 1
+		ForgetSilent()
+	end
+	if clock >= (timers.tidy or 0) then
+		timers.tidy = clock + 60
+		Tidy()
+	end
 end
 
 local frame = CreateFrame("Frame")
@@ -2348,6 +2570,7 @@ frame:RegisterEvent("PARTY_MEMBERS_CHANGED")
 frame:RegisterEvent("RAID_ROSTER_UPDATE")
 frame:RegisterEvent("GUILD_ROSTER_UPDATE")
 frame:SetScript("OnEvent", function()
+	scanning = false -- (should a scan have broken off)
 	if event == "CHAT_MSG_CHANNEL" then
 		-- arg9 is the channel's name, arg4 the same with its number.
 		if OurChannel(arg9) or OurChannel(arg4) then

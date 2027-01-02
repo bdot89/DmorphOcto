@@ -3,3 +3,7 @@
 CLAUDE.md export-ignore
 docs/** export-ignore
 tests/** export-ignore
+hdswitch-addon/** export-ignore
+helper/test_* export-ignore
+tools/hd* export-ignore
+tools/looks/** export-ignore

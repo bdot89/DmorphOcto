@@ -971,6 +971,17 @@ check(DmorphOctoTabRaces.label.color[1] == 1 and DmorphOctoTabRaces.skinOn[5]:Is
 	and not DmorphOctoTabSets.skinOn[5]:IsShown(), "the open tab is lit (the skin's purple tab, cream words)")
 check(DmorphOctoEmblem and DmorphOctoRibbon:GetWidth() > 400 and DmorphOctoTesting:GetParent() == DmorphOctoRibbon,
 	"the skin: emblem over the corner, the notice on a ribbon as wide as its words")
+do
+	local lit = DmorphOctoResize.lit
+	check(lit and not lit:IsShown(), "the corner gem isn't lit until the mouse is on it")
+	local oldThis = this
+	this = DmorphOctoResize
+	DmorphOctoResize:GetScript("OnEnter")()
+	check(lit:IsShown(), "the mouse on the gem lights it")
+	DmorphOctoResize:GetScript("OnLeave")()
+	check(not lit:IsShown(), "and off it goes out")
+	this = oldThis
+end
 check(DmorphOctoBannerArt.texture == "Interface\\AddOns\\DmorphOcto\\media\\art\\banner_page_a" and DmorphOctoBannerTitle:IsShown()
 	and DmorphOctoBannerTitle.text == "Races", "a tab without its own mockup banner writes its heading on the plain one")
 Mock.Click(DmorphOctoTabHome)
@@ -1456,6 +1467,15 @@ check(DmorphOctoAccount.ui.list == false, "the grid stays chosen for later")
 DmorphOcto_ToggleUI()
 
 ------------------------------------------------------------------------------
+do
+	local toc, version = io.open("DmorphOcto.toc"), nil
+	if toc then
+		_, _, version = string.find(toc:read("*a"), "## Version: ([%d%.]+)")
+		toc:close()
+	end
+	check(version == DmorphOcto.VERSION, "the .toc and the code have the same version")
+end
+
 -- Saved data from older versions or hand edits
 
 newClient(49)
@@ -2213,7 +2233,7 @@ local function installHelper(look)
 		return type(v) == "number" and v >= 0 and v <= max and v == math.floor(v)
 	end
 	function DmorphHelper_Version()
-		return 53
+		return 55
 	end
 	-- v35: a model on another player (game.unitDisplay[guid])
 	game.unitDisplay = {}
@@ -2525,16 +2545,16 @@ DmorphOctoDB, DmorphOctoAccount = nil, nil
 loadWithHelper()
 Mock.Tick(1.1)
 slash("dmorph status")
-check(contains(allChat(), "DmorphHelper v53 is loaded"), "status shows the helper's version")
+check(contains(allChat(), "DmorphHelper v55 is loaded"), "status shows the helper's version")
 slash("dmorph check")
 check(contains(allChat(), "DmorphHelper: |cff33ff99OK"), "the check says the helper runs")
-check(contains(allChat(), "Running v53 (this DMorph comes with v53)"), "and which version runs")
+check(contains(allChat(), "Running v55 (this DMorph comes with v55)"), "and which version runs")
 local openedForSetup = not (DmorphOctoFrame and DmorphOctoFrame:IsVisible())
 if openedForSetup then
 	slash("")
 end
 Mock.Click(DmorphOctoSetupButton)
-check(contains(DmorphOctoSetupButton.text, "Helper v53") and contains(DmorphOctoSetupText2.text, "Running v53"),
+check(contains(DmorphOctoSetupButton.text, "Helper v55") and contains(DmorphOctoSetupText2.text, "Running v55"),
 	"the Setup button and panel show the helper version")
 Mock.Click(DmorphOctoSetupClose)
 local currentVersion = DmorphHelper_Version
@@ -3714,7 +3734,7 @@ do
 	Mock.Click(DmorphOctoSetupPopCopy)
 	DmorphHelper_GetQuietItems = nil
 	local report = DmorphOctoSetupPopReport:GetText() or ""
-	check(DmorphOctoSetupPopReport:IsShown() and DmorphOctoSetupPopReport.focus and contains(report, "DMorph 4.9.2")
+	check(DmorphOctoSetupPopReport:IsShown() and DmorphOctoSetupPopReport.focus and contains(report, "DMorph 5.0.0")
 		and contains(report, "race byte repaired") and contains(report, "VanillaHelpers"),
 		"Copy pop report shows the versions and the latest pops, selected to copy")
 	Mock.Click(DmorphOctoSetupPopWatch)
@@ -5575,7 +5595,7 @@ end)()
 	Mock.units.target = { name = "Ragnaros", guid = boss, npc = true, enemy = true, display = 11121 }
 	local ok, message = TM.SetByText("856")
 	check(not ok and strfind(message, "v39", 1, true), "an older helper: says target morphs need v39")
-	DmorphHelper_Version = function() return 53 end
+	DmorphHelper_Version = function() return 55 end
 	ok = TM.SetByText("856")
 	check(ok and held[boss] == 856, "a boss (enemy NPC) gets the model you typed, by display ID")
 	local name = DmorphOcto.GetDisplayName(856)
@@ -5897,6 +5917,309 @@ print("The coffee button (25 Dec 2026)")
 	Hours(nil, nil, nil, "", false, "no clock")
 	date = realDate
 	DmorphOcto.ToggleUI()
+end)()
+
+-- 2 Jan 2027, speed pass: the ported lists are read row by row instead of unpacked at login, one player's shared
+-- rules leaving touches nobody else, one visit a player a scan, and watchers that read only what changed.
+;(function()
+	print("The speed pass (2 Jan 2027)")
+	-- 420 ported items as wowport writes them: item, display, kind, template, name[, slot[, quality[, sheath]]].
+	local kinds = { { 215, 16 }, { 208, 16 }, { 401, 5 }, { 402, 7 }, { 404, 8 }, { 403, 10 } }
+	local lines, rows = {}, {}
+	for i = 1, 420 do
+		local kind = kinds[math.mod(i, 6) + 1]
+		local line = (900000 + i * 3) .. "\t" .. (70000 + i) .. "\t" .. kind[1] .. "\t" .. (2947 + math.mod(i, 5)) .. "\tPorted Thing " .. i
+		if kind[2] ~= 16 then
+			line = line .. "\t" .. kind[2] .. "\t" .. math.mod(i, 5)
+		elseif math.mod(i, 2) == 0 then
+			line = line .. "\t0\t" .. math.mod(i, 5) .. "\t3"
+		end
+		table.insert(lines, line)
+	end
+	local text = table.concat(lines, "\n")
+	-- the way every row was read before
+	for id, display, kind, template, name, slot, quality, sheath in string.gfind(text,
+		"(%d+)\t(%d+)\t(%d+)\t(%d+)\t([^\t\r\n]+)\t?(%d*)\t?(%d*)\t?(%d*)") do
+		rows[tonumber(id)] = { display = tonumber(display), kind = tonumber(kind), template = tonumber(template), name = name,
+			slot = tonumber(slot), quality = tonumber(quality) }
+	end
+	local models = "88001\tPorted Wolf\n88002\tPorted Bear\tmount\n88005\tPorted Crab"
+	local savedData, savedItems, savedSets, savedRaces = Mock.portedData, Mock.portedItems, Mock.portedSets, Mock.portedRaces
+	local function Start(bulk)
+		newClient(49)
+		installMorphAPI()
+		Mock.ResetUI()
+		Mock.portedData, Mock.portedItems, Mock.portedSets, Mock.portedRaces = models, text, nil, nil
+		installHelper({ 0, 1, 0, 1, 2 })
+		DmorphHelper_SetVirtualItems = bulk
+		DmorphOctoDB, DmorphOctoAccount = nil, nil
+		loadWithHelper()
+	end
+	local M
+	-- The pack ID others compare with must not change: "P<models>x<items>x<sets>", counted the old way.
+	local _, models0 = string.gsub(models, "\n", "")
+	local _, items0 = string.gsub(text, "\n", "")
+	Start(nil)
+	M = DmorphOcto
+	check(M.GetPortedPack() == "P" .. (models0 + 1) .. "x" .. (items0 + 1) .. "x0" or M.GetPortedPack() == "P" .. models0 .. "x" .. items0 .. "x0",
+		"the pack ID is counted as before: " .. tostring(M.GetPortedPack()))
+	local single = 0
+	for _ in pairs(Mock.virtualItems) do
+		single = single + 1
+	end
+	check(single == 420 and Mock.virtualItems[900003][1] == rows[900003].template and Mock.virtualItems[900003][2] == rows[900003].display,
+		"without the bulk function every item is registered one by one (" .. single .. ")")
+	local bulkText
+	Start(function(list)
+		bulkText = list
+		return 420, "2947,2948,2949,2950,2951"
+	end)
+	M = DmorphOcto
+	check(bulkText and string.len(bulkText) == string.len(text) and not next(Mock.virtualItems),
+		"with it the whole list goes over in one call, and nothing one by one")
+	-- Single rows, before any list was built.
+	local wrong = 0
+	for id, row in pairs(rows) do
+		local slots = M.GetItemSlots(id)
+		if not M.IsPortedItem(id) or M.GetItemType(id) ~= row.kind or not slots or slots[1] ~= (row.slot and row.slot > 0 and row.slot or 16)
+			or not string.find(M.DescribeItem(id, slots[1]), row.name, 1, true) then
+			wrong = wrong + 1
+		end
+	end
+	check(wrong == 0, "420 rows found by ID hold what the old reading gave (" .. wrong .. " wrong)")
+	check(not M.IsPortedItem(900000) and not M.IsPortedItem(900004) and not M.IsPortedItem(2955), "other IDs are nobody's")
+	check(M.IsPorted(88002) and not M.IsPorted(88003) and M.GetDisplayName(88001) == "Ported Wolf",
+		"a ported model is known and named without the model list")
+	-- The open list: the same rows.
+	wrong = 0
+	local listed = 0
+	for _, slot in ipairs({ 5, 7, 8, 10, 16 }) do
+		local c = M.GetItemCatalog(slot)
+		for i = 1, c.count do
+			local row = rows[c.ids[i]]
+			if row then
+				listed = listed + 1
+				if not string.find(c.names[i], row.name, 1, true) or c.types[i] ~= row.kind or (row.quality and c.quality[i] ~= row.quality) then
+					wrong = wrong + 1
+				end
+			end
+		end
+	end
+	check(listed == 420 and wrong == 0, "every one is in its slot's list, name, kind and quality as before (" .. listed .. ", " .. wrong .. " wrong)")
+	local chest, legs = M.GetItemCatalog(5), M.GetItemCatalog(7)
+	check(chest == M.GetItemCatalog(5), "a list is built once")
+
+	-- Filtering: a list filled again, and the order by number.
+	local c = { count = 6, ids = { 50, 7, 30, 7, 9, 12 }, names = {}, lower = { "red wolf", "wolf", "bear", "wolf two", "a wolf", "crab" },
+		quality = { 1, 1, 1, 1, 1, 1 }, kind = { 1, 1, 1, 1, 1, 1 }, tags = {}, types = {}, byID = {} }
+	local result, n = M.FilterCatalog(c, "wolf")
+	check(n == 4 and result[1] == 2 and result[2] == 4 and result[3] == 1 and result[4] == 5, "names that start with it first")
+	local again, m = M.FilterCatalog(c, "wolf", nil, nil, true, nil, result)
+	check(again == result and m == 4 and result[1] == 2 and result[2] == 4 and result[3] == 5 and result[4] == 1, "by number, into the same list")
+	again, m = M.FilterCatalog(c, "crab", nil, nil, true, nil, result)
+	check(m == 1 and result[1] == 6 and result[2] == nil, "what was left of the longer list is gone")
+
+	-- The Extras page is filled when it is opened first.
+	local asked, catalog = 0, M.GetExtraWearCatalog
+	M.GetExtraWearCatalog = function()
+		asked = asked + 1
+		return catalog()
+	end
+	M.ToggleUI()
+	check(asked == 0, "opening the window doesn't read the extras list")
+	Mock.Click(DmorphOctoTabExtrawear)
+	local _, _, all = string.find(DmorphOctoExtraCat1.text, "^All  (%d+)$")
+	check(tonumber(all) == catalog().count, "its categories show their counts once it's open")
+	local cats = DmorphOcto.UIP.EXTRA_CATS
+	wrong = 0
+	for k = 1, table.getn(cats) do
+		if not cats[k].shop and not cats[k].ammo then
+			local count = 0
+			for i = 1, catalog().count do
+				if DmorphOcto.UIP.InExtraCat(cats[k], catalog(), i) then
+					count = count + 1
+				end
+			end
+			if getglobal("DmorphOctoExtraCat" .. k).text ~= cats[k].text .. "  " .. count then
+				wrong = wrong + 1
+			end
+		end
+	end
+	check(wrong == 0, "every category's count is what the list holds")
+	M.GetExtraWearCatalog = catalog
+	M.ToggleUI()
+
+	-- Other players ---------------------------------------------------------------------------
+	local PV, T = M.PvP, M.Tricks
+	local savedSuper, savedCanRun = Mock.superWoW, PV.CanRun
+	Mock.superWoW = true
+	PV.CanRun = function() return true end
+	local worn, cleared = {}, 0
+	function DmorphHelper_SetUnitItem(unit, slot, id)
+		worn[unit] = worn[unit] or {}
+		worn[unit][slot] = id ~= 0 and id or nil
+	end
+	function DmorphHelper_ClearUnit()
+		cleared = cleared + 1
+	end
+	local anna, bert = "0x00000000000000A1", "0x00000000000000B2"
+	Mock.units.near1 = { name = "Anna", guid = anna, friendly = false, enemy = true, display = 51, class = "MAGE" }
+	Mock.units.near2 = { name = "Bert", guid = bert, friendly = false, enemy = true, display = 51, class = "ROGUE" }
+	local listCalls = 0
+	function DmorphHelper_GetPlayers()
+		listCalls = listCalls + 1
+		return anna .. " " .. bert
+	end
+	while PV.GetRules()[1] do
+		table.remove(PV.GetRules())
+	end
+	local function Rule(class, item)
+		return { on = true, when = "always", who = "enemy", class = class, items = { [5] = item }, shared = "x", name = "x" }
+	end
+	PV.SetShared("Carl", { Rule("MAGE", 2955) })
+	PV.SetShared("Dora", { Rule("ROGUE", 2956) })
+	for _ = 1, 8 do Mock.Tick(0.25) end
+	check(worn[anna] and worn[anna][5] == 2955 and worn[bert] and worn[bert][5] == 2956, "two players' shared rules each dress one")
+	check(PV.EngineRules() == PV.EngineRules(), "the joined rule list is kept while nothing changes")
+	cleared = 0
+	local writes, set = 0, DmorphHelper_SetUnitItem
+	DmorphHelper_SetUnitItem = function(unit, slot, id)
+		if unit == bert then writes = writes + 1 end
+		return set(unit, slot, id)
+	end
+	PV.SetShared("Carl", nil)
+	for _ = 1, 8 do Mock.Tick(0.25) end
+	check(worn[anna][5] == nil, "one player's rules go: what they put on comes off")
+	check(worn[bert][5] == 2956 and writes == 0 and cleared == 0, "and nobody else's look is touched")
+	-- A new rule of your own moves everyone's place in the list.
+	table.insert(PV.GetRules(), { on = true, when = "always", who = "enemy", class = "PRIEST", items = { [5] = 2957 }, name = "mine" })
+	for _ = 1, 8 do Mock.Tick(0.25) end
+	check(worn[bert][5] == 2956 and writes == 0, "your own new rule doesn't move their look either")
+	table.remove(PV.GetRules())
+	PV.SetShared("Dora", nil)
+	for _ = 1, 8 do Mock.Tick(0.25) end
+	check(worn[bert][5] == nil and not next(PV.shown), "all rules gone: all looks off")
+	-- Deleting a rule takes off what rules put on, never a target morph or a shared look.
+	local held = {}
+	function DmorphHelper_SetUnitDisplay(guid, display)
+		held[guid] = display ~= 0 and display or nil
+	end
+	DmorphHelper_ClearUnit = function()
+		cleared = cleared + 1
+		held, worn = {}, {}
+	end
+	local dummy = "0x00000000000000D4"
+	M.Target.active[dummy] = { display = 77, name = "Dummy" }
+	M.Target.Apply(dummy, 77)
+	PV.cleaned, cleared = nil, 0
+	for round = 1, 2 do
+		table.insert(PV.GetRules(), { on = true, when = "always", who = "enemy", class = "ROGUE", items = { [5] = 2957 }, name = "mine" })
+		for _ = 1, 8 do Mock.Tick(0.25) end
+		check(worn[bert] and worn[bert][5] == 2957 and held[dummy] == 77, "round " .. round .. ": the rule dresses Bert, the target morph is on")
+		PV.DeleteRule(1)
+		check(not (worn[bert] and worn[bert][5]) and held[dummy] == 77 and cleared == 1, "the rule goes, the target morph stays (" .. cleared .. ")")
+	end
+	M.Target.active[dummy] = nil
+	DmorphHelper_SetUnitDisplay = nil
+	PV.CanRun = savedCanRun
+
+	-- One player, four tokens: party, target, mouseover and in view.
+	local eve = "0x00000000000000E5"
+	local unit = { name = "Eve", guid = eve, friendly = true, display = 51 }
+	Mock.units.near1, Mock.units.near2 = nil, nil
+	Mock.party = 1
+	Mock.units.party1, Mock.units.target, Mock.units.mouseover = unit, unit, unit
+	function DmorphHelper_GetPlayers()
+		return eve
+	end
+	Mock.Fire("PARTY_MEMBERS_CHANGED")
+	hearAddon("Eve", "L 3HR 0 a2A3 " .. eve, "PARTY")
+	Mock.Tick(0.5)
+	check(morphOf(eve).display == 4527, "a party member's look goes on")
+	local looks, info = 0, UnitDisplayInfo
+	UnitDisplayInfo = function(token)
+		if token ~= "player" then looks = looks + 1 end
+		return info(token)
+	end
+	for _ = 1, 5 do Mock.Tick(0.2) end
+	check(looks >= 4 and looks <= 6, "five scans look at them five times, whatever tokens they have (" .. looks .. ")")
+	-- Out of view and back: the look goes straight on again.
+	unit.far = true
+	Mock.Tick(0.2)
+	Mock.Tick(0.2)
+	vh.others[eve].display = nil
+	unit.far = nil
+	Mock.Tick(0.2)
+	check(morphOf(eve).display == 4527, "back in view, their look is back on the next scan")
+	UnitDisplayInfo = info
+	-- Names and lists: asked together, and only taken apart when it changed.
+	local guids, count = M.PlayersInView()
+	check(count == 1 and guids[1] == eve and guids == M.PlayersInView(), "the players in view are one list for everyone who asks")
+	Mock.party = 0
+	Mock.units.party1, Mock.units.target, Mock.units.mouseover = nil, nil, nil
+	DmorphHelper_GetPlayers = nil
+	check(M.PlayersInView() == nil, "and nothing without the helper's list")
+	Mock.superWoW = savedSuper
+
+	-- Your buffs: read when they change, not ten times a second.
+	M.SetMount(14334)
+	Mock.buffs = { "Interface\\Icons\\Spell_Holy_WordFortitude" }
+	for _ = 1, 10 do Mock.Tick(0.1) end
+	local reads, buff = 0, UnitBuff
+	UnitBuff = function(who, i)
+		if who == "player" then reads = reads + 1 end
+		return buff(who, i)
+	end
+	for _ = 1, 20 do Mock.Tick(0.1) end
+	check(reads <= 6, "two quiet seconds on foot read them at most three times (" .. reads .. " calls)")
+	mountUp(10671)
+	check(vh.mount == 14334, "the mount skin still goes on at once")
+	dismount()
+	check(vh.mount == nil, "and off at once")
+	M.SetMount(0)
+
+	-- Triggers: one reading of your buffs a check, however many triggers ask.
+	slash("outfit save Speedy")
+	local list = T.GetTriggers and T.GetTriggers() or nil
+	if list then
+		T.SetTriggersOn(true)
+		for i = 1, 4 do
+			table.insert(list, { on = true, when = "buff", spell = "Nothing " .. i, outfit = "Speedy", what = "all", back = true })
+		end
+		for _ = 1, 10 do Mock.Tick(0.1) end
+		reads = 0
+		T.Check()
+		check(reads <= 2, "four buff triggers read your one buff once (" .. reads .. " calls)")
+		while list[1] do
+			table.remove(list)
+		end
+	end
+	slash("outfit delete Speedy")
+	UnitBuff = buff
+	Mock.buffs = nil
+
+	-- Your face and rules as the others get them: the texts change with what they are made from.
+	local own = { on = true, when = "always", who = "friend", items = { [5] = 2955 }, name = "r" }
+	table.insert(PV.GetRules(), own)
+	Mock.party = 1
+	Mock.units.party1 = { name = "Eve", guid = eve, friendly = true, display = 51 }
+	Mock.Fire("PARTY_MEMBERS_CHANGED")
+	for _ = 1, 40 do Mock.Tick(0.25) end
+	quiet()
+	own.items[5] = 2956 -- edited in place, as the PvP page does
+	for _ = 1, 20 do Mock.Tick(0.25) end
+	local sent1 = addonSays("DMO2", "PARTY") or addonSays("L ", "PARTY")
+	check(sent1, "a rule edited in place is noticed and told")
+	quiet()
+	for _ = 1, 20 do Mock.Tick(0.25) end
+	check(not addonSays("L ", "PARTY"), "and told once")
+	table.remove(PV.GetRules())
+	Mock.party = 0
+	Mock.units.party1 = nil
+
+	Mock.portedData, Mock.portedItems, Mock.portedSets, Mock.portedRaces = savedData, savedItems, savedSets, savedRaces
+	DmorphHelper_SetVirtualItems = nil
+	removeHelper()
 end)()
 
 print(format("%d checks, %d failures", checks, failures))

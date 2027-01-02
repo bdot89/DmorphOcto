@@ -438,3 +438,45 @@ below and Read history.md at that line (offset) instead of guessing. Line number
   `helper/test_horns.c <HelmetGeosetVisData.dbc>` runs the real function on the real table.
 - Boots: wowport `HB_SLIM=0.5,0.65,0.8 hoofboots` (HoofSlim.cs) pulls Tauren boots in to the leg; `piecesize` measures pieces against Highmountain's.
 - Banner: `tools/build_logo.ps1` makes `media/art/logo_hd_a/b.blp` from `docs/src/logo-hd.png` (two pieces: the game draws at most 512).
+
+## Ornate corners + star emblem (1 Jan 2027, user's art, part of 5.0.0)
+
+- `docs/src/corner.png` (top-left corner) and `docs/src/emblem.png` -> `tools/build_corners.ps1` -> `media/art/corner.blp`, `emblem.blp` (256 x 256).
+  `P.SkinWindow` draws the corner four times (116 px, 6 px outside the window) and stretches its even last columns between them: one frame, no seam.
+  The corners reach 18 px in over the first 79 px; title, close, setup button and version start at 78 to 84 px.
+  Close and coffee buttons, setup button and version moved clear of them; the bottom-right gem is the resize handle (lit on hover).
+  The old filigree pieces (`filXX`, `emblem` in SkinData.lua) are no longer drawn.
+
+## Less memory, less work, HD packs in both windows (helper v55, 2 Jan 2027, user: "All works", part of 5.0.0)
+
+- User: "super optimize everything we can with dmorph and hd", "find any memory leaks, anything that is read twice", "we fix all".
+- **Looks are no longer spells in the files.** Core pack's Spell.dbc & co. lost 352,455 rows (`tools/looks/slimlooks.js`, run it after EVERY core
+  build; the pack carries them as `DMorph\Looks\*.lok`). `helper/LookRows.h` makes a look's four rows the moment `DmorphHelper_SetAura` needs it.
+  328 MB less, loads in 0.16 instead of 2 s. `test_looks.sh` compares all of them with the old files. Small core and helper v55 ship TOGETHER (an old helper with
+  the small core shows no extras); anything that asks the game about a look's spell must go through the helper (`DmorphHelper_GetLooks`).
+- Helper hooks that run per model per frame classify a model once (`ModelClass.h`) and skip the rest; ducielperf.dll animates on 3 threads, so nothing in
+  0x714000, 0x714260, 0x71451C, 0x715966 may look up units or keep unguarded state.
+- Ported lists are read row by row (`Find` in DmorphOcto.lua); the lists for the tabs are built when a tab opens. 22.9 -> 5.7 MB after login (mock client).
+- Share.lua visits a player once per scan whatever tokens they have. What the server writes over (glows, extras) is still checked EVERY scan (0.2 s):
+  once a second left armour and glows gone for a moment.
+- PvP.lua: a rule that goes takes off only what rules put on (`PV.shown`), never other looks. `DmorphHelper_ClearUnit()` for everybody runs once after a
+  /reload at most, and then `M.ShowSharedAgain` / `M.Target.ShowAgain` put theirs back.
+- **HD texts stay short (user, 2 Jan: "make sure its TIDY and not flooded with info"):** both HD windows have the same order (one-click choices, two columns of packs
+  from `Core.Columns()`, raids/battlegrounds, one memory line), no explaining sentences on the page, details only in tooltips of one sentence, no file names or letters.
+  `tests/layout.lua` draws both and fails on overlaps and uneven edges; `tests/hd.lua` fails when an HD text is missing in a language.
+- **HD packs without DMorph's packs:** then only `DmorphHelper_HDSwitch.txt` is there, and `ArchivesWanted` / `ArchiveFound` in DmorphHelper.c let the game open
+  patch-X.mpq and patch-hd-* only. Needs VanillaHelpers.dll. `helper/test_archives.sh <WoW.exe>` runs the game's own pack loader on made-up Data folders.
+- **All HD files are on our own storage** (user, 2 Jan), next to DMorph's packs: `tools/hdmanifest.js` gives each a `key`. Release folder `_Packs\release-5.0.0`:
+  `stage.sh` rebuilds every list and zip, `publish.sh` checks / uploads / goes live (only when the user says so).
+- `tools/hdverify.js <Data> <work> [plain|hd|dmorph]` opens the packs as the game does and lists models, pictures, sounds and icons that are named but missing
+  (run `plain` first: it then shows only what the server's own game has). `tools/hdnames.js` repairs such names in S2 and G2; `hdtables.js` does it while building.
+- HD packs: `HdCore.lua` is the same file in HDSwitch and here (edit HDSwitch's, copy it; tests/hd.lua compares). HdUI.lua = World > HD packs.
+  Both addons in the game = one Core, one set of settings (HDSwitchDB). Own DLL functions: `HDPack_SetMany / Memory / LastRefresh`.
+- "Check my packs" compares with `HdPackRefs.lua` (same as HDSwitch\PackRefs.lua): run `bun tools/hdrefs.js` whenever an HD pack changes.
+- Tests: `tests/hd.lua`, `tests/measure.lua` (calls and garbage per raid minute), helper `test_looks / test_pieces / test_items / test_hd*.sh / test_swap.sh`.
+- Staging for the test install: `tools/hdstage.sh` merges with what other sessions changed in the game's copy; `_Packs\hdswitch\Install-HdTest.ps1 [-Undo]`.
+- HdSwitch.c: what an archive holds is remembered per name (`holders`, 512 KB); tables keep only the rows that differ (135 -> 2 MB after off and on); a changed
+  texture is read once, not twice; refresh order = old models marked, world emptied, purge, textures, tables, characters. The world only reloads when a building,
+  doodad or grass model in use changed, or for E and letters that aren't in `PACKS_NO_LAND` (add a new pack there when it holds no ADT / WDT / tileset).
+- Whatever the helper changes in the game's tables in memory must go off and on around a switch: `HdTablesHook` (hidden horns do; `test_horns.c`).
+- `tools/hdstage.sh`, then a rehearsal on a hard-linked copy of the game folder (`ln` for the packs, real copies for everything small) before any install.

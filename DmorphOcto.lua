@@ -11,7 +11,7 @@
 -- The client runs Lua 5.0: no #, no %, no string.match, no select(), and
 -- table.getn() counts element by element, so long lists keep their own count.
 
-local VERSION = "4.9.2"
+local VERSION = "5.0.0"
 local PREFIX = "|cff33ff99DMorph|r: "
 -- VANILLAHELPERS_VERSION is major * 10000 + minor * 100 + patch; morphing
 -- came in v1.1.0. Older versions load and set it, but can't morph.
@@ -371,7 +371,11 @@ local portedIDs = {}
 -- fix to the names or tags (mount names, rider poses) changed the size and
 -- stopped two PCs with the same models seeing each other's ported looks.
 local function Rows(text)
-	local _, n = string.gsub(text or "", "\n", "\n")
+	local n, at = 0, strfind(text or "", "\n", 1, true)
+	while at do
+		n = n + 1
+		at = strfind(text, "\n", at + 1, true)
+	end
 	return n
 end
 local portedPack
@@ -423,9 +427,93 @@ end
 function M.GetPortedPack()
 	return portedPack
 end
+-- Single entries straight from the data texts, each remembered: the lists themselves are only built for the tabs
+-- that show them (2 Jan 2027: one question about one item or model unpacked tens of thousands of entries).
+-- displays: display ID -> { name, kind, ported }; rows: ported item ID -> its row; slots: item ID -> its slots.
+-- false: there is none.
+local Find = { displays = {}, rows = {}, slots = {}, count = {} }
+-- Where the line that starts with `key` (an ID and its tab) begins, or nil.
+function Find.Line(text, key)
+	if strsub(text or "", 1, strlen(key)) == key then
+		return 1
+	end
+	local at = strfind(text or "", "\n" .. key, 1, true)
+	return at and at + 1
+end
+-- The same by ID in a text whose IDs go up (the ported lists; a line that doesn't is still found, by reading it all):
+-- halves the text until a few lines are left.
+function Find.Sorted(text, id)
+	local low, high = 1, strlen(text or "") + 1 -- low: where a line starts; no line from `high` on can be it
+	while high - low > 300 do
+		local mid = math.floor((low + high) / 2)
+		local at, _, here = strfind(text, "\n(%d+)", mid)
+		if at and at + 1 < high and tonumber(here) <= id then
+			low = at + 1
+		else
+			high = mid
+		end
+	end
+	while low and low < high do
+		local _, _, here = strfind(text, "^(%d+)\t", low)
+		if tonumber(here) == id then
+			return low
+		end
+		low = strfind(text, "\n", low, true)
+		low = low and low + 1
+	end
+	return Find.Line(text, id .. "\t")
+end
+-- A display's entry as GetCreatureCatalog has it, while that list isn't read: the first by name of all its names.
+function Find.Display(id)
+	local entry = Find.displays[id]
+	if entry ~= nil then
+		return entry
+	end
+	entry = false
+	local ported
+	local function Offer(name, kind)
+		if name and (not entry or strlower(name) < strlower(entry[1])) then
+			entry = { name, kind }
+		end
+	end
+	if not HiddenModels()[id] then
+		local key = id .. "\t"
+		local at = Find.Line(DmorphOcto_CreatureData, key)
+		if at then
+			local _, _, name = strfind(DmorphOcto_CreatureData, "^%d+\t([^\r\n]+)", at)
+			Offer(name, M.KIND_CREATURE)
+		end
+		at = Find.Line(DmorphOcto_ModelData, key)
+		if at then
+			local _, _, kind, name = strfind(DmorphOcto_ModelData, "^%d+\t(%d)\t([^\r\n]+)", at)
+			Offer(name, tonumber(kind))
+		end
+		at = Find.Sorted(DmorphOcto_PortedData, id)
+		if at then
+			local _, _, name = strfind(DmorphOcto_PortedData, "^%d+\t([^\t\r\n]+)", at)
+			Offer(name, M.KIND_PORTED)
+			ported = name ~= nil
+		end
+	end
+	if id >= 990101 and id <= 990999 and M.noveltyPack and M.PvP and M.PvP.NoveltyName then
+		local name = M.PvP.NoveltyName(id)
+		Offer(name, M.KIND_PORTED)
+		ported = ported or name ~= nil
+	end
+	if entry then
+		entry[3] = ported
+	end
+	Find.displays[id] = entry
+	return entry
+end
+
 function M.IsPorted(displayID)
-	M.GetCreatureCatalog()
-	return portedIDs[tonumber(displayID or 0)] == true
+	displayID = tonumber(displayID or 0)
+	if creatures or not displayID then
+		return portedIDs[displayID or 0] == true
+	end
+	local entry = Find.Display(displayID)
+	return entry and entry[3] or false
 end
 
 -- Creatures.lua (named creatures) and Models.lua (every other display ID the
@@ -480,12 +568,13 @@ function M.GetCreatureCatalog()
 	end
 	table.sort(ported, Before)
 	creatures = Fill(NewCatalog(), Merge(all, count, ported, p))
+	Find.displays = {}
 	-- Tags for the filters: bosses and rares by display and name, mounts by
 	-- display. Data/ModelTags.lua (OctoWoW's client and Turtle WoW's ranks) and
 	-- Data/ClassicTags.lua (the 1.12.1 database); a boss stays a boss. A mount
 	-- with its own name (Blizzard's) is listed under that name only, not under
 	-- every creature that shares the display.
-	local byName, mounts, mountTitles, titled = {}, {}, {}, {}
+	local byName, mounts, mountTitles, titled, tagged = {}, {}, {}, {}, {}
 	for _, text in ipairs({ DmorphOcto_TagData or "", DmorphOcto_ClassicTagData or "" }) do
 		for id, tag, name in string.gfind(text, "(%d+)\t(%a+)\t([^\r\n]*)") do
 			if tag == "mount" then
@@ -498,6 +587,7 @@ function M.GetCreatureCatalog()
 				if byName[key] ~= "boss" then
 					byName[key] = tag
 				end
+				tagged[tonumber(id)] = true
 			end
 		end
 	end
@@ -507,19 +597,21 @@ function M.GetCreatureCatalog()
 	end
 	-- Displays with an entry under the mount's own name (else every entry counts).
 	for i = 1, creatures.count do
-		if mountTitles[creatures.ids[i] .. "\t" .. creatures.lower[i]] then
+		if mounts[creatures.ids[i]] and mountTitles[creatures.ids[i] .. "\t" .. creatures.lower[i]] then
 			titled[creatures.ids[i]] = true
 		end
 	end
 	creatures.tags = {}
 	for i = 1, creatures.count do
 		local id = creatures.ids[i]
-		local key = id .. "\t" .. creatures.lower[i]
-		local tag = byName[key]
-		if mounts[id] and (not titled[id] or mountTitles[key]) then
-			tag = (tag and (tag .. " ") or "") .. "mount"
+		if tagged[id] or mounts[id] then
+			local key = id .. "\t" .. creatures.lower[i]
+			local tag = byName[key]
+			if mounts[id] and (not titled[id] or mountTitles[key]) then
+				tag = (tag and (tag .. " ") or "") .. "mount"
+			end
+			creatures.tags[i] = tag
 		end
-		creatures.tags[i] = tag
 	end
 	return creatures
 end
@@ -603,29 +695,50 @@ local PORTED_SLOTS = {
 	[202] = { 18 }, [203] = { 18 }, [216] = { 18 }, [218] = { 18 }, [219] = { 18 },
 	[214] = { 17 }, [406] = { 17 },
 }
-local portedItems
-local function PortedItems()
-	if not portedItems then
-		portedItems = {}
-		-- virtualID<TAB>display<TAB>kind<TAB>template<TAB>name[<TAB>slot[<TAB>quality[<TAB>sheath]]]
-		-- (slot 0 or none: the slots its kind fits; quality none: epic; sheath none: the template's.
-		-- 4.4.2: the TBC Warglaives sheathe on the back, 1, as in TBC; older DMorphs skip the column).
-		for id, display, kind, template, name, slot, quality, sheath in string.gfind(DmorphOcto_PortedItems or "",
-			"(%d+)\t(%d+)\t(%d+)\t(%d+)\t([^\t\r\n]+)\t?(%d*)\t?(%d*)\t?(%d*)") do
-			slot = tonumber(slot)
-			if slot == 0 then
-				slot = nil
-			end
-			portedItems[tonumber(id)] = { display = tonumber(display), kind = tonumber(kind), template = tonumber(template),
-				name = name, slot = slot, quality = tonumber(quality) or 4, sheath = tonumber(sheath) }
-		end
-		DmorphOcto_PortedItems = nil
+-- The list stays text (48,565 rows were 23 MB of tables): virtualID<TAB>display<TAB>kind<TAB>template<TAB>name
+-- [<TAB>slot[<TAB>quality[<TAB>sheath]]] (slot 0 or none: the slots its kind fits; quality none: epic; sheath none: the
+-- template's. 4.4.2: the TBC Warglaives sheathe on the back, 1, as in TBC; older DMorphs skip the column).
+function Find.PortedText()
+	if not Find.ported then
+		Find.ported, DmorphOcto_PortedItems = DmorphOcto_PortedItems or "", nil
+		-- The porting tool numbers its items from 900001; the server's own start again at 1000005.
+		Find.portedEnd = (strfind(Find.ported, "^%d%d%d%d%d%d%d") or strfind(Find.ported, "\n%d%d%d%d%d%d%d"))
+			and 2147483648 or 1000000
 	end
-	return portedItems
+	return Find.ported
+end
+-- Ported item `itemID`'s row, or nil: one table per item, remembered (its template may be changed).
+local function PortedRow(itemID)
+	if type(itemID) ~= "number" or itemID < 900000 then
+		return nil
+	end
+	local row = Find.rows[itemID]
+	if row == nil then
+		local text = Find.PortedText()
+		if itemID >= Find.portedEnd then
+			return nil
+		end
+		row = false
+		local at = Find.Sorted(text, itemID)
+		if at then
+			local _, _, display, kind, template, name, slot, quality, sheath = strfind(text,
+				"^%d+\t(%d+)\t(%d+)\t(%d+)\t([^\t\r\n]+)\t?(%d*)\t?(%d*)\t?(%d*)", at)
+			if name then
+				slot = tonumber(slot)
+				if slot == 0 then
+					slot = nil
+				end
+				row = { display = tonumber(display), kind = tonumber(kind), template = tonumber(template),
+					name = name, slot = slot, quality = tonumber(quality) or 4, sheath = tonumber(sheath) }
+			end
+		end
+		Find.rows[itemID] = row
+	end
+	return row or nil
 end
 
 function M.IsPortedItem(itemID)
-	return PortedItems()[tonumber(itemID or 0)] ~= nil
+	return PortedRow(tonumber(itemID or 0)) ~= nil
 end
 
 local function HasVirtualItems()
@@ -635,25 +748,34 @@ M.HasVirtualItems = HasVirtualItems
 
 -- Tells DmorphHelper about every ported weapon, and asks the server for the
 -- template items the game hasn't seen (their records are copied).
-local portedRegistered
 local function RegisterPortedItems()
-	if portedRegistered or not HasVirtualItems() or not next(PortedItems()) then
+	if Find.registered or not HasVirtualItems() or Find.PortedText() == "" then
 		return
 	end
-	portedRegistered = true
-	local asked = {}
-	for id, p in pairs(PortedItems()) do
-		if p.sheath then
-			pcall(DmorphHelper_SetVirtualItem, id, p.template, p.display, p.sheath)
-		else
-			pcall(DmorphHelper_SetVirtualItem, id, p.template, p.display)
+	Find.registered = true
+	local function Ask(template)
+		local ok, name = pcall(GetItemInfo, template)
+		if not (ok and name) and type(C_Item) == "table" then
+			pcall(C_Item.RequestLoadItemDataByID, template)
 		end
-		if not asked[p.template] then
-			asked[p.template] = true
-			local ok, name = pcall(GetItemInfo, p.template)
-			if not (ok and name) and type(C_Item) == "table" then
-				pcall(C_Item.RequestLoadItemDataByID, p.template)
+	end
+	-- A helper that reads the whole list itself: -> how many, and the templates they copy ("2947,15808,...").
+	if type(DmorphHelper_SetVirtualItems) == "function" then
+		local ok, count, templates = pcall(DmorphHelper_SetVirtualItems, Find.PortedText())
+		if ok and count and templates then
+			for template in string.gfind(templates, "%d+") do
+				Ask(tonumber(template))
 			end
+			return
+		end
+	end
+	local asked = {}
+	for id, display, template, sheath in string.gfind(Find.PortedText(),
+		"(%d+)\t(%d+)\t%d+\t(%d+)\t[^\t\r\n]+\t?%d*\t?%d*\t?(%d*)") do
+		pcall(DmorphHelper_SetVirtualItem, tonumber(id), tonumber(template), tonumber(display), tonumber(sheath))
+		if not asked[template] then
+			asked[template] = true
+			Ask(tonumber(template))
 		end
 	end
 end
@@ -662,7 +784,7 @@ M.RegisterPortedItems = RegisterPortedItems
 -- An item's kind (401 cloth, 215 dagger, ...: M.ITEM_TYPES), or nil. Items no
 -- data file knows are asked from the game, which knows the ones it has seen.
 function M.GetItemType(itemID)
-	local ported = PortedItems()[itemID]
+	local ported = PortedRow(itemID)
 	if ported then
 		return ported.kind
 	end
@@ -700,49 +822,115 @@ function M.GetCatalogTypes(catalog)
 	return list
 end
 
--- Every item that fits the slot: Items.lua (the 1.12.1 database), then
+-- The game's own items of a slot, sorted by name: Items.lua (the 1.12.1 database), then
 -- ItemsExtra.lua (Turtle WoW and OctoWoW) and the items looked up in game.
+function Find.GameItems(slot)
+	InitDB()
+	local base, n = ParseItems(DmorphOcto_ItemData and DmorphOcto_ItemData[slot], 0, {}, 0)
+	local seen = {}
+	for i = 1, n do
+		seen[base[i][1]] = true
+	end
+	local extra, m = ParseItems(DmorphOcto_ItemExtra and DmorphOcto_ItemExtra[slot], M.KIND_NEW, {}, 0, seen)
+	for i = 1, m do
+		seen[extra[i][1]] = true
+	end
+	local learned, k = LearnedItems(slot, seen)
+	local both, count = Merge(base, n, extra, m)
+	return Merge(both, count, learned, k)
+end
+-- One of them: its name and quality, or nil when it isn't in that slot's list.
+function Find.Item(slot, itemID)
+	if HiddenItems()[itemID] then
+		return nil
+	end
+	for i = 1, 2 do
+		local data = DmorphOcto_ItemData
+		if i == 2 then
+			data = DmorphOcto_ItemExtra
+		end
+		local text = data and data[slot]
+		local at = Find.Line(text, itemID .. "\t")
+		if at then
+			local _, _, quality, name = strfind(text, "^%d+\t(%d)\t([^\r\n]+)", at)
+			if name and not IsTestItem(strlower(name)) then
+				return name, tonumber(quality)
+			end
+		end
+	end
+	InitDB()
+	local _, _, slots, quality, name = strfind(account.itemInfo[itemID] or "", "^([%d,]+)\t(%-?%d+)\t(.+)$")
+	if slots and strfind("," .. slots .. ",", "," .. slot .. ",", 1, true) and not IsTestItem(strlower(name)) then
+		return name, tonumber(quality)
+	end
+end
+-- Ported weapons and armour are listed with their Retail quality.
+-- (4.4.1) The pack lists some legendaries as epic (Warglaives of Azzinoth, Thunderfury), so the
+-- Legendary filter hid them (user, 16 Dec: "my game doesn't have them either"): a ported item takes
+-- the quality of a game item with the same name, and a few Retail-only legendaries are named here.
+function Find.NameQuality(all, total)
+	local nameQuality = { shadowmourne = 5, ["dragonwrath, tarecgosa's rest"] = 5,
+		["golad, twilight of aspects"] = 5, ["tiriosh, nightmare of ages"] = 5 }
+	for i = 1, total do
+		local q = all[i][4]
+		if q and q > (nameQuality[all[i][3]] or 0) then
+			nameQuality[all[i][3]] = q
+		end
+	end
+	return nameQuality
+end
+function Find.PortedQuality(lower, quality, nameQuality)
+	quality = tonumber(quality) or 4
+	local _, _, plain = strfind(lower, "^(.-) %(look %d+%)$")
+	local q = nameQuality[plain or lower]
+	return (q and q > quality) and q or quality
+end
+-- The ported items with this (lower case) text in their name, whole: only with exactly that name, or that and
+-- " (look 2)": { ID = true }.
+function Find.PortedNamed(name, whole)
+	local pattern = string.gsub(string.gsub(name, "(%W)", "%%%1"), "%l", function(c)
+		return "[" .. c .. strupper(c) .. "]"
+	end)
+	pattern = "(%d+)\t%d+\t%d+\t%d+\t" .. (whole and "" or "[^\t\r\n]-") .. pattern .. "([^\t\r\n]*)"
+	local found, text = {}, Find.PortedText()
+	local function Found(id, rest)
+		if id and (not whole or rest == "" or strfind(rest, "^ %([Ll][Oo][Oo][Kk] %d+%)$")) then
+			found[tonumber(id)] = true
+		end
+	end
+	local _, _, id, rest = strfind(text, "^" .. pattern)
+	Found(id, rest)
+	for id, rest in string.gfind(text, "\n" .. pattern) do
+		Found(id, rest)
+	end
+	return found
+end
+-- The ported items of a slot: { id, name, lowercase name, quality, kind, item kind }, and how many. Only the slot's
+-- own lines are unpacked.
+function Find.PortedIn(slot, nameQuality)
+	local list, n, text, own, kinds = {}, 0, Find.PortedText(), tostring(slot), {}
+	for kind, slots in pairs(PORTED_SLOTS) do
+		if slots[1] == slot or slots[2] == slot then
+			kinds[tostring(kind)] = true
+		end
+	end
+	for at, kind, fits in string.gfind(text, "()%d+\t%d+\t(%d+)\t%d+\t[^\t\r\n]+\t?(%d*)\t?%d*\t?%d*") do
+		if fits == own or ((fits == "" or fits == "0") and kinds[kind]) then
+			local _, _, id, name, quality = strfind(text, "^(%d+)\t%d+\t%d+\t%d+\t([^\t\r\n]+)\t?%d*\t?(%d*)", at)
+			local lower = strlower(name)
+			n = n + 1
+			list[n] = { tonumber(id), name, lower, Find.PortedQuality(lower, quality, nameQuality), M.KIND_PORTED, tonumber(kind) }
+		end
+	end
+	table.sort(list, Before)
+	return list, n
+end
+
+-- Every item that fits the slot: the game's own and the ported ones.
 function M.GetItemCatalog(slot)
 	if not items[slot] then
-		InitDB()
-		local base, n = ParseItems(DmorphOcto_ItemData and DmorphOcto_ItemData[slot], 0, {}, 0)
-		local seen = {}
-		for i = 1, n do
-			seen[base[i][1]] = true
-		end
-		local extra, m = ParseItems(DmorphOcto_ItemExtra and DmorphOcto_ItemExtra[slot], M.KIND_NEW, {}, 0, seen)
-		for i = 1, m do
-			seen[extra[i][1]] = true
-		end
-		local learned, k = LearnedItems(slot, seen)
-		local both, count = Merge(base, n, extra, m)
-		local all, total = Merge(both, count, learned, k)
-		-- Ported weapons and armour that fit the slot, with their Retail quality.
-		-- (4.4.1) The pack lists some legendaries as epic (Warglaives of Azzinoth, Thunderfury), so the
-		-- Legendary filter hid them (user, 16 Dec: "my game doesn't have them either"): a ported item takes
-		-- the quality of a game item with the same name, and a few Retail-only legendaries are named here.
-		local nameQuality = { shadowmourne = 5, ["dragonwrath, tarecgosa's rest"] = 5,
-			["golad, twilight of aspects"] = 5, ["tiriosh, nightmare of ages"] = 5 }
-		for i = 1, total do
-			local q = all[i][4]
-			if q and q > (nameQuality[all[i][3]] or 0) then
-				nameQuality[all[i][3]] = q
-			end
-		end
-		local ported, p = {}, 0
-		for id, item in pairs(PortedItems()) do
-			local slots = item.slot and { item.slot } or PORTED_SLOTS[item.kind] or {}
-			for i = 1, table.getn(slots) do
-				if slots[i] == slot then
-					local lower = strlower(item.name)
-					local _, _, plain = strfind(lower, "^(.-) %(look %d+%)$")
-					local q = nameQuality[plain or lower]
-					p = p + 1
-					ported[p] = { id, item.name, lower, (q and q > item.quality) and q or item.quality, M.KIND_PORTED }
-				end
-			end
-		end
-		table.sort(ported, Before)
+		local all, total = Find.GameItems(slot)
+		local ported, p = Find.PortedIn(slot, Find.NameQuality(all, total))
 		local merged, mergedCount = Merge(all, total, ported, p)
 		-- The off hand also lists the main hand's two-handers (user, 29 Oct: two
 		-- two-handers, held as one-handers): worn there, they're held one-handed.
@@ -755,7 +943,7 @@ function M.GetItemCatalog(slot)
 				local id = main.ids[i]
 				if not have[id] and M.TWO_HANDED[main.types[i] or M.GetItemType(id) or 0] then
 					e = e + 1
-					extra[e] = { id, main.names[i], main.lower[i], main.quality[i], main.kind[i] }
+					extra[e] = { id, main.names[i], main.lower[i], main.quality[i], main.kind[i], main.types[i] }
 				end
 			end
 			merged, mergedCount = Merge(merged, mergedCount, extra, e)
@@ -763,7 +951,7 @@ function M.GetItemCatalog(slot)
 		local catalog = Fill(NewCatalog(), merged, mergedCount)
 		catalog.types = {}
 		for i = 1, catalog.count do
-			catalog.types[i] = M.GetItemType(catalog.ids[i])
+			catalog.types[i] = merged[i][6] or M.GetItemType(catalog.ids[i])
 		end
 		catalog.itemIDs = true
 		items[slot] = catalog
@@ -781,15 +969,43 @@ function M.GetSlutmogCatalog()
 	local version = M.GetItemsVersion()
 	if not slutmogCatalog or slutmogCatalog.version ~= version then
 		local list, n, slotOf = {}, 0, {}
+		-- The few ported ones, by slot: the slots' whole lists aren't built for this.
+		local ported = {}
+		local function Ported(id)
+			local row = PortedRow(id)
+			if row and row.slot then
+				ported[row.slot] = ported[row.slot] or {}
+				table.insert(ported[row.slot], { id, row.name, strlower(row.name), row.quality, M.KIND_PORTED })
+			end
+		end
+		M.IsSlutmogItem(0) -- reads the list
+		for id in pairs(Find.slutmog) do
+			Ported(id)
+		end
+		for id in pairs(Find.PortedNamed("unseen fashion")) do
+			if not Find.slutmog[id] then
+				Ported(id)
+			end
+		end
 		for s = 1, table.getn(M.SLUTMOG_SLOTS) do
 			local slot = M.SLUTMOG_SLOTS[s]
-			local c = M.GetItemCatalog(slot)
-			for i = 1, c.count do
-				local id = c.ids[i]
-				if not slotOf[id] and M.IsSlutmogItem(id, c.lower[i]) then
+			local function Add(c)
+				if not slotOf[c[1]] and M.IsSlutmogItem(c[1], c[3]) then
 					n = n + 1
-					list[n] = { id, c.names[i], c.lower[i], c.quality[i], c.kind[i] }
-					slotOf[id] = slot
+					list[n] = c
+					slotOf[c[1]] = slot
+				end
+			end
+			local all, total = Find.GameItems(slot)
+			for i = 1, total do
+				Add(all[i])
+			end
+			if ported[slot] then
+				local nameQuality = Find.NameQuality(all, total)
+				for i = 1, table.getn(ported[slot]) do
+					local c = ported[slot][i]
+					c[4] = Find.PortedQuality(c[3], c[4], nameQuality)
+					Add(c)
 				end
 			end
 		end
@@ -805,40 +1021,179 @@ function M.GetSlutmogCatalog()
 end
 
 -- The slots an item can be morphed into, or nil if it isn't known.
-local itemSlots
 function M.GetItemSlots(itemID)
-	if not itemSlots then
-		itemSlots = {}
+	if type(itemID) ~= "number" then
+		return nil
+	end
+	if Find.slots[itemID] ~= nil then
+		return Find.slots[itemID] or nil
+	end
+	local fits, list, p = {}, {}, PortedRow(itemID)
+	if p then
+		local own = p.slot and { p.slot } or PORTED_SLOTS[p.kind] or {}
+		for i = 1, table.getn(own) do
+			fits[own[i]] = true
+		end
+	else
 		for i = 1, table.getn(SLOT_ORDER) do
-			local slot = SLOT_ORDER[i]
-			for id in pairs(M.GetItemCatalog(slot).byID) do
-				local list = itemSlots[id]
-				if not list then
-					list = {}
-					itemSlots[id] = list
-				end
-				table.insert(list, slot)
+			fits[SLOT_ORDER[i]] = Find.Item(SLOT_ORDER[i], itemID) ~= nil
+		end
+	end
+	-- The off hand lists the main hand's two-handers too.
+	local kind = 0
+	if fits[16] and not fits[17] then
+		kind = M.GetItemType(itemID)
+		fits[17] = kind and M.TWO_HANDED[kind]
+	end
+	for i = 1, table.getn(SLOT_ORDER) do
+		if fits[SLOT_ORDER[i]] then
+			table.insert(list, SLOT_ORDER[i])
+		end
+	end
+	if not list[1] then
+		list = false
+	end
+	if kind then -- (one the game doesn't know yet is asked again)
+		Find.slots[itemID] = list
+	end
+	return list or nil
+end
+
+-- Looked-up items join the lists: the slots they fit are listed again the next time they're needed, and the sets they
+-- change rated again (2 Jan 2027: every one of them had every list built again).
+function Find.Arrived(ids)
+	for id in pairs(ids) do
+		Find.slots[id] = nil
+		local slots = M.GetItemSlots(id) or {}
+		for i = 1, table.getn(slots) do
+			items[slots[i]] = nil
+			if slots[i] == 16 then
+				items[17] = nil -- lists the main hand's two-handers
+			end
+		end
+		if sets then
+			sets.late = sets.late or {}
+			sets.late[id] = true
+		end
+	end
+	-- Kinds only the game knows: it may know more items by now.
+	for _, catalog in pairs(items) do
+		for i = 1, catalog.count do
+			if not catalog.types[i] then
+				catalog.types[i] = M.GetItemType(catalog.ids[i])
 			end
 		end
 	end
-	return itemSlots[itemID]
 end
 
--- Item lists are rebuilt the next time they're needed (after a lookup).
-local function ForgetItemLists()
-	items, itemSlots = {}, nil
-	if sets then
-		sets.qualityKnown = nil
+-- Every item's quality at once, for the sets' list (thrown away after it): the game's own by ID, and the ported ones'
+-- by ID - 900000 as quality * 1000 + kind (9000 +: fits no slot).
+function Find.Qualities()
+	local own, ported, names = {}, {}, {}
+	for i = 1, table.getn(SLOT_ORDER) do
+		local all, total = Find.GameItems(SLOT_ORDER[i])
+		names[SLOT_ORDER[i]] = Find.NameQuality(all, total)
+		for k = 1, total do
+			own[all[k][1]] = own[all[k][1]] or all[k][4]
+		end
+	end
+	for id, kind, name, slot, quality in string.gfind(Find.PortedText(),
+		"(%d+)\t%d+\t(%d+)\t%d+\t([^\t\r\n]+)\t?(%d*)\t?(%d*)\t?%d*") do
+		kind, slot = tonumber(kind), tonumber(slot) or 0
+		if slot == 0 then
+			slot = PORTED_SLOTS[kind] and PORTED_SLOTS[kind][1]
+		end
+		local q = 9
+		if slot and names[slot] then
+			q = Find.PortedQuality(strlower(name), quality, names[slot])
+		end
+		ported[tonumber(id) - 900000] = q * 1000 + kind
+	end
+	return own, ported
+end
+-- The armour most of a set's pieces are made of, or nil. ported: see Qualities; without it every piece is looked up.
+function Find.SetKind(pieces, ported)
+	local count, kind = Find.count, nil
+	count[401], count[402], count[403], count[404] = 0, 0, 0, 0
+	for k = 1, table.getn(pieces) do
+		local piece = ported and ported[pieces[k] - 900000]
+		if piece then
+			piece = math.mod(piece, 1000)
+		else
+			piece = M.GetItemType(pieces[k])
+		end
+		if piece and count[piece] then
+			count[piece] = count[piece] + 1
+			if not kind or count[piece] > count[kind] then
+				kind = piece
+			end
+		end
+	end
+	return kind
+end
+-- A set's quality is that of its best known piece.
+function Find.RateSets()
+	local own, ported = Find.Qualities()
+	sets.types, sets.late = {}, nil
+	for i = 1, sets.count do
+		local pieces, best = sets.pieces[i], nil
+		for k = 1, table.getn(pieces) do
+			local quality = own[pieces[k]] or math.floor((ported[pieces[k] - 900000] or 9000) / 1000)
+			if quality < 9 and (not best or quality > best) then
+				best = quality
+			end
+		end
+		sets.quality[i], sets.types[i] = best, Find.SetKind(pieces, ported)
 	end
 end
-
--- An item's quality from the item lists, or nil.
-local function ItemQuality(itemID)
-	local slots = M.GetItemSlots(itemID)
-	if slots then
-		local catalog = M.GetItemCatalog(slots[1])
-		return catalog.quality[catalog.byID[itemID]]
+-- The same after looked-up items arrived (sets.late): one can only raise a set, by being a piece of it or by
+-- naming a ported piece's quality.
+function Find.RateLate()
+	local raise = {}
+	for id in pairs(sets.late) do
+		local slots = M.GetItemSlots(id)
+		local name, quality
+		if slots then
+			name, quality = Find.Item(slots[1], id)
+		end
+		if quality then
+			raise[id] = quality
+			for other in pairs(Find.PortedNamed(strlower(name), true)) do
+				local theirs = M.GetItemSlots(other)
+				if theirs and Find.Item(theirs[1], id) and quality > (raise[other] or 0) then
+					raise[other] = quality
+				end
+			end
+		end
 	end
+	sets.late = nil
+	for i = 1, sets.count do
+		local pieces, again = sets.pieces[i], sets.kind[i] ~= M.KIND_PORTED
+		for k = 1, table.getn(pieces) do
+			local quality = raise[pieces[k]]
+			if quality then
+				again = true
+				if not sets.quality[i] or quality > sets.quality[i] then
+					sets.quality[i] = quality
+				end
+			end
+		end
+		if again then
+			sets.types[i] = Find.SetKind(pieces)
+		end
+	end
+end
+-- Whether an item is a piece of some set.
+function Find.IsPiece(itemID)
+	local all = M.GetSetCatalog().pieces
+	for i = 1, table.getn(all) do
+		for k = 1, table.getn(all[i]) do
+			if all[i][k] == itemID then
+				return true
+			end
+		end
+	end
+	return false
 end
 
 -- Every item set in the client, with the pieces that show on a character. A
@@ -879,27 +1234,10 @@ function M.GetSetCatalog()
 			sets.expansion[sets.count] = list[i][6] or 0
 		end
 	end
-	if not sets.qualityKnown then
-		sets.qualityKnown = true
-		sets.types = {}
-		for i = 1, sets.count do
-			-- Quality: the best piece's. Kind: the armour most pieces are made of.
-			local best, materials, kind = nil, {}, nil
-			for k = 1, table.getn(sets.pieces[i]) do
-				local quality = ItemQuality(sets.pieces[i][k])
-				if quality and (not best or quality > best) then
-					best = quality
-				end
-				local piece = M.GetItemType(sets.pieces[i][k])
-				if piece and piece >= 401 and piece <= 404 then
-					materials[piece] = (materials[piece] or 0) + 1
-					if not kind or materials[piece] > materials[kind] then
-						kind = piece
-					end
-				end
-			end
-			sets.quality[i], sets.types[i] = best, kind
-		end
+	if not sets.types then
+		Find.RateSets()
+	elseif sets.late then
+		Find.RateLate()
 	end
 	return sets
 end
@@ -1051,7 +1389,8 @@ local function Record(itemID, info)
 		account.itemInfo[itemID] = info
 		lookup.left = lookup.left - 1
 		if info then
-			lookup.changed = true
+			lookup.changed = lookup.changed or {}
+			lookup.changed[itemID] = true
 		end
 	end
 end
@@ -1120,9 +1459,10 @@ local function LookupTick(elapsed)
 		end
 	end
 	if lookup.changed then
+		local changed = lookup.changed
 		lookup.changed = nil
 		lookup.version = lookup.version + 1
-		ForgetItemLists()
+		Find.Arrived(changed)
 	end
 	return lookup.pos > lookup.count and lookup.waitCount == 0
 end
@@ -1143,16 +1483,15 @@ end
 
 -- Slutmog: the revealing pieces Data/Slutmog.lua lists (read once) and any item
 -- named like OctoWoW's invisible "Summer Collection of Unseen Fashion".
-local slutmog
 function M.IsSlutmogItem(itemID, lowerName)
-	if not slutmog then
-		slutmog = {}
+	if not Find.slutmog then
+		Find.slutmog = {}
 		for id in string.gfind(DmorphOcto_SlutmogData or "", "(%d+)") do
-			slutmog[tonumber(id)] = true
+			Find.slutmog[tonumber(id)] = true
 		end
 		DmorphOcto_SlutmogData = nil
 	end
-	return slutmog[itemID] or (lowerName and strfind(lowerName, "unseen fashion", 1, true)) and true or false
+	return Find.slutmog[itemID] or (lowerName and strfind(lowerName, "unseen fashion", 1, true)) and true or false
 end
 
 -- Whether entry i passes a filter from the *_FILTERS lists ({ kinds = ..., tag
@@ -1238,22 +1577,41 @@ function M.LocalNameAt(catalog, i, query)
 	end
 end
 
-function M.FilterCatalog(catalog, text, filter, quality, byID, kind)
+-- reuse: the last result, filled again instead of making a new list.
+function M.FilterCatalog(catalog, text, filter, quality, byID, kind, reuse)
 	local query = strlower(Trim(text))
-	local result, n = {}, 0
+	local result, n = reuse or {}, 0
 	local number = ParseID(query)
-	local later, m = {}, 0
+	local later, m = nil, 0
 	local localized = strfind(query, "[\128-\255]") and true
-	for i = 1, catalog.count do
+	local order
+	if byID then
+		-- By number: the order is sorted once a catalogue.
+		order = catalog.idOrder
+		if not order then
+			local ids = catalog.ids
+			order = {}
+			for i = 1, catalog.count do
+				order[i] = i
+			end
+			table.sort(order, function(a, b)
+				return ids[a] < ids[b] or (ids[a] == ids[b] and a < b)
+			end)
+			catalog.idOrder = order
+		end
+	end
+	for k = 1, catalog.count do
+		local i = order and order[k] or k
 		if Keep(catalog, i, filter, quality, kind) then
 			local at = query == "" or strfind(catalog.lower[i], query, 1, true)
 			if not at and localized then
 				at = M.LocalNameAt(catalog, i, query)
 			end
-			if query == "" or catalog.ids[i] == number or at == 1 then
+			if query == "" or catalog.ids[i] == number or at == 1 or (order and at) then
 				n = n + 1
 				result[n] = i
 			elseif at then
+				later = later or {}
 				m = m + 1
 				later[m] = i
 			end
@@ -1263,21 +1621,26 @@ function M.FilterCatalog(catalog, text, filter, quality, byID, kind)
 		result[n + i] = later[i]
 	end
 	n = n + m
-	if byID then
-		local ids = catalog.ids
-		table.sort(result, function(a, b)
-			return ids[a] < ids[b] or (ids[a] == ids[b] and a < b)
-		end)
+	local over = n + 1
+	while result[over] do
+		result[over] = nil
+		over = over + 1
 	end
 	return result, n
 end
 
 -- The catalogue's name for a display ID and what kind of entry it is, or nil.
 function M.GetDisplayName(displayID)
-	local catalog = M.GetCreatureCatalog()
-	local index = catalog.byID[displayID]
-	if index then
-		return catalog.names[index], catalog.kind[index]
+	if creatures then
+		local index = creatures.byID[displayID]
+		if index then
+			return creatures.names[index], creatures.kind[index]
+		end
+	elseif type(displayID) == "number" then
+		local entry = Find.Display(displayID)
+		if entry then
+			return entry[1], entry[2]
+		end
 	end
 	-- Upsi's Specials (Specials.lua): our own models, not in the model list.
 	local special = M.SpecialName and M.SpecialName(displayID)
@@ -1364,24 +1727,18 @@ function M.DescribeItem(itemID, slot)
 	end
 	-- The game answers a ported item with its template's record, name and all
 	-- (the Sets tooltip listed "Layered Tunic"): its own name is in Ported.lua.
-	local ported = PortedItems()[itemID]
+	local ported = PortedRow(itemID)
 	if ported then
 		return "[" .. ported.name .. "] (" .. itemID .. ")"
 	end
 	local ok, name = pcall(GetItemInfo, itemID)
 	if not (ok and name) then
-		name = nil
-		local lists = { slot }
+		name = SLOT_NAMES[slot or 0] and Find.Item(slot, itemID)
 		for i = 1, table.getn(SLOT_ORDER) do
-			table.insert(lists, SLOT_ORDER[i])
-		end
-		for i = 1, table.getn(lists) do
-			local catalog = SLOT_NAMES[lists[i]] and M.GetItemCatalog(lists[i])
-			local index = catalog and catalog.byID[itemID]
-			if index then
-				name = catalog.names[index]
+			if name then
 				break
 			end
+			name = Find.Item(SLOT_ORDER[i], itemID)
 		end
 	end
 	if name then
@@ -2278,13 +2635,26 @@ local function PortedTemplate(p)
 		local link = GetInventoryItemLink("player", ownSlot)
 		local _, _, own = strfind(link or "", "item:(%d+)")
 		own = tonumber(own)
-		if own and not PortedItems()[own] and TemplateFits(p, own) then
+		if own and not PortedRow(own) and TemplateFits(p, own) then
 			return own
 		end
 	end
 	if p.slot then
-		for id in pairs(M.GetItemCatalog(p.slot).byID) do
-			if not PortedItems()[id] and TemplateFits(p, id) then
+		-- Any of the slot's own items the game has seen (read from the text: the slot's list isn't built for it).
+		InitDB()
+		local hidden = HiddenItems()
+		local texts = { DmorphOcto_ItemData and DmorphOcto_ItemData[p.slot] or "", DmorphOcto_ItemExtra and DmorphOcto_ItemExtra[p.slot] or "" }
+		for i = 1, 2 do
+			for id in string.gfind(texts[i], "(%d+)\t%d\t[^\r\n]+") do
+				id = tonumber(id)
+				if not hidden[id] and TemplateFits(p, id) then
+					knownTemplate[key] = id
+					return id
+				end
+			end
+		end
+		for id, info in pairs(account.itemInfo) do
+			if info and not hidden[id] and TemplateFits(p, id) then
 				knownTemplate[key] = id
 				return id
 			end
@@ -2319,7 +2689,7 @@ styleData.kind = {
 }
 styleData.first = 880001 -- virtual item numbers, below the ported ones (900001+)
 local function WeaponDisplay(itemID)
-	local ported = PortedItems()[itemID]
+	local ported = PortedRow(itemID)
 	if ported then
 		return ported.display
 	end
@@ -2421,7 +2791,7 @@ local function StyledCopy(slot, itemID, style, sheath)
 	else
 		-- Only sheathed elsewhere: a copy of the weapon itself (a ported one's
 		-- template, with its look).
-		local p = PortedItems()[itemID]
+		local p = PortedRow(itemID)
 		if p then
 			template, display = PortedTemplate(p), p.display
 		else
@@ -2442,7 +2812,8 @@ local function StyledCopy(slot, itemID, style, sheath)
 		styleData.count = styleData.count + 1
 		styleData.ids[key] = vid
 	end
-	local own = PortedItems()[itemID] and PortedItems()[itemID].sheath
+	local own = PortedRow(itemID)
+	own = own and own.sheath
 	if sheath or own then
 		pcall(DmorphHelper_SetVirtualItem, vid, template, display, sheath and styleData.sheaths[sheath] or own)
 	else
@@ -2478,7 +2849,7 @@ M.StyledID = StyledID
 -- Whether a ported item can go on another player here: DmorphHelper knows
 -- the virtual items and the game knows a template to copy.
 function M.CanShowPortedItem(itemID)
-	local p = PortedItems()[tonumber(itemID or 0)]
+	local p = PortedRow(tonumber(itemID or 0))
 	if not (p and HasVirtualItems()) then
 		return false
 	end
@@ -2500,7 +2871,7 @@ function M.GetPortedIcon(itemID)
 	if not M.CanShowPortedItem(itemID) then
 		return nil
 	end
-	local p = PortedItems()[tonumber(itemID)]
+	local p = PortedRow(tonumber(itemID))
 	local ok, _, _, _, _, _, _, _, _, texture = pcall(GetItemInfo, p.template)
 	return ok and texture or nil
 end
@@ -2594,9 +2965,12 @@ function M.ShownItem(slot)
 	end
 	return id
 end
--- Every slot of the look that shows now.
-function M.ShownItems()
-	local out = {}
+-- Every slot of the look that shows now (out: a table to fill instead of a new one, for the watchers).
+function M.ShownItems(out)
+	out = out or {}
+	for slot in pairs(out) do
+		out[slot] = nil
+	end
 	for slot in pairs(db.items) do
 		out[slot] = M.ShownItem(slot)
 	end
@@ -2614,7 +2988,7 @@ local function ApplyItem(slot)
 		-- the pack renumbered its pieces (13 Oct) put a belt on the head, gloves
 		-- on the shoulders...; the game draws each piece where its record says,
 		-- and the clash left the character invisible, white in previews (user, 16 Oct).
-		local piece = PortedItems()[id]
+		local piece = PortedRow(id)
 		if piece.slot and piece.slot ~= slot then
 			db.items[slot] = nil
 			Morph(SetUnitVisibleItemID, "player", slot, nil)
@@ -2627,7 +3001,7 @@ local function ApplyItem(slot)
 				.. "in Interface\\AddOns\\DmorphOcto, then start the game from OctoLauncher."
 		end
 		RegisterPortedItems()
-		local p = PortedItems()[id]
+		local p = PortedRow(id)
 		local template = PortedTemplate(p)
 		if not template then
 			return false, "The game hasn't loaded an item to copy for this ported " .. string.lower(M.ITEM_TYPE_NAMES[p.kind] or "item")
@@ -2680,10 +3054,23 @@ M.HasMountAPI = HasMountAPI
 -- ride: when the mount field turns non-zero you mounted, and the buff that
 -- came with it is the mount's; when that buff goes, you dismounted and the
 -- override comes off, which lets the game's own mount and dismount through.
-local watch = {}
+local watch = { buffs = { {}, {}, at = -10, fresh = 0 } }
 
+-- The pictures of your buffs, and whether you have any. Asked ten times a second, so they are only read while a change
+-- settles (fresh: PLAYER_AURAS_CHANGED, mounting) and once a second to be safe, into the one of two tables that
+-- watch.last isn't.
 local function BuffTextures()
-	local set, any = {}, false
+	local b, now = watch.buffs, GetTime()
+	if b.set and b.at >= b.fresh and now >= b.at and now - b.at < 1 then
+		return b.set, b.any
+	end
+	local set, any = b[1], false
+	if set == watch.last then
+		set = b[2]
+	end
+	for texture in pairs(set) do
+		set[texture] = nil
+	end
 	for i = 1, 32 do
 		local ok, texture = pcall(UnitBuff, "player", i)
 		if not (ok and texture) then
@@ -2691,7 +3078,11 @@ local function BuffTextures()
 		end
 		set[texture], any = true, true
 	end
+	b.set, b.any, b.at = set, any, now
 	return set, any
+end
+local function BuffsChanged()
+	watch.buffs.fresh = GetTime() + 0.3
 end
 
 local function SkinFor(real)
@@ -2768,16 +3159,18 @@ local function WatchMount()
 	if field and field > 0 then
 		if watch.real ~= field then
 			watch.real = field
+			BuffsChanged()
 			RememberRidden(field)
 			Notify()
 		end
 		local skin = SkinFor(field)
 		if skin and skin ~= field then
 			local buffs, any = BuffTextures()
-			local candidates, found = {}, false
+			local candidates, found = nil, false
 			for texture in pairs(buffs) do
 				if not (watch.last and watch.last[texture]) then
-					candidates[texture], found = true, true
+					candidates, found = candidates or {}, true
+					candidates[texture] = true
 				end
 			end
 			-- The mount's buff comes with it. Without a new one there's
@@ -2786,7 +3179,10 @@ local function WatchMount()
 			-- for it; only if you were mounted before we could look (a
 			-- login or /reload in the saddle) does any buff going count.
 			if not found and not watch.last then
-				candidates, found = buffs, any
+				found = any
+				for texture in pairs(buffs) do
+					candidates[texture] = true
+				end
 			end
 			if found then
 				watch.candidates, watch.skin, watch.active = candidates, skin, true
@@ -2931,7 +3327,7 @@ M.MISSING_HELPER = MISSING_HELPER
 -- 43 (17 Dec 2026): WotLK missile motions (DmorphHelper_SetMissileMotion; 42 is a parked, unreleased build).
 -- 46 (17 Dec 2026): MoP 5.4.8's 538 missile motions (functions, loops, math library in the runner).
 -- 53 (29 Dec 2026): DmorphHelper_HideHorns, Tauren horns off under helmets.
-local HELPER_VERSION = 53
+local HELPER_VERSION = 55
 -- Rows 1-5 of the Races tab, in DmorphHelper_GetLook's order.
 local OWN_LOOK_NPC = { "npcSkin", "npcFace", "npcHairStyle", "npcHairColour" }
 
@@ -3200,6 +3596,22 @@ local function IsSkinSpell(spell)
 	return base and spell >= base and spell < base + 200000 or spell >= 1400000 and spell < 1660000
 end
 
+-- The skin pieces for what you show on this body: worked out again only when a slot, race or gender changed.
+extraData.worn, extraData.want, extraData.items, extraData.skinFor = {}, {}, {}, {}
+function extraData.Skins(race, gender)
+	local items, last = M.ShownItems(extraData.items), extraData.skinFor
+	local same = last.skins and last.race == race and last.gender == gender
+	for slot = 5, 10 do -- (M.SkinSpells looks at these)
+		if last[slot] ~= items[slot] then
+			last[slot], same = items[slot], false
+		end
+	end
+	if not same then
+		last.race, last.gender, last.skins = race, gender, M.SkinSpells(items, race, gender)
+	end
+	return last.skins
+end
+
 -- Puts db.extra on in free buff fields and takes off what isn't wanted any
 -- more; run every second by the helper watcher and right after a change.
 local function WatchExtra()
@@ -3208,16 +3620,20 @@ local function WatchExtra()
 	end
 	-- Each look as the spell for the body you show (per-race cloaks change with it).
 	local race, gender = M.GetBodyRace()
-	local worn, want = {}, {}
-	for i = 1, table.getn(db.extra) do
+	local worn, want, count = extraData.worn, extraData.want, table.getn(db.extra)
+	for spell in pairs(want) do
+		want[spell] = nil
+	end
+	for i = 1, count do
 		worn[i] = M.ExtraForBody(db.extra[i], race, gender)
 		want[worn[i]] = true
 	end
 	-- Skin pieces of the ported items you wear (not on a creature morph).
 	if not (db.display and not db.race) then
-		local skins = M.SkinSpells(M.ShownItems(), race, gender)
+		local skins = extraData.Skins(race, gender)
 		for i = 1, table.getn(skins) do
-			table.insert(worn, skins[i])
+			count = count + 1
+			worn[count] = skins[i]
 			want[skins[i]] = true
 		end
 	end
@@ -3246,7 +3662,7 @@ local function WatchExtra()
 	end
 	-- Put on what's missing, in empty fields from the top down.
 	local index = extraData.top
-	for i = 1, table.getn(worn) do
+	for i = 1, count do
 		local spell = worn[i]
 		if want[spell] == true then
 			while index >= 0 do
@@ -3876,7 +4292,8 @@ local function CheckItems()
 		return
 	end
 	local now = itemCheck.clock
-	for slot, item in pairs(M.ShownItems()) do
+	itemCheck.items = M.ShownItems(itemCheck.items)
+	for slot, item in pairs(itemCheck.items) do
 		local ok, _, _, shown = pcall(DmorphHelper_GetItemEnchants, "player", slot)
 		if ok and type(shown) == "number" and not (styleData.pending and styleData.pending[slot])
 			and shown ~= (styleData.worn[slot] or item) and (itemCheck.pausedUntil[slot] or -1) <= now then
@@ -5139,14 +5556,6 @@ function M.WearSet(index)
 	if not pieces then
 		return false, "Pick a set in the list first."
 	end
-	if not catalog.isPiece then
-		catalog.isPiece = {}
-		for i = 1, catalog.count do
-			for k = 1, table.getn(catalog.pieces[i]) do
-				catalog.isPiece[catalog.pieces[i][k]] = true
-			end
-		end
-	end
 	local used, slotOf, worn, unknown = {}, {}, 0, 0
 	for i = 1, table.getn(pieces) do
 		local slots = M.GetItemSlots(pieces[i])
@@ -5195,7 +5604,7 @@ function M.WearSet(index)
 				if hide and armour[slot] then
 					target[slot] = 0
 					hidden = hidden + 1
-				elseif current and (catalog.isPiece[current] or current == 0) then
+				elseif current and (current == 0 or Find.IsPiece(current)) then
 					target[slot] = nil -- (0 = a slot the last set hid)
 				end
 			end
@@ -6314,6 +6723,7 @@ end)
 -- Losing and getting back control (a flight path starts and lands, a fear,
 -- a stun) takes the skin off: if you're still on your mount, the watcher
 -- sees its buff and puts the skin on again a tenth of a second later.
+mountFrame:RegisterEvent("PLAYER_AURAS_CHANGED")
 mountFrame:RegisterEvent("PLAYER_CONTROL_LOST")
 mountFrame:RegisterEvent("PLAYER_CONTROL_GAINED")
 -- 2.39.0 (user: "entering a battleground the mount model sticks though you're on
@@ -6323,7 +6733,10 @@ mountFrame:RegisterEvent("PLAYER_CONTROL_GAINED")
 -- forgets the buffs seen before it; still mounted, the watcher puts it back.
 mountFrame:RegisterEvent("PLAYER_ENTERING_WORLD")
 mountFrame:SetScript("OnEvent", function()
-	if event == "PLAYER_ENTERING_WORLD" then
+	BuffsChanged()
+	if event == "PLAYER_AURAS_CHANGED" then
+		return
+	elseif event == "PLAYER_ENTERING_WORLD" then
 		raceKept = 0 -- the helper is told your own race again after every loading screen (crash 25 Dec 2026, 0x004D38AE)
 		watch.last = nil
 		if HasMountAPI() and (watch.active or (db and (db.mount or (db.mountSkins and next(db.mountSkins))))) then

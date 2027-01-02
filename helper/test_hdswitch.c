@@ -140,6 +140,7 @@ static int ours(const char *dll) {
     set_pack("S", 0); apply_packs(); OK(at(MODELS) == 0 && at(SOUNDS) == 69, "sounds off: the creatures keep their tables"); set_pack("S", 1); apply_packs(); OK(at(SOUNDS) == 61, "sounds on again");
     set_pack("C", 0); apply_packs(); OK(at(MODELS) == 2, "creatures off, with DMorph: DMorph's own table");
     g_big[0].files[0] = g_big[2].files[1] = NULL; // the same game without any DMorph pack
+    *(uint32_t *)(g_bigArc[0] + 0x140) = *(uint32_t *)(g_bigArc[2] + 0x140) = 7; // (other files opened: what a name was found in is remembered per archive)
     OK(at(MODELS) == 68, "creatures off, without DMorph: the server's table");
     set_pack("C", 1); apply_packs(); OK(at(MODELS) == 62, "creatures on, without DMorph: server + HD");
     // the skin as DMorph sets it up, every HD pack off

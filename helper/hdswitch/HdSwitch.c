@@ -190,28 +190,30 @@ static volatile LONG g_staleUntil; /* son işaretlemeden 60 sn sonrası: o zaman
  * işaretçidir. */
 #define ADDR_SMEM_FREE  0x00646430u /* stdcall(ptr, ad, satır, bayrak) */
 #define ADDR_SMEM_ALLOC 0x006462E0u /* stdcall(boyut, ad, satır, bayrak) */
-typedef struct { const char *file; uintptr_t load, table; } DbInfo;
+/* text: the columns that hold a text, as 4 byte places in the row, ended by 0. Not guessed: the game's own row readers
+ * (row) were run with two different text places and these columns moved with them (helper/test_hdtables.c does it again). */
+typedef struct { const char *file; uintptr_t load, table; uint32_t row; uint8_t text[34]; } DbInfo;
 static const DbInfo DBS[] = {
-	{"DBFilesClient\\CharSections.dbc",              0x005540A0u, 0x00C0DF64u},
-	{"DBFilesClient\\CharHairGeosets.dbc",           0x00541840u, 0x00C0DF78u},
-	{"DBFilesClient\\CharacterFacialHairStyles.dbc", 0x00541EF0u, 0x00C0DF28u},
-	{"DBFilesClient\\CreatureDisplayInfoExtra.dbc",  0x00542C50u, 0x00C0DE9Cu},
-	{"DBFilesClient\\CharVariations.dbc",            0x00541CC0u, 0x00C0DF3Cu},
-	{"DBFilesClient\\HelmetGeosetVisData.dbc",       0x00546F00u, 0x00C0DC44u},
-	{"DBFilesClient\\CreatureDisplayInfo.dbc",       0x00542E90u, 0x00C0DE88u},
-	{"DBFilesClient\\CreatureModelData.dbc",         0x00543300u, 0x00C0DE60u},
-	{"DBFilesClient\\CreatureSoundData.dbc",         0x00543540u, 0x00C0DE4Cu},
-	{"DBFilesClient\\ItemDisplayInfo.dbc",           0x00547590u, 0x00C0DC08u},
-	{"DBFilesClient\\SoundEntries.dbc",              0x0054D9E0u, 0x00C0D8D4u},
-	{"DBFilesClient\\NPCSounds.dbc",                 0x0054AFA0u, 0x00C0DA64u},
-	{"DBFilesClient\\LightFloatBand.dbc",            0x00549030u, 0x00CE9D88u},
+	{"DBFilesClient\\CharSections.dbc",              0x005540A0u, 0x00C0DF64u, 0x00575540u, {6,7,8}},
+	{"DBFilesClient\\CharHairGeosets.dbc",           0x00541840u, 0x00C0DF78u, 0x005753B0u, {0}},
+	{"DBFilesClient\\CharacterFacialHairStyles.dbc", 0x00541EF0u, 0x00C0DF28u, 0x00575A80u, {0}},
+	{"DBFilesClient\\CreatureDisplayInfoExtra.dbc",  0x00542C50u, 0x00C0DE9Cu, 0x00576D70u, {18}},
+	{"DBFilesClient\\CharVariations.dbc",            0x00541CC0u, 0x00C0DF3Cu, 0x00575960u, {0}},
+	{"DBFilesClient\\HelmetGeosetVisData.dbc",       0x00546F00u, 0x00C0DC44u, 0x0057AB10u, {0}},
+	{"DBFilesClient\\CreatureDisplayInfo.dbc",       0x00542E90u, 0x00C0DE88u, 0x00576FA0u, {6,7,8}},
+	{"DBFilesClient\\CreatureModelData.dbc",         0x00543300u, 0x00C0DE60u, 0x005775A0u, {2}},
+	{"DBFilesClient\\CreatureSoundData.dbc",         0x00543540u, 0x00C0DE4Cu, 0x005778A0u, {0}},
+	{"DBFilesClient\\ItemDisplayInfo.dbc",           0x00547590u, 0x00C0DC08u, 0x0057B150u, {1,2,3,4,5,14,15,16,17,18,19,20,21}},
+	{"DBFilesClient\\SoundEntries.dbc",              0x0054D9E0u, 0x00C0D8D4u, 0x005811B0u, {2,3,4,5,6,7,8,9,10,11,12,23}},
+	{"DBFilesClient\\NPCSounds.dbc",                 0x0054AFA0u, 0x00C0DA64u, 0x0057E910u, {0}},
+	{"DBFilesClient\\LightFloatBand.dbc",            0x00549030u, 0x00CE9D88u, 0x00588DB0u, {0}},
 	/* O (Raid Visuals): büyü görselleri; Spell'deki görsel/ikon kimlikleri ve
 	 * yalnız O'da olan görsel kayıtları birlikte değişir */
-	{"DBFilesClient\\Spell.dbc",                     0x0054FFD0u, 0x00C0D780u},
-	{"DBFilesClient\\SpellIcon.dbc",                 0x0054F4B0u, 0x00C0D7E4u},
-	{"DBFilesClient\\SpellVisual.dbc",               0x005508E0u, 0x00C0D730u},
-	{"DBFilesClient\\SpellVisualEffectName.dbc",     0x00550460u, 0x00C0D758u},
-	{"DBFilesClient\\SpellVisualKit.dbc",            0x00550690u, 0x00C0D744u},
+	{"DBFilesClient\\Spell.dbc",                     0x0054FFD0u, 0x00C0D780u, 0x00583750u, {120,121,122,123,124,125,126,127,129,130,131,132,133,134,135,136,138,139,140,141,142,143,144,145,147,148,149,150,151,152,153,154}},
+	{"DBFilesClient\\SpellIcon.dbc",                 0x0054F4B0u, 0x00C0D7E4u, 0x00582AB0u, {1}},
+	{"DBFilesClient\\SpellVisual.dbc",               0x005508E0u, 0x00C0D730u, 0x00585490u, {0}},
+	{"DBFilesClient\\SpellVisualEffectName.dbc",     0x00550460u, 0x00C0D758u, 0x00584FE0u, {1,2}},
+	{"DBFilesClient\\SpellVisualKit.dbc",            0x00550690u, 0x00C0D744u, 0x00585180u, {0}},
 };
 #define NDBS (sizeof DBS / sizeof DBS[0])
 #define DB_RECORDS 0x00
@@ -523,6 +525,13 @@ static void big_diff(void)
 	ReleaseSRWLockExclusive(&g_bigLock);
 }
 
+static double ms_now(void) /* milliseconds */
+{
+	LARGE_INTEGER f, n;
+	QueryPerformanceFrequency(&f), QueryPerformanceCounter(&n);
+	return (double)n.QuadPart * 1000.0 / (double)f.QuadPart;
+}
+
 /* Model önbelleğindeki modeller ve bunların eskimiş (silinmeyi bekleyen) olanları.
  * Önbellek ana iş parçacığında değişir: yalnızca oradan (yenileme öncesi/sonrası) çağrılır. */
 static void model_counts(int *all, int *stale)
@@ -558,13 +567,26 @@ static void memlog(const char *when)
 /* Belirli aralıklarla ölçüm: ayrı bir iş parçacığı DLL'i bellekte tutardı; bunun yerine
  * her dosya aramasında süre dolmuş mu bakılır, ölçümü yalnızca süreyi ilk alan çağrı yapar. */
 static volatile LONG g_memNext;
+#ifdef HDS_IN_HELPER
+static DWORD WINAPI memlog_work(void *unused)
+{
+	(void)unused;
+	memlog("now");
+	return 0;
+}
+#endif
 static void mem_tick(void)
 {
 	LONG next = g_memNext;
 	DWORD now = GetTickCount();
 	if ((LONG)(now - (DWORD)next) >= 0 &&
-	    InterlockedCompareExchange(&g_memNext, (LONG)(now + (g_debug ? 60000u : 300000u)), next) == next)
+	    InterlockedCompareExchange(&g_memNext, (LONG)(now + (g_debug ? 60000u : 300000u)), next) == next) {
+#ifdef HDS_IN_HELPER /* this DLL stays for good: the walk (11 ms with 20,000 pieces) can go beside the game */
+		if (!g_debug && QueueUserWorkItem(memlog_work, NULL, WT_EXECUTEDEFAULT))
+			return;
+#endif
 		memlog("now");
+	}
 }
 
 /* arşivin dosya adı (patch-A.mpq) ya da "-" (yok/silinmiş) */
@@ -737,12 +759,12 @@ static void read_server_files(void)
  * player is fixed in the addon, never taken from the answer. [HDToggle]
  * updatecheck=0 in HDToggle.ini turns it off; it never runs when locked. */
 #define UPDATE_URL "https://api.github.com/repos/fmustafayaman/OctoWoW-HD-Switch/releases/latest"
-static void ini_path_early(char *out, size_t size);
 static volatile LONG g_updateDone;  /* 1: the check finished (successfully or not) */
 static char g_latest[16];           /* newer version than this one, "" if none */
 
 /* "1", "1.2" or "1.2.3" (up to 3 digits each) -> comparable number; -1 if malformed */
 #ifndef HDS_IN_HELPER
+static void ini_path_early(char *out, size_t size);
 static long version_number(const char *v)
 {
 	long parts[3] = {0, 0, 0};
@@ -852,7 +874,9 @@ static void ini_path(char *out, size_t size, const char *file)
 	snprintf(out, size, "%s%s", g_dir, file);
 }
 
+#ifndef HDS_IN_HELPER
 static void ini_path_early(char *out, size_t size) { ini_path(out, size, HDS_FILE ".ini"); }
+#endif
 
 static void load_settings(void)
 {
@@ -963,19 +987,212 @@ static int archive_lookup(void *arc, const char *name)
 	return r == 1 || r == 3 ? r : 0;
 }
 
+/* --- which archives hold a file: remembered (2 Jan 2027) ------------------------------
+ * Once a pack was off, every file the game opens asked up to 21 HD archives, and a refresh asked the same names
+ * again and again. What an archive holds never changes, so each name is asked once: which HD letters hold it, and
+ * the archives that hold it in the game's order ("deleted" marks too), down to the first one that is no HD pack.
+ * Which of them counts follows from the switches each time, so switching needs no clearing.
+ * A name is known by the three hashes Storm itself looks it up with (0x654B90, 0x654BE0, 0x6530D0): two names with
+ * the same three are the same file for the game as well. The list is read under Storm's own lock, which also guards
+ * the memory; the questions to Storm are asked outside it. Archives opened or closed: everything starts over. */
+typedef struct {
+	LONG packs;      /* letters (bits) whose archives hold the file */
+	int n;           /* in[]: holders in the game's order, filled only when packs != 0 */
+	struct { void *arc; int bit, r; } in[MAX_ARCHIVES]; /* r: 1 there, 3 marked deleted */
+} Holders;
+#define NAME_WAYS    4
+#define NAME_SETS    4096
+#define NAME_HOLDERS 8
+typedef struct {
+	uint32_t key[3];
+	uint32_t packs;
+	uint16_t epoch; /* 0: empty */
+	uint8_t n, deleted;
+	uint8_t arc[NAME_HOLDERS];
+	uint32_t unused;
+} NameEntry;        /* 32 bytes, 512 KB in all; taken once a pack is off */
+static NameEntry *g_names;
+static uint8_t g_nameNext[NAME_SETS]; /* the place in each set that is overwritten next */
+static uint32_t g_hashTab[3][256];    /* the part of Storm's table that name lookups use */
+static struct { uint32_t sig[2]; int n; uint16_t epoch; void *arc[MAX_ARCHIVES]; signed char bit[MAX_ARCHIVES]; } g_arcs;
+static uint32_t g_nameAsked, g_nameHits;
+
+static void name_table_init(void)
+{
+	uint32_t seed = 0x00100001u;
+	for (int i = 0; i < 256; i++)
+		for (int k = 0; k < 5; k++) { /* Storm's table has five columns, the first three are for names */
+			seed = (seed * 125 + 3) % 0x2AAAAB;
+			uint32_t hi = (seed & 0xFFFF) << 16;
+			seed = (seed * 125 + 3) % 0x2AAAAB;
+			if (k < 3)
+				g_hashTab[k][i] = hi | (seed & 0xFFFF);
+		}
+}
+
+/* 0: a letter outside ASCII is in it (the game's own upper case decides there), ask Storm */
+static int name_key(const char *name, uint32_t key[3])
+{
+	uint32_t h[3] = {0x7FED7FEDu, 0x7FED7FEDu, 0x7FED7FEDu}, s[3] = {0xEEEEEEEEu, 0xEEEEEEEEu, 0xEEEEEEEEu};
+	int plain = 1;
+	for (; *name; name++) {
+		uint32_t c = (uint8_t)*name;
+		if (c >= 'a' && c <= 'z')
+			c -= 32;
+		else if (c == '/')
+			c = '\\';
+		plain &= c < 0x80;
+		for (int k = 0; k < 3; k++) {
+			h[k] = g_hashTab[k][c] ^ (s[k] + h[k]);
+			s[k] += c + h[k] + s[k] * 32 + 3;
+		}
+	}
+	key[0] = h[0], key[1] = h[1], key[2] = h[2];
+	return plain;
+}
+
+#define ARC_FILE    0x140 /* open file */
+#define ARC_HASHES  0x164 /* places in the name table, a power of two */
+#define ARC_GROUP   0x170 /* several archives behind one (not used by the game) */
+#define ARC_BASE    0x174 /* archive this one patches, and +0x178 the folder in it (not used by the game) */
+#define ARC_TABLE   0x294 /* name table, 16 bytes each: two hashes, language, block */
+#define ARC_CLOSED  0x298
+
+/* With Storm's lock held. 0: surely not in this archive, its name table says so; 1: ask Storm. */
+static int may_hold(const uint8_t *arc, const uint32_t key[3])
+{
+	const uint32_t *tab = *(const uint32_t *const *)(arc + ARC_TABLE);
+	uint32_t count = *(const uint32_t *)(arc + ARC_HASHES);
+	if (!tab || !count || (count & (count - 1)) || *(void *const *)(arc + ARC_GROUP) || *(void *const *)(arc + ARC_BASE) ||
+	    arc[ARC_BASE + 4])
+		return 1;
+	uint32_t i = key[0] & (count - 1);
+	for (uint32_t k = 0; k < count; k++, i = (i + 1) & (count - 1)) {
+		const uint32_t *e = tab + i * 4;
+		if (e[3] == 0xFFFFFFFFu)
+			return 0;
+		if (e[0] == key[1] && e[1] == key[2] && e[3] != 0xFFFFFFFEu)
+			return 1;
+	}
+	return 0;
+}
+
+/* With Storm's lock held: is the archive list the one we remember for? Reads it again when it isn't. */
+static void archives_check(void)
+{
+	uint32_t a = 0x811C9DC5u, b = 0;
+	int n = 0;
+	for (uintptr_t p = *(uintptr_t *)ADDR_ARCHIVE_HEAD; p && !(p & 1) && n < MAX_ARCHIVES; p = *(uintptr_t *)(p + ARC_NEXT), n++) {
+		a = (a ^ (uint32_t)p) * 0x01000193u;
+		a = (a ^ *(uint32_t *)(p + ARC_FILE)) * 0x01000193u;
+		a = (a ^ *(uint32_t *)(p + ARC_PRIO)) * 0x01000193u;
+		b = (b + *(uint32_t *)(p + ARC_TABLE) + *(uint32_t *)(p + ARC_CLOSED)) * 0x9E3779B1u + *(uint32_t *)(p + ARC_HASHES);
+	}
+	if (g_arcs.epoch && g_arcs.sig[0] == a && g_arcs.sig[1] == b && g_arcs.n == n)
+		return;
+	n = 0;
+	for (uintptr_t p = *(uintptr_t *)ADDR_ARCHIVE_HEAD; p && !(p & 1) && n < MAX_ARCHIVES; p = *(uintptr_t *)(p + ARC_NEXT), n++) {
+		g_arcs.arc[n] = (void *)p;
+		g_arcs.bit[n] = (signed char)archive_bit((const void *)p, (const char *)(p + ARC_NAME));
+	}
+	g_arcs.sig[0] = a, g_arcs.sig[1] = b, g_arcs.n = n;
+	if (!++g_arcs.epoch) { /* 65,535 changes of the list: start clean */
+		g_arcs.epoch = 1;
+		if (g_names)
+			memset(g_names, 0, NAME_SETS * NAME_WAYS * sizeof *g_names);
+	}
+}
+
+static void holders(const char *name, Holders *h)
+{
+	LPCRITICAL_SECTION lock = (LPCRITICAL_SECTION)ADDR_ARCHIVE_LOCK;
+	void *ask[MAX_ARCHIVES];
+	signed char bits[MAX_ARCHIVES];
+	uint8_t at[MAX_ARCHIVES], got[MAX_ARCHIVES];
+	uint32_t key[3];
+	int plain = name_key(name, key), n = 0;
+	h->packs = 0, h->n = 0;
+
+	EnterCriticalSection(lock);
+	archives_check();
+	if (!g_names) /* only from here on, so a game that never switches anything off doesn't carry it */
+		g_names = VirtualAlloc(NULL, NAME_SETS * NAME_WAYS * sizeof *g_names, MEM_COMMIT | MEM_RESERVE, PAGE_READWRITE);
+	uint32_t set = (key[0] ^ key[1] >> 7) & (NAME_SETS - 1);
+	g_nameAsked++;
+	for (NameEntry *e = g_names ? g_names + set * NAME_WAYS : NULL, *end = e + NAME_WAYS; g_names && e < end; e++) {
+		if (e->epoch != g_arcs.epoch || e->key[0] != key[0] || e->key[1] != key[1] || e->key[2] != key[2])
+			continue;
+		h->packs = (LONG)e->packs, h->n = e->n;
+		for (int i = 0; i < e->n; i++) {
+			h->in[i].arc = g_arcs.arc[e->arc[i]];
+			h->in[i].bit = g_arcs.bit[e->arc[i]];
+			h->in[i].r = e->deleted >> i & 1 ? 3 : 1;
+		}
+		g_nameHits++;
+		LeaveCriticalSection(lock);
+		return;
+	}
+	uint16_t epoch = g_arcs.epoch;
+	for (int i = 0; i < g_arcs.n; i++) /* the HD packs first: most files are in none of them */
+		if (g_arcs.bit[i] >= 0 && (!plain || may_hold(g_arcs.arc[i], key)))
+			ask[n] = g_arcs.arc[i], bits[n] = g_arcs.bit[i], n++;
+	LeaveCriticalSection(lock);
+
+	for (int i = 0; i < n; i++)
+		if (archive_lookup(ask[i], name))
+			h->packs |= 1L << bits[i];
+	if (h->packs) {
+		EnterCriticalSection(lock);
+		archives_check();
+		if (epoch != g_arcs.epoch)
+			epoch = 0; /* an archive came or went in between: answer, but don't remember */
+		n = 0;
+		for (int i = 0; i < g_arcs.n; i++)
+			if (!plain || may_hold(g_arcs.arc[i], key))
+				ask[n] = g_arcs.arc[i], bits[n] = g_arcs.bit[i], at[n] = (uint8_t)i, n++;
+		LeaveCriticalSection(lock);
+		for (int i = 0; i < n; i++) {
+			int r = archive_lookup(ask[i], name);
+			if (!r)
+				continue;
+			h->in[h->n].arc = ask[i], h->in[h->n].bit = bits[i], h->in[h->n].r = r;
+			got[h->n++] = at[i];
+			if (bits[i] < 0)
+				break; /* always open: nothing below it can ever be asked for */
+		}
+	}
+	if (h->n > NAME_HOLDERS)
+		return; /* doesn't fit, asked again next time */
+	EnterCriticalSection(lock);
+	if (g_names && epoch == g_arcs.epoch) {
+		NameEntry *s = g_names + set * NAME_WAYS, *e = NULL;
+		for (int i = 0; i < NAME_WAYS; i++) {
+			if (s[i].epoch == epoch && s[i].key[0] == key[0] && s[i].key[1] == key[1] && s[i].key[2] == key[2])
+				e = &s[i]; /* another thread was faster */
+			else if (!e && s[i].epoch != epoch)
+				e = &s[i];
+		}
+		if (!e)
+			e = &s[g_nameNext[set]++ & (NAME_WAYS - 1)];
+		e->key[0] = key[0], e->key[1] = key[1], e->key[2] = key[2];
+		e->packs = (uint32_t)h->packs, e->n = (uint8_t)h->n, e->deleted = 0;
+		for (int i = 0; i < h->n; i++) {
+			e->arc[i] = got[i];
+			if (h->in[i].r == 3)
+				e->deleted |= (uint8_t)(1u << i);
+		}
+		e->epoch = epoch;
+	}
+	LeaveCriticalSection(lock);
+}
+
 /* Genel aramada dosyanın okunacağı arşivi seçer. NULL: doğal genel arama
  * aynen kalsın; aksi halde istek o arşive yönlendirilir. */
-static void *resolve(const char *name, LONG mask)
+static void *resolve_in(const Holders *h, LONG mask)
 {
-	ArcInfo list[MAX_ARCHIVES];
-	int n = snapshot(list, MAX_ARCHIVES), i, inOff = 0;
-
 	/* 1) Kapalı paketlerden birinde (dosya ya da silme işareti olarak) var mı?
 	 *    Yoksa hiçbir şey değişmez. */
-	for (i = 0; i < n && !inOff; i++)
-		if (list[i].bit >= 0 && (mask & (1L << list[i].bit)) && archive_lookup(list[i].arc, name))
-			inOff = 1;
-	if (!inOff)
+	if (!(h->packs & mask))
 		return NULL;
 	/* Z, diğer paketlerin DBC'lerini birleştiren yamadır (ör. C+O'nun
 	 * CreatureModelData'sı, S'nin SoundEntries'i): aynı dosyayı içeren bir paket
@@ -987,22 +1204,24 @@ static void *resolve(const char *name, LONG mask)
 	 *    zaten doğru; kapalıysa bir alttaki açık sahibe yönlendir (o arşivde
 	 *    silme işareti varsa sonuç da "yok" olur, tıpkı paket hiç yokmuş gibi).
 	 *    Açık sahip yoksa dosya yalnızca pakette var: yine paketten okunur. */
-	int firstOff = 0;
-	for (i = 0; i < n; i++) {
-		if (!archive_lookup(list[i].arc, name))
-			continue;
-		if (list[i].bit < 0 || !(mask & (1L << list[i].bit)))
-			return firstOff ? list[i].arc : NULL;
-		firstOff = 1;
-	}
+	for (int i = 0; i < h->n; i++)
+		if (h->in[i].bit < 0 || !(mask & (1L << h->in[i].bit)))
+			return i ? h->in[i].arc : NULL;
 	return NULL;
+}
+
+static void *resolve(const char *name, LONG mask)
+{
+	Holders h;
+	holders(name, &h);
+	return resolve_in(&h, mask);
 }
 
 /* --- arama kancası ------------------------------------------------------- */
 static volatile LONG g_everOff, g_frontState;
 static void front_ensure(void);
-static int __fastcall hook_search(void *arc, const char *name, uint32_t a1, uint32_t a2,
-                                  uint32_t a3, uint32_t a4, uint32_t a5)
+static int search_known(const Holders *known, void *arc, const char *name, uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4,
+                        uint32_t a5)
 {
 	LONG mask = g_offMask;
 	if (!g_frontState && !InterlockedExchange(&g_frontState, 1))
@@ -1012,11 +1231,20 @@ static int __fastcall hook_search(void *arc, const char *name, uint32_t a1, uint
 	if (!arc && g_minScale > 0 && name && !_stricmp(name, "VanillaHelpers\\ResizeCharacterSkin.txt"))
 		return 0;
 	if (!arc && mask && name && *name) {
-		arc = resolve(name, mask);
+		Holders own;
+		if (!known)
+			holders(name, &own), known = &own;
+		arc = resolve_in(known, mask);
 		if (arc)
 			dbg2("file %s -> %s (a pack that has it is off)", name, arc_label(arc));
 	}
 	return g_stormSearch(arc, name, a1, a2, a3, a4, a5);
+}
+
+static int __fastcall hook_search(void *arc, const char *name, uint32_t a1, uint32_t a2,
+                                  uint32_t a3, uint32_t a4, uint32_t a5)
+{
+	return search_known(NULL, arc, name, a1, a2, a3, a4, a5);
 }
 
 /* --- a file-lookup cache in front of us (1 Jan 2027) --------------------------------
@@ -1030,25 +1258,21 @@ static int patch_bytes(uintptr_t addr, const void *bytes, size_t len);
 static StormSearch_t g_prevSearch;  /* the other DLL's hook behind ours, or NULL */
 static volatile LONG g_everOff, g_frontState; /* 0 not looked yet, 1 in front / nobody else there */
 
-static int in_hd_pack(const char *name)
-{
-	ArcInfo list[MAX_ARCHIVES];
-	int n = snapshot(list, MAX_ARCHIVES);
-	for (int i = 0; i < n; i++)
-		if (list[i].bit >= 0 && archive_lookup(list[i].arc, name))
-			return 1;
-	return 0;
-}
-
 static int __fastcall hook_front(void *arc, const char *name, uint32_t a1, uint32_t a2,
                                  uint32_t a3, uint32_t a4, uint32_t a5)
 {
 	if (g_offMask)
 		g_everOff = 1;
-	if (!arc && name && *name &&
-	    ((g_everOff && in_hd_pack(name)) ||
-	     (g_minScale > 0 && !_stricmp(name, "VanillaHelpers\\ResizeCharacterSkin.txt"))))
-		return hook_search(arc, name, a1, a2, a3, a4, a5);
+	if (!arc && name && *name) {
+		if (g_minScale > 0 && !_stricmp(name, "VanillaHelpers\\ResizeCharacterSkin.txt"))
+			return hook_search(arc, name, a1, a2, a3, a4, a5);
+		if (g_everOff) {
+			Holders h;
+			holders(name, &h);
+			if (h.packs)
+				return search_known(&h, arc, name, a1, a2, a3, a4, a5);
+		}
+	}
 	return g_prevSearch(arc, name, a1, a2, a3, a4, a5);
 }
 
@@ -1126,31 +1350,85 @@ static int __fastcall lua_HDPack_Set(void *L)
 	return 1;
 }
 
-/* Dosyanın verilen seçimde okunacağı arşiv (NULL: bulunamadı / silinmiş). */
-static void *effective_owner(const char *name, LONG mask)
+/* HDPack_SetMany("BCD", "EG") -> how many changed | nil. The first are switched on, the second off; the choice is saved
+ * and written to the log once. A letter in both is off. */
+static int __fastcall lua_HDPack_SetMany(void *L)
 {
-	void *a = resolve(name, mask);
-	if (a)
-		return a;
-	ArcInfo list[MAX_ARCHIVES];
-	int n = snapshot(list, MAX_ARCHIVES);
-	for (int i = 0; i < n; i++) {
-		int r = archive_lookup(list[i].arc, name);
-		if (r)
-			return r == 1 ? list[i].arc : NULL;
+	if (!g_hooksOk || !enforce_server()) {
+		lua_pushnil(L);
+		return 1;
 	}
-	return NULL;
+	LONG want[2] = {0, 0}, old, val;
+	for (int i = 0; i < 2; i++)
+		for (const char *s = lua_gettop(L) > i ? lua_tostring(L, i + 1) : NULL; s && *s; s++) {
+			int b = letter_bit(*s);
+			if (b >= 0)
+				want[i] |= 1L << b;
+		}
+	do {
+		old = g_wantMask;
+		val = (old & ~want[0]) | want[1];
+	} while (InterlockedCompareExchange(&g_wantMask, val, old) != old);
+	if (val != old) {
+		char on[27], off[27];
+		save_settings();
+		mask_to_letters(old & ~val, on), mask_to_letters(val & ~old, off);
+		hdlog("packs on: %s, off: %s", *on ? on : "-", *off ? off : "-");
+	}
+	lua_pushnumber(L, __builtin_popcount((uint32_t)(val ^ old)));
+	return 1;
 }
 
-/* Dosya, iki seçim arasında değişen paketlerin birinde var mı? */
-static int touched_by(const char *name, LONG changed)
+/* HDPack_Memory() -> used, free, largest free block, limit (MB) | nil: the game's address space. Asked every 2 seconds
+ * while a window shows it. Three of the numbers cost nothing; the largest free block means walking through the whole
+ * memory, so that is done beside the game and the answer is the one of the last walk (the first call waits for it). */
+static volatile LONG g_largestMB = -1, g_largestBusy;
+static volatile LONG g_largestAt;
+static DWORD WINAPI largest_work(void *unused)
 {
-	ArcInfo list[MAX_ARCHIVES];
-	int n = snapshot(list, MAX_ARCHIVES);
-	for (int i = 0; i < n; i++)
-		if (list[i].bit >= 0 && (changed & (1L << list[i].bit)) && archive_lookup(list[i].arc, name))
-			return 1;
+	(void)unused;
+	InterlockedExchange(&g_largestMB, (LONG)mem_usage().largest);
+	InterlockedExchange(&g_largestAt, (LONG)GetTickCount());
+	InterlockedExchange(&g_largestBusy, 0);
 	return 0;
+}
+
+static int __fastcall lua_HDPack_Memory(void *L)
+{
+	MEMORYSTATUSEX m = {.dwLength = sizeof m};
+	if (!GlobalMemoryStatusEx(&m)) {
+		lua_pushnil(L);
+		return 1;
+	}
+	if (g_largestMB < 0) {
+		largest_work(NULL);
+	} else if (GetTickCount() - (DWORD)g_largestAt > 1000 && !InterlockedExchange(&g_largestBusy, 1)) {
+		if (!QueueUserWorkItem(largest_work, NULL, WT_EXECUTEDEFAULT))
+			largest_work(NULL);
+	}
+	lua_pushnumber(L, (double)((m.ullTotalVirtual - m.ullAvailVirtual) >> 20));
+	lua_pushnumber(L, (double)(m.ullAvailVirtual >> 20));
+	lua_pushnumber(L, (double)g_largestMB);
+	lua_pushnumber(L, (double)(m.ullTotalVirtual >> 20));
+	return 4;
+}
+
+/* Dosyanın verilen seçimde okunacağı arşiv (NULL: bulunamadı / silinmiş). Only for a file that is in an HD pack. */
+static void *owner_in(const Holders *h, LONG mask)
+{
+	void *a = resolve_in(h, mask);
+	return a ? a : h->n && h->in[0].r == 1 ? h->in[0].arc : NULL;
+}
+
+/* 0: no pack in "changed" has the file; 1: one has, but it still comes from the same archive; 2: another one now */
+static int file_moved(const char *name, LONG changed, LONG before, LONG now, void **was, void **will)
+{
+	Holders h;
+	holders(name, &h);
+	if (!(h.packs & changed))
+		return 0;
+	*was = owner_in(&h, before), *will = owner_in(&h, now);
+	return *was != *will ? 2 : 1;
 }
 
 /* Eski GxTex nesnesini (old) yeni dokunun (fresh) tanımıyla yerinde yeniden
@@ -1177,6 +1455,67 @@ static void rebuild_gxtex_in_place(uint8_t *old, const uint8_t *fresh)
 	*(uint32_t *)(dev + GXDEV_TEXMEM) += after - before;
 	static const int32_t whole[4] = {0, 0, 0, 0};
 	((GxTexDirty_t)ADDR_GXDEV_TEXDIRTY)(dev, old, whole, 0);
+}
+
+/* The temporary texture is a finished one: read, decoded, uploaded. The old object takes it over whole, so the file is
+ * not read, decoded and uploaded a second time at the next draw. The old object keeps its address, its callback
+ * (+0x40, +0x44) and its place in the device's list (+0x4C, +0x50); the temporary one leaves with the old picture, and
+ * the game's own destroy (0x58AD60) does the counting.
+ * The device sends a texture to Direct3D only when the state's value changes, and the value is the object's address:
+ * a stage that holds this object would go on with the old picture. So it is told that the stage holds something else
+ * (0x594150, which the game does for every state after a device reset).
+ * 0: there is no finished texture (device lost, out of memory): rebuild_gxtex_in_place does it at the next draw. */
+#ifndef SWAP_TEXTURES /* test_swap.c compares both ways */
+#define SWAP_TEXTURES 1
+#endif
+#define ADDR_GXTEX_DESTROY   0x0058AD60u /* fastcall(gxTex) */
+#define ADDR_GXDEV_FORGET    0x00594150u /* thiscall(device, state): send it again with the next draw */
+#define GXDEV_STATES   0x2824 /* what the game wants: 24 bytes a state, the value first */
+#define GXDEV_SENT     0x2830 /* what Direct3D has: 16 bytes a state */
+#define GXSTATE_TEXTURE 0x17  /* stages 0 to 7: states 0x17 to 0x1E */
+typedef void (__thiscall *GxDevForget_t)(void *dev, int state);
+static int g_texSwapped;
+static int adopt_gxtex(uint8_t *old, uint8_t *fresh)
+{
+	static const uint8_t part[][2] = {{0x00, 3}, {GXTEX_RECT, 16}, {GXTEX_W1A, 4}, {GXTEX_DESC, 28}, {GXTEX_D3D, 4}};
+	uint8_t *dev = *(uint8_t **)ADDR_GX_DEVICE, keep[28];
+	if (!SWAP_TEXTURES || fresh[GXTEX_DIRTY] || fresh[GXTEX_RECREATE] || !*(void **)(fresh + GXTEX_D3D))
+		return 0;
+	for (size_t i = 0; i < sizeof part / sizeof *part; i++) {
+		uint8_t *a = old + part[i][0], *b = fresh + part[i][0];
+		memcpy(keep, a, part[i][1]), memcpy(a, b, part[i][1]), memcpy(b, keep, part[i][1]);
+	}
+	uint8_t *want = *(uint8_t **)(dev + GXDEV_STATES), *sent = *(uint8_t **)(dev + GXDEV_SENT);
+	for (int s = GXSTATE_TEXTURE; want && sent && s < GXSTATE_TEXTURE + 8; s++) {
+		if (*(uint8_t **)(sent + s * 16) != old)
+			continue;
+		if (*(uint8_t **)(want + s * 24) == old)
+			((GxDevForget_t)ADDR_GXDEV_FORGET)(dev, s);
+		else /* on its way to another value already; it must not find the old one again */
+			*(uintptr_t *)(sent + s * 16) = ~(uintptr_t)old;
+	}
+	((GxTexRelease_t)ADDR_GXTEX_DESTROY)(fresh);
+	g_texSwapped++;
+	return 1;
+}
+
+/* Does the file have all the smaller copies it promises? The first load uploads whatever lay in the buffer for a missing
+ * one; the reload at the next draw completes them (MissingMips.h), so those pictures stay on that way. */
+static int all_copies(const uint8_t *blp, uint32_t size)
+{
+	if (size < 148 || memcmp(blp, "BLP2", 4))
+		return 0;
+	uint32_t w = *(const uint32_t *)(blp + 12), h = *(const uint32_t *)(blp + 16);
+	const uint32_t *sizes = (const uint32_t *)(blp + 84);
+	uint32_t block = blp[10] ? 16 : 8; /* DXT1 or DXT3/5 */
+	for (int i = 0; i < 16; i++) {
+		if (!sizes[i] || (blp[8] == 2 && sizes[i] < (w + 3) / 4 * ((h + 3) / 4) * block))
+			return 0;
+		if (!blp[11] || (w <= 1 && h <= 1))
+			return 1;
+		w = w > 1 ? w / 2 : 1, h = h > 1 ? h / 2 : 1;
+	}
+	return 0;
 }
 
 /* Bir dokuyu yeni dosyasına göre yeniden kurar: dosya güncel seçimle okunur,
@@ -1209,6 +1548,7 @@ static int reload_texture(uint8_t *tex)
 	*(void **)(tex + TEX_ASYNC) = fake;
 	int r = ((TexProcess_t)ADDR_TEX_PROCESS)(tex);
 	*(void **)(tex + TEX_ASYNC) = NULL;
+	int whole = all_copies(buf, size);
 	HeapFree(GetProcessHeap(), 0, buf);
 	uint8_t *fresh = *(uint8_t **)(tex + TEX_GX);
 	*(void **)(tex + TEX_GX) = oldGx;
@@ -1218,8 +1558,10 @@ static int reload_texture(uint8_t *tex)
 		*(uint32_t *)(tex + TEX_GXFLAG) = savedGxFlags;
 		return 0;
 	}
-	rebuild_gxtex_in_place(oldGx, fresh);
-	((GxTexRelease_t)ADDR_GXTEX_RELEASE)(fresh);
+	if (!whole || !adopt_gxtex(oldGx, fresh)) {
+		rebuild_gxtex_in_place(oldGx, fresh);
+		((GxTexRelease_t)ADDR_GXTEX_RELEASE)(fresh);
+	}
 	return 1;
 }
 
@@ -1349,8 +1691,11 @@ static int rebuild_doodads(void)
 	uint8_t *scene = *(uint8_t **)ADDR_WORLD_SCENE;
 	if (!scene_ready())
 		return 0;
-	static struct { uint8_t *def; char name[264]; } todo[8192];
+	/* 2.2 MB, only for the time it is needed */
+	struct { uint8_t *def; char name[264]; } *todo = VirtualAlloc(NULL, 8192 * sizeof *todo, MEM_RESERVE | MEM_COMMIT, PAGE_READWRITE);
 	int n = 0, done = 0;
+	if (!todo)
+		return 0;
 	for (uint8_t *m = *(uint8_t **)(scene + SCENE_MODELS); m && n < 8192; m = *(uint8_t **)(m + MODEL_NEXT)) {
 		if (*(uintptr_t *)(m + MODEL_CB) != ADDR_DOODAD_CB || !model_stale(m))
 			continue;
@@ -1373,6 +1718,7 @@ static int rebuild_doodads(void)
 		if (((DoodadCreate_t)ADDR_DOODAD_CREATE)(todo[i].name, def, 0))
 			done++;
 	}
+	VirtualFree(todo, 0, MEM_RELEASE);
 	return done;
 }
 
@@ -1416,8 +1762,15 @@ static int rebuild_gameobjects(void)
 /* Dosyası değişen bina verilerini (CMapObj) önbellekten çıkarır. Önbellek
  * yalnızca hash'i karşılaştırdığı için hash, o kovaya hiçbir aramanın
  * düşemeyeceği bir değere çevrilir; nesne kendi yaşam döngüsünde silinir. */
+#define MAPOBJ_LINKS 0x08  /* two list links of 8 bytes: hash bucket, all buildings */
+#define MAPOBJ_REFS  0x1C8 /* placed in the world so often */
+#define ADDR_MAPOBJ_DESTROY 0x006A0330u /* fastcall(building): cancels a pending read, gives everything back */
+typedef void (__fastcall *MapObjDestroy_t)(void *obj);
+static uint8_t *g_evicted[512];
+static int g_evictedCount;
 static int evict_mapobjs(LONG changed)
 {
+	g_evictedCount = 0;
 	uint8_t *buckets = *(uint8_t **)ADDR_MAPOBJ_BUCKETS;
 	uint32_t mask = *(uint32_t *)ADDR_MAPOBJ_MASK;
 	if (!buckets || mask == 0xFFFFFFFFu)
@@ -1435,14 +1788,14 @@ static int evict_mapobjs(LONG changed)
 			char *dot = strrchr(group, '.');
 			if (dot && (size_t)(dot - group) + 9 < sizeof group)
 				strcpy(dot, "_000.wmo");
-			int stale = 0;
-			for (int k = 0; k < 2 && !stale; k++) {
-				const char *f = k ? group : root;
-				stale = touched_by(f, changed) && effective_owner(f, g_appliedMask) != effective_owner(f, g_offMask);
-			}
+			void *was, *will;
+			int stale = file_moved(root, changed, g_appliedMask, g_offMask, &was, &will) == 2 ||
+			            file_moved(group, changed, g_appliedMask, g_offMask, &was, &will) == 2;
 			if (stale) {
 				uint32_t h = *(uint32_t *)(o + MAPOBJ_HASH);
 				*(uint32_t *)(o + MAPOBJ_HASH) = (h & ~mask) | ((b + 1) & mask);
+				if (g_evictedCount < (int)(sizeof g_evicted / sizeof *g_evicted))
+					g_evicted[g_evictedCount++] = (uint8_t *)o;
 				n++;
 			}
 			o = next;
@@ -1451,11 +1804,39 @@ static int evict_mapobjs(LONG changed)
 	return n;
 }
 
+/* Right after the world was unloaded: the taken out buildings that nobody uses any more go now, in the steps of the
+ * game's own 0x6A3160, instead of some seconds later. That one would also throw away the buildings whose files did not
+ * change, and they would all be read again a moment later. */
+static int free_evicted_mapobjs(void)
+{
+	int n = 0;
+	for (int i = 0; i < g_evictedCount; i++) {
+		uint8_t *o = g_evicted[i];
+		if (*(uint32_t *)(o + MAPOBJ_REFS))
+			continue;
+		int linked = *(uint32_t *)(o + MAPOBJ_LINKS + 4) != 0;
+		for (int k = 0; linked && k < 2; k++) {
+			uint32_t *link = (uint32_t *)(o + MAPOBJ_LINKS + k * 8), prev = link[0], next = link[1];
+			if (!prev)
+				continue;
+			/* [0]: the link before; [1]: the next object, or the head's own link with bit 0 set */
+			uint32_t at = (next & 1) || !next ? next & ~1u : next + ((uint32_t)(uintptr_t)link - *(uint32_t *)(uintptr_t)(prev + 4));
+			*(uint32_t *)(uintptr_t)at = prev;
+			*(uint32_t *)(uintptr_t)(prev + 4) = next;
+			link[0] = link[1] = 0;
+		}
+		((MapObjDestroy_t)ADDR_MAPOBJ_DESTROY)(o);
+		n++;
+	}
+	g_evictedCount = 0;
+	return n;
+}
+
 /* Bir tablonun bellekteki kayıt boyutu: ana bloktaki (+0, +4 kayıt) kayıtlar
  * ardışık durduğundan dizinin gösterdiği en küçük pozitif uzaklık; hepsi bunun
  * katı değilse 0. Yalnızca hiç değiştirilmemiş tablolarda ölçülür (oyunun ilk
  * yüklediği canlı tablo, saklanan sürümler). */
-static uint32_t db_stride(const uint8_t *db)
+static uint32_t db_stride(const uint8_t *db) /* rows outside the loaded ones (DMorph's looks) are left out */
 {
 	uint8_t *base = *(uint8_t **)(db + DB_RECORDS), **index = *(uint8_t ***)(db + DB_INDEX);
 	uint32_t maxid = *(uint32_t *)(db + DB_MAXID), count = *(uint32_t *)(db + DB_COUNT), stride = 0;
@@ -1465,103 +1846,309 @@ static uint32_t db_stride(const uint8_t *db)
 		if (index[i] > base && (!stride || (uint32_t)(index[i] - base) < stride))
 			stride = (uint32_t)(index[i] - base);
 	for (uint32_t i = 0; stride && i <= maxid; i++)
-		if (index[i] && (index[i] < base || ((uint32_t)(index[i] - base) % stride) ||
-		                 (uint32_t)(index[i] - base) / stride >= count))
+		if (index[i] && index[i] >= base && (uint32_t)(index[i] - base) / stride < count && (uint32_t)(index[i] - base) % stride)
 			stride = 0;
 	return stride;
 }
 
-/* Her tablonun her dosya sürümü (dosyanın okunduğu arşiv) bir kez okunur ve
- * saklanır: sürüm sayısı sınırlı olduğundan bellek, kaç kez aç/kapat yapılırsa
- * yapılsın sabit kalır. Saklanan sürümler hiç değiştirilmez (kayıtlar canlı
- * tabloya kopyalanır), metinleri canlı kayıtlarca gösterildiği için silinmez. */
-typedef struct { const DbInfo *db; void *owner; uint8_t tab[0x20]; uint32_t stride; } DbVersion;
+/* The versions of a table. The table the game started with stays where it is; of every other version only the rows that
+ * are different are kept (with what the start version had in their place) and the texts that are new. Before, up to three
+ * whole copies of each table stayed until exit: ItemDisplayInfo alone 14 to 18 MB a copy, 4 of them a number list nobody
+ * used. Rows and texts are one allocation, the number list a second one; each is given back on its own. */
+typedef struct {
+	const DbInfo *db;
+	void *owner;     /* the archive the file came from */
+	uint32_t n, nnew, ngone;
+	uint32_t *ids;   /* n rows that differ, nnew rows the start version has not, ngone rows it has and this one has not */
+	uint8_t *rows;   /* n + nnew rows as this version has them */
+	uint8_t *start;  /* n rows as the start version has them */
+	uint8_t *added;  /* the nnew rows where the game sees them (made once) */
+} DbVersion;
 #define DB_VERSIONS_MAX 96
 static DbVersion g_dbVersions[DB_VERSIONS_MAX];
 static int g_dbVersionCount;
+static DbVersion *g_dbCurrent[NDBS]; /* NULL: as the game started */
+static void *g_dbStartOwner[NDBS];
+static uint8_t g_dbSeen[NDBS];
 static uint32_t g_dbLiveStride[NDBS]; /* canlı tablonun kayıt boyutu: ilk yeniden yüklemede, el değmemişken ölçülür */
+static uint32_t g_dbKept;             /* bytes of everything kept here */
 
-static DbVersion *db_version(const DbInfo *db, void *owner)
+static int u32_order(const void *a, const void *b)
+{
+	uint32_t x = *(const uint32_t *)a, y = *(const uint32_t *)b;
+	return x < y ? -1 : x > y;
+}
+
+static int id_find(const uint32_t *ids, uint32_t n, uint32_t id) /* -1: not there */
+{
+	uint32_t lo = 0, hi = n;
+	while (lo < hi) {
+		uint32_t m = (lo + hi) / 2;
+		if (ids[m] < id)
+			lo = m + 1;
+		else
+			hi = m;
+	}
+	return lo < n && ids[lo] == id ? (int)lo : -1;
+}
+
+static int row_of_start(const uint8_t *live, const uint8_t *row, uint32_t size) /* one of the rows the game loaded itself */
+{
+	const uint8_t *first = *(uint8_t **)(live + DB_RECORDS);
+	return row >= first && row < first + *(uint32_t *)(live + DB_COUNT) * size;
+}
+
+/* The start version's row, when some version has been laid over it; NULL: the live row was never touched. */
+static const uint8_t *start_row(const DbInfo *db, uint32_t id, uint32_t size)
+{
+	for (int i = 0; i < g_dbVersionCount; i++) {
+		const DbVersion *v = &g_dbVersions[i];
+		int at = v->db == db ? id_find(v->ids, v->n, id) : -1;
+		if (at >= 0)
+			return v->start + (uint32_t)at * size;
+	}
+	return NULL;
+}
+
+/* Reads the file that is in force now and keeps what is different from the start version. */
+static DbVersion *db_version(const DbInfo *db, void *owner, uint32_t size)
 {
 	for (int i = 0; i < g_dbVersionCount; i++)
 		if (g_dbVersions[i].db == db && g_dbVersions[i].owner == owner)
 			return &g_dbVersions[i];
+	uint8_t tab[0x20] = {0};
 	if (g_dbVersionCount == DB_VERSIONS_MAX)
 		return NULL;
-	DbVersion *v = &g_dbVersions[g_dbVersionCount];
-	memset(v, 0, sizeof *v);
-	((DbLoad_t)db->load)(v->tab);
-	if (!*(uint32_t *)(v->tab + DB_LOADED) || !*(void **)(v->tab + DB_INDEX))
+	((DbLoad_t)db->load)(tab);
+	uint8_t **idx = *(uint8_t ***)(tab + DB_INDEX), *first = *(uint8_t **)(tab + DB_RECORDS);
+	if (!*(uint32_t *)(tab + DB_LOADED) || !idx)
 		return NULL; /* yüklenemedi (bu durumda oyun da hata verirdi) */
-	v->db = db, v->owner = owner, v->stride = db_stride(v->tab);
+	uint32_t count = *(uint32_t *)(tab + DB_COUNT), max = *(uint32_t *)(tab + DB_MAXID), fresh = db_stride(tab);
+	const uint8_t *live = (const uint8_t *)db->table;
+	uint8_t **lidx = *(uint8_t ***)(live + DB_INDEX);
+	uint32_t lmax = *(uint32_t *)(live + DB_MAXID), top = max > lmax ? max : lmax, words = size / 4;
+	DbVersion *v = NULL;
+	uint8_t *block = NULL, *kind = NULL;
+	uint32_t *tp = NULL;
+	int keep = 0; /* 1: the file's own rows and texts must stay */
+	if (fresh != size) {
+		hdlog("DBC skipped: %s (record size %u/%u)", db->file, size, fresh);
+		goto done;
+	}
+	/* where the texts end; a text anywhere else, or one more column that points there in every row: then the file stays
+	 * whole. (Single numbers in that range are chance: 200.0 is the address 0x43480000.) */
+	const uint8_t *texts = first + count * size, *end = texts;
+	for (uint32_t i = 0; i < count; i++)
+		for (const uint8_t *c = db->text; *c && *c < words; c++) {
+			const uint8_t *p = *(uint8_t **)(first + i * size + *c * 4);
+			if (p < texts || p - texts >= 0x8000000)
+				keep = 1;
+			else if (p >= end)
+				end = p + strlen((const char *)p) + 1;
+		}
+	uint32_t isText[8] = {0};
+	for (const uint8_t *c = db->text; *c; c++)
+		isText[*c >> 5] |= 1u << (*c & 31);
+	for (uint32_t c = 0; c < words && !keep; c++) {
+		uint32_t i = isText[c >> 5] >> (c & 31) & 1 ? count : 0, in = 0;
+		for (; i < count; i++, in++) {
+			const uint8_t *p = *(uint8_t **)(first + i * size + c * 4);
+			if (p < texts || p >= end)
+				break;
+		}
+		keep = in == count;
+	}
+	/* kind: 1 differs, 2 new, 3 gone */
+	kind = HeapAlloc(GetProcessHeap(), HEAP_ZERO_MEMORY, top + 1);
+	if (!kind)
+		goto done;
+	uint32_t n = 0, nnew = 0, ngone = 0, ntext = 0;
+	for (const uint8_t *c = db->text; *c && *c < words; c++)
+		ntext++;
+	for (uint32_t id = 0; id <= top; id++) {
+		const uint8_t *t = id <= max ? idx[id] : NULL, *s = id <= lmax ? lidx[id] : NULL;
+		if (s && !row_of_start(live, s, size))
+			s = NULL; /* hung in later, by a pack of ours or by DMorph's looks */
+		if (!t && !s)
+			continue;
+		if (!s)
+			kind[id] = 2, nnew++;
+		else if (!t)
+			kind[id] = 3, ngone++;
+		else {
+			const uint8_t *was = start_row(db, id, size);
+			s = was ? was : s;
+			for (uint32_t c = 0; c < words && !kind[id]; c++) {
+				uint32_t a = ((const uint32_t *)s)[c], b = ((const uint32_t *)t)[c];
+				if (a != b && (!(isText[c >> 5] >> (c & 31) & 1) || keep || strcmp((char *)(uintptr_t)a, (char *)(uintptr_t)b)))
+					kind[id] = 1, n++;
+			}
+		}
+	}
+	/* the texts to take along: not those that the start version has in the same place */
+	uint32_t total = 0, used = 0, bytes = 0;
+	if (ntext && !keep && n + nnew) {
+		tp = HeapAlloc(GetProcessHeap(), 0, (SIZE_T)(n + nnew) * ntext * 8);
+		if (!tp)
+			goto done;
+		for (uint32_t id = 0; id <= max; id++)
+			if (kind[id] == 1 || kind[id] == 2)
+				for (const uint8_t *c = db->text; *c; c++)
+					tp[total++] = ((uint32_t *)idx[id])[*c];
+		qsort(tp, total, 4, u32_order);
+		for (uint32_t i = 0; i < total; i++)
+			if (!used || tp[used - 1] != tp[i])
+				tp[used++] = tp[i];
+		for (uint32_t i = 0; i < used; i++) {
+			tp[total + i] = bytes;
+			bytes += (uint32_t)strlen((char *)(uintptr_t)tp[i]) + 1;
+		}
+	}
+	SIZE_T need = (SIZE_T)(n + nnew + ngone) * 4 + (SIZE_T)(n + nnew + n) * size + bytes;
+	block = HeapAlloc(GetProcessHeap(), 0, need + 4);
+	if (!block)
+		goto done;
+	v = &g_dbVersions[g_dbVersionCount];
+	memset(v, 0, sizeof *v);
+	v->db = db, v->owner = owner, v->n = n, v->nnew = nnew, v->ngone = ngone;
+	v->ids = (uint32_t *)block;
+	v->rows = block + (n + nnew + ngone) * 4;
+	v->start = v->rows + (n + nnew) * size;
+	char *pool = (char *)v->start + n * size;
+	for (uint32_t i = 0; i < used; i++)
+		strcpy(pool + tp[total + i], (char *)(uintptr_t)tp[i]);
+	uint32_t at[4] = {0, 0, n, n + nnew};
+	for (uint32_t id = 0; id <= top; id++) {
+		if (!kind[id])
+			continue;
+		uint32_t i = at[kind[id]]++;
+		v->ids[i] = id;
+		if (kind[id] == 3)
+			continue;
+		uint32_t *row = (uint32_t *)(v->rows + i * size);
+		memcpy(row, idx[id], size);
+		for (const uint8_t *c = db->text; used && *c; c++)
+			row[*c] = (uint32_t)(uintptr_t)(pool + tp[total + (uint32_t)id_find(tp, used, row[*c])]);
+		if (kind[id] == 1) {
+			const uint8_t *was = start_row(db, id, size); /* this version is not in the list yet */
+			memcpy(v->start + i * size, was ? was : lidx[id], size);
+		}
+	}
 	g_dbVersionCount++;
+	g_dbKept += (uint32_t)need + (keep ? count * size + (uint32_t)(end - texts) : 0);
+	dbg1("table %s: %u rows differ, %u new, %u gone, %u KB kept%s", db->file, n, nnew, ngone, (unsigned)(need >> 10),
+	     keep ? " and the whole file" : "");
+done:
+	if (!v || !keep)
+		((SMemFree_t)ADDR_SMEM_FREE)(first, "HDToggle", __LINE__, 0);
+	((SMemFree_t)ADDR_SMEM_FREE)(idx, "HDToggle", __LINE__, 0);
+	if (tp)
+		HeapFree(GetProcessHeap(), 0, tp);
+	if (kind)
+		HeapFree(GetProcessHeap(), 0, kind);
 	return v;
 }
 
-/* Değişen paketlerin etkilediği DBC tablolarını yerinde yeniden yükler: dosyanın
- * güncel sürümünün kayıtları kimliğe göre canlı tablonun aynı adreslerine
- * kopyalanır; kayıt işaretçisi saklayan her yer geçerli kalır. Canlı tabloda
- * olmayan kimlikler (ör. C'nin yeni modelleri) ayrı belleğe kopyalanıp eklenir:
- * eklenmezlerse onlara başvuran kayıtlar boş kayda çıkar ve oyun çöker
- * (0x60B0A9). Yeni dosyada olmayan kimlikler eski içerikle kalır (onlara
- * başvuran eski veri hâlâ geçerli bir kayıt bulur). */
-static int reload_dbcs(LONG changed, LONG now)
+/* Room for higher numbers. The old list stays: the game reads it anew for every row, but other DLLs might not (once per
+ * table, and only when the packs bring numbers above the highest one of the start). */
+static int db_grow(uint8_t *live, uint32_t max)
 {
-	int tables = 0;
+	uint8_t **old = *(uint8_t ***)(live + DB_INDEX);
+	uint32_t lmax = *(uint32_t *)(live + DB_MAXID);
+	if (max <= lmax)
+		return 1;
+	uint8_t **now = ((SMemAlloc_t)ADDR_SMEM_ALLOC)((max + 1) * sizeof *now, "HDToggle", __LINE__, 0);
+	if (!now)
+		return 0;
+	memset(now, 0, (max + 1) * sizeof *now);
+	memcpy(now, old, (lmax + 1) * sizeof *now);
+	*(uint8_t **volatile *)(live + DB_INDEX) = now; /* önce dizin, sonra sınır: okuyan taşmaz */
+	*(volatile uint32_t *)(live + DB_MAXID) = max;
+	return 1;
+}
+
+/* Lays a version over the live table, row by row at the same addresses: every kept row pointer stays good. Numbers the
+ * live table does not have (C's new models) are added, or rows that name them would find nothing and the game would fall
+ * (0x60B0A9). Rows the new version does not have stay as they are (old data that names them still finds a row), and rows
+ * of others (DMorph's looks) are never touched. */
+static uint32_t db_apply(size_t k, DbVersion *v, uint32_t size, uint32_t *added)
+{
+	static const DbVersion none;
+	const DbInfo *db = &DBS[k];
+	uint8_t *live = (uint8_t *)db->table;
+	const DbVersion *from = g_dbCurrent[k] ? g_dbCurrent[k] : &none, *to = v ? v : &none;
+	uint32_t copied = 0;
+	*added = 0;
+	g_dbCurrent[k] = v;
+	uint8_t **lidx = *(uint8_t ***)(live + DB_INDEX);
+	for (int part = 0; part < 2; part++) {
+		const uint32_t *ids = part ? from->ids + from->n + from->nnew : from->ids;
+		for (uint32_t i = 0; i < (part ? from->ngone : from->n); i++) {
+			if (id_find(to->ids, to->n, ids[i]) >= 0 || id_find(to->ids + to->n + to->nnew, to->ngone, ids[i]) >= 0)
+				continue;
+			const uint8_t *was = start_row(db, ids[i], size);
+			if (was && memcmp(lidx[ids[i]], was, size))
+				memcpy(lidx[ids[i]], was, size), copied++;
+		}
+	}
+	for (uint32_t i = 0; i < to->n; i++)
+		if (memcmp(lidx[to->ids[i]], to->rows + i * size, size))
+			memcpy(lidx[to->ids[i]], to->rows + i * size, size), copied++;
+	if (to->nnew) {
+		if (!v->added) {
+			if (db_grow(live, v->ids[v->n + v->nnew - 1]))
+				v->added = ((SMemAlloc_t)ADDR_SMEM_ALLOC)(v->nnew * size, "HDToggle", __LINE__, 0);
+			if (!v->added) {
+				hdlog("DBC: no memory for the %u new rows of %s", v->nnew, db->file);
+				return copied;
+			}
+			memcpy(v->added, v->rows + v->n * size, v->nnew * size);
+			g_dbKept += v->nnew * size;
+		}
+		lidx = *(uint8_t ***)(live + DB_INDEX);
+		for (uint32_t i = 0; i < v->nnew; i++) {
+			uint8_t **at = &lidx[v->ids[v->n + i]], *row = v->rows + (v->n + i) * size;
+			if (!*at) {
+				*(uint8_t *volatile *)at = v->added + i * size;
+				++*added;
+				continue;
+			}
+			int ours = 0; /* added by another version before? */
+			for (int j = 0; j < g_dbVersionCount && !ours; j++)
+				ours = g_dbVersions[j].db == db && g_dbVersions[j].added && *at >= g_dbVersions[j].added &&
+				       *at < g_dbVersions[j].added + g_dbVersions[j].nnew * size;
+			if (ours && memcmp(*at, row, size))
+				memcpy(*at, row, size), copied++;
+		}
+	}
+	return copied;
+}
+
+/* Değişen paketlerin etkilediği DBC tablolarını yerinde değiştirir. */
+static uint32_t reload_dbcs(LONG changed, LONG now) /* -> bit k: rows of table DBS[k] changed */
+{
+	uint32_t tables = 0;
 	for (size_t k = 0; k < NDBS; k++) {
 		const DbInfo *db = &DBS[k];
 		uint8_t *live = (uint8_t *)db->table;
-		if (!*(uint32_t *)(live + DB_LOADED) || !touched_by(db->file, changed))
+		void *was, *owner;
+		if (!*(uint32_t *)(live + DB_LOADED) || file_moved(db->file, changed, g_appliedMask, now, &was, &owner) != 2)
 			continue;
-		void *owner = effective_owner(db->file, now);
-		if (owner == effective_owner(db->file, g_appliedMask))
-			continue;
-		if (!g_dbLiveStride[k])
+		if (!g_dbSeen[k]) {
+			g_dbSeen[k] = 1;
 			g_dbLiveStride[k] = db_stride(live);
-		uint32_t ls = g_dbLiveStride[k];
-		DbVersion *v = owner ? db_version(db, owner) : NULL;
-		if (!v || !ls || v->stride != ls) {
-			hdlog("DBC skipped: %s (record size %u/%u)", db->file, ls, v ? v->stride : 0);
+			g_dbStartOwner[k] = was;
+		}
+		uint32_t size = g_dbLiveStride[k], added;
+		DbVersion *v = NULL;
+		if (!size || !owner || (owner != g_dbStartOwner[k] && !(v = db_version(db, owner, size)))) {
+			hdlog("DBC skipped: %s (record size %u)", db->file, size);
 			continue;
 		}
-		uint8_t **lidx = *(uint8_t ***)(live + DB_INDEX), **tidx = *(uint8_t ***)(v->tab + DB_INDEX);
-		uint32_t lmax = *(uint32_t *)(live + DB_MAXID), tmax = *(uint32_t *)(v->tab + DB_MAXID), copied = 0, added = 0;
-		int grow = tmax > lmax;
-		for (uint32_t id = 0; !grow && id <= tmax; id++)
-			grow = tidx[id] && !lidx[id];
-		uint32_t nmax = tmax > lmax ? tmax : lmax;
-		uint8_t **nidx = lidx;
-		if (grow) {
-			/* eski dizin, o an okuyan olabileceği için bırakılmaz (küçük, tablo başına bir kez büyür) */
-			nidx = ((SMemAlloc_t)ADDR_SMEM_ALLOC)((nmax + 1) * sizeof *nidx, "HDToggle", __LINE__, 0);
-			if (!nidx) {
-				hdlog("DBC skipped: %s (out of memory)", db->file);
-				continue;
-			}
-			memset(nidx, 0, (nmax + 1) * sizeof *nidx);
-			memcpy(nidx, lidx, (lmax + 1) * sizeof *nidx);
-		}
-		for (uint32_t id = 0; id <= tmax; id++) {
-			if (!tidx[id])
-				continue;
-			if (!nidx[id]) {
-				uint8_t *rec = ((SMemAlloc_t)ADDR_SMEM_ALLOC)(ls, "HDToggle", __LINE__, 0);
-				if (!rec)
-					continue;
-				memcpy(rec, tidx[id], ls);
-				nidx[id] = rec;
-				added++;
-			} else {
-				memcpy(nidx[id], tidx[id], ls); /* aynı adres: saklanan işaretçiler geçerli */
-				copied++;
-			}
-		}
-		if (nidx != lidx) {
-			*(uint8_t **volatile *)(live + DB_INDEX) = nidx; /* önce dizin, sonra sınır: okuyan taşmaz */
-			*(volatile uint32_t *)(live + DB_MAXID) = nmax;
-		}
+		uint32_t copied = db_apply(k, v, size, &added);
 		hdlog("DBC reloaded: %s (%u records, %u new)", db->file, copied, added);
-		tables++;
+		if (copied || added)
+			tables |= 1u << k;
 	}
 	return tables;
 }
@@ -1772,24 +2359,48 @@ static int pow2_ratio(uint32_t a, uint32_t b)
 	return 99;
 }
 
+/* Every pixel 2^shift times in both directions. Each row is widened once and then copied down. */
 static void upscale_level(const uint8_t *src, uint32_t sw, uint32_t sh, int withMask, uint8_t *out, int shift)
 {
-	uint32_t w = sw << shift, h = sh << shift;
-	const uint16_t *sp = (const uint16_t *)src;
-	uint16_t *op = (uint16_t *)out;
-	for (uint32_t y = 0; y < h; y++)
-		for (uint32_t x = 0; x < w; x++)
-			op[y * w + x] = sp[(y >> shift) * sw + (x >> shift)];
+	uint32_t w = sw << shift, h = sh << shift, times = 1u << shift;
+	for (uint32_t y = 0; y < sh; y++) {
+		const uint16_t *sp = (const uint16_t *)src + y * sw;
+		uint16_t *row = (uint16_t *)out + (y << shift) * w, *op = row;
+		for (uint32_t x = 0; x < sw; x++)
+			for (uint32_t i = 0; i < times; i++)
+				*op++ = sp[x];
+		for (uint32_t i = 1; i < times; i++)
+			memcpy(row + i * w, row, w * 2);
+	}
 	if (!withMask)
 		return;
 	const uint8_t *sm = src + sw * sh * 2;
 	uint8_t *om = out + w * h * 2;
 	memset(om, 0, (w * h + 3) / 4);
-	for (uint32_t y = 0; y < h; y++)
+	for (uint32_t y = 0; y < h; y++) {
+		if ((y & (times - 1)) && !(w & 3)) { /* the same row once more, when rows start at whole bytes */
+			memcpy(om + y * w / 4, om + (y - 1) * w / 4, w / 4);
+			continue;
+		}
 		for (uint32_t x = 0; x < w; x++) {
 			uint32_t si = (y >> shift) * sw + (x >> shift), oi = y * w + x;
 			om[oi >> 2] |= (uint8_t)(((sm[si >> 2] >> ((si & 3) * 2)) & 3) << ((oi & 3) * 2));
 		}
+	}
+}
+
+/* Room for the enlarged levels of one part, used again for the next one (some 590 KB were asked for and given back for
+ * every part of every character before). Main thread only, like all skin building. Given back at the next refresh. */
+static uint8_t *g_pasteRoom;
+static size_t g_pasteRoomSize;
+static uint8_t *paste_room(size_t bytes)
+{
+	if (bytes > g_pasteRoomSize) {
+		free(g_pasteRoom);
+		g_pasteRoom = malloc(bytes);
+		g_pasteRoomSize = g_pasteRoom ? bytes : 0;
+	}
+	return g_pasteRoom;
 }
 
 /* debug: birleştirilen parçanın doku adı (oyunun doku listesinde çözülmüş verisi bu olan doku) */
@@ -1845,7 +2456,6 @@ static void __fastcall hook_skin_paste(void *comp, void *edx, uint8_t **mips, in
 		return;
 	}
 	uint8_t *m[PASTE_LEVELS_MAX];
-	uint8_t *block = NULL;
 	uint32_t count;
 	if (k > 0) {
 		if (info[3] <= (uint32_t)k)
@@ -1864,7 +2474,7 @@ static void __fastcall hook_skin_paste(void *comp, void *edx, uint8_t **mips, in
 			at[j] = bytes;
 			bytes += px * 2 + (px + 3) / 4 + 4;
 		}
-		block = malloc(bytes);
+		uint8_t *block = paste_room(bytes);
 		if (!block)
 			return;
 		for (int j = 0; j < u; j++) {
@@ -1884,7 +2494,6 @@ static void __fastcall hook_skin_paste(void *comp, void *edx, uint8_t **mips, in
 	if (g_pasteFitted++ < 16 || g_debug)
 		hdlog("skin part %ux%u fitted to region %ux%u%s%s", sw, sh, ew, eh, g_debug ? " " : "", g_debug ? image_name(mips) : "");
 	g_skinPaste(comp, m, alpha, dst, src, size, fit);
-	free(block);
 }
 
 /* Cesetlerin ten dokusunu bırakır; bir sonraki hazırlıkta yeni ölçekle oluşur. */
@@ -1906,6 +2515,125 @@ static int reset_corpse_skins(void)
 		}
 	}
 	return n;
+}
+
+/* --- what a switch has to rebuild -----------------------------------------------
+ * Reloading the world and rebuilding every character used to happen for every pack but I, M and S. Now it is decided by
+ * what really changed. By the file lists of the packs (1 Jan 2027): no pack holds terrain (ADT, WDT, WDL); E holds the
+ * ground textures (new "_s" ones are only looked for when a piece of land loads) and the light table, so E always
+ * reloads the world. The other packs of the lists reload it only when a doodad, the grass or a building in it changed;
+ * B, D, E, H and R hold dungeons, doodads, land, buildings: they rebuild the characters only when one of them uses
+ * something that changed. A letter that is not in the lists does everything, as before. */
+void (*HdTablesHook)(int done); /* DmorphHelper.c, NULL without it: 0 before the tables are switched, 1 after */
+#define PACK(c) (1L << ((c) - 'A'))
+#define PACKS_NO_LAND (PACK('A') | PACK('B') | PACK('C') | PACK('D') | PACK('G') | PACK('H') | PACK('P') | PACK('R') | PACK('T') | PACK('Z'))
+#define PACKS_NO_BODY (PACK('B') | PACK('D') | PACK('E') | PACK('H') | PACK('R'))
+#define PACKS_NO_WORLD (PACK('I') | PACK('M') | PACK('S')) /* interface, maps, sounds: nothing in the world */
+#define TABLES_NO_BODY 0x1C00u /* SoundEntries, NPCSounds, LightFloatBand (places in DBS) */
+enum { USED_BY_WORLD = 1, USED_BY_BODIES = 2 };
+
+static int world_file(const char *name) { return !_strnicmp(name, "World", 5) && (name[5] == '\\' || name[5] == '/'); }
+
+static int is_gameobject_model(const uint8_t *model)
+{
+	uint8_t *mgr = *(uint8_t **)ADDR_OBJMGR;
+	if (!mgr)
+		return 0;
+	uintptr_t link = *(uintptr_t *)(mgr + OBJMGR_LINK);
+	for (uintptr_t o = *(uintptr_t *)(mgr + OBJMGR_FIRST); o && !(o & 1); o = *(uintptr_t *)(o + link + 4)) {
+		uint8_t *desc = *(uint8_t **)(o + OBJ_DESC);
+		if (*(uint8_t **)(o + OBJ_MODEL) == model)
+			return desc && (*(uint32_t *)(desc + 8) & TYPEMASK_GAMEOBJECT) != 0;
+	}
+	return 0;
+}
+
+/* Who still uses a model whose file changed? Objects like chests are left out: rebuild_gameobjects finds its own. */
+static int stale_users(void)
+{
+	static uint8_t *seen[4096];
+	int n = 0, users = 0;
+	if (scene_ready())
+		for (uint8_t *m = *(uint8_t **)(*(uint8_t **)ADDR_WORLD_SCENE + SCENE_MODELS); m; m = *(uint8_t **)(m + MODEL_NEXT)) {
+			if (!model_stale(m))
+				continue;
+			if (n < 4096)
+				seen[n++] = *(uint8_t **)(m + MODEL_SHARED);
+			if (*(uintptr_t *)(m + MODEL_CB) == ADDR_DOODAD_CB)
+				users |= USED_BY_WORLD;
+			else if (!world_file(m2_name(*(uint8_t **)(m + MODEL_SHARED))))
+				users |= USED_BY_BODIES;
+			else if (!is_gameobject_model(m))
+				users |= USED_BY_WORLD | USED_BY_BODIES;
+		}
+	/* in use, but not in the world's own list: grass, other scenes */
+	for (int b = 0; b < M2CACHE_NBUCKETS; b++)
+		for (uint8_t *sh = *(uint8_t **)(ADDR_M2CACHE_BUCKETS + b * 4); sh; sh = *(uint8_t **)(sh + M2S_NEXT)) {
+			if (sh[M2S_NAME] != M2_STALE_MARK || *(void **)(sh + M2S_LRU_SLOT))
+				continue;
+			int i = 0;
+			while (i < n && seen[i] != sh)
+				i++;
+			if (i == n)
+				users |= world_file(m2_name(sh)) ? USED_BY_WORLD : USED_BY_BODIES;
+		}
+	return users;
+}
+
+/* Marks the models whose file changed: every later load reads the new file, the old ones go when nobody uses them. */
+static int mark_stale_models(LONG changed, LONG now)
+{
+	int models = 0;
+	char file[300];
+	for (int b = 0; b < M2CACHE_NBUCKETS; b++) {
+		for (uint8_t *sh = *(uint8_t **)(ADDR_M2CACHE_BUCKETS + b * 4); sh; sh = *(uint8_t **)(sh + M2S_NEXT)) {
+			char *name = (char *)(sh + M2S_NAME);
+			size_t len = strnlen(name, M2S_NAMELEN);
+			if (name[0] == M2_STALE_MARK || len + 2 > M2S_NAMELEN)
+				continue;
+			snprintf(file, sizeof file, "%s.m2", name);
+			void *was, *will;
+			if (file_moved(file, changed, g_appliedMask, now, &was, &will) == 2) {
+				dbg1("model marked stale %s: %s -> %s", file, arc_label(was), arc_label(will));
+				memmove(name + 1, name, len + 1);
+				name[0] = M2_STALE_MARK;
+				models++;
+			}
+		}
+	}
+	return models;
+}
+
+#define ADDR_M2CACHE         0x00CEEFB0u
+#define ADDR_TEXPOOL_EMPTY   0x00449010u /* destroys the textures that wait 30 seconds for a new owner */
+typedef void (__cdecl *TexPoolEmpty_t)(void);
+#define ADDR_GXRS_SET        0x00593710u /* thiscall(device, state, value): remembered, sent at the next draw */
+typedef void (__thiscall *GxRsSet_t)(void *dev, int state, void *value);
+
+/* The render state remembers the last texture of each stage by its address. A new one could get the address of one thrown
+ * away here, and the game would take it for the one it already sent: so the stages are set to "none" first, and what
+ * was sent is forgotten (it is only ever compared). */
+static void empty_texture_pool(void)
+{
+	uint8_t *dev = *(uint8_t **)ADDR_GX_DEVICE;
+	uint8_t *sent = dev && *(void **)(dev + GXDEV_STATES) ? *(uint8_t **)(dev + GXDEV_SENT) : NULL;
+	for (int s = GXSTATE_TEXTURE; sent && s < GXSTATE_TEXTURE + 8; s++) {
+		((GxRsSet_t)ADDR_GXRS_SET)(dev, s, NULL);
+		if (*(uintptr_t *)(sent + s * 16))
+			*(uintptr_t *)(sent + s * 16) = ~(uintptr_t)0;
+	}
+	((TexPoolEmpty_t)ADDR_TEXPOOL_EMPTY)();
+}
+static int purge_stale_models(uint8_t *cache);
+static struct { double seconds; int textures, models; } g_last; /* HDPack_LastRefresh */
+
+/* HDPack_LastRefresh() -> seconds, textures rebuilt, models replaced of the last switching (0, 0, 0: none yet) */
+static int __fastcall lua_HDPack_LastRefresh(void *L)
+{
+	lua_pushnumber(L, g_last.seconds);
+	lua_pushnumber(L, g_last.textures);
+	lua_pushnumber(L, g_last.models);
+	return 3;
 }
 
 /* HDPack_Refresh() -> yeniden kurulan doku sayısı | nil
@@ -1935,15 +2663,47 @@ static int refresh_core_body(int glue)
 		g_everOff = 1;
 	InterlockedExchange(&g_offMask, now); /* bundan sonra her dosya yeni seçimle okunur */
 	int reloaded = 0, failed = 0, seen = 0, other = 0, images = 0;
-	DWORD t0 = GetTickCount();
+	double t0 = ms_now();
 	dbg_reset_budget();
-	memlog("before refresh");
+	{ /* the walk through the whole memory is done once, at the end */
+		MEMORYSTATUSEX m = {.dwLength = sizeof m};
+		if (g_debug)
+			memlog("before refresh");
+		else if (GlobalMemoryStatusEx(&m))
+			hdlog("memory before refresh: %u/%u MB address space used", (unsigned)((m.ullTotalVirtual - m.ullAvailVirtual) >> 20),
+			      (unsigned)(m.ullTotalVirtual >> 20));
+	}
 	if (g_debug) {
 		char a[27], b[27], c[27];
 		mask_to_letters(before, a), mask_to_letters(now, b), mask_to_letters(changed, c);
 		hdlog("D1 refresh start (%s): off before [%s], off now [%s], changed [%s]; skin layout %d, buffer %d",
 		      glue ? "glue" : "world", a, b, c, scale_of(*(uint32_t *)VH_LAYOUT_256[1]), g_vhMax);
 	}
+	/* Order: first everything old goes, then the new is read, so that old and new never lie in memory together, and
+	 * nothing is rebuilt that is thrown away a moment later. The world is emptied with the game's own function of a
+	 * teleport; it comes back from the next frame on as it always did. Characters and objects do not hang on it: they
+	 * look for their piece of land again in every frame as long as they have none (0x69E906). */
+	LONG worldChanged = glue ? 0 : changed & ~PACKS_NO_WORLD; /* character screens: no world, units or game objects */
+	int models = changed ? mark_stale_models(changed, now) : 0, purged = 0;
+	if (models)
+		InterlockedExchange(&g_staleUntil, (LONG)(GetTickCount() + 60000));
+	int users = worldChanged ? stale_users() : 0, wmos = 0, world = 0, loaded = 0;
+	if (worldChanged) {
+		uintptr_t areas = *(uintptr_t *)ADDR_MAP_AREAS;
+		loaded = areas && !(areas & 1);
+		wmos = evict_mapobjs(changed);
+		if (loaded && (wmos || (users & USED_BY_WORLD) || (worldChanged & ~PACKS_NO_LAND))) {
+			((MapUnloadAll_t)ADDR_MAP_UNLOAD_ALL)();
+			*(uint32_t *)ADDR_WORLD_SNAP = 1;
+			world = 1;
+			free_evicted_mapobjs();
+		}
+	}
+	if (models) {
+		purged = purge_stale_models((uint8_t *)ADDR_M2CACHE);
+		empty_texture_pool();
+	}
+	double tWorld = ms_now();
 	if (changed) {
 		/* önce listeyi topla (yeniden kurma listeyi değiştirmez, yine de güvenli) */
 		static uint8_t *texs[65536];
@@ -1958,15 +2718,16 @@ static int refresh_core_body(int glue)
 			uint8_t *tex = texs[i];
 			const char *name = (const char *)(tex + TEX_NAME);
 			uint8_t *gx = *(uint8_t **)(tex + TEX_GX);
+			void *was, *will;
+			int moved;
 			if (*(void **)(tex + TEX_ASYNC) || !name[0])
 				continue; /* hâlâ yükleniyor ya da adsız: zaten güncel seçimle kurulacak */
 			if (!gx) {
 				/* Bellekte çözülmüş görüntü (karakter parçaları: ten, yüz, saç...). Biçimi
 				 * çözücünün seçtiği (3/4/5) olanlar da yeniden çözülür; istek
 				 * reload_image_texture'da oyunun asıl isteğine döndürülür. */
-				if (*(void **)(tex + TEX_BITS) && touched_by(name, changed)) {
-					void *was = effective_owner(name, g_appliedMask), *will = effective_owner(name, now);
-					if (was != will) {
+				if (*(void **)(tex + TEX_BITS) && (moved = file_moved(name, changed, g_appliedMask, now, &was, &will)) != 0) {
+					if (moved == 2) {
 						int fmt0 = *(int *)(tex + TEX_FORMAT), w0 = *(int *)(tex + TEX_W), h0 = *(int *)(tex + TEX_H);
 						int ok = reload_image_texture(tex);
 						ok ? images++ : failed++;
@@ -1989,15 +2750,15 @@ static int refresh_core_body(int glue)
 			if (*(uintptr_t *)(gx + GXTEX_USERFUNC) != ADDR_TEX_BLP_CALLBACK ||
 			    *(uint8_t **)(gx + GXTEX_USERARG) != tex) {
 				other++;
-				if (touched_by(name, changed))
+				if (g_debug && file_moved(name, changed, g_appliedMask, now, &was, &will))
 					dbg1("texture with its own callback (0x%08X) not rebuilt here: %s", (unsigned)*(uintptr_t *)(gx + GXTEX_USERFUNC), name);
 				continue;
 			}
 			seen++;
-			if (!touched_by(name, changed))
+			moved = file_moved(name, changed, g_appliedMask, now, &was, &will);
+			if (!moved)
 				continue;
-			void *was = effective_owner(name, g_appliedMask), *will = effective_owner(name, now);
-			if (was == will) {
+			if (moved == 1) {
 				dbg2("texture unchanged %s (still %s)", name, arc_label(was));
 				continue;
 			}
@@ -2007,71 +2768,46 @@ static int refresh_core_body(int glue)
 			     *(uint32_t *)(gx + GXTEX_DESC), *(uint32_t *)(gx + GXTEX_DESC + 4));
 		}
 	}
-	/* Etkilenen modelleri eskimiş işaretle: sonraki her yükleme dosyayı güncel
-	 * seçimle okur; eskiler oyunun kendi yaşam döngüsünde silinir. */
-	int models = 0;
-	if (changed) {
-		char file[300];
-		for (int b = 0; b < M2CACHE_NBUCKETS; b++) {
-			for (uint8_t *sh = *(uint8_t **)(ADDR_M2CACHE_BUCKETS + b * 4); sh; sh = *(uint8_t **)(sh + M2S_NEXT)) {
-				char *name = (char *)(sh + M2S_NAME);
-				size_t len = strnlen(name, M2S_NAMELEN);
-				if (name[0] == M2_STALE_MARK || len + 2 > M2S_NAMELEN)
-					continue;
-				snprintf(file, sizeof file, "%s.m2", name);
-				if (touched_by(file, changed) && effective_owner(file, g_appliedMask) != effective_owner(file, now)) {
-					dbg1("model marked stale %s: %s -> %s", file, arc_label(effective_owner(file, g_appliedMask)),
-					     arc_label(effective_owner(file, now)));
-					memmove(name + 1, name, len + 1);
-					name[0] = M2_STALE_MARK;
-					models++;
-				}
-			}
-		}
-	}
-	if (models)
-		InterlockedExchange(&g_staleUntil, (LONG)(GetTickCount() + 60000));
-	/* Bina verisini önbellekten çıkar, sonra dünyayı oyunun ışınlanma yoluyla
-	 * baştan yükle: arazi, binalar ve dekorlar sonraki karelerde yeni
-	 * dosyalardan kurulur. Dünya yüklü değilse dekorlar tek tek kurulur. */
-	/* Arayüz (I), harita/yükleme ekranı (M) ve ses (S) dünyadaki hiçbir şeyi
-	 * etkilemez: yalnız bunlar değiştiyse dünya ve karakterler yeniden kurulmaz. */
-	LONG worldChanged = changed & ~((1L << ('I' - 'A')) | (1L << ('M' - 'A')) | (1L << ('S' - 'A')));
-	if (glue)
-		worldChanged = 0; /* character select / create: there is no world, units or game objects */
-	DWORD tTex = GetTickCount();
-	int dbcs = changed ? reload_dbcs(changed, now) : 0;
+	double tTex = ms_now();
+	free(g_pasteRoom), g_pasteRoom = NULL, g_pasteRoomSize = 0;
+	/* what DMorph changed in the rows by itself (hidden horns) is taken off first, so it is never kept as a pack's own row */
+	if (changed && HdTablesHook)
+		HdTablesHook(0);
+	uint32_t dbcs = changed ? reload_dbcs(changed, now) : 0;
+	if (changed && HdTablesHook)
+		HdTablesHook(1);
 	int layoutBefore = scale_of(*(uint32_t *)VH_LAYOUT_256[1]);
 	set_skin_layout(wanted_skin_scale(now));
-	if ((changed & g_skinPacks) || scale_of(*(uint32_t *)VH_LAYOUT_256[1]) != layoutBefore)
+	int layout = scale_of(*(uint32_t *)VH_LAYOUT_256[1]) != layoutBefore;
+	if ((changed & g_skinPacks) || layout)
 		reset_corpse_skins();
-	int wmos = 0, world = 0, doodads = 0, units = 0, gobjs = 0;
+	int doodads = 0, units = 0, gobjs = 0;
 	if (worldChanged) {
-		/* characters and game objects first, while the world scene is surely
-		 * set up; the world reload below comes after */
 		if (scene_ready()) {
-			units = rebuild_units();
+			if ((worldChanged & ~PACKS_NO_BODY) || (users & USED_BY_BODIES) || images || failed || layout || (dbcs & ~TABLES_NO_BODY))
+				units = rebuild_units();
 			gobjs = rebuild_gameobjects();
 		} else if (*(void **)ADDR_WORLD_SCENE) {
 			hdlog("world scene not ready: characters and game objects not rebuilt");
 		}
-		wmos = evict_mapobjs(changed);
-		uintptr_t areas = *(uintptr_t *)ADDR_MAP_AREAS;
-		if (areas && !(areas & 1)) {
-			((MapUnloadAll_t)ADDR_MAP_UNLOAD_ALL)();
-			*(uint32_t *)ADDR_WORLD_SNAP = 1;
-			world = 1;
-		} else {
+		if (!loaded) /* no land: what stands there all the same, one by one */
 			doodads = rebuild_doodads();
-		}
 	}
+	if (models && units + gobjs + doodads) { /* what these still used until now */
+		purged += purge_stale_models((uint8_t *)ADDR_M2CACHE);
+		empty_texture_pool();
+	}
+	g_staleFreed += purged;
 	g_appliedMask = now;
 	if (g_debug)
-		hdlog("D1 refresh timing: textures+models %lu ms, DBC+world+characters %lu ms; detail lines left %ld/%ld",
-		      (unsigned long)(tTex - t0), (unsigned long)(GetTickCount() - tTex), (long)g_dbgBudget1, (long)g_dbgBudget2);
+		hdlog("D1 refresh timing: models+world %.0f ms, textures %.0f ms, DBC+characters %.0f ms; detail lines left %ld/%ld",
+		      tWorld - t0, tTex - tWorld, ms_now() - tTex, (long)g_dbgBudget1, (long)g_dbgBudget2);
+	if (changed)
+		g_last.seconds = (ms_now() - t0) / 1000, g_last.textures = reloaded + images, g_last.models = models;
 	hdlog("refresh: %d BLP textures scanned, %d rebuilt, %d images re-decoded, %d failed, %d other textures skipped; %d models, %d buildings evicted; "
-	      "%d DBC; world %s; %d characters, %d doodads, %d game objects rebuilt",
-	      seen, reloaded, images, failed, other, models, wmos, dbcs, world ? "reloading" : "not loaded", units, doodads, gobjs);
+	      "%d DBC; world %s; %d characters, %d doodads, %d game objects rebuilt; %d old models freed; %.0f ms",
+	      seen, reloaded, images, failed, other, models, wmos, __builtin_popcount(dbcs), world ? "reloading" : loaded ? "stays" : "not loaded",
+	      units, doodads, gobjs, purged, ms_now() - t0);
 	if (g_skippedObjects)
 		hdlog("refresh: %d characters/objects skipped (gone or changed during the rebuild)", g_skippedObjects);
 	memlog("after refresh");
@@ -2214,7 +2950,8 @@ static int __fastcall lua_HDPack_Info(void *L)
 }
 
 /* --- paket denetimi -----------------------------------------------------------
- * HDPack_Scan(): Data klasöründeki harfli paketlerin (patch-?.mpq) SHA-256'sını arka planda hesaplar;
+ * HDPack_Scan(): Data klasöründeki HD paketlerinin SHA-256'sını arka planda hesaplar (the files that PackNames.h counts
+ * as HD packs: patch-hd-X, patch-hd-X2, patch-Z-zhd-X, patch-Z-zhd-X2; not the login screens patch-c and patch-l);
  * eklenti bunları desteklenen setle (PackRefs.lua, sürüm betiğinin ürettiği) karşılaştırır. Sonuç
  * boyut ve değişme zamanıyla ayar dosyasında ([PackHashes]) saklanır; değişmeyen paket yeniden okunmaz.
  * İş parçacığı kendi DLL referansını tutar ve son adımda bırakır (güncelleme kontrolüyle aynı). */
@@ -2285,7 +3022,7 @@ static void sha256_hex(Sha256 *c, char out[65])
 }
 
 #define SCAN_MAX 48
-typedef struct { char name[24]; double size; char sha[65]; } ScanEntry; /* sha "" : okunamadı */
+typedef struct { char name[24]; double size; char sha[65]; char letter; } ScanEntry; /* sha "" : okunamadı */
 static ScanEntry g_scan[SCAN_MAX];
 static volatile LONG g_scanState;           /* 0 hiç, 1 sürüyor, 2 bitti */
 static volatile LONG g_scanCount, g_scanDoneMB, g_scanTotalMB;
@@ -2307,6 +3044,44 @@ static void data_dir(char *out, size_t size, const char *ini)
 	snprintf(slash ? slash + 1 : out, size - (size_t)((slash ? slash + 1 : out) - out), "Data\\");
 }
 
+/* The HD packs in the folder (ends with \), by name. */
+static int scan_list(const char *dir, ScanEntry *found)
+{
+	char path[MAX_PATH + 64];
+	int n = 0;
+	snprintf(path, sizeof path, "%.290spatch-*.mpq", dir);
+	WIN32_FIND_DATAA fd;
+	HANDLE fh = FindFirstFileA(path, &fd);
+	if (fh == INVALID_HANDLE_VALUE)
+		return 0;
+	do {
+		if (n == SCAN_MAX || strlen(fd.cFileName) >= sizeof found[n].name || (fd.dwFileAttributes & FILE_ATTRIBUTE_DIRECTORY))
+			continue;
+		snprintf(path, sizeof path, "%.290s%.23s", dir, fd.cFileName);
+		int bit = PackBit(path, plain_ok);
+		if (bit < 0)
+			continue;
+		memset(&found[n], 0, sizeof found[n]);
+		snprintf(found[n].name, sizeof found[n].name, "%s", fd.cFileName);
+		found[n++].letter = (char)('A' + bit);
+	} while (FindNextFileA(fh, &fd));
+	FindClose(fh);
+	qsort(found, (size_t)n, sizeof found[0], scan_cmp);
+	return n;
+}
+
+/* 1: the game has this file open as one of its archives */
+static int scan_loaded(const char *name)
+{
+	int in = 0;
+	EnterCriticalSection((LPCRITICAL_SECTION)ADDR_ARCHIVE_LOCK);
+	uintptr_t a = *(uintptr_t *)ADDR_ARCHIVE_HEAD;
+	for (int i = 0; a && !(a & 1) && i < MAX_ARCHIVES && !in; i++, a = *(uintptr_t *)(a + ARC_NEXT))
+		in = !_stricmp(arc_label((void *)a), name);
+	LeaveCriticalSection((LPCRITICAL_SECTION)ADDR_ARCHIVE_LOCK);
+	return in;
+}
+
 static DWORD WINAPI scan_thread(void *arg) /* arg: bu DLL, iş parçacığı boyunca referanslı */
 {
 	char ini[MAX_PATH + 32], dir[MAX_PATH + 32], path[MAX_PATH + 64], cached[128];
@@ -2315,23 +3090,7 @@ static DWORD WINAPI scan_thread(void *arg) /* arg: bu DLL, iş parçacığı boy
 	SetThreadPriority(GetCurrentThread(), THREAD_PRIORITY_BELOW_NORMAL);
 	static ScanEntry found[SCAN_MAX];
 	WIN32_FILE_ATTRIBUTE_DATA at[SCAN_MAX];
-	int n = 0;
-	snprintf(path, sizeof path, "%.290spatch-?.mpq", dir);
-	WIN32_FIND_DATAA fd;
-	HANDLE fh = FindFirstFileA(path, &fd);
-	if (fh != INVALID_HANDLE_VALUE) {
-		do {
-			char c = fd.cFileName[6];
-			if (n < SCAN_MAX && strlen(fd.cFileName) == 11 && ((c >= 'A' && c <= 'Z') || (c >= 'a' && c <= 'z')) &&
-			    !(fd.dwFileAttributes & FILE_ATTRIBUTE_DIRECTORY)) {
-				memset(&found[n], 0, sizeof found[n]);
-				snprintf(found[n].name, sizeof found[n].name, "%s", fd.cFileName);
-				n++;
-			}
-		} while (FindNextFileA(fh, &fd));
-		FindClose(fh);
-	}
-	qsort(found, (size_t)n, sizeof found[0], scan_cmp);
+	int n = scan_list(dir, found);
 	double total = 0;
 	for (int i = 0; i < n; i++) {
 		snprintf(path, sizeof path, "%.290s%.23s", dir, found[i].name);
@@ -2423,7 +3182,8 @@ static int __fastcall lua_HDPack_Scan(void *L)
 	return 4;
 }
 
-/* HDPack_ScanEntry(i) -> file name, size in bytes, SHA-256 (nil if it could not be read); i = 1..count */
+/* HDPack_ScanEntry(i) -> file name, size in bytes, SHA-256 (nil if it could not be read), letter of its switch, in use by
+ * the running game; i = 1..count */
 static int __fastcall lua_HDPack_ScanEntry(void *L)
 {
 	int i = lua_gettop(L) >= 1 ? (int)lua_tonumber(L, 1) : 0;
@@ -2438,7 +3198,10 @@ static int __fastcall lua_HDPack_ScanEntry(void *L)
 		lua_pushstring(L, e->sha);
 	else
 		lua_pushnil(L);
-	return 3;
+	char letter[2] = {e->letter, 0};
+	lua_pushstring(L, letter);
+	lua_pushboolean(L, scan_loaded(e->name));
+	return 5;
 }
 
 static int __fastcall lua_HDPack_RefreshGlue(void *L);
@@ -2493,6 +3256,9 @@ static void register_lua(void)
 	RegisterFunc_t reg = (RegisterFunc_t)ADDR_REGISTER_FUNC;
 	reg("HDPack_List", (void *)lua_HDPack_List);
 	reg("HDPack_Set", (void *)lua_HDPack_Set);
+	reg("HDPack_SetMany", (void *)lua_HDPack_SetMany);
+	reg("HDPack_Memory", (void *)lua_HDPack_Memory);
+	reg("HDPack_LastRefresh", (void *)lua_HDPack_LastRefresh);
 	reg("HDPack_Refresh", (void *)lua_HDPack_Refresh);
 	reg("HDPack_Info", (void *)lua_HDPack_Info);
 	reg("HDPack_Update", (void *)lua_HDPack_Update);
@@ -2542,6 +3308,8 @@ static void __fastcall hook_async_default(void *list, uint8_t *tex)
 }
 
 /* --- incomplete mip chains (white textures) ------------------------------------
+ * Next to DMorph MissingMips.h does this, for every player and better (it makes the missing copies instead of borrowing
+ * the bigger one); this one came first and took its work away, so there it is left out.
  * Several HD pack BLPs that are not square (512x128 casting bar border, 512x256
  * daggers...) lack their last mip level: the 1x1 entry has size 0. The first load
  * tolerates it, but when a texture has to be uploaded again (device reset, window
@@ -2560,6 +3328,7 @@ static void __fastcall hook_async_default(void *list, uint8_t *tex)
 #define BLP_HEIGHT         0x14
 #define BLP_MIPOFS         0x18        /* 16 dwords */
 #define BLP_MIPSIZE        0x58        /* 16 dwords */
+#ifndef HDS_IN_HELPER
 typedef int (__thiscall *BlpOpen_t)(void *blp, const char *name, int flag);
 static int g_mipFixed;
 
@@ -2594,6 +3363,7 @@ static int __fastcall hook_blp_open(uint8_t *blp, void *edx, const char *name, i
 		hdlog("mip chain completed (missing last level in the pack): %s", name ? name : "?");
 	return r;
 }
+#endif
 
 /* --- stale texture info in the character texture cache (crash at 0x477FE8) ---------
  * Skin compositing does not read a section texture's size from the texture: it
@@ -2761,6 +3531,9 @@ static void hook_glue_register(void)
 	RegisterFunc_t reg = (RegisterFunc_t)ADDR_REGISTER_FUNC;
 	reg("HDPack_List", (void *)lua_HDPack_List);
 	reg("HDPack_Set", (void *)lua_HDPack_Set);
+	reg("HDPack_SetMany", (void *)lua_HDPack_SetMany);
+	reg("HDPack_Memory", (void *)lua_HDPack_Memory);
+	reg("HDPack_LastRefresh", (void *)lua_HDPack_LastRefresh);
 	reg("HDPack_Info", (void *)lua_HDPack_Info);
 	reg("HDPack_RefreshGlue", (void *)lua_HDPack_RefreshGlue);
 	reg("HDPack_Log", (void *)lua_HDPack_Log);
@@ -2882,6 +3655,7 @@ static int install_hooks(void)
 		}
 	}
 
+#ifndef HDS_IN_HELPER
 	/* eksik mip zinciri (beyaz dokular): yalnızca eşzamanlı yeniden yükleme yolu */
 	{
 		void *orig = NULL;
@@ -2894,6 +3668,7 @@ static int install_hooks(void)
 			hdlog("mip fix: call site changed by another mod, not installed");
 		}
 	}
+#endif
 
 	/* eskimiş modelleri 30 sn bekletmeden sil: önbellek temizleyicisinin çağrı noktası */
 	if (*(uint8_t *)ADDR_M2CACHE_CLEAN_CALL == 0xE8 &&
@@ -3032,6 +3807,7 @@ BOOL WINAPI DllMain(HINSTANCE inst, DWORD reason, LPVOID reserved)
 	DisableThreadLibraryCalls(inst);
 #endif
 	InitializeCriticalSection(&g_logLock);
+	name_table_init();
 	GetModuleFileNameA(inst, g_dir, sizeof g_dir);
 	char *slash = strrchr(g_dir, '\\');
 	if (slash)

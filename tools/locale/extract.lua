@@ -7,7 +7,7 @@
 -- Run from the repository root: tools\LuaHost\bin\LuaHost.exe tools/locale/extract.lua
 
 local FILES = { "DmorphOcto.lua", "UI.lua", "TricksUI.lua", "Tricks.lua", "PvP.lua", "Share.lua",
-	"Shop.lua", "TargetMorph.lua", "Locale.lua" }
+	"Shop.lua", "TargetMorph.lua", "Locale.lua", "HdCore.lua", "HdUI.lua" }
 
 -- Tokens: { t = "str" | "name" | "op" | "num", v = text }
 local function Tokens(src)
