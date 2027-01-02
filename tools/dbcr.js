@@ -1,0 +1,1 @@
+const fs=require('fs');module.exports=(f,text)=>{const b=fs.readFileSync(f),n=b.readUInt32LE(4),F=b.readUInt32LE(8),R=b.readUInt32LE(12),st=20+n*R;const rows=[];for(let i=0;i<n;i++){const r=[];for(let k=0;k<F;k++){const v=b.readUInt32LE(20+i*R+k*4);if(!text.includes(k)){r.push(v);continue}let e=st+v;while(b[e])e++;r.push(b.toString('latin1',st+v,e))}rows.push(r)}return{rows}}

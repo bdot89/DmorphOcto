@@ -1,0 +1,5 @@
+// hdbonesc: bun hdbonesc.js <helper/HdBodyData.h> <hdbones json...>   the bone map as C for the helper
+const fs = require('fs'); const [out, ...j] = process.argv.slice(2), R = Object.assign({}, ...j.map(f => JSON.parse(fs.readFileSync(f)))); const L = ['// Made by tools/hdbones.js + tools/hdbonesc.js from the HD pack\'s and DMorph\'s race models. Do not edit.'], T = [];
+for (const k of Object.keys(R).sort()) { const r = R[k], n = k.split('/').pop().replace('.m2', ''); if (r.map.some(x => x < 0 || x >= r.hd.bones) || r.map.length !== r.dm || r.C.length !== r.dm || r.C.flat().some(v => !Number.isFinite(v))) throw Error('bad map: ' + k);
+  L.push(`static const uint16_t M_${n}[] = {${r.map.join()}};`, `static const float T_${n}[] = {${r.C.flat().map(v => +v.toFixed(4)).map(v => Number.isInteger(v) ? v : v + 'f').join()}};`); T.push(`    { ${r.hd.points}, ${r.hd.bones}, ${r.dm}, M_${n}, T_${n} },`); }
+L.push('static const HdBody HD_BODIES[] = {', ...T, '};'); fs.writeFileSync(out, L.join('\n') + '\n'); console.log(T.length, 'bodies');
